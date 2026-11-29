@@ -1,7 +1,7 @@
 {
-  "date": "2026-11-28",
-  "comparedTo": "2026-11-27",
-  "productCount": 8681,
+  "date": "2026-11-29",
+  "comparedTo": "2026-11-28",
+  "productCount": 8802,
   "changedCount": 0,
   "increasedCount": 0,
   "decreasedCount": 0,
@@ -11,9 +11,9 @@
   "topIncreasesByAmount": [],
   "topDecreasesByAmount": [],
   "weekly": {
-    "comparedTo": "2026-11-21",
-    "changedCount": 136,
-    "increasedCount": 67,
+    "comparedTo": "2026-11-22",
+    "changedCount": 127,
+    "increasedCount": 58,
     "decreasedCount": 69,
     "avgPercentChange": 0.05,
     "topIncreases": [
@@ -102,18 +102,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272338",
-        "name": "EOS raksápa vanilla bliss",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 995,
-        "priceAfter": 1195,
-        "percent": 20.1,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100211374",
         "name": "Citterio tagliofresco salami di milano",
         "brand": "Citterio",
@@ -174,18 +162,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100270368",
-        "name": "Brushworks carving brush nr.17",
-        "brand": "Brushworks",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 799,
-        "priceAfter": 899,
-        "percent": 12.52,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100264673",
         "name": "Corte Parma salami trufflu",
         "brand": "Corte Parma",
@@ -230,18 +206,6 @@
         "priceBefore": 1199,
         "priceAfter": 1329,
         "percent": 10.84,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100243827",
-        "name": "Fixa álpappír 2x20 m",
-        "brand": "Fixa",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 769,
-        "priceAfter": 849,
-        "percent": 10.4,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -330,78 +294,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272344",
-        "name": "EOS body wash coconut waters",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272345",
-        "name": "EOS body wash vanilla",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272340",
-        "name": "EOS body wash pink champagne",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272343",
-        "name": "EOS body lotion vanilla cashmere",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272339",
-        "name": "EOS body lotion pink champagne",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272346",
-        "name": "EOS body lotion coconut",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100260641",
         "name": "Ideal Fruits bláber 500g",
         "brand": "Ideal Fruits",
@@ -438,6 +330,18 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100265360",
+        "name": "VAXA salvía",
+        "brand": "VAXA",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 419,
+        "priceAfter": 449,
+        "percent": 7.16,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "00900316",
         "name": "Avókadó í lausu",
         "brand": "",
@@ -448,18 +352,6 @@
         "percent": 6.69,
         "allTimeLow": false,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100123719",
-        "name": "Paperbird álpappír 30 cm x 7,6m",
-        "brand": "Paperbird",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 449,
-        "priceAfter": 479,
-        "percent": 6.68,
-        "allTimeLow": false,
-        "allTimeHigh": true
       },
       {
         "sku": "100209861",
@@ -522,8 +414,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100271547",
-        "name": "Propud 1l milkshake chocolate",
+        "sku": "100271546",
+        "name": "Propud 1l milkshake vanilla",
         "brand": "Propud",
         "category": "Mjólkurvörur og egg",
         "unit": "stk",
@@ -534,8 +426,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100271546",
-        "name": "Propud 1l milkshake vanilla",
+        "sku": "100271547",
+        "name": "Propud 1l milkshake chocolate",
         "brand": "Propud",
         "category": "Mjólkurvörur og egg",
         "unit": "stk",
@@ -616,21 +508,117 @@
         "percent": 2.63,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100174011",
+        "name": "Aspas grænn 450g",
+        "brand": "",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 1549,
+        "priceAfter": 1589,
+        "percent": 2.58,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100209915",
+        "name": "Kokkarnir Cumberl.sósa",
+        "brand": "Kokkarnir",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 975,
+        "priceAfter": 999,
+        "percent": 2.46,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100222054",
+        "name": "Kjarnafæði hangiálegg",
+        "brand": "Kjarnafæði",
+        "category": "Á brauð",
+        "unit": "stk",
+        "priceBefore": 878,
+        "priceAfter": 899,
+        "percent": 2.39,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "03700005",
+        "name": "Tabasco sósa",
+        "brand": "Tabasco",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 420,
+        "priceAfter": 430,
+        "percent": 2.38,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100255734",
+        "name": "Ripper raspberry lemon",
+        "brand": "Ripper",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 4790,
+        "priceAfter": 4890,
+        "percent": 2.09,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100232448",
+        "name": "Oatly  kalkbætt haframjólk",
+        "brand": "Oatly ",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 370,
+        "priceAfter": 376,
+        "percent": 1.62,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100213965",
+        "name": "Kjarnafæði pólskar grillpylsur",
+        "brand": "Kjarnafæði",
+        "category": "Kjöt",
+        "unit": "stk",
+        "priceBefore": 699,
+        "priceAfter": 710,
+        "percent": 1.57,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100274498",
+        "name": "After Eight appelsínu",
+        "brand": "After Eight",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 680,
+        "priceAfter": 690,
+        "percent": 1.47,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100250734",
+        "name": "Töst freyðandi te original",
+        "brand": "Töst",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 1385,
+        "priceAfter": 1399,
+        "percent": 1.01,
+        "allTimeLow": false,
+        "allTimeHigh": true
       }
     ],
     "topDecreases": [
-      {
-        "sku": "100264852",
-        "name": "Brushworks tan removal mitt",
-        "brand": "Brushworks",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 1999,
-        "priceAfter": 1399,
-        "percent": -30.02,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
       {
         "sku": "100253423",
         "name": "sellerírót",
@@ -668,8 +656,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100272811",
-        "name": "Indomie 5pk núðlur mi goreng",
+        "sku": "100262692",
+        "name": "Indomie 5pk núðlur kjúklinga",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -680,8 +668,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100262692",
-        "name": "Indomie 5pk núðlur kjúklinga",
+        "sku": "100272811",
+        "name": "Indomie 5pk núðlur mi goreng",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -1218,6 +1206,18 @@
         "percent": -2.02,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100259311",
+        "name": "Heinz majónes flaska 565 ml",
+        "brand": "Heinz",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 495,
+        "priceAfter": 486,
+        "percent": -1.82,
+        "allTimeLow": false,
+        "allTimeHigh": false
       }
     ],
     "topIncreasesByAmount": [
@@ -1309,97 +1309,6 @@
         "priceAfter": 3299,
         "percent": 10,
         "amount": 300,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272338",
-        "name": "EOS raksápa vanilla bliss",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 995,
-        "priceAfter": 1195,
-        "percent": 20.1,
-        "amount": 200,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272344",
-        "name": "EOS body wash coconut waters",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "amount": 200,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272345",
-        "name": "EOS body wash vanilla",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "amount": 200,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272340",
-        "name": "EOS body wash pink champagne",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "amount": 200,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272343",
-        "name": "EOS body lotion vanilla cashmere",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "amount": 200,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272339",
-        "name": "EOS body lotion pink champagne",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "amount": 200,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272346",
-        "name": "EOS body lotion coconut",
-        "brand": "EOS",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 2495,
-        "priceAfter": 2695,
-        "percent": 8.02,
-        "amount": 200,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -1534,19 +1443,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100270368",
-        "name": "Brushworks carving brush nr.17",
-        "brand": "Brushworks",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 799,
-        "priceAfter": 899,
-        "percent": 12.52,
-        "amount": 100,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100264673",
         "name": "Corte Parma salami trufflu",
         "brand": "Corte Parma",
@@ -1595,19 +1491,6 @@
         "priceAfter": 4890,
         "percent": 2.09,
         "amount": 100,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100243827",
-        "name": "Fixa álpappír 2x20 m",
-        "brand": "Fixa",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 769,
-        "priceAfter": 849,
-        "percent": 10.4,
-        "amount": 80,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -1716,19 +1599,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100271547",
-        "name": "Propud 1l milkshake chocolate",
-        "brand": "Propud",
-        "category": "Mjólkurvörur og egg",
-        "unit": "stk",
-        "priceBefore": 799,
-        "priceAfter": 830,
-        "percent": 3.88,
-        "amount": 31,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100271546",
         "name": "Propud 1l milkshake vanilla",
         "brand": "Propud",
@@ -1742,14 +1612,27 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100123719",
-        "name": "Paperbird álpappír 30 cm x 7,6m",
-        "brand": "Paperbird",
-        "category": "Heimilið",
+        "sku": "100271547",
+        "name": "Propud 1l milkshake chocolate",
+        "brand": "Propud",
+        "category": "Mjólkurvörur og egg",
         "unit": "stk",
-        "priceBefore": 449,
-        "priceAfter": 479,
-        "percent": 6.68,
+        "priceBefore": 799,
+        "priceAfter": 830,
+        "percent": 3.88,
+        "amount": 31,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100265360",
+        "name": "VAXA salvía",
+        "brand": "VAXA",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 419,
+        "priceAfter": 449,
+        "percent": 7.16,
         "amount": 30,
         "allTimeLow": false,
         "allTimeHigh": true
@@ -1870,6 +1753,123 @@
         "amount": 20,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100253784",
+        "name": "Toppkál rautt",
+        "brand": "",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 449,
+        "priceAfter": 469,
+        "percent": 4.45,
+        "amount": 20,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100255497",
+        "name": "Humble svitalyktaeyðir mountain lavander",
+        "brand": "Humble",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 1575,
+        "priceAfter": 1590,
+        "percent": 0.95,
+        "amount": 15,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100249082",
+        "name": "Humble svitalyktaeyðir moroccan rose",
+        "brand": "Humble",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 1575,
+        "priceAfter": 1590,
+        "percent": 0.95,
+        "amount": 15,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100255494",
+        "name": "Humble svitalyktaeyðir palo santo & frankincense",
+        "brand": "Humble",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 1575,
+        "priceAfter": 1590,
+        "percent": 0.95,
+        "amount": 15,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100262794",
+        "name": "Humble svitalyktaeyðir mint & rosemary",
+        "brand": "Humble",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 1575,
+        "priceAfter": 1590,
+        "percent": 0.95,
+        "amount": 15,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100249081",
+        "name": "Humble svitalyktaeyðir bergamont&ginger",
+        "brand": "Humble",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 1575,
+        "priceAfter": 1590,
+        "percent": 0.95,
+        "amount": 15,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100250734",
+        "name": "Töst freyðandi te original",
+        "brand": "Töst",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 1385,
+        "priceAfter": 1399,
+        "percent": 1.01,
+        "amount": 14,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100250733",
+        "name": "Töst freyðandi te rosé",
+        "brand": "Töst",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 1385,
+        "priceAfter": 1399,
+        "percent": 1.01,
+        "amount": 14,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100253501",
+        "name": "mangó",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 348,
+        "priceAfter": 359,
+        "percent": 3.16,
+        "amount": 11,
+        "allTimeLow": false,
+        "allTimeHigh": false
       }
     ],
     "topDecreasesByAmount": [
@@ -1885,19 +1885,6 @@
         "amount": -801,
         "allTimeLow": false,
         "allTimeHigh": true
-      },
-      {
-        "sku": "100264852",
-        "name": "Brushworks tan removal mitt",
-        "brand": "Brushworks",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 1999,
-        "priceAfter": 1399,
-        "percent": -30.02,
-        "amount": -600,
-        "allTimeLow": true,
-        "allTimeHigh": false
       },
       {
         "sku": "100204532",
@@ -1965,8 +1952,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100272811",
-        "name": "Indomie 5pk núðlur mi goreng",
+        "sku": "100262692",
+        "name": "Indomie 5pk núðlur kjúklinga",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -1978,8 +1965,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100262692",
-        "name": "Indomie 5pk núðlur kjúklinga",
+        "sku": "100272811",
+        "name": "Indomie 5pk núðlur mi goreng",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -2143,6 +2130,19 @@
         "priceAfter": 1140,
         "percent": -3.39,
         "amount": -40,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100204025",
+        "name": "Kjarnafæði húskarlahangilæri tvíreykt",
+        "brand": "Kjarnafæði",
+        "category": "Kjöt",
+        "unit": "KG",
+        "priceBefore": 8035,
+        "priceAfter": 7999,
+        "percent": -0.45,
+        "amount": -36,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -2526,13 +2526,13 @@
     ]
   },
   "monthly": {
-    "comparedTo": "2026-10-29",
-    "changedCount": 484,
-    "increasedCount": 194,
-    "decreasedCount": 290,
-    "comparableCount": 8011,
-    "avgPercentChange": 0.06,
-    "avgPercentChangeProjected": 0.06,
+    "comparedTo": "2026-10-30",
+    "changedCount": 478,
+    "increasedCount": 189,
+    "decreasedCount": 289,
+    "comparableCount": 8000,
+    "avgPercentChange": 0.05,
+    "avgPercentChangeProjected": 0.05,
     "isPartialPeriod": false,
     "actualDays": 30,
     "topIncreases": [
@@ -3005,18 +3005,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100242137",
-        "name": "Diana Lys teljós 10 tíma",
-        "brand": "Diana Lys",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 715,
-        "priceAfter": 799,
-        "percent": 11.75,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100253496",
         "name": "Appelsínur",
         "brand": "",
@@ -3123,6 +3111,18 @@
         "percent": 10.14,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100265097",
+        "name": "Grenade próteinstykki oreo",
+        "brand": "Grenade",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 299,
+        "priceAfter": 329,
+        "percent": 10.03,
+        "allTimeLow": false,
+        "allTimeHigh": true
       },
       {
         "sku": "100265099",
@@ -3319,8 +3319,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100272811",
-        "name": "Indomie 5pk núðlur mi goreng",
+        "sku": "100262692",
+        "name": "Indomie 5pk núðlur kjúklinga",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -3331,8 +3331,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100262692",
-        "name": "Indomie 5pk núðlur kjúklinga",
+        "sku": "100272811",
+        "name": "Indomie 5pk núðlur mi goreng",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -4014,8 +4014,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272343",
-        "name": "EOS body lotion vanilla cashmere",
+        "sku": "100272339",
+        "name": "EOS body lotion pink champagne",
         "brand": "EOS",
         "category": "Snyrtivara",
         "unit": "stk",
@@ -4027,8 +4027,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272339",
-        "name": "EOS body lotion pink champagne",
+        "sku": "100272343",
+        "name": "EOS body lotion vanilla cashmere",
         "brand": "EOS",
         "category": "Snyrtivara",
         "unit": "stk",
@@ -4101,19 +4101,6 @@
         "priceAfter": 599,
         "percent": 46.1,
         "amount": 189,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100224057",
-        "name": "Norðlenska lambaprime í hvítlauks og rósmarín marineringu",
-        "brand": "Norðlenska",
-        "category": "Kjöt",
-        "unit": "KG",
-        "priceBefore": 7376,
-        "priceAfter": 7560,
-        "percent": 2.49,
-        "amount": 184,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -4233,6 +4220,19 @@
         "amount": 110,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "100270055",
+        "name": "Guli miðinn kreatín 300g",
+        "brand": "Guli miðinn",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 1689,
+        "priceAfter": 1799,
+        "percent": 6.51,
+        "amount": 110,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "100235278",
@@ -4679,8 +4679,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100272811",
-        "name": "Indomie 5pk núðlur mi goreng",
+        "sku": "100262692",
+        "name": "Indomie 5pk núðlur kjúklinga",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -4692,8 +4692,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100262692",
-        "name": "Indomie 5pk núðlur kjúklinga",
+        "sku": "100272811",
+        "name": "Indomie 5pk núðlur mi goreng",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -4952,19 +4952,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100270055",
-        "name": "Guli miðinn kreatín 300g",
-        "brand": "Guli miðinn",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 1879,
-        "priceAfter": 1799,
-        "percent": -4.26,
-        "amount": -80,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100273786",
         "name": "Maarud tortilla mix",
         "brand": "Maarud",
@@ -5041,14 +5028,27 @@
         "amount": -50,
         "allTimeLow": true,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100211377",
+        "name": "Citterio tagliofresco beef bresaola",
+        "brand": "Citterio",
+        "category": "Á brauð",
+        "unit": "stk",
+        "priceBefore": 799,
+        "priceAfter": 749,
+        "percent": -6.26,
+        "amount": -50,
+        "allTimeLow": true,
+        "allTimeHigh": false
       }
     ]
   },
   "monthToDate": {
     "comparedTo": "2026-11-01",
-    "changedCount": 486,
-    "increasedCount": 191,
-    "decreasedCount": 295,
+    "changedCount": 484,
+    "increasedCount": 190,
+    "decreasedCount": 294,
     "avgPercentChange": 0.05,
     "topIncreases": [
       {
@@ -5640,8 +5640,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100265099",
-        "name": "Grenade próteinstykki oreo white",
+        "sku": "100265097",
+        "name": "Grenade próteinstykki oreo",
         "brand": "Grenade",
         "category": "Morgunmatur og heilsubót",
         "unit": "stk",
@@ -5834,8 +5834,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100272811",
-        "name": "Indomie 5pk núðlur mi goreng",
+        "sku": "100262692",
+        "name": "Indomie 5pk núðlur kjúklinga",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -5846,8 +5846,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100262692",
-        "name": "Indomie 5pk núðlur kjúklinga",
+        "sku": "100272811",
+        "name": "Indomie 5pk núðlur mi goreng",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -6529,8 +6529,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272343",
-        "name": "EOS body lotion vanilla cashmere",
+        "sku": "100272339",
+        "name": "EOS body lotion pink champagne",
         "brand": "EOS",
         "category": "Snyrtivara",
         "unit": "stk",
@@ -6542,8 +6542,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272339",
-        "name": "EOS body lotion pink champagne",
+        "sku": "100272343",
+        "name": "EOS body lotion vanilla cashmere",
         "brand": "EOS",
         "category": "Snyrtivara",
         "unit": "stk",
@@ -6616,19 +6616,6 @@
         "priceAfter": 599,
         "percent": 46.1,
         "amount": 189,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100224057",
-        "name": "Norðlenska lambaprime í hvítlauks og rósmarín marineringu",
-        "brand": "Norðlenska",
-        "category": "Kjöt",
-        "unit": "KG",
-        "priceBefore": 7376,
-        "priceAfter": 7560,
-        "percent": 2.49,
-        "amount": 184,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -6897,6 +6884,19 @@
         "name": "Ambrosi parmigiano reggiano",
         "brand": "Ambrosi",
         "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 999,
+        "percent": 11.12,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100264673",
+        "name": "Corte Parma salami trufflu",
+        "brand": "Corte Parma",
+        "category": "Á brauð",
         "unit": "stk",
         "priceBefore": 899,
         "priceAfter": 999,
@@ -7194,8 +7194,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100272811",
-        "name": "Indomie 5pk núðlur mi goreng",
+        "sku": "100262692",
+        "name": "Indomie 5pk núðlur kjúklinga",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -7207,8 +7207,8 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100262692",
-        "name": "Indomie 5pk núðlur kjúklinga",
+        "sku": "100272811",
+        "name": "Indomie 5pk núðlur mi goreng",
         "brand": "Indomie",
         "category": "Eldamennskan",
         "unit": "stk",
@@ -7608,6 +7608,15 @@
   ],
   "mostExpensive": [
     {
+      "sku": "00201574",
+      "name": "Reykjabúið ferskur kalkúnn",
+      "brand": "Reykjabúið",
+      "price": 21693,
+      "category": "Kjöt",
+      "allTimeLow": true,
+      "allTimeHigh": true
+    },
+    {
       "sku": "00201564",
       "name": "Kjötborð ungnautalund",
       "brand": "Kjötborð",
@@ -7626,20 +7635,11 @@
       "allTimeHigh": true
     },
     {
-      "sku": "100274678",
-      "name": "Jólaálfurinn grunnskólapakkinn 7-11 ára",
-      "brand": "Jólaálfurinn",
-      "price": 17490,
-      "category": "Jólin",
-      "allTimeLow": true,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100274682",
-      "name": "Jólaálfurinn leikskólapakkinn 3-6 ára",
-      "brand": "Jólaálfurinn",
-      "price": 17490,
-      "category": "Jólin",
+      "sku": "00301409",
+      "name": "Húsavíkur Hangilæri úrb.",
+      "brand": "Húsavíkur",
+      "price": 18038,
+      "category": "Kjöt",
       "allTimeLow": true,
       "allTimeHigh": true
     },
@@ -7777,15 +7777,15 @@
           "category": "Grænmeti"
         },
         {
-          "sku": "100250997",
-          "name": "Súrkál fyrir sælkera Curtido Suðrænt og seiðandi",
+          "sku": "100250986",
+          "name": "Súrkál fyrir sælkera Kimchi Kóreönsk blanda",
           "brand": "Súrkál fyrir sælkera",
           "price": 1198,
           "category": "Grænmeti"
         },
         {
-          "sku": "100250986",
-          "name": "Súrkál fyrir sælkera Kimchi Kóreönsk blanda",
+          "sku": "100250997",
+          "name": "Súrkál fyrir sælkera Curtido Suðrænt og seiðandi",
           "brand": "Súrkál fyrir sælkera",
           "price": 1198,
           "category": "Grænmeti"
@@ -7998,10 +7998,24 @@
       ],
       "mostExpensive": [
         {
+          "sku": "00201574",
+          "name": "Reykjabúið ferskur kalkúnn",
+          "brand": "Reykjabúið",
+          "price": 21693,
+          "category": "Kjöt"
+        },
+        {
           "sku": "00201564",
           "name": "Kjötborð ungnautalund",
           "brand": "Kjötborð",
           "price": 19078,
+          "category": "Kjöt"
+        },
+        {
+          "sku": "00301409",
+          "name": "Húsavíkur Hangilæri úrb.",
+          "brand": "Húsavíkur",
+          "price": 18038,
           "category": "Kjöt"
         },
         {
@@ -8012,24 +8026,10 @@
           "category": "Kjöt"
         },
         {
-          "sku": "00300627",
-          "name": "KEA hangilæri úrbeinað",
-          "brand": "KEA",
-          "price": 14038,
-          "category": "Kjöt"
-        },
-        {
-          "sku": "00201399",
-          "name": "Kjötborð lambahryggur",
-          "brand": "Kjötborð",
-          "price": 13248,
-          "category": "Kjöt"
-        },
-        {
-          "sku": "100204025",
-          "name": "Kjarnafæði húskarlahangilæri tvíreykt",
-          "brand": "Kjarnafæði",
-          "price": 12798,
+          "sku": "00300943",
+          "name": "Húsavíkur Hangiframpartur úrbeinaður",
+          "brand": "Húsavíkur",
+          "price": 15398,
           "category": "Kjöt"
         }
       ]
@@ -8074,6 +8074,13 @@
       ],
       "mostExpensive": [
         {
+          "sku": "100274683",
+          "name": "Jólaálfurinn krílapakkinn 1-3 ára",
+          "brand": "Jólaálfurinn",
+          "price": 17490,
+          "category": "Jólin"
+        },
+        {
           "sku": "100274678",
           "name": "Jólaálfurinn grunnskólapakkinn 7-11 ára",
           "brand": "Jólaálfurinn",
@@ -8088,13 +8095,6 @@
           "category": "Jólin"
         },
         {
-          "sku": "100274683",
-          "name": "Jólaálfurinn krílapakkinn 1-3 ára",
-          "brand": "Jólaálfurinn",
-          "price": 17490,
-          "category": "Jólin"
-        },
-        {
           "sku": "100274679",
           "name": "Jólaálfurinn unglingapakkinn 12 ára+",
           "brand": "Jólaálfurinn",
@@ -8102,10 +8102,10 @@
           "category": "Jólin"
         },
         {
-          "sku": "100274253",
-          "name": "Jóladagatal brushworks",
-          "brand": "Jóladagatal",
-          "price": 11999,
+          "sku": "100242318",
+          "name": "Norðlenska Þurverkað hangilæri",
+          "brand": "Norðlenska",
+          "price": 13229,
           "category": "Jólin"
         }
       ]
@@ -8233,13 +8233,6 @@
           "category": "Brauð, kökur og kex"
         },
         {
-          "sku": "100258561",
-          "name": "Sætar syndir súkkulaðikaka með oreo",
-          "brand": "Sætar syndir",
-          "price": 7259,
-          "category": "Brauð, kökur og kex"
-        },
-        {
           "sku": "100258565",
           "name": "Sætar syndir súkkulaðikaka með saltkaramellu",
           "brand": "Sætar syndir",
@@ -8249,6 +8242,13 @@
         {
           "sku": "100259685",
           "name": "Sætar syndir súkkulaðikaka með þristakremi",
+          "brand": "Sætar syndir",
+          "price": 7259,
+          "category": "Brauð, kökur og kex"
+        },
+        {
+          "sku": "100258561",
+          "name": "Sætar syndir súkkulaðikaka með oreo",
           "brand": "Sætar syndir",
           "price": 7259,
           "category": "Brauð, kökur og kex"
@@ -8286,15 +8286,15 @@
           "category": "Mjólkurvörur og egg"
         },
         {
-          "sku": "100272181",
-          "name": "Frischli jógúrt jarðaberja 3,5%",
+          "sku": "100272180",
+          "name": "Frischli jógúrt kirsuberja 3,5%",
           "brand": "Frischli",
           "price": 99,
           "category": "Mjólkurvörur og egg"
         },
         {
-          "sku": "100272180",
-          "name": "Frischli jógúrt kirsuberja 3,5%",
+          "sku": "100272181",
+          "name": "Frischli jógúrt jarðaberja 3,5%",
           "brand": "Frischli",
           "price": 99,
           "category": "Mjólkurvörur og egg"
@@ -8348,15 +8348,15 @@
           "category": "Bakstur"
         },
         {
-          "sku": "100267669",
-          "name": "Winiary búðingur vanillubragð",
+          "sku": "100267653",
+          "name": "Winiary búðingur súkkulaðibragð",
           "brand": "Winiary",
           "price": 99,
           "category": "Bakstur"
         },
         {
-          "sku": "100267653",
-          "name": "Winiary búðingur súkkulaðibragð",
+          "sku": "100267669",
+          "name": "Winiary búðingur vanillubragð",
           "brand": "Winiary",
           "price": 99,
           "category": "Bakstur"
@@ -8569,13 +8569,6 @@
     "Börnin": {
       "cheapest": [
         {
-          "sku": "100240062",
-          "name": "Grön Balance skvísa jarðaber & banani",
-          "brand": "Grön Balance",
-          "price": 113,
-          "category": "Börnin"
-        },
-        {
           "sku": "100240485",
           "name": "Grön Balance skvísa banana,sæt kartöflu,epla & mangó",
           "brand": "Grön Balance",
@@ -8601,6 +8594,13 @@
           "name": "Bear fruit rolls hindber",
           "brand": "Bear",
           "price": 118,
+          "category": "Börnin"
+        },
+        {
+          "sku": "100269809",
+          "name": "Goodies ávaxtastykki hindber & döðlur",
+          "brand": "Goodies",
+          "price": 119,
           "category": "Börnin"
         }
       ],
@@ -8718,79 +8718,155 @@
         }
       ]
     },
-    "Heimilið": {
+    "Óskilgreint": {
       "cheapest": [
         {
-          "sku": "100267970",
-          "name": "Nature Cutlery nature line viðarskeið",
-          "brand": "Nature Cutlery",
-          "price": 55,
-          "category": "Heimilið"
+          "sku": "100224295",
+          "name": "Corny big milk dark & white",
+          "brand": "Corny",
+          "price": 124,
+          "category": "Óskilgreint"
         },
         {
-          "sku": "100267966",
-          "name": "Nature Cutlery nature line gaffall og hnífur",
-          "brand": "Nature Cutlery",
-          "price": 85,
-          "category": "Heimilið"
+          "sku": "100271651",
+          "name": "Icelandic Glacial dós classic",
+          "brand": "Icelandic Glacial",
+          "price": 125,
+          "category": "Óskilgreint"
         },
         {
-          "sku": "100224637",
-          "name": "First Price svampar til hreingeringar",
-          "brand": "First Price",
-          "price": 136,
-          "category": "Heimilið"
+          "sku": "100254528",
+          "name": "Nóa jólapoki",
+          "brand": "Nóa",
+          "price": 290,
+          "category": "Óskilgreint"
         },
         {
-          "sku": "100256112",
-          "name": "Fixa samlokupokar",
-          "brand": "Fixa",
-          "price": 139,
-          "category": "Heimilið"
+          "sku": "100273336",
+          "name": "CocoCoast kókosvatn sparkling apple",
+          "brand": "CocoCoast",
+          "price": 299,
+          "category": "Óskilgreint"
         },
         {
-          "sku": "100212041",
-          "name": "Three Star heimiliseldspýtur",
-          "brand": "Three Star",
-          "price": 140,
-          "category": "Heimilið"
+          "sku": "100266822",
+          "name": "Krónu semolina hveiti",
+          "brand": "Krónu",
+          "price": 339,
+          "category": "Óskilgreint"
         }
       ],
       "mostExpensive": [
         {
-          "sku": "100268045",
-          "name": "Polarbox kælibox 12l amarillo",
-          "brand": "Polarbox",
-          "price": 7999,
-          "category": "Heimilið"
+          "sku": "100266825",
+          "name": "Krónu kjúklingalasagne",
+          "brand": "Krónu",
+          "price": 2479,
+          "category": "Óskilgreint"
         },
         {
-          "sku": "100268043",
-          "name": "Polarbox kælibox 12l malva",
-          "brand": "Polarbox",
-          "price": 7999,
-          "category": "Heimilið"
+          "sku": "100268089",
+          "name": "Fiskverzlun Hafliða premium steinbítur",
+          "brand": "Fiskverzlun Hafliða",
+          "price": 1849,
+          "category": "Óskilgreint"
         },
         {
-          "sku": "100268042",
-          "name": "Polarbox kælibox 12l lima",
-          "brand": "Polarbox",
-          "price": 7999,
-          "category": "Heimilið"
+          "sku": "100273948",
+          "name": "Tjikký chilli ostakúlur",
+          "brand": "Tjikký",
+          "price": 1190,
+          "category": "Óskilgreint"
         },
         {
-          "sku": "100268044",
-          "name": "Polarbox kælibox 12l celeste",
-          "brand": "Polarbox",
-          "price": 7999,
-          "category": "Heimilið"
+          "sku": "100270908",
+          "name": "Jólin gluggatússpennar",
+          "brand": "Jólin",
+          "price": 1099,
+          "category": "Óskilgreint"
         },
         {
-          "sku": "100270439",
-          "name": "Duracell hleðslubanki magnetic kick-stand",
-          "brand": "Duracell",
-          "price": 5495,
-          "category": "Heimilið"
+          "sku": "100256603",
+          "name": "Casali mozartkúlur 297gr",
+          "brand": "Casali",
+          "price": 1099,
+          "category": "Óskilgreint"
+        }
+      ]
+    },
+    "Vegan": {
+      "cheapest": [
+        {
+          "sku": "100253219",
+          "name": "Nano próteinsnakk bbq",
+          "brand": "Nano",
+          "price": 299,
+          "category": "Vegan"
+        },
+        {
+          "sku": "100234704",
+          "name": "Ódýrt vegan majones",
+          "brand": "Ódýrt",
+          "price": 325,
+          "category": "Vegan"
+        },
+        {
+          "sku": "100270607",
+          "name": "Orasi sojamjólk án sykurs",
+          "brand": "Orasi",
+          "price": 329,
+          "category": "Vegan"
+        },
+        {
+          "sku": "100270609",
+          "name": "Orasi sojamjólk",
+          "brand": "Orasi",
+          "price": 329,
+          "category": "Vegan"
+        },
+        {
+          "sku": "100270605",
+          "name": "Orasi möndlumjólk án sykurs",
+          "brand": "Orasi",
+          "price": 329,
+          "category": "Vegan"
+        }
+      ],
+      "mostExpensive": [
+        {
+          "sku": "100233450",
+          "name": "Móðir náttúra hátíðarhnetusteik",
+          "brand": "Móðir náttúra",
+          "price": 3699,
+          "category": "Vegan"
+        },
+        {
+          "sku": "100270530",
+          "name": "Magnum vegan almond 3pk",
+          "brand": "Magnum",
+          "price": 1235,
+          "category": "Vegan"
+        },
+        {
+          "sku": "100270099",
+          "name": "Ella Stína hakk meira magn",
+          "brand": "Ella Stína",
+          "price": 1125,
+          "category": "Vegan"
+        },
+        {
+          "sku": "100274591",
+          "name": "Oumph! popcorn ch*cken",
+          "brand": "Oumph!",
+          "price": 1049,
+          "category": "Vegan"
+        },
+        {
+          "sku": "100270093",
+          "name": "Lazy vegan falafel mexican fusion",
+          "brand": "Lazy vegan",
+          "price": 998,
+          "category": "Vegan"
         }
       ]
     },
@@ -8811,6 +8887,13 @@
           "category": "Fiskur"
         },
         {
+          "sku": "100050665",
+          "name": "Gríms fiskibollur",
+          "brand": "Gríms",
+          "price": 1196,
+          "category": "Fiskur"
+        },
+        {
           "sku": "100257014",
           "name": "Hnýfill beykireyktur lax í sneiðum",
           "brand": "Hnýfill",
@@ -8822,13 +8905,6 @@
           "name": "Meleyri rækjur stórar",
           "brand": "Meleyri",
           "price": 1298,
-          "category": "Fiskur"
-        },
-        {
-          "sku": "100231467",
-          "name": "Gríms fiskbollur omega3",
-          "brand": "Gríms",
-          "price": 1299,
           "category": "Fiskur"
         }
       ],
@@ -8867,82 +8943,6 @@
           "brand": "Fiskverzlun Hafliða",
           "price": 4399,
           "category": "Fiskur"
-        }
-      ]
-    },
-    "Vegan": {
-      "cheapest": [
-        {
-          "sku": "100253219",
-          "name": "Nano próteinsnakk bbq",
-          "brand": "Nano",
-          "price": 299,
-          "category": "Vegan"
-        },
-        {
-          "sku": "100234704",
-          "name": "Ódýrt vegan majones",
-          "brand": "Ódýrt",
-          "price": 325,
-          "category": "Vegan"
-        },
-        {
-          "sku": "100270609",
-          "name": "Orasi sojamjólk",
-          "brand": "Orasi",
-          "price": 329,
-          "category": "Vegan"
-        },
-        {
-          "sku": "100270605",
-          "name": "Orasi möndlumjólk án sykurs",
-          "brand": "Orasi",
-          "price": 329,
-          "category": "Vegan"
-        },
-        {
-          "sku": "100270608",
-          "name": "Orasi möndlumjólk",
-          "brand": "Orasi",
-          "price": 329,
-          "category": "Vegan"
-        }
-      ],
-      "mostExpensive": [
-        {
-          "sku": "100270530",
-          "name": "Magnum vegan almond 3pk",
-          "brand": "Magnum",
-          "price": 1235,
-          "category": "Vegan"
-        },
-        {
-          "sku": "100270099",
-          "name": "Ella Stína hakk meira magn",
-          "brand": "Ella Stína",
-          "price": 1125,
-          "category": "Vegan"
-        },
-        {
-          "sku": "100270093",
-          "name": "Lazy vegan falafel mexican fusion",
-          "brand": "Lazy vegan",
-          "price": 998,
-          "category": "Vegan"
-        },
-        {
-          "sku": "100266734",
-          "name": "Lazy vegan kóreskar núðlur",
-          "brand": "Lazy vegan",
-          "price": 965,
-          "category": "Vegan"
-        },
-        {
-          "sku": "100266731",
-          "name": "Ella Stína sveppasvartbaunabuff",
-          "brand": "Ella Stína",
-          "price": 955,
-          "category": "Vegan"
         }
       ]
     },
@@ -9174,6 +9174,82 @@
         }
       ]
     },
+    "Heimilið": {
+      "cheapest": [
+        {
+          "sku": "100267970",
+          "name": "Nature Cutlery nature line viðarskeið",
+          "brand": "Nature Cutlery",
+          "price": 55,
+          "category": "Heimilið"
+        },
+        {
+          "sku": "100267966",
+          "name": "Nature Cutlery nature line gaffall og hnífur",
+          "brand": "Nature Cutlery",
+          "price": 85,
+          "category": "Heimilið"
+        },
+        {
+          "sku": "100224637",
+          "name": "First Price svampar til hreingeringar",
+          "brand": "First Price",
+          "price": 136,
+          "category": "Heimilið"
+        },
+        {
+          "sku": "100256112",
+          "name": "Fixa samlokupokar",
+          "brand": "Fixa",
+          "price": 139,
+          "category": "Heimilið"
+        },
+        {
+          "sku": "100212041",
+          "name": "Three Star heimiliseldspýtur",
+          "brand": "Three Star",
+          "price": 140,
+          "category": "Heimilið"
+        }
+      ],
+      "mostExpensive": [
+        {
+          "sku": "100268042",
+          "name": "Polarbox kælibox 12l lima",
+          "brand": "Polarbox",
+          "price": 7999,
+          "category": "Heimilið"
+        },
+        {
+          "sku": "100268043",
+          "name": "Polarbox kælibox 12l malva",
+          "brand": "Polarbox",
+          "price": 7999,
+          "category": "Heimilið"
+        },
+        {
+          "sku": "100268045",
+          "name": "Polarbox kælibox 12l amarillo",
+          "brand": "Polarbox",
+          "price": 7999,
+          "category": "Heimilið"
+        },
+        {
+          "sku": "100268044",
+          "name": "Polarbox kælibox 12l celeste",
+          "brand": "Polarbox",
+          "price": 7999,
+          "category": "Heimilið"
+        },
+        {
+          "sku": "100270439",
+          "name": "Duracell hleðslubanki magnetic kick-stand",
+          "brand": "Duracell",
+          "price": 5495,
+          "category": "Heimilið"
+        }
+      ]
+    },
     "Á ferðinni": {
       "cheapest": [
         {
@@ -9267,8 +9343,8 @@
           "category": "Drykkir"
         },
         {
-          "sku": "100259301",
-          "name": "Bonaqua dós sítrónu",
+          "sku": "100263194",
+          "name": "Bonaqua dós mangó acaí",
           "brand": "Bonaqua",
           "price": 112,
           "category": "Drykkir"
@@ -9281,8 +9357,8 @@
           "category": "Drykkir"
         },
         {
-          "sku": "100263194",
-          "name": "Bonaqua dós mangó acaí",
+          "sku": "100259301",
+          "name": "Bonaqua dós sítrónu",
           "brand": "Bonaqua",
           "price": 112,
           "category": "Drykkir"
@@ -9405,15 +9481,15 @@
     "Hrekkjavaka": {
       "cheapest": [
         {
-          "sku": "100273956",
-          "name": "Haribo crazy skeletties",
+          "sku": "100273958",
+          "name": "Haribo switches brew",
           "brand": "Haribo",
           "price": 399,
           "category": "Hrekkjavaka"
         },
         {
-          "sku": "100273958",
-          "name": "Haribo switches brew",
+          "sku": "100273956",
+          "name": "Haribo crazy skeletties",
           "brand": "Haribo",
           "price": 399,
           "category": "Hrekkjavaka"
@@ -9435,15 +9511,15 @@
           "category": "Hrekkjavaka"
         },
         {
-          "sku": "100273956",
-          "name": "Haribo crazy skeletties",
+          "sku": "100273958",
+          "name": "Haribo switches brew",
           "brand": "Haribo",
           "price": 399,
           "category": "Hrekkjavaka"
         },
         {
-          "sku": "100273958",
-          "name": "Haribo switches brew",
+          "sku": "100273956",
+          "name": "Haribo crazy skeletties",
           "brand": "Haribo",
           "price": 399,
           "category": "Hrekkjavaka"
@@ -9469,82 +9545,6 @@
           "category": "Bolla bolla"
         }
       ]
-    },
-    "Óskilgreint": {
-      "cheapest": [
-        {
-          "sku": "100224295",
-          "name": "Corny big milk dark & white",
-          "brand": "Corny",
-          "price": 124,
-          "category": "Óskilgreint"
-        },
-        {
-          "sku": "100271651",
-          "name": "Icelandic Glacial dós classic",
-          "brand": "Icelandic Glacial",
-          "price": 125,
-          "category": "Óskilgreint"
-        },
-        {
-          "sku": "100254528",
-          "name": "Nóa jólapoki",
-          "brand": "Nóa",
-          "price": 290,
-          "category": "Óskilgreint"
-        },
-        {
-          "sku": "100273336",
-          "name": "CocoCoast kókosvatn sparkling apple",
-          "brand": "CocoCoast",
-          "price": 299,
-          "category": "Óskilgreint"
-        },
-        {
-          "sku": "100266822",
-          "name": "Krónu semolina hveiti",
-          "brand": "Krónu",
-          "price": 339,
-          "category": "Óskilgreint"
-        }
-      ],
-      "mostExpensive": [
-        {
-          "sku": "100266825",
-          "name": "Krónu kjúklingalasagne",
-          "brand": "Krónu",
-          "price": 2479,
-          "category": "Óskilgreint"
-        },
-        {
-          "sku": "100268089",
-          "name": "Fiskverzlun Hafliða premium steinbítur",
-          "brand": "Fiskverzlun Hafliða",
-          "price": 1849,
-          "category": "Óskilgreint"
-        },
-        {
-          "sku": "100273948",
-          "name": "Tjikký chilli ostakúlur",
-          "brand": "Tjikký",
-          "price": 1190,
-          "category": "Óskilgreint"
-        },
-        {
-          "sku": "100256603",
-          "name": "Casali mozartkúlur 297gr",
-          "brand": "Casali",
-          "price": 1099,
-          "category": "Óskilgreint"
-        },
-        {
-          "sku": "100247936",
-          "name": "Kinder egg jóla maxi 100gr",
-          "brand": "Kinder",
-          "price": 1070,
-          "category": "Óskilgreint"
-        }
-      ]
     }
   },
   "mostVolatile": [
@@ -9554,7 +9554,7 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 19,
-      "days": 126,
+      "days": 127,
       "lastPrice": 189
     },
     {
@@ -9563,7 +9563,7 @@
       "brand": "MS",
       "category": "Mjólkurvörur og egg",
       "changes": 3,
-      "days": 21,
+      "days": 22,
       "lastPrice": 698
     },
     {
@@ -9572,7 +9572,7 @@
       "brand": "Gourmet Quality",
       "category": "Frystivara",
       "changes": 3,
-      "days": 21,
+      "days": 22,
       "lastPrice": 3079
     },
     {
@@ -9581,7 +9581,7 @@
       "brand": "Brynild",
       "category": "Laugardags",
       "changes": 2,
-      "days": 14,
+      "days": 15,
       "lastPrice": 650
     },
     {
@@ -9590,7 +9590,7 @@
       "brand": "MS",
       "category": "Mjólkurvörur og egg",
       "changes": 2,
-      "days": 14,
+      "days": 15,
       "lastPrice": 270
     }
   ],
