@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-29",
+  "date": "2026-11-30",
   "source": "https://kronan.is/frysting-voruverds",
   "baseDate": "2026-09-23",
   "beforeDate": "2026-09-21",
@@ -44,7 +44,6 @@
     "100256580",
     "100256578",
     "100268046",
-    "100268047",
     "100201844"
   ],
   "products": [
@@ -20826,8 +20825,8 @@
       "sku": "100244878",
       "name": "Ódýrt kjúklingabringur",
       "brand": "Ódýrt",
-      "price": 2215,
-      "discountedPrice": 2215,
+      "price": 1938,
+      "discountedPrice": 1938,
       "onSale": false,
       "pricePerKilo": 2769,
       "chargedByWeight": true,
@@ -20837,9 +20836,9 @@
       "priceAtFreeze": 2769,
       "shelfSince": {
         "from": 2354,
-        "to": 2215,
-        "amount": -139,
-        "percent": -5.9
+        "to": 1938,
+        "amount": -416,
+        "percent": -17.67
       },
       "shelfBefore": {
         "from": 2243,
@@ -20860,7 +20859,7 @@
         "percent": 0
       },
       "rises": 2,
-      "falls": 3,
+      "falls": 4,
       "freezeCmp": {
         "from": 2769,
         "to": 2769,
@@ -21430,8 +21429,8 @@
       "sku": "100236974",
       "name": "Ódýrt lambahakk vacuumpakkað",
       "brand": "Ódýrt",
-      "price": 1619,
-      "discountedPrice": 1619,
+      "price": 1484,
+      "discountedPrice": 1484,
       "onSale": false,
       "pricePerKilo": 2699,
       "chargedByWeight": true,
@@ -21441,9 +21440,9 @@
       "priceAtFreeze": 2699,
       "shelfSince": {
         "from": 1835,
-        "to": 1619,
-        "amount": -216,
-        "percent": -11.77
+        "to": 1484,
+        "amount": -351,
+        "percent": -19.13
       },
       "shelfBefore": {
         "from": 1835,
@@ -21464,7 +21463,7 @@
         "percent": 0
       },
       "rises": 0,
-      "falls": 2,
+      "falls": 3,
       "freezeCmp": {
         "from": 2699,
         "to": 2699,
