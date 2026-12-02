@@ -1,5 +1,5 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-02",
   "source": "https://kronan.is/frysting-voruverds",
   "baseDate": "2026-09-23",
   "beforeDate": "2026-09-21",
@@ -8,7 +8,6 @@
     "100206680",
     "100264740",
     "100266823",
-    "100267376",
     "100266826",
     "100272563",
     "100266756",
@@ -5464,42 +5463,6 @@
       }
     },
     {
-      "sku": "100180991",
-      "name": "First Price uppþvottatöflur 2in1",
-      "brand": "First Price",
-      "price": 599,
-      "discountedPrice": 599,
-      "onSale": false,
-      "pricePerKilo": null,
-      "chargedByWeight": false,
-      "baseComparisonUnit": "STK",
-      "categoryPath": "Heimilið / Þrif / Eldhúsið og uppvask",
-      "frozenSince": "2026-11-20",
-      "priceAtFreeze": 599,
-      "shelfSince": {
-        "from": 599,
-        "to": 599,
-        "amount": 0,
-        "percent": 0
-      },
-      "shelfBefore": {
-        "from": 599,
-        "to": 599,
-        "amount": 0,
-        "percent": 0
-      },
-      "kgSince": null,
-      "kgBefore": null,
-      "rises": 0,
-      "falls": 0,
-      "freezeCmp": {
-        "from": 599,
-        "to": 599,
-        "amount": 0,
-        "percent": 0
-      }
-    },
-    {
       "sku": "100274533",
       "name": "First Price uppþvottatöflur 2in1 60stk",
       "brand": "First Price",
@@ -6142,8 +6105,8 @@
       "name": "Gestus emmentaler í sneiðum",
       "brand": "Gestus",
       "price": 449,
-      "discountedPrice": 449,
-      "onSale": false,
+      "discountedPrice": 224,
+      "onSale": true,
       "pricePerKilo": null,
       "chargedByWeight": false,
       "baseComparisonUnit": "KG",
@@ -10807,6 +10770,32 @@
         "to": 274,
         "amount": -6,
         "percent": -2.14
+      }
+    },
+    {
+      "sku": "100234329",
+      "name": "Grön Balance Fennel",
+      "brand": "Grön Balance",
+      "price": 479,
+      "discountedPrice": 479,
+      "onSale": false,
+      "pricePerKilo": null,
+      "chargedByWeight": false,
+      "baseComparisonUnit": "KG",
+      "categoryPath": "Grænmeti / Kartöflur og rótargrænmeti / Rótargrænmeti",
+      "frozenSince": "2026-12-02",
+      "priceAtFreeze": 479,
+      "shelfSince": null,
+      "shelfBefore": null,
+      "kgSince": null,
+      "kgBefore": null,
+      "rises": 0,
+      "falls": 0,
+      "freezeCmp": {
+        "from": 479,
+        "to": 479,
+        "amount": 0,
+        "percent": 0
       }
     },
     {
@@ -17249,7 +17238,7 @@
       "pricePerKilo": 2699,
       "chargedByWeight": true,
       "baseComparisonUnit": "KG",
-      "categoryPath": "Kjöt / Lambakjöt / Svínakjöt",
+      "categoryPath": "Kjöt / Svínakjöt / Svínakjöt",
       "frozenSince": "2026-11-20",
       "priceAtFreeze": 3509,
       "shelfSince": {
@@ -18572,6 +18561,32 @@
       }
     },
     {
+      "sku": "100267376",
+      "name": "Krónu pepperóní tacorist",
+      "brand": "Krónu",
+      "price": 799,
+      "discountedPrice": 799,
+      "onSale": false,
+      "pricePerKilo": 799,
+      "chargedByWeight": false,
+      "baseComparisonUnit": "KG",
+      "categoryPath": "Á ferðinni / Tilbúið til að borða / Samlokur",
+      "frozenSince": "2026-12-02",
+      "priceAtFreeze": 799,
+      "shelfSince": null,
+      "shelfBefore": null,
+      "kgSince": null,
+      "kgBefore": null,
+      "rises": 0,
+      "falls": 0,
+      "freezeCmp": {
+        "from": 799,
+        "to": 799,
+        "amount": 0,
+        "percent": 0
+      }
+    },
+    {
       "sku": "100269252",
       "name": "Krónu pestó kjúklingavefja",
       "brand": "Krónu",
@@ -19873,7 +19888,7 @@
       "pricePerKilo": null,
       "chargedByWeight": false,
       "baseComparisonUnit": "KG",
-      "categoryPath": "Kjöt / Lambakjöt / Nautakjöt",
+      "categoryPath": "Kjöt / Nautakjöt / Nautakjöt",
       "frozenSince": "2026-11-20",
       "priceAtFreeze": 1199,
       "shelfSince": {
@@ -20187,7 +20202,7 @@
       "pricePerKilo": null,
       "chargedByWeight": false,
       "baseComparisonUnit": "KG",
-      "categoryPath": "Kjöt / Lambakjöt / Nautakjöt",
+      "categoryPath": "Kjöt / Nautakjöt / Nautakjöt",
       "frozenSince": "2026-11-20",
       "priceAtFreeze": 719,
       "shelfSince": {
@@ -20223,7 +20238,7 @@
       "pricePerKilo": null,
       "chargedByWeight": false,
       "baseComparisonUnit": "KG",
-      "categoryPath": "Kjöt / Lambakjöt / Nautakjöt",
+      "categoryPath": "Kjöt / Nautakjöt / Nautakjöt",
       "frozenSince": "2026-11-20",
       "priceAtFreeze": 929,
       "shelfSince": {
@@ -20283,6 +20298,58 @@
         "to": 265,
         "amount": 0,
         "percent": 0
+      }
+    },
+    {
+      "sku": "100249385",
+      "name": "Ódýrt hamborgarhryggur með beini",
+      "brand": "Ódýrt",
+      "price": 5194,
+      "discountedPrice": 5194,
+      "onSale": false,
+      "pricePerKilo": 1960,
+      "chargedByWeight": true,
+      "baseComparisonUnit": "KG",
+      "categoryPath": "Kjöt / Unnin kjötvara / Reykt og saltað kjöt",
+      "frozenSince": "2026-12-02",
+      "priceAtFreeze": 5194,
+      "shelfSince": null,
+      "shelfBefore": null,
+      "kgSince": null,
+      "kgBefore": null,
+      "rises": 0,
+      "falls": 0,
+      "freezeCmp": {
+        "from": 5194,
+        "to": 1960,
+        "amount": -3234,
+        "percent": -62.26
+      }
+    },
+    {
+      "sku": "100221012",
+      "name": "Ódýrt hamborgarhryggur úrbeinaður",
+      "brand": "Ódýrt",
+      "price": 4678,
+      "discountedPrice": 4678,
+      "onSale": false,
+      "pricePerKilo": 2599,
+      "chargedByWeight": true,
+      "baseComparisonUnit": "KG",
+      "categoryPath": "Kjöt / Unnin kjötvara / Reykt og saltað kjöt",
+      "frozenSince": "2026-12-02",
+      "priceAtFreeze": 4678,
+      "shelfSince": null,
+      "shelfBefore": null,
+      "kgSince": null,
+      "kgBefore": null,
+      "rises": 0,
+      "falls": 0,
+      "freezeCmp": {
+        "from": 4678,
+        "to": 2599,
+        "amount": -2079,
+        "percent": -44.44
       }
     },
     {
@@ -21697,7 +21764,7 @@
       "pricePerKilo": null,
       "chargedByWeight": false,
       "baseComparisonUnit": "KG",
-      "categoryPath": "Kjöt / Lambakjöt / Nautakjöt",
+      "categoryPath": "Kjöt / Nautakjöt / Nautakjöt",
       "frozenSince": "2026-11-24",
       "priceAtFreeze": 1453,
       "shelfSince": null,
@@ -22665,7 +22732,7 @@
       "pricePerKilo": null,
       "chargedByWeight": false,
       "baseComparisonUnit": "KG",
-      "categoryPath": "Kjöt / Lambakjöt / Nautakjöt",
+      "categoryPath": "Kjöt / Nautakjöt / Nautakjöt",
       "frozenSince": "2026-11-20",
       "priceAtFreeze": 1699,
       "shelfSince": {
