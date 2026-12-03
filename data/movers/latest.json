@@ -1,199 +1,74 @@
 {
-  "date": "2026-12-02",
-  "comparedTo": "2026-11-30",
-  "productCount": 8748,
-  "changedCount": 7,
-  "increasedCount": 3,
-  "decreasedCount": 4,
+  "date": "2026-12-03",
+  "comparedTo": "2026-12-02",
+  "productCount": 8745,
+  "changedCount": 2,
+  "increasedCount": 1,
+  "decreasedCount": 1,
   "avgPercentChange": 0,
   "topIncreases": [
     {
-      "sku": "100273951",
-      "name": "Collell jamon skinka með hníf og statíf",
-      "brand": "Collell",
-      "category": "Kjöt",
+      "sku": "03200030",
+      "name": "Egils maltöl í gleri",
+      "brand": "Egils",
+      "category": "Drykkir",
       "unit": "stk",
-      "priceBefore": 9999,
-      "priceAfter": 10999,
-      "percent": 10,
+      "priceBefore": 255,
+      "priceAfter": 292,
+      "percent": 14.51,
       "allTimeLow": false,
       "allTimeHigh": true
-    },
-    {
-      "sku": "100221943",
-      "name": "rósakál premium pk 280",
-      "brand": "",
-      "category": "Grænmeti",
-      "unit": "stk",
-      "priceBefore": 899,
-      "priceAfter": 949,
-      "percent": 5.56,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100253789",
-      "name": "Vatnsmelóna rauð",
-      "brand": "",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 949,
-      "priceAfter": 979,
-      "percent": 3.16,
-      "allTimeLow": false,
-      "allTimeHigh": false
     }
   ],
   "topDecreases": [
     {
-      "sku": "100239131",
-      "name": "Avókadó Hass 700g",
-      "brand": "",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 630,
-      "priceAfter": 598,
-      "percent": -5.08,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100253498",
-      "name": "sítrónur",
-      "brand": "",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 88,
-      "priceAfter": 84,
-      "percent": -4.55,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100271007",
-      "name": "Bloom greens berry",
-      "brand": "Bloom",
-      "category": "Morgunmatur og heilsubót",
-      "unit": "stk",
-      "priceBefore": 4890,
-      "priceAfter": 4749,
-      "percent": -2.88,
-      "allTimeLow": true,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100155264",
-      "name": "Kallo kjúklingakraftur teningar",
-      "brand": "Kallo",
+      "sku": "100162972",
+      "name": "Tasty kalkúnakraftur",
+      "brand": "Tasty",
       "category": "Eldamennskan",
       "unit": "stk",
-      "priceBefore": 458,
-      "priceAfter": 445,
-      "percent": -2.84,
+      "priceBefore": 519,
+      "priceAfter": 490,
+      "percent": -5.59,
       "allTimeLow": true,
       "allTimeHigh": false
     }
   ],
   "topIncreasesByAmount": [
     {
-      "sku": "100273951",
-      "name": "Collell jamon skinka með hníf og statíf",
-      "brand": "Collell",
-      "category": "Kjöt",
+      "sku": "03200030",
+      "name": "Egils maltöl í gleri",
+      "brand": "Egils",
+      "category": "Drykkir",
       "unit": "stk",
-      "priceBefore": 9999,
-      "priceAfter": 10999,
-      "percent": 10,
-      "amount": 1000,
+      "priceBefore": 255,
+      "priceAfter": 292,
+      "percent": 14.51,
+      "amount": 37,
       "allTimeLow": false,
       "allTimeHigh": true
-    },
-    {
-      "sku": "100221943",
-      "name": "rósakál premium pk 280",
-      "brand": "",
-      "category": "Grænmeti",
-      "unit": "stk",
-      "priceBefore": 899,
-      "priceAfter": 949,
-      "percent": 5.56,
-      "amount": 50,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100253789",
-      "name": "Vatnsmelóna rauð",
-      "brand": "",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 949,
-      "priceAfter": 979,
-      "percent": 3.16,
-      "amount": 30,
-      "allTimeLow": false,
-      "allTimeHigh": false
     }
   ],
   "topDecreasesByAmount": [
     {
-      "sku": "100271007",
-      "name": "Bloom greens berry",
-      "brand": "Bloom",
-      "category": "Morgunmatur og heilsubót",
-      "unit": "stk",
-      "priceBefore": 4890,
-      "priceAfter": 4749,
-      "percent": -2.88,
-      "amount": -141,
-      "allTimeLow": true,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100239131",
-      "name": "Avókadó Hass 700g",
-      "brand": "",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 630,
-      "priceAfter": 598,
-      "percent": -5.08,
-      "amount": -32,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100155264",
-      "name": "Kallo kjúklingakraftur teningar",
-      "brand": "Kallo",
+      "sku": "100162972",
+      "name": "Tasty kalkúnakraftur",
+      "brand": "Tasty",
       "category": "Eldamennskan",
       "unit": "stk",
-      "priceBefore": 458,
-      "priceAfter": 445,
-      "percent": -2.84,
-      "amount": -13,
+      "priceBefore": 519,
+      "priceAfter": 490,
+      "percent": -5.59,
+      "amount": -29,
       "allTimeLow": true,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100253498",
-      "name": "sítrónur",
-      "brand": "",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 88,
-      "priceAfter": 84,
-      "percent": -4.55,
-      "amount": -4,
-      "allTimeLow": false,
       "allTimeHigh": false
     }
   ],
   "weekly": {
-    "comparedTo": "2026-11-24",
-    "changedCount": 87,
+    "comparedTo": "2026-11-25",
+    "changedCount": 86,
     "increasedCount": 35,
-    "decreasedCount": 52,
+    "decreasedCount": 51,
     "avgPercentChange": 0,
     "topIncreases": [
       {
@@ -281,6 +156,18 @@
         "allTimeHigh": true
       },
       {
+        "sku": "03200030",
+        "name": "Egils maltöl í gleri",
+        "brand": "Egils",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 255,
+        "priceAfter": 292,
+        "percent": 14.51,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100270191",
         "name": "Sælkerabúðin nautalundir rio",
         "brand": "Sælkerabúðin",
@@ -329,42 +216,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272875",
-        "name": "BioTechUSA 100% mysuprótein 400g vanilla",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272877",
-        "name": "BioTechUSA 100% mysuprótein 400gr súkkulaði",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272878",
-        "name": "BioTechUSA 100% mysuprótein 400g natural",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100262734",
         "name": "BioTechUSA vegan prótein vanillu",
         "brand": "BioTechUSA",
@@ -409,18 +260,6 @@
         "priceBefore": 1399,
         "priceAfter": 1490,
         "percent": 6.5,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100265982",
-        "name": "Bob's jarðarber 400g",
-        "brand": "Bob's",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1249,
-        "priceAfter": 1329,
-        "percent": 6.41,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -531,6 +370,42 @@
         "percent": 3.16,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100272875",
+        "name": "BioTechUSA 100% mysuprótein 400g vanilla",
+        "brand": "BioTechUSA",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 3199,
+        "priceAfter": 3299,
+        "percent": 3.13,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100272877",
+        "name": "BioTechUSA 100% mysuprótein 400gr súkkulaði",
+        "brand": "BioTechUSA",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 3199,
+        "priceAfter": 3299,
+        "percent": 3.13,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100272878",
+        "name": "BioTechUSA 100% mysuprótein 400g natural",
+        "brand": "BioTechUSA",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 3199,
+        "priceAfter": 3299,
+        "percent": 3.13,
+        "allTimeLow": false,
+        "allTimeHigh": true
       },
       {
         "sku": "100209915",
@@ -703,18 +578,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100270202",
-        "name": "Hnýfill kirsuberja viðarreykt bleikja",
-        "brand": "Hnýfill",
-        "category": "Á brauð",
-        "unit": "KG",
-        "priceBefore": 8799,
-        "priceAfter": 7998,
-        "percent": -9.1,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100253418",
         "name": "epli granate",
         "brand": "",
@@ -737,18 +600,6 @@
         "percent": -7.98,
         "allTimeLow": true,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100204532",
-        "name": "Reykhólar reykt bleikja",
-        "brand": "Reykhólar",
-        "category": "Á brauð",
-        "unit": "KG",
-        "priceBefore": 6899,
-        "priceAfter": 6399,
-        "percent": -7.25,
-        "allTimeLow": false,
-        "allTimeHigh": true
       },
       {
         "sku": "100260519",
@@ -832,6 +683,18 @@
         "priceAfter": 546,
         "percent": -5.7,
         "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100162972",
+        "name": "Tasty kalkúnakraftur",
+        "brand": "Tasty",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 519,
+        "priceAfter": 490,
+        "percent": -5.59,
+        "allTimeLow": true,
         "allTimeHigh": false
       },
       {
@@ -1217,6 +1080,18 @@
         "percent": -0.35,
         "allTimeLow": true,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100269277",
+        "name": "Arna grísk jógúrt létt 1kg",
+        "brand": "Arna+",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 1299,
+        "priceAfter": 1296,
+        "percent": -0.23,
+        "allTimeLow": true,
+        "allTimeHigh": false
       }
     ],
     "topIncreasesByAmount": [
@@ -1243,45 +1118,6 @@
         "priceAfter": 16990,
         "percent": 13.34,
         "amount": 2000,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272875",
-        "name": "BioTechUSA 100% mysuprótein 400g vanilla",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "amount": 300,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272877",
-        "name": "BioTechUSA 100% mysuprótein 400gr súkkulaði",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "amount": 300,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272878",
-        "name": "BioTechUSA 100% mysuprótein 400g natural",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "amount": 300,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -1390,6 +1226,45 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100272875",
+        "name": "BioTechUSA 100% mysuprótein 400g vanilla",
+        "brand": "BioTechUSA",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 3199,
+        "priceAfter": 3299,
+        "percent": 3.13,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100272877",
+        "name": "BioTechUSA 100% mysuprótein 400gr súkkulaði",
+        "brand": "BioTechUSA",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 3199,
+        "priceAfter": 3299,
+        "percent": 3.13,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100272878",
+        "name": "BioTechUSA 100% mysuprótein 400g natural",
+        "brand": "BioTechUSA",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 3199,
+        "priceAfter": 3299,
+        "percent": 3.13,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100269717",
         "name": "Kötlu deig nóa smákropp",
         "brand": "Kötlu",
@@ -1399,19 +1274,6 @@
         "priceAfter": 1490,
         "percent": 6.5,
         "amount": 91,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100265982",
-        "name": "Bob's jarðarber 400g",
-        "brand": "Bob's",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1249,
-        "priceAfter": 1329,
-        "percent": 6.41,
-        "amount": 80,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -1464,6 +1326,19 @@
         "priceAfter": 575,
         "percent": 7.48,
         "amount": 40,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "03200030",
+        "name": "Egils maltöl í gleri",
+        "brand": "Egils",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 255,
+        "priceAfter": 292,
+        "percent": 14.51,
+        "amount": 37,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -1677,32 +1552,6 @@
       }
     ],
     "topDecreasesByAmount": [
-      {
-        "sku": "100270202",
-        "name": "Hnýfill kirsuberja viðarreykt bleikja",
-        "brand": "Hnýfill",
-        "category": "Á brauð",
-        "unit": "KG",
-        "priceBefore": 8799,
-        "priceAfter": 7998,
-        "percent": -9.1,
-        "amount": -801,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100204532",
-        "name": "Reykhólar reykt bleikja",
-        "brand": "Reykhólar",
-        "category": "Á brauð",
-        "unit": "KG",
-        "priceBefore": 6899,
-        "priceAfter": 6399,
-        "percent": -7.25,
-        "amount": -500,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
       {
         "sku": "100267738",
         "name": "Dava fersk egg 10stk",
@@ -2000,6 +1849,19 @@
         "percent": -2.42,
         "amount": -29,
         "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100162972",
+        "name": "Tasty kalkúnakraftur",
+        "brand": "Tasty",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 519,
+        "priceAfter": 490,
+        "percent": -5.59,
+        "amount": -29,
+        "allTimeLow": true,
         "allTimeHigh": false
       },
       {
@@ -2326,15 +2188,28 @@
         "amount": -4,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100269277",
+        "name": "Arna grísk jógúrt létt 1kg",
+        "brand": "Arna+",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 1299,
+        "priceAfter": 1296,
+        "percent": -0.23,
+        "amount": -3,
+        "allTimeLow": true,
+        "allTimeHigh": false
       }
     ]
   },
   "monthly": {
-    "comparedTo": "2026-11-01",
+    "comparedTo": "2026-11-02",
     "changedCount": 489,
     "increasedCount": 190,
     "decreasedCount": 299,
-    "comparableCount": 8070,
+    "comparableCount": 8066,
     "avgPercentChange": 0.05,
     "avgPercentChangeProjected": 0.05,
     "isPartialPeriod": false,
@@ -4849,15 +4724,69 @@
     ]
   },
   "monthToDate": {
-    "comparedTo": null,
-    "changedCount": 0,
-    "increasedCount": 0,
-    "decreasedCount": 0,
-    "avgPercentChange": null,
-    "topIncreases": [],
-    "topDecreases": [],
-    "topIncreasesByAmount": [],
-    "topDecreasesByAmount": []
+    "comparedTo": "2026-12-02",
+    "changedCount": 2,
+    "increasedCount": 1,
+    "decreasedCount": 1,
+    "avgPercentChange": 0,
+    "topIncreases": [
+      {
+        "sku": "03200030",
+        "name": "Egils maltöl í gleri",
+        "brand": "Egils",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 255,
+        "priceAfter": 292,
+        "percent": 14.51,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      }
+    ],
+    "topDecreases": [
+      {
+        "sku": "100162972",
+        "name": "Tasty kalkúnakraftur",
+        "brand": "Tasty",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 519,
+        "priceAfter": 490,
+        "percent": -5.59,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      }
+    ],
+    "topIncreasesByAmount": [
+      {
+        "sku": "03200030",
+        "name": "Egils maltöl í gleri",
+        "brand": "Egils",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 255,
+        "priceAfter": 292,
+        "percent": 14.51,
+        "amount": 37,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      }
+    ],
+    "topDecreasesByAmount": [
+      {
+        "sku": "100162972",
+        "name": "Tasty kalkúnakraftur",
+        "brand": "Tasty",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 519,
+        "priceAfter": 490,
+        "percent": -5.59,
+        "amount": -29,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      }
+    ]
   },
   "cheapest": [
     {
@@ -6854,7 +6783,7 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 19,
-      "days": 129,
+      "days": 130,
       "lastPrice": 189
     },
     {
@@ -6863,7 +6792,7 @@
       "brand": "MS",
       "category": "Mjólkurvörur og egg",
       "changes": 3,
-      "days": 24,
+      "days": 25,
       "lastPrice": 698
     },
     {
@@ -6872,7 +6801,7 @@
       "brand": "Gourmet Quality",
       "category": "Frystivara",
       "changes": 3,
-      "days": 24,
+      "days": 25,
       "lastPrice": 3079
     },
     {
@@ -6881,7 +6810,7 @@
       "brand": "Collell",
       "category": "Kjöt",
       "changes": 2,
-      "days": 17,
+      "days": 18,
       "lastPrice": 10999
     },
     {
@@ -6890,7 +6819,7 @@
       "brand": "Brynild",
       "category": "Laugardags",
       "changes": 2,
-      "days": 17,
+      "days": 18,
       "lastPrice": 650
     }
   ],
