@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "source": "https://kronan.is/frysting-voruverds",
   "baseDate": "2026-09-23",
   "beforeDate": "2026-09-21",
@@ -373,8 +373,8 @@
       "sku": "100182775",
       "name": "First Price álpappír 2x20 m",
       "brand": "First Price",
-      "price": 559,
-      "discountedPrice": 559,
+      "price": 421,
+      "discountedPrice": 421,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -384,9 +384,9 @@
       "priceAtFreeze": 559,
       "shelfSince": {
         "from": 559,
-        "to": 559,
-        "amount": 0,
-        "percent": 0
+        "to": 421,
+        "amount": -138,
+        "percent": -24.69
       },
       "shelfBefore": {
         "from": 559,
@@ -397,12 +397,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 0,
+      "falls": 1,
       "freezeCmp": {
         "from": 559,
-        "to": 559,
-        "amount": 0,
-        "percent": 0
+        "to": 421,
+        "amount": -138,
+        "percent": -24.69
       }
     },
     {
@@ -2739,8 +2739,8 @@
       "sku": "100251528",
       "name": "First Price maískorn",
       "brand": "First Price",
-      "price": 150,
-      "discountedPrice": 150,
+      "price": 147,
+      "discountedPrice": 147,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -2750,9 +2750,9 @@
       "priceAtFreeze": 150,
       "shelfSince": {
         "from": 150,
-        "to": 150,
-        "amount": 0,
-        "percent": 0
+        "to": 147,
+        "amount": -3,
+        "percent": -2
       },
       "shelfBefore": {
         "from": 150,
@@ -2763,12 +2763,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 0,
+      "falls": 1,
       "freezeCmp": {
         "from": 150,
-        "to": 150,
-        "amount": 0,
-        "percent": 0
+        "to": 147,
+        "amount": -3,
+        "percent": -2
       }
     },
     {
@@ -9849,8 +9849,8 @@
       "sku": "100248708",
       "name": "Grön Balance blautklútar barna",
       "brand": "Grön Balance",
-      "price": 284,
-      "discountedPrice": 284,
+      "price": 280,
+      "discountedPrice": 280,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -9860,9 +9860,9 @@
       "priceAtFreeze": 290,
       "shelfSince": {
         "from": 290,
-        "to": 284,
-        "amount": -6,
-        "percent": -2.07
+        "to": 280,
+        "amount": -10,
+        "percent": -3.45
       },
       "shelfBefore": {
         "from": 290,
@@ -9873,12 +9873,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 1,
+      "falls": 2,
       "freezeCmp": {
         "from": 290,
-        "to": 284,
-        "amount": -6,
-        "percent": -2.07
+        "to": 280,
+        "amount": -10,
+        "percent": -3.45
       }
     },
     {
@@ -14325,8 +14325,8 @@
       "sku": "100201670",
       "name": "Grön Balance tómatar hakkaðir",
       "brand": "Grön Balance",
-      "price": 176,
-      "discountedPrice": 176,
+      "price": 172,
+      "discountedPrice": 172,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -14336,9 +14336,9 @@
       "priceAtFreeze": 176,
       "shelfSince": {
         "from": 176,
-        "to": 176,
-        "amount": 0,
-        "percent": 0
+        "to": 172,
+        "amount": -4,
+        "percent": -2.27
       },
       "shelfBefore": {
         "from": 176,
@@ -14349,12 +14349,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 0,
+      "falls": 1,
       "freezeCmp": {
         "from": 176,
-        "to": 176,
-        "amount": 0,
-        "percent": 0
+        "to": 172,
+        "amount": -4,
+        "percent": -2.27
       }
     },
     {
@@ -20391,25 +20391,25 @@
       "sku": "100269864",
       "name": "Ódýrt hangiframpartur úrbeinaður",
       "brand": "Ódýrt",
-      "price": 8358,
-      "discountedPrice": 8358,
+      "price": 8168,
+      "discountedPrice": 8168,
       "onSale": false,
-      "pricePerKilo": 4399,
+      "pricePerKilo": 4299,
       "chargedByWeight": true,
       "baseComparisonUnit": "KG",
       "categoryPath": "Jólin / Hangikjöt / Hangikjöt",
       "frozenSince": "2026-11-25",
-      "priceAtFreeze": 8358,
+      "priceAtFreeze": 8168,
       "shelfSince": null,
       "shelfBefore": null,
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 0,
+      "falls": 1,
       "freezeCmp": {
-        "from": 8358,
-        "to": 4399,
-        "amount": -3959,
+        "from": 8168,
+        "to": 4299,
+        "amount": -3869,
         "percent": -47.37
       }
     },
@@ -20417,25 +20417,25 @@
       "sku": "100269865",
       "name": "Ódýrt hangilæri úrbeinað",
       "brand": "Ódýrt",
-      "price": 11198,
-      "discountedPrice": 11198,
+      "price": 10798,
+      "discountedPrice": 10798,
       "onSale": false,
-      "pricePerKilo": 5599,
+      "pricePerKilo": 5399,
       "chargedByWeight": true,
       "baseComparisonUnit": "KG",
       "categoryPath": "Jólin / Hangikjöt / Hangikjöt",
       "frozenSince": "2026-11-25",
-      "priceAtFreeze": 11198,
+      "priceAtFreeze": 10798,
       "shelfSince": null,
       "shelfBefore": null,
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 0,
+      "falls": 1,
       "freezeCmp": {
-        "from": 11198,
-        "to": 5599,
-        "amount": -5599,
+        "from": 10798,
+        "to": 5399,
+        "amount": -5399,
         "percent": -50
       }
     },
