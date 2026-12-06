@@ -1,22 +1,188 @@
 {
-  "date": "2026-12-05",
-  "comparedTo": "2026-12-04",
-  "productCount": 8736,
-  "changedCount": 0,
-  "increasedCount": 0,
-  "decreasedCount": 0,
-  "avgPercentChange": 0,
-  "topIncreases": [],
-  "topDecreases": [],
-  "topIncreasesByAmount": [],
-  "topDecreasesByAmount": [],
+  "date": "2026-12-06",
+  "comparedTo": "2026-12-05",
+  "productCount": 8819,
+  "changedCount": 6,
+  "increasedCount": 4,
+  "decreasedCount": 2,
+  "avgPercentChange": 0.01,
+  "topIncreases": [
+    {
+      "sku": "100269438",
+      "name": "Home Fashion servíettur modern colours red 33x33cm",
+      "brand": "Home Fashion",
+      "category": "Heimilið",
+      "unit": "stk",
+      "priceBefore": 349,
+      "priceAfter": 495,
+      "percent": 41.83,
+      "allTimeLow": false,
+      "allTimeHigh": true
+    },
+    {
+      "sku": "100266563",
+      "name": "Home Fashion servíettur bleikar 33x33",
+      "brand": "Home Fashion",
+      "category": "Heimilið",
+      "unit": "stk",
+      "priceBefore": 359,
+      "priceAfter": 399,
+      "percent": 11.14,
+      "allTimeLow": false,
+      "allTimeHigh": true
+    },
+    {
+      "sku": "100266564",
+      "name": "Home Fashion servíettur bláar 33x33",
+      "brand": "Home Fashion",
+      "category": "Heimilið",
+      "unit": "stk",
+      "priceBefore": 359,
+      "priceAfter": 399,
+      "percent": 11.14,
+      "allTimeLow": false,
+      "allTimeHigh": true
+    },
+    {
+      "sku": "100266565",
+      "name": "Home Fashion servíettur brúngráar 33x33",
+      "brand": "Home Fashion",
+      "category": "Heimilið",
+      "unit": "stk",
+      "priceBefore": 359,
+      "priceAfter": 399,
+      "percent": 11.14,
+      "allTimeLow": false,
+      "allTimeHigh": true
+    }
+  ],
+  "topDecreases": [
+    {
+      "sku": "100236074",
+      "name": "Kleenex original tissues",
+      "brand": "Kleenex",
+      "category": "Snyrtivara",
+      "unit": "stk",
+      "priceBefore": 399,
+      "priceAfter": 349,
+      "percent": -12.53,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "100247826",
+      "name": "Dr. Beckmann keramikhreinsir fljótandi",
+      "brand": "Dr. Beckmann",
+      "category": "Heimilið",
+      "unit": "stk",
+      "priceBefore": 695,
+      "priceAfter": 679,
+      "percent": -2.3,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    }
+  ],
+  "topIncreasesByAmount": [
+    {
+      "sku": "100269438",
+      "name": "Home Fashion servíettur modern colours red 33x33cm",
+      "brand": "Home Fashion",
+      "category": "Heimilið",
+      "unit": "stk",
+      "priceBefore": 349,
+      "priceAfter": 495,
+      "percent": 41.83,
+      "amount": 146,
+      "allTimeLow": false,
+      "allTimeHigh": true
+    },
+    {
+      "sku": "100266563",
+      "name": "Home Fashion servíettur bleikar 33x33",
+      "brand": "Home Fashion",
+      "category": "Heimilið",
+      "unit": "stk",
+      "priceBefore": 359,
+      "priceAfter": 399,
+      "percent": 11.14,
+      "amount": 40,
+      "allTimeLow": false,
+      "allTimeHigh": true
+    },
+    {
+      "sku": "100266564",
+      "name": "Home Fashion servíettur bláar 33x33",
+      "brand": "Home Fashion",
+      "category": "Heimilið",
+      "unit": "stk",
+      "priceBefore": 359,
+      "priceAfter": 399,
+      "percent": 11.14,
+      "amount": 40,
+      "allTimeLow": false,
+      "allTimeHigh": true
+    },
+    {
+      "sku": "100266565",
+      "name": "Home Fashion servíettur brúngráar 33x33",
+      "brand": "Home Fashion",
+      "category": "Heimilið",
+      "unit": "stk",
+      "priceBefore": 359,
+      "priceAfter": 399,
+      "percent": 11.14,
+      "amount": 40,
+      "allTimeLow": false,
+      "allTimeHigh": true
+    }
+  ],
+  "topDecreasesByAmount": [
+    {
+      "sku": "100236074",
+      "name": "Kleenex original tissues",
+      "brand": "Kleenex",
+      "category": "Snyrtivara",
+      "unit": "stk",
+      "priceBefore": 399,
+      "priceAfter": 349,
+      "percent": -12.53,
+      "amount": -50,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "100247826",
+      "name": "Dr. Beckmann keramikhreinsir fljótandi",
+      "brand": "Dr. Beckmann",
+      "category": "Heimilið",
+      "unit": "stk",
+      "priceBefore": 695,
+      "priceAfter": 679,
+      "percent": -2.3,
+      "amount": -16,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    }
+  ],
   "weekly": {
-    "comparedTo": "2026-11-27",
-    "changedCount": 34,
-    "increasedCount": 9,
-    "decreasedCount": 25,
-    "avgPercentChange": -0.01,
+    "comparedTo": "2026-11-28",
+    "changedCount": 40,
+    "increasedCount": 13,
+    "decreasedCount": 27,
+    "avgPercentChange": 0,
     "topIncreases": [
+      {
+        "sku": "100269438",
+        "name": "Home Fashion servíettur modern colours red 33x33cm",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 349,
+        "priceAfter": 495,
+        "percent": 41.83,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
       {
         "sku": "100250130",
         "name": "Amica Treats hundaharðfiskur",
@@ -26,6 +192,42 @@
         "priceBefore": 579,
         "priceAfter": 680,
         "percent": 17.44,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266563",
+        "name": "Home Fashion servíettur bleikar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266564",
+        "name": "Home Fashion servíettur bláar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266565",
+        "name": "Home Fashion servíettur brúngráar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -148,6 +350,18 @@
         "priceBefore": 559,
         "priceAfter": 421,
         "percent": -24.69,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100236074",
+        "name": "Kleenex original tissues",
+        "brand": "Kleenex",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 399,
+        "priceAfter": 349,
+        "percent": -12.53,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -292,6 +506,18 @@
         "priceBefore": 458,
         "priceAfter": 445,
         "percent": -2.84,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100247826",
+        "name": "Dr. Beckmann keramikhreinsir fljótandi",
+        "brand": "Dr. Beckmann",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 695,
+        "priceAfter": 679,
+        "percent": -2.3,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -443,6 +669,19 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100269438",
+        "name": "Home Fashion servíettur modern colours red 33x33cm",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 349,
+        "priceAfter": 495,
+        "percent": 41.83,
+        "amount": 146,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100265982",
         "name": "Bob's jarðarber 400g",
         "brand": "Bob's",
@@ -504,6 +743,45 @@
         "priceAfter": 949,
         "percent": 5.56,
         "amount": 50,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266563",
+        "name": "Home Fashion servíettur bleikar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "amount": 40,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266564",
+        "name": "Home Fashion servíettur bláar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "amount": 40,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266565",
+        "name": "Home Fashion servíettur brúngráar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "amount": 40,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -640,6 +918,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100236074",
+        "name": "Kleenex original tissues",
+        "brand": "Kleenex",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 399,
+        "priceAfter": 349,
+        "percent": -12.53,
+        "amount": -50,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "00300627",
         "name": "KEA hangilæri úrbeinað",
         "brand": "KEA",
@@ -727,6 +1018,19 @@
         "priceAfter": 530,
         "percent": -3.46,
         "amount": -19,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100247826",
+        "name": "Dr. Beckmann keramikhreinsir fljótandi",
+        "brand": "Dr. Beckmann",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 695,
+        "priceAfter": 679,
+        "percent": -2.3,
+        "amount": -16,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -876,13 +1180,13 @@
     ]
   },
   "monthly": {
-    "comparedTo": "2026-11-04",
-    "changedCount": 501,
-    "increasedCount": 197,
-    "decreasedCount": 304,
-    "comparableCount": 8057,
-    "avgPercentChange": 0.06,
-    "avgPercentChangeProjected": 0.06,
+    "comparedTo": "2026-11-05",
+    "changedCount": 497,
+    "increasedCount": 192,
+    "decreasedCount": 305,
+    "comparableCount": 8044,
+    "avgPercentChange": 0.05,
+    "avgPercentChangeProjected": 0.05,
     "isPartialPeriod": false,
     "actualDays": 31,
     "topIncreases": [
@@ -983,18 +1287,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100271785",
-        "name": "Berlinki kabanos classic",
-        "brand": "Berlinki",
-        "category": "Kjöt",
-        "unit": "stk",
-        "priceBefore": 399,
-        "priceAfter": 499,
-        "percent": 25.06,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100271786",
         "name": "Berlinki kabanos bbq&bacon",
         "brand": "Berlinki",
@@ -1007,14 +1299,14 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272053",
-        "name": "Domestos power foam limescale remover",
-        "brand": "Domestos",
-        "category": "Heimilið",
+        "sku": "100271785",
+        "name": "Berlinki kabanos classic",
+        "brand": "Berlinki",
+        "category": "Kjöt",
         "unit": "stk",
-        "priceBefore": 449,
-        "priceAfter": 549,
-        "percent": 22.27,
+        "priceBefore": 399,
+        "priceAfter": 499,
+        "percent": 25.06,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -1087,30 +1379,6 @@
         "priceBefore": 1950,
         "priceAfter": 2340,
         "percent": 20,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100113126",
-        "name": "T&A romain salat",
-        "brand": "T&A",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 998,
-        "priceAfter": 1189,
-        "percent": 19.14,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100269340",
-        "name": "Happy Hydrate jóli",
-        "brand": "Happy Hydrate",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 1599,
-        "priceAfter": 1898,
-        "percent": 18.7,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -1247,30 +1515,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100269337",
-        "name": "Go Fitness mysuprótein vanillu",
-        "brand": "Go Fitness",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 4369,
-        "priceAfter": 4980,
-        "percent": 13.98,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100269338",
-        "name": "Go Fitness mysuprótein súkkulaði",
-        "brand": "Go Fitness",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 4369,
-        "priceAfter": 4980,
-        "percent": 13.98,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100260641",
         "name": "Ideal Fruits bláber 500g",
         "brand": "Ideal Fruits",
@@ -1403,22 +1647,46 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100237727",
-        "name": "Ambrosi parmigiano reggiano",
-        "brand": "Ambrosi",
-        "category": "Mjólkurvörur og egg",
+        "sku": "100266563",
+        "name": "Home Fashion servíettur bleikar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
         "unit": "stk",
-        "priceBefore": 899,
-        "priceAfter": 999,
-        "percent": 11.12,
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
         "allTimeLow": false,
         "allTimeHigh": true
       },
       {
-        "sku": "100264673",
-        "name": "Corte Parma salami trufflu",
-        "brand": "Corte Parma",
-        "category": "Á brauð",
+        "sku": "100266564",
+        "name": "Home Fashion servíettur bláar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266565",
+        "name": "Home Fashion servíettur brúngráar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100237727",
+        "name": "Ambrosi parmigiano reggiano",
+        "brand": "Ambrosi",
+        "category": "Mjólkurvörur og egg",
         "unit": "stk",
         "priceBefore": 899,
         "priceAfter": 999,
@@ -1439,6 +1707,18 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100264673",
+        "name": "Corte Parma salami trufflu",
+        "brand": "Corte Parma",
+        "category": "Á brauð",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 999,
+        "percent": 11.12,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100237822",
         "name": "brokkólí",
         "brand": "",
@@ -1449,18 +1729,6 @@
         "percent": 10.91,
         "allTimeLow": false,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100174011",
-        "name": "Aspas grænn 450g",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 1439,
-        "priceAfter": 1589,
-        "percent": 10.42,
-        "allTimeLow": false,
-        "allTimeHigh": true
       },
       {
         "sku": "100243827",
@@ -1485,6 +1753,42 @@
         "percent": 10.14,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100265099",
+        "name": "Grenade próteinstykki oreo white",
+        "brand": "Grenade",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 299,
+        "priceAfter": 329,
+        "percent": 10.03,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100265097",
+        "name": "Grenade próteinstykki oreo",
+        "brand": "Grenade",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 299,
+        "priceAfter": 329,
+        "percent": 10.03,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100270600",
+        "name": "Citterio tagliette di guanciale",
+        "brand": "Citterio",
+        "category": "Kjöt",
+        "unit": "stk",
+        "priceBefore": 499,
+        "priceAfter": 549,
+        "percent": 10.02,
+        "allTimeLow": false,
+        "allTimeHigh": true
       }
     ],
     "topDecreases": [
@@ -1497,6 +1801,18 @@
         "priceBefore": 385,
         "priceAfter": 225,
         "percent": -41.56,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100253423",
+        "name": "sellerírót",
+        "brand": "",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 298,
+        "priceAfter": 189,
+        "percent": -36.58,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -1521,18 +1837,6 @@
         "priceBefore": 749,
         "priceAfter": 499,
         "percent": -33.38,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100253423",
-        "name": "sellerírót",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 279,
-        "priceAfter": 189,
-        "percent": -32.26,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -1717,6 +2021,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100236074",
+        "name": "Kleenex original tissues",
+        "brand": "Kleenex",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 399,
+        "priceAfter": 349,
+        "percent": -12.53,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100273022",
         "name": "Espuna chorizo sarta",
         "brand": "Espuna",
@@ -1833,18 +2149,6 @@
         "priceBefore": 445,
         "priceAfter": 399,
         "percent": -10.34,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100271807",
-        "name": "Stjörnugrís grillpylsur m/osti og k. lauk",
-        "brand": "Stjörnugrís",
-        "category": "Kjöt",
-        "unit": "stk",
-        "priceBefore": 999,
-        "priceAfter": 899,
-        "percent": -10.01,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -1981,6 +2285,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "05000048",
+        "name": "Góu hraunbitar",
+        "brand": "Góu",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 529,
+        "priceAfter": 486,
+        "percent": -8.13,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100268115",
         "name": "Fairy sprey skip the soak fresh",
         "brand": "Fairy",
@@ -2075,18 +2391,6 @@
         "percent": -6.67,
         "allTimeLow": true,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100249594",
-        "name": "Hipp þurrmjólk 0-6mán",
-        "brand": "Hipp",
-        "category": "Börnin",
-        "unit": "stk",
-        "priceBefore": 1498,
-        "priceAfter": 1399,
-        "percent": -6.61,
-        "allTimeLow": true,
-        "allTimeHigh": false
       }
     ],
     "topIncreasesByAmount": [
@@ -2100,32 +2404,6 @@
         "priceAfter": 16990,
         "percent": 13.34,
         "amount": 2000,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100269337",
-        "name": "Go Fitness mysuprótein vanillu",
-        "brand": "Go Fitness",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 4369,
-        "priceAfter": 4980,
-        "percent": 13.98,
-        "amount": 611,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100269338",
-        "name": "Go Fitness mysuprótein súkkulaði",
-        "brand": "Go Fitness",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 4369,
-        "priceAfter": 4980,
-        "percent": 13.98,
-        "amount": 611,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -2247,19 +2525,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100269340",
-        "name": "Happy Hydrate jóli",
-        "brand": "Happy Hydrate",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 1599,
-        "priceAfter": 1898,
-        "percent": 18.7,
-        "amount": 299,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "01300020",
         "name": "Lýsi þorskalýsi",
         "brand": "Lýsi",
@@ -2299,19 +2564,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100200113",
-        "name": "Kjarnafæði lambagúllas",
-        "brand": "Kjarnafæði",
-        "category": "Kjöt",
-        "unit": "KG",
-        "priceBefore": 4229,
-        "priceAfter": 4499,
-        "percent": 6.38,
-        "amount": 270,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100272338",
         "name": "EOS raksápa vanilla bliss",
         "brand": "EOS",
@@ -2338,8 +2590,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272344",
-        "name": "EOS body wash coconut waters",
+        "sku": "100272345",
+        "name": "EOS body wash vanilla",
         "brand": "EOS",
         "category": "Snyrtivara",
         "unit": "stk",
@@ -2351,8 +2603,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272345",
-        "name": "EOS body wash vanilla",
+        "sku": "100272344",
+        "name": "EOS body wash coconut waters",
         "brand": "EOS",
         "category": "Snyrtivara",
         "unit": "stk",
@@ -2455,19 +2707,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100113126",
-        "name": "T&A romain salat",
-        "brand": "T&A",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 998,
-        "priceAfter": 1189,
-        "percent": 19.14,
-        "amount": 191,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100273361",
         "name": "Dove men + care deo stick clean comfort",
         "brand": "Dove",
@@ -2542,19 +2781,6 @@
         "priceAfter": 322,
         "percent": 98.77,
         "amount": 160,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100174011",
-        "name": "Aspas grænn 450g",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 1439,
-        "priceAfter": 1589,
-        "percent": 10.42,
-        "amount": 150,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -2663,19 +2889,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100271785",
-        "name": "Berlinki kabanos classic",
-        "brand": "Berlinki",
-        "category": "Kjöt",
-        "unit": "stk",
-        "priceBefore": 399,
-        "priceAfter": 499,
-        "percent": 25.06,
-        "amount": 100,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100271786",
         "name": "Berlinki kabanos bbq&bacon",
         "brand": "Berlinki",
@@ -2689,14 +2902,14 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272053",
-        "name": "Domestos power foam limescale remover",
-        "brand": "Domestos",
-        "category": "Heimilið",
+        "sku": "100271785",
+        "name": "Berlinki kabanos classic",
+        "brand": "Berlinki",
+        "category": "Kjöt",
         "unit": "stk",
-        "priceBefore": 449,
-        "priceAfter": 549,
-        "percent": 22.27,
+        "priceBefore": 399,
+        "priceAfter": 499,
+        "percent": 25.06,
         "amount": 100,
         "allTimeLow": false,
         "allTimeHigh": true
@@ -2736,6 +2949,97 @@
         "priceBefore": 599,
         "priceAfter": 699,
         "percent": 16.69,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100267185",
+        "name": "Citterio ventricina salami",
+        "brand": "Citterio",
+        "category": "Á brauð",
+        "unit": "stk",
+        "priceBefore": 599,
+        "priceAfter": 699,
+        "percent": 16.69,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100270368",
+        "name": "Brushworks carving brush nr.17",
+        "brand": "Brushworks",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 799,
+        "priceAfter": 899,
+        "percent": 12.52,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100237727",
+        "name": "Ambrosi parmigiano reggiano",
+        "brand": "Ambrosi",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 999,
+        "percent": 11.12,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100264672",
+        "name": "Corte Parma skinka iberico cebo",
+        "brand": "Corte Parma",
+        "category": "Á brauð",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 999,
+        "percent": 11.12,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100264673",
+        "name": "Corte Parma salami trufflu",
+        "brand": "Corte Parma",
+        "category": "Á brauð",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 999,
+        "percent": 11.12,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100260320",
+        "name": "Dove 6pk sápustykki pink",
+        "brand": "Dove",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 999,
+        "priceAfter": 1099,
+        "percent": 10.01,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100174011",
+        "name": "Aspas grænn 450g",
+        "brand": "",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 1489,
+        "priceAfter": 1589,
+        "percent": 6.72,
         "amount": 100,
         "allTimeLow": false,
         "allTimeHigh": true
@@ -3042,6 +3346,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100253423",
+        "name": "sellerírót",
+        "brand": "",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 298,
+        "priceAfter": 189,
+        "percent": -36.58,
+        "amount": -109,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100262692",
         "name": "Indomie 5pk núðlur kjúklinga",
         "brand": "Indomie",
@@ -3172,19 +3489,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100271807",
-        "name": "Stjörnugrís grillpylsur m/osti og k. lauk",
-        "brand": "Stjörnugrís",
-        "category": "Kjöt",
-        "unit": "stk",
-        "priceBefore": 999,
-        "priceAfter": 899,
-        "percent": -10.01,
-        "amount": -100,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100271623",
         "name": "Esti grísk jógúrt vanillu 10% 1kg",
         "brand": "Esti",
@@ -3302,19 +3606,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100253423",
-        "name": "sellerírót",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 279,
-        "priceAfter": 189,
-        "percent": -32.26,
-        "amount": -90,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100273981",
         "name": "Takis dracula",
         "brand": "Takis",
@@ -3391,16 +3682,41 @@
         "amount": -59,
         "allTimeLow": true,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100251667",
+        "name": "Duracell optimum AAA rafhlöður",
+        "brand": "Duracell",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 1658,
+        "priceAfter": 1599,
+        "percent": -3.56,
+        "amount": -59,
+        "allTimeLow": true,
+        "allTimeHigh": false
       }
     ]
   },
   "monthToDate": {
     "comparedTo": "2026-12-02",
-    "changedCount": 22,
-    "increasedCount": 5,
-    "decreasedCount": 17,
-    "avgPercentChange": -0.01,
+    "changedCount": 28,
+    "increasedCount": 9,
+    "decreasedCount": 19,
+    "avgPercentChange": 0,
     "topIncreases": [
+      {
+        "sku": "100269438",
+        "name": "Home Fashion servíettur modern colours red 33x33cm",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 349,
+        "priceAfter": 495,
+        "percent": 41.83,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
       {
         "sku": "100250130",
         "name": "Amica Treats hundaharðfiskur",
@@ -3410,6 +3726,42 @@
         "priceBefore": 579,
         "priceAfter": 680,
         "percent": 17.44,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266563",
+        "name": "Home Fashion servíettur bleikar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266564",
+        "name": "Home Fashion servíettur bláar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266565",
+        "name": "Home Fashion servíettur brúngráar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -3472,6 +3824,18 @@
         "priceBefore": 559,
         "priceAfter": 421,
         "percent": -24.69,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100236074",
+        "name": "Kleenex original tissues",
+        "brand": "Kleenex",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 399,
+        "priceAfter": 349,
+        "percent": -12.53,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -3568,6 +3932,18 @@
         "priceBefore": 549,
         "priceAfter": 530,
         "percent": -3.46,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100247826",
+        "name": "Dr. Beckmann keramikhreinsir fljótandi",
+        "brand": "Dr. Beckmann",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 695,
+        "priceAfter": 679,
+        "percent": -2.3,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -3670,6 +4046,19 @@
     ],
     "topIncreasesByAmount": [
       {
+        "sku": "100269438",
+        "name": "Home Fashion servíettur modern colours red 33x33cm",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 349,
+        "priceAfter": 495,
+        "percent": 41.83,
+        "amount": 146,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100265982",
         "name": "Bob's jarðarber 400g",
         "brand": "Bob's",
@@ -3705,6 +4094,45 @@
         "priceAfter": 1479,
         "percent": 5.95,
         "amount": 83,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266563",
+        "name": "Home Fashion servíettur bleikar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "amount": 40,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266564",
+        "name": "Home Fashion servíettur bláar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "amount": 40,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266565",
+        "name": "Home Fashion servíettur brúngráar 33x33",
+        "brand": "Home Fashion",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 359,
+        "priceAfter": 399,
+        "percent": 11.14,
+        "amount": 40,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -3828,6 +4256,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100236074",
+        "name": "Kleenex original tissues",
+        "brand": "Kleenex",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 399,
+        "priceAfter": 349,
+        "percent": -12.53,
+        "amount": -50,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100162972",
         "name": "Tasty kalkúnakraftur",
         "brand": "Tasty",
@@ -3863,6 +4304,19 @@
         "priceAfter": 530,
         "percent": -3.46,
         "amount": -19,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100247826",
+        "name": "Dr. Beckmann keramikhreinsir fljótandi",
+        "brand": "Dr. Beckmann",
+        "category": "Heimilið",
+        "unit": "stk",
+        "priceBefore": 695,
+        "priceAfter": 679,
+        "percent": -2.3,
+        "amount": -16,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -4382,17 +4836,17 @@
           "category": "Kjöt"
         },
         {
-          "sku": "100270579",
-          "name": "Tarczynski ham frankfurters",
-          "brand": "Tarczynski",
-          "price": 399,
-          "category": "Kjöt"
-        },
-        {
           "sku": "100271806",
           "name": "Stjörnugrís pepperoni ostapylsur",
           "brand": "Stjörnugrís",
           "price": 420,
+          "category": "Kjöt"
+        },
+        {
+          "sku": "100270599",
+          "name": "Citterio tagliette di pancetta dolce",
+          "brand": "Citterio",
+          "price": 449,
           "category": "Kjöt"
         }
       ],
@@ -4510,6 +4964,82 @@
         }
       ]
     },
+    "Brauð, kökur og kex": {
+      "cheapest": [
+        {
+          "sku": "100213741",
+          "name": "First Price rískökur með salti",
+          "brand": "First Price",
+          "price": 107,
+          "category": "Brauð, kökur og kex"
+        },
+        {
+          "sku": "100264016",
+          "name": "Wasa sandwhich cheese&paprika",
+          "brand": "Wasa",
+          "price": 107,
+          "category": "Brauð, kökur og kex"
+        },
+        {
+          "sku": "100264020",
+          "name": "Wasa sandwhich cheese&chives",
+          "brand": "Wasa",
+          "price": 109,
+          "category": "Brauð, kökur og kex"
+        },
+        {
+          "sku": "100264028",
+          "name": "Wasa sandwhich tomato&basil",
+          "brand": "Wasa",
+          "price": 109,
+          "category": "Brauð, kökur og kex"
+        },
+        {
+          "sku": "100217806",
+          "name": "Maryland mjólkursúkkulaði",
+          "brand": "Maryland",
+          "price": 140,
+          "category": "Brauð, kökur og kex"
+        }
+      ],
+      "mostExpensive": [
+        {
+          "sku": "100258775",
+          "name": "Sætar syndir súkkulaðikaka með vanillukremi",
+          "brand": "Sætar syndir",
+          "price": 7259,
+          "category": "Brauð, kökur og kex"
+        },
+        {
+          "sku": "100258561",
+          "name": "Sætar syndir súkkulaðikaka með oreo",
+          "brand": "Sætar syndir",
+          "price": 7259,
+          "category": "Brauð, kökur og kex"
+        },
+        {
+          "sku": "100258565",
+          "name": "Sætar syndir súkkulaðikaka með saltkaramellu",
+          "brand": "Sætar syndir",
+          "price": 7259,
+          "category": "Brauð, kökur og kex"
+        },
+        {
+          "sku": "100259685",
+          "name": "Sætar syndir súkkulaðikaka með þristakremi",
+          "brand": "Sætar syndir",
+          "price": 7259,
+          "category": "Brauð, kökur og kex"
+        },
+        {
+          "sku": "100265238",
+          "name": "Infermentum panettone tradizionale",
+          "brand": "Infermentum",
+          "price": 5825,
+          "category": "Brauð, kökur og kex"
+        }
+      ]
+    },
     "Á brauð": {
       "cheapest": [
         {
@@ -4586,82 +5116,6 @@
         }
       ]
     },
-    "Brauð, kökur og kex": {
-      "cheapest": [
-        {
-          "sku": "100213741",
-          "name": "First Price rískökur með salti",
-          "brand": "First Price",
-          "price": 107,
-          "category": "Brauð, kökur og kex"
-        },
-        {
-          "sku": "100264016",
-          "name": "Wasa sandwhich cheese&paprika",
-          "brand": "Wasa",
-          "price": 107,
-          "category": "Brauð, kökur og kex"
-        },
-        {
-          "sku": "100264020",
-          "name": "Wasa sandwhich cheese&chives",
-          "brand": "Wasa",
-          "price": 109,
-          "category": "Brauð, kökur og kex"
-        },
-        {
-          "sku": "100264028",
-          "name": "Wasa sandwhich tomato&basil",
-          "brand": "Wasa",
-          "price": 109,
-          "category": "Brauð, kökur og kex"
-        },
-        {
-          "sku": "100217806",
-          "name": "Maryland mjólkursúkkulaði",
-          "brand": "Maryland",
-          "price": 140,
-          "category": "Brauð, kökur og kex"
-        }
-      ],
-      "mostExpensive": [
-        {
-          "sku": "100258775",
-          "name": "Sætar syndir súkkulaðikaka með vanillukremi",
-          "brand": "Sætar syndir",
-          "price": 7259,
-          "category": "Brauð, kökur og kex"
-        },
-        {
-          "sku": "100258565",
-          "name": "Sætar syndir súkkulaðikaka með saltkaramellu",
-          "brand": "Sætar syndir",
-          "price": 7259,
-          "category": "Brauð, kökur og kex"
-        },
-        {
-          "sku": "100259685",
-          "name": "Sætar syndir súkkulaðikaka með þristakremi",
-          "brand": "Sætar syndir",
-          "price": 7259,
-          "category": "Brauð, kökur og kex"
-        },
-        {
-          "sku": "100258561",
-          "name": "Sætar syndir súkkulaðikaka með oreo",
-          "brand": "Sætar syndir",
-          "price": 7259,
-          "category": "Brauð, kökur og kex"
-        },
-        {
-          "sku": "100258563",
-          "name": "Sætar syndir makkarónur 16stk",
-          "brand": "Sætar syndir",
-          "price": 4799,
-          "category": "Brauð, kökur og kex"
-        }
-      ]
-    },
     "Mjólkurvörur og egg": {
       "cheapest": [
         {
@@ -4693,14 +5147,21 @@
           "category": "Mjólkurvörur og egg"
         },
         {
-          "sku": "100272181",
-          "name": "Frischli jógúrt jarðaberja 3,5%",
+          "sku": "100272187",
+          "name": "Frischli jógúrt ferskju & ástaraldin 3,5%",
           "brand": "Frischli",
           "price": 99,
           "category": "Mjólkurvörur og egg"
         }
       ],
       "mostExpensive": [
+        {
+          "sku": "02400374",
+          "name": "MS ostakarfa nr. 1",
+          "brand": "MS",
+          "price": 4299,
+          "category": "Mjólkurvörur og egg"
+        },
         {
           "sku": "100180927",
           "name": "MS sveitabiti stór",
@@ -4727,13 +5188,6 @@
           "name": "Olifa Parmigiano Reggiano DOP 30+",
           "brand": "Olifa",
           "price": 2599,
-          "category": "Mjólkurvörur og egg"
-        },
-        {
-          "sku": "03900124",
-          "name": "Kristjáns Steikingarfeiti",
-          "brand": "Kristjáns",
-          "price": 2506,
           "category": "Mjólkurvörur og egg"
         }
       ]
@@ -4769,10 +5223,10 @@
           "category": "Bakstur"
         },
         {
-          "sku": "100271519",
-          "name": "H-berg ristuð graskersfræ",
-          "brand": "H-berg",
-          "price": 140,
+          "sku": "100273042",
+          "name": "Dr. Oetker matarsódi",
+          "brand": "Dr. Oetker",
+          "price": 129,
           "category": "Bakstur"
         }
       ],
@@ -4799,17 +5253,17 @@
           "category": "Bakstur"
         },
         {
-          "sku": "100269816",
-          "name": "King Arthur glútenlaust hveiti",
-          "brand": "King Arthur",
-          "price": 1699,
-          "category": "Bakstur"
-        },
-        {
           "sku": "100226121",
           "name": "Kötlu glassúr 5 litir í pk",
           "brand": "Kötlu",
           "price": 1445,
+          "category": "Bakstur"
+        },
+        {
+          "sku": "100245180",
+          "name": "Kötlu vanilludropar 1L",
+          "brand": "Kötlu",
+          "price": 1375,
           "category": "Bakstur"
         }
       ]
@@ -4893,6 +5347,13 @@
     "Börnin": {
       "cheapest": [
         {
+          "sku": "100240062",
+          "name": "Grön Balance skvísa jarðaber & banani",
+          "brand": "Grön Balance",
+          "price": 113,
+          "category": "Börnin"
+        },
+        {
           "sku": "100240485",
           "name": "Grön Balance skvísa banana,sæt kartöflu,epla & mangó",
           "brand": "Grön Balance",
@@ -4907,13 +5368,6 @@
           "category": "Börnin"
         },
         {
-          "sku": "100231022",
-          "name": "Bear fruit rolls jarðarber",
-          "brand": "Bear",
-          "price": 118,
-          "category": "Börnin"
-        },
-        {
           "sku": "100243259",
           "name": "Bear fruit rolls hindber",
           "brand": "Bear",
@@ -4921,10 +5375,10 @@
           "category": "Börnin"
         },
         {
-          "sku": "100269809",
-          "name": "Goodies ávaxtastykki hindber & döðlur",
-          "brand": "Goodies",
-          "price": 119,
+          "sku": "100231022",
+          "name": "Bear fruit rolls jarðarber",
+          "brand": "Bear",
+          "price": 118,
           "category": "Börnin"
         }
       ],
@@ -4951,15 +5405,15 @@
           "category": "Börnin"
         },
         {
-          "sku": "100264781",
-          "name": "Haakaa fæðunet bleikt",
+          "sku": "100264775",
+          "name": "Haakaa fæðunet ljósblátt",
           "brand": "Haakaa",
           "price": 4190,
           "category": "Börnin"
         },
         {
-          "sku": "100264782",
-          "name": "Haakaa fæðunet grátt",
+          "sku": "100264781",
+          "name": "Haakaa fæðunet bleikt",
           "brand": "Haakaa",
           "price": 4190,
           "category": "Börnin"
@@ -5006,6 +5460,13 @@
       ],
       "mostExpensive": [
         {
+          "sku": "100274587",
+          "name": "Chad Grooming gjafakassi natural beard",
+          "brand": "Chad Grooming",
+          "price": 6999,
+          "category": "Snyrtivara"
+        },
+        {
           "sku": "100268548",
           "name": "SKIN1004 centella travel kit",
           "brand": "SKIN1004",
@@ -5020,24 +5481,17 @@
           "category": "Snyrtivara"
         },
         {
+          "sku": "100274238",
+          "name": "Brushworks essentials makeup brush set",
+          "brand": "Brushworks",
+          "price": 5499,
+          "category": "Snyrtivara"
+        },
+        {
           "sku": "100272253",
           "name": "Refectocil augabrúnalitur two go penni brúnn",
           "brand": "Refectocil",
           "price": 5199,
-          "category": "Snyrtivara"
-        },
-        {
-          "sku": "100263473",
-          "name": "Minetan brúnkufroða workout ready",
-          "brand": "Minetan",
-          "price": 4999,
-          "category": "Snyrtivara"
-        },
-        {
-          "sku": "100274251",
-          "name": "Brushworks luxury satin sleep collection",
-          "brand": "Brushworks",
-          "price": 4999,
           "category": "Snyrtivara"
         }
       ]
@@ -5158,6 +5612,13 @@
       ],
       "mostExpensive": [
         {
+          "sku": "100260673",
+          "name": "Ella Stína hátíðar sveppawellington",
+          "brand": "Ella Stína",
+          "price": 5995,
+          "category": "Vegan"
+        },
+        {
           "sku": "100233450",
           "name": "Móðir náttúra hátíðarhnetusteik",
           "brand": "Móðir náttúra",
@@ -5183,13 +5644,6 @@
           "name": "Oumph! popcorn ch*cken",
           "brand": "Oumph!",
           "price": 1049,
-          "category": "Vegan"
-        },
-        {
-          "sku": "100270093",
-          "name": "Lazy vegan falafel mexican fusion",
-          "brand": "Lazy vegan",
-          "price": 998,
           "category": "Vegan"
         }
       ]
@@ -5743,8 +6197,8 @@
           "category": "Drykkir"
         },
         {
-          "sku": "100263194",
-          "name": "Bonaqua dós mangó acaí",
+          "sku": "100259301",
+          "name": "Bonaqua dós sítrónu",
           "brand": "Bonaqua",
           "price": 112,
           "category": "Drykkir"
@@ -5757,8 +6211,8 @@
           "category": "Drykkir"
         },
         {
-          "sku": "100259301",
-          "name": "Bonaqua dós sítrónu",
+          "sku": "100263194",
+          "name": "Bonaqua dós mangó acaí",
           "brand": "Bonaqua",
           "price": 112,
           "category": "Drykkir"
@@ -5780,6 +6234,13 @@
           "category": "Drykkir"
         },
         {
+          "sku": "100269076",
+          "name": "Collab 12pk bláberja&rabarbara",
+          "brand": "Collab",
+          "price": 3330,
+          "category": "Drykkir"
+        },
+        {
           "sku": "100268977",
           "name": "Collab 12pk engifer & ferskju",
           "brand": "Collab",
@@ -5791,13 +6252,6 @@
           "name": "Bríó 10pk",
           "brand": "Bríó",
           "price": 2890,
-          "category": "Drykkir"
-        },
-        {
-          "sku": "100270782",
-          "name": "Víking 12pk lite lime 2,0%",
-          "brand": "Víking",
-          "price": 2499,
           "category": "Drykkir"
         }
       ]
@@ -5819,6 +6273,13 @@
           "category": "Dýrin"
         },
         {
+          "sku": "100179825",
+          "name": "First Price kattamatur með fiski í álboxi",
+          "brand": "First Price",
+          "price": 94,
+          "category": "Dýrin"
+        },
+        {
           "sku": "100260290",
           "name": "Brit kettlingamatur í poka chicken",
           "brand": "Brit",
@@ -5828,13 +6289,6 @@
         {
           "sku": "100260286",
           "name": "Brit kattamatur í poka chicken&turkey",
-          "brand": "Brit",
-          "price": 125,
-          "category": "Dýrin"
-        },
-        {
-          "sku": "100260282",
-          "name": "Brit kattamatur í poka kjúklingur",
           "brand": "Brit",
           "price": 125,
           "category": "Dýrin"
@@ -5881,15 +6335,15 @@
     "Hrekkjavaka": {
       "cheapest": [
         {
-          "sku": "100273958",
-          "name": "Haribo switches brew",
+          "sku": "100273956",
+          "name": "Haribo crazy skeletties",
           "brand": "Haribo",
           "price": 399,
           "category": "Hrekkjavaka"
         },
         {
-          "sku": "100273956",
-          "name": "Haribo crazy skeletties",
+          "sku": "100273958",
+          "name": "Haribo switches brew",
           "brand": "Haribo",
           "price": 399,
           "category": "Hrekkjavaka"
@@ -5911,15 +6365,15 @@
           "category": "Hrekkjavaka"
         },
         {
-          "sku": "100273958",
-          "name": "Haribo switches brew",
+          "sku": "100273956",
+          "name": "Haribo crazy skeletties",
           "brand": "Haribo",
           "price": 399,
           "category": "Hrekkjavaka"
         },
         {
-          "sku": "100273956",
-          "name": "Haribo crazy skeletties",
+          "sku": "100273958",
+          "name": "Haribo switches brew",
           "brand": "Haribo",
           "price": 399,
           "category": "Hrekkjavaka"
@@ -5954,7 +6408,7 @@
       "brand": "Nóatúns",
       "category": "Kjöt",
       "changes": 2,
-      "days": 6,
+      "days": 7,
       "lastPrice": 9797
     },
     {
@@ -5963,7 +6417,7 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 19,
-      "days": 132,
+      "days": 133,
       "lastPrice": 189
     },
     {
@@ -5972,7 +6426,7 @@
       "brand": "MS",
       "category": "Mjólkurvörur og egg",
       "changes": 3,
-      "days": 27,
+      "days": 28,
       "lastPrice": 698
     },
     {
@@ -5981,7 +6435,7 @@
       "brand": "Gourmet Quality",
       "category": "Frystivara",
       "changes": 3,
-      "days": 27,
+      "days": 28,
       "lastPrice": 3079
     },
     {
@@ -5990,7 +6444,7 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 13,
-      "days": 128,
+      "days": 129,
       "lastPrice": 199
     }
   ],
