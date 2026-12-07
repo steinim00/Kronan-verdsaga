@@ -1,11 +1,10 @@
 {
-  "date": "2026-12-06",
+  "date": "2026-12-07",
   "source": "https://kronan.is/frysting-voruverds",
   "baseDate": "2026-09-23",
   "beforeDate": "2026-09-21",
   "missingSkus": [
     "100231427",
-    "100206680",
     "100264740",
     "100266823",
     "100266826",
@@ -16,6 +15,7 @@
     "100248945",
     "100143680",
     "100179509",
+    "100204793",
     "100237313",
     "100273091",
     "100237315",
@@ -842,8 +842,8 @@
       "name": "First Price dönsk salami",
       "brand": "First Price",
       "price": 519,
-      "discountedPrice": 259,
-      "onSale": true,
+      "discountedPrice": 519,
+      "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
       "baseComparisonUnit": "KG",
@@ -1661,42 +1661,6 @@
       "freezeCmp": {
         "from": 189,
         "to": 189,
-        "amount": 0,
-        "percent": 0
-      }
-    },
-    {
-      "sku": "100247464",
-      "name": "First Price heslihnetur",
-      "brand": "First Price",
-      "price": 740,
-      "discountedPrice": 740,
-      "onSale": false,
-      "pricePerKilo": null,
-      "chargedByWeight": false,
-      "baseComparisonUnit": "KG",
-      "categoryPath": "Bakstur / Bökunarvara / Möndlur, fræ og þurrkaðir ávextir",
-      "frozenSince": "2026-11-20",
-      "priceAtFreeze": 740,
-      "shelfSince": {
-        "from": 749,
-        "to": 740,
-        "amount": -9,
-        "percent": -1.2
-      },
-      "shelfBefore": {
-        "from": 749,
-        "to": 749,
-        "amount": 0,
-        "percent": 0
-      },
-      "kgSince": null,
-      "kgBefore": null,
-      "rises": 0,
-      "falls": 1,
-      "freezeCmp": {
-        "from": 740,
-        "to": 740,
         "amount": 0,
         "percent": 0
       }
@@ -6172,6 +6136,32 @@
       }
     },
     {
+      "sku": "100242952",
+      "name": "Gestus eplakökuraspur",
+      "brand": "Gestus",
+      "price": 399,
+      "discountedPrice": 399,
+      "onSale": false,
+      "pricePerKilo": null,
+      "chargedByWeight": false,
+      "baseComparisonUnit": "KG",
+      "categoryPath": "Bakstur / Hveiti, mjöl og sykur / Hveiti og mjöl",
+      "frozenSince": "2026-12-07",
+      "priceAtFreeze": 399,
+      "shelfSince": null,
+      "shelfBefore": null,
+      "kgSince": null,
+      "kgBefore": null,
+      "rises": 0,
+      "falls": 0,
+      "freezeCmp": {
+        "from": 399,
+        "to": 399,
+        "amount": 0,
+        "percent": 0
+      }
+    },
+    {
       "sku": "100236744",
       "name": "Gestus franskar curly",
       "brand": "Gestus",
@@ -7550,8 +7540,8 @@
       "name": "Gestus Klementínur 900 gr",
       "brand": "Gestus",
       "price": 640,
-      "discountedPrice": 480,
-      "onSale": true,
+      "discountedPrice": 640,
+      "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
       "baseComparisonUnit": "KG",
@@ -10834,6 +10824,32 @@
       }
     },
     {
+      "sku": "100274690",
+      "name": "Grön Balance fljótandi þvottaefni fyrir ull og silki",
+      "brand": "Grön Balance",
+      "price": 595,
+      "discountedPrice": 595,
+      "onSale": false,
+      "pricePerKilo": null,
+      "chargedByWeight": false,
+      "baseComparisonUnit": "LTR",
+      "categoryPath": "Heimilið / Þvottur / Þvottaefni",
+      "frozenSince": "2026-12-07",
+      "priceAtFreeze": 595,
+      "shelfSince": null,
+      "shelfBefore": null,
+      "kgSince": null,
+      "kgBefore": null,
+      "rises": 0,
+      "falls": 0,
+      "freezeCmp": {
+        "from": 595,
+        "to": 595,
+        "amount": 0,
+        "percent": 0
+      }
+    },
+    {
       "sku": "100255065",
       "name": "Grön Balance fljótandi þvottaefni hvítur þvottur",
       "brand": "Grön Balance",
@@ -11117,42 +11133,6 @@
       "freezeCmp": {
         "from": 199,
         "to": 199,
-        "amount": 0,
-        "percent": 0
-      }
-    },
-    {
-      "sku": "100204793",
-      "name": "Grön Balance gulrætur",
-      "brand": "Grön Balance",
-      "price": 799,
-      "discountedPrice": 799,
-      "onSale": false,
-      "pricePerKilo": null,
-      "chargedByWeight": false,
-      "baseComparisonUnit": "KG",
-      "categoryPath": "Grænmeti / Kartöflur og rótargrænmeti / Rótargrænmeti",
-      "frozenSince": "2026-11-20",
-      "priceAtFreeze": 799,
-      "shelfSince": {
-        "from": 799,
-        "to": 799,
-        "amount": 0,
-        "percent": 0
-      },
-      "shelfBefore": {
-        "from": 799,
-        "to": 799,
-        "amount": 0,
-        "percent": 0
-      },
-      "kgSince": null,
-      "kgBefore": null,
-      "rises": 0,
-      "falls": 0,
-      "freezeCmp": {
-        "from": 799,
-        "to": 799,
         "amount": 0,
         "percent": 0
       }
@@ -20804,7 +20784,7 @@
       "name": "Ódýrt karamellukökur",
       "brand": "Ódýrt",
       "price": 398,
-      "discountedPrice": 298,
+      "discountedPrice": 318,
       "onSale": true,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -20891,8 +20871,8 @@
       "sku": "100244878",
       "name": "Ódýrt kjúklingabringur",
       "brand": "Ódýrt",
-      "price": 1938,
-      "discountedPrice": 1938,
+      "price": 2215,
+      "discountedPrice": 2215,
       "onSale": false,
       "pricePerKilo": 2769,
       "chargedByWeight": true,
@@ -20902,9 +20882,9 @@
       "priceAtFreeze": 2769,
       "shelfSince": {
         "from": 2354,
-        "to": 1938,
-        "amount": -416,
-        "percent": -17.67
+        "to": 2215,
+        "amount": -139,
+        "percent": -5.9
       },
       "shelfBefore": {
         "from": 2243,
@@ -20924,7 +20904,7 @@
         "amount": 0,
         "percent": 0
       },
-      "rises": 2,
+      "rises": 3,
       "falls": 4,
       "freezeCmp": {
         "from": 2769,
@@ -21918,7 +21898,7 @@
       "name": "Ódýrt piparkökur m/súkkulaðihjúp",
       "brand": "Ódýrt",
       "price": 398,
-      "discountedPrice": 298,
+      "discountedPrice": 318,
       "onSale": true,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -22448,7 +22428,7 @@
       "name": "Ódýrt sítrónusmákökur",
       "brand": "Ódýrt",
       "price": 398,
-      "discountedPrice": 298,
+      "discountedPrice": 318,
       "onSale": true,
       "pricePerKilo": null,
       "chargedByWeight": false,

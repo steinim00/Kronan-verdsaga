@@ -1,174 +1,174 @@
 {
-  "date": "2026-12-06",
-  "comparedTo": "2026-12-05",
-  "productCount": 8819,
+  "date": "2026-12-07",
+  "comparedTo": "2026-12-06",
+  "productCount": 8805,
   "changedCount": 6,
-  "increasedCount": 4,
-  "decreasedCount": 2,
-  "avgPercentChange": 0.01,
+  "increasedCount": 3,
+  "decreasedCount": 3,
+  "avgPercentChange": 0,
   "topIncreases": [
     {
-      "sku": "100269438",
-      "name": "Home Fashion servíettur modern colours red 33x33cm",
-      "brand": "Home Fashion",
-      "category": "Heimilið",
+      "sku": "100268964",
+      "name": "Suckerpunch súrar gúrkur bread&butter",
+      "brand": "Suckerpunch",
+      "category": "Eldamennskan",
       "unit": "stk",
-      "priceBefore": 349,
-      "priceAfter": 495,
-      "percent": 41.83,
+      "priceBefore": 699,
+      "priceAfter": 799,
+      "percent": 14.31,
       "allTimeLow": false,
       "allTimeHigh": true
     },
     {
-      "sku": "100266563",
-      "name": "Home Fashion servíettur bleikar 33x33",
-      "brand": "Home Fashion",
-      "category": "Heimilið",
+      "sku": "100269916",
+      "name": "Brikk sörur",
+      "brand": "Brikk",
+      "category": "Jólin",
       "unit": "stk",
-      "priceBefore": 359,
-      "priceAfter": 399,
-      "percent": 11.14,
+      "priceBefore": 2198,
+      "priceAfter": 2299,
+      "percent": 4.6,
       "allTimeLow": false,
       "allTimeHigh": true
     },
     {
-      "sku": "100266564",
-      "name": "Home Fashion servíettur bláar 33x33",
-      "brand": "Home Fashion",
-      "category": "Heimilið",
+      "sku": "100272909",
+      "name": "Aunt Mabel double chocolate cookie",
+      "brand": "Aunt Mabel",
+      "category": "Brauð, kökur og kex",
       "unit": "stk",
-      "priceBefore": 359,
-      "priceAfter": 399,
-      "percent": 11.14,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100266565",
-      "name": "Home Fashion servíettur brúngráar 33x33",
-      "brand": "Home Fashion",
-      "category": "Heimilið",
-      "unit": "stk",
-      "priceBefore": 359,
-      "priceAfter": 399,
-      "percent": 11.14,
+      "priceBefore": 199,
+      "priceAfter": 205,
+      "percent": 3.02,
       "allTimeLow": false,
       "allTimeHigh": true
     }
   ],
   "topDecreases": [
     {
-      "sku": "100236074",
-      "name": "Kleenex original tissues",
-      "brand": "Kleenex",
-      "category": "Snyrtivara",
+      "sku": "100262701",
+      "name": "Buldak núðlur hot chicken cheese",
+      "brand": "Buldak",
+      "category": "Eldamennskan",
       "unit": "stk",
-      "priceBefore": 399,
-      "priceAfter": 349,
-      "percent": -12.53,
+      "priceBefore": 334,
+      "priceAfter": 320,
+      "percent": -4.19,
       "allTimeLow": true,
       "allTimeHigh": false
     },
     {
-      "sku": "100247826",
-      "name": "Dr. Beckmann keramikhreinsir fljótandi",
-      "brand": "Dr. Beckmann",
-      "category": "Heimilið",
+      "sku": "02000381",
+      "name": "Til hamingju gróft kókosmjöl",
+      "brand": "Til hamingju",
+      "category": "Bakstur",
       "unit": "stk",
-      "priceBefore": 695,
-      "priceAfter": 679,
-      "percent": -2.3,
+      "priceBefore": 288,
+      "priceAfter": 286,
+      "percent": -0.69,
       "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "03701239",
+      "name": "Maille old style sinnep",
+      "brand": "Maille",
+      "category": "Eldamennskan",
+      "unit": "stk",
+      "priceBefore": 495,
+      "priceAfter": 494,
+      "percent": -0.2,
+      "allTimeLow": false,
       "allTimeHigh": false
     }
   ],
   "topIncreasesByAmount": [
     {
-      "sku": "100269438",
-      "name": "Home Fashion servíettur modern colours red 33x33cm",
-      "brand": "Home Fashion",
-      "category": "Heimilið",
+      "sku": "100269916",
+      "name": "Brikk sörur",
+      "brand": "Brikk",
+      "category": "Jólin",
       "unit": "stk",
-      "priceBefore": 349,
-      "priceAfter": 495,
-      "percent": 41.83,
-      "amount": 146,
+      "priceBefore": 2198,
+      "priceAfter": 2299,
+      "percent": 4.6,
+      "amount": 101,
       "allTimeLow": false,
       "allTimeHigh": true
     },
     {
-      "sku": "100266563",
-      "name": "Home Fashion servíettur bleikar 33x33",
-      "brand": "Home Fashion",
-      "category": "Heimilið",
+      "sku": "100268964",
+      "name": "Suckerpunch súrar gúrkur bread&butter",
+      "brand": "Suckerpunch",
+      "category": "Eldamennskan",
       "unit": "stk",
-      "priceBefore": 359,
-      "priceAfter": 399,
-      "percent": 11.14,
-      "amount": 40,
+      "priceBefore": 699,
+      "priceAfter": 799,
+      "percent": 14.31,
+      "amount": 100,
       "allTimeLow": false,
       "allTimeHigh": true
     },
     {
-      "sku": "100266564",
-      "name": "Home Fashion servíettur bláar 33x33",
-      "brand": "Home Fashion",
-      "category": "Heimilið",
+      "sku": "100272909",
+      "name": "Aunt Mabel double chocolate cookie",
+      "brand": "Aunt Mabel",
+      "category": "Brauð, kökur og kex",
       "unit": "stk",
-      "priceBefore": 359,
-      "priceAfter": 399,
-      "percent": 11.14,
-      "amount": 40,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100266565",
-      "name": "Home Fashion servíettur brúngráar 33x33",
-      "brand": "Home Fashion",
-      "category": "Heimilið",
-      "unit": "stk",
-      "priceBefore": 359,
-      "priceAfter": 399,
-      "percent": 11.14,
-      "amount": 40,
+      "priceBefore": 199,
+      "priceAfter": 205,
+      "percent": 3.02,
+      "amount": 6,
       "allTimeLow": false,
       "allTimeHigh": true
     }
   ],
   "topDecreasesByAmount": [
     {
-      "sku": "100236074",
-      "name": "Kleenex original tissues",
-      "brand": "Kleenex",
-      "category": "Snyrtivara",
+      "sku": "100262701",
+      "name": "Buldak núðlur hot chicken cheese",
+      "brand": "Buldak",
+      "category": "Eldamennskan",
       "unit": "stk",
-      "priceBefore": 399,
-      "priceAfter": 349,
-      "percent": -12.53,
-      "amount": -50,
+      "priceBefore": 334,
+      "priceAfter": 320,
+      "percent": -4.19,
+      "amount": -14,
       "allTimeLow": true,
       "allTimeHigh": false
     },
     {
-      "sku": "100247826",
-      "name": "Dr. Beckmann keramikhreinsir fljótandi",
-      "brand": "Dr. Beckmann",
-      "category": "Heimilið",
+      "sku": "02000381",
+      "name": "Til hamingju gróft kókosmjöl",
+      "brand": "Til hamingju",
+      "category": "Bakstur",
       "unit": "stk",
-      "priceBefore": 695,
-      "priceAfter": 679,
-      "percent": -2.3,
-      "amount": -16,
+      "priceBefore": 288,
+      "priceAfter": 286,
+      "percent": -0.69,
+      "amount": -2,
       "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "03701239",
+      "name": "Maille old style sinnep",
+      "brand": "Maille",
+      "category": "Eldamennskan",
+      "unit": "stk",
+      "priceBefore": 495,
+      "priceAfter": 494,
+      "percent": -0.2,
+      "amount": -1,
+      "allTimeLow": false,
       "allTimeHigh": false
     }
   ],
   "weekly": {
-    "comparedTo": "2026-11-28",
-    "changedCount": 40,
-    "increasedCount": 13,
-    "decreasedCount": 27,
+    "comparedTo": "2026-11-29",
+    "changedCount": 50,
+    "increasedCount": 16,
+    "decreasedCount": 34,
     "avgPercentChange": 0,
     "topIncreases": [
       {
@@ -192,6 +192,18 @@
         "priceBefore": 579,
         "priceAfter": 680,
         "percent": 17.44,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100268964",
+        "name": "Suckerpunch súrar gúrkur bread&butter",
+        "brand": "Suckerpunch",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 699,
+        "priceAfter": 799,
+        "percent": 14.31,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -304,6 +316,18 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100269916",
+        "name": "Brikk sörur",
+        "brand": "Brikk",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 2198,
+        "priceAfter": 2299,
+        "percent": 4.6,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100253789",
         "name": "Vatnsmelóna rauð",
         "brand": "",
@@ -314,6 +338,18 @@
         "percent": 3.16,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100272909",
+        "name": "Aunt Mabel double chocolate cookie",
+        "brand": "Aunt Mabel",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 199,
+        "priceAfter": 205,
+        "percent": 3.02,
+        "allTimeLow": false,
+        "allTimeHigh": true
       },
       {
         "sku": "100270441",
@@ -402,6 +438,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100265421",
+        "name": "Matfugl veislufugl með fyllingu",
+        "brand": "Matfugl",
+        "category": "Frystivara",
+        "unit": "KG",
+        "priceBefore": 1699,
+        "priceAfter": 1580,
+        "percent": -7,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100226121",
         "name": "Kötlu glassúr 5 litir í pk",
         "brand": "Kötlu",
@@ -462,6 +510,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100262701",
+        "name": "Buldak núðlur hot chicken cheese",
+        "brand": "Buldak",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 334,
+        "priceAfter": 320,
+        "percent": -4.19,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100118852",
         "name": "Tasty kalkúnasósugrunnur",
         "brand": "Tasty",
@@ -474,6 +534,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100269865",
+        "name": "Ódýrt hangilæri úrbeinað",
+        "brand": "Ódýrt",
+        "category": "Jólin",
+        "unit": "KG",
+        "priceBefore": 5599,
+        "priceAfter": 5399,
+        "percent": -3.57,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "02201721",
         "name": "Findus kanilsnúðar í formi",
         "brand": "Findus",
@@ -482,6 +554,18 @@
         "priceBefore": 549,
         "priceAfter": 530,
         "percent": -3.46,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100249289",
+        "name": "Nóatúns hamborgarhryggur",
+        "brand": "Nóatúns",
+        "category": "Kjöt",
+        "unit": "KG",
+        "priceBefore": 2899,
+        "priceAfter": 2799,
+        "percent": -3.45,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -518,6 +602,18 @@
         "priceBefore": 695,
         "priceAfter": 679,
         "percent": -2.3,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100269864",
+        "name": "Ódýrt hangiframpartur úrbeinaður",
+        "brand": "Ódýrt",
+        "category": "Jólin",
+        "unit": "KG",
+        "priceBefore": 4399,
+        "priceAfter": 4299,
+        "percent": -2.27,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -582,6 +678,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "02000381",
+        "name": "Til hamingju gróft kókosmjöl",
+        "brand": "Til hamingju",
+        "category": "Bakstur",
+        "unit": "stk",
+        "priceBefore": 288,
+        "priceAfter": 286,
+        "percent": -0.69,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "00300627",
         "name": "KEA hangilæri úrbeinað",
         "brand": "KEA",
@@ -639,6 +747,18 @@
         "priceAfter": 1296,
         "percent": -0.23,
         "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "03701239",
+        "name": "Maille old style sinnep",
+        "brand": "Maille",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 495,
+        "priceAfter": 494,
+        "percent": -0.2,
+        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -704,6 +824,32 @@
         "priceAfter": 680,
         "percent": 17.44,
         "amount": 101,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100269916",
+        "name": "Brikk sörur",
+        "brand": "Brikk",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 2198,
+        "priceAfter": 2299,
+        "percent": 4.6,
+        "amount": 101,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100268964",
+        "name": "Suckerpunch súrar gúrkur bread&butter",
+        "brand": "Suckerpunch",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 699,
+        "priceAfter": 799,
+        "percent": 14.31,
+        "amount": 100,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -823,6 +969,19 @@
         "amount": 15,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "100272909",
+        "name": "Aunt Mabel double chocolate cookie",
+        "brand": "Aunt Mabel",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 199,
+        "priceAfter": 205,
+        "percent": 3.02,
+        "amount": 6,
+        "allTimeLow": false,
+        "allTimeHigh": true
       }
     ],
     "topDecreasesByAmount": [
@@ -853,6 +1012,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100269865",
+        "name": "Ódýrt hangilæri úrbeinað",
+        "brand": "Ódýrt",
+        "category": "Jólin",
+        "unit": "KG",
+        "priceBefore": 5599,
+        "priceAfter": 5399,
+        "percent": -3.57,
+        "amount": -200,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100271007",
         "name": "Bloom greens berry",
         "brand": "Bloom",
@@ -875,6 +1047,45 @@
         "priceAfter": 421,
         "percent": -24.69,
         "amount": -138,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100265421",
+        "name": "Matfugl veislufugl með fyllingu",
+        "brand": "Matfugl",
+        "category": "Frystivara",
+        "unit": "KG",
+        "priceBefore": 1699,
+        "priceAfter": 1580,
+        "percent": -7,
+        "amount": -119,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100269864",
+        "name": "Ódýrt hangiframpartur úrbeinaður",
+        "brand": "Ódýrt",
+        "category": "Jólin",
+        "unit": "KG",
+        "priceBefore": 4399,
+        "priceAfter": 4299,
+        "percent": -2.27,
+        "amount": -100,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100249289",
+        "name": "Nóatúns hamborgarhryggur",
+        "brand": "Nóatúns",
+        "category": "Kjöt",
+        "unit": "KG",
+        "priceBefore": 2899,
+        "priceAfter": 2799,
+        "percent": -3.45,
+        "amount": -100,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -1035,6 +1246,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100262701",
+        "name": "Buldak núðlur hot chicken cheese",
+        "brand": "Buldak",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 334,
+        "priceAfter": 320,
+        "percent": -4.19,
+        "amount": -14,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100155264",
         "name": "Kallo kjúklingakraftur teningar",
         "brand": "Kallo",
@@ -1152,6 +1376,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "02000381",
+        "name": "Til hamingju gróft kókosmjöl",
+        "brand": "Til hamingju",
+        "category": "Bakstur",
+        "unit": "stk",
+        "priceBefore": 288,
+        "priceAfter": 286,
+        "percent": -0.69,
+        "amount": -2,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100234293",
         "name": "Tokyo Sushi epli og mangó 4bitar",
         "brand": "Tokyo Sushi",
@@ -1162,6 +1399,19 @@
         "percent": -0.09,
         "amount": -1,
         "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "03701239",
+        "name": "Maille old style sinnep",
+        "brand": "Maille",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 495,
+        "priceAfter": 494,
+        "percent": -0.2,
+        "amount": -1,
+        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -1180,28 +1430,16 @@
     ]
   },
   "monthly": {
-    "comparedTo": "2026-11-05",
-    "changedCount": 497,
-    "increasedCount": 192,
-    "decreasedCount": 305,
-    "comparableCount": 8044,
-    "avgPercentChange": 0.05,
-    "avgPercentChangeProjected": 0.05,
+    "comparedTo": "2026-11-06",
+    "changedCount": 489,
+    "increasedCount": 186,
+    "decreasedCount": 303,
+    "comparableCount": 8032,
+    "avgPercentChange": 0.02,
+    "avgPercentChangeProjected": 0.02,
     "isPartialPeriod": false,
     "actualDays": 31,
     "topIncreases": [
-      {
-        "sku": "100265611",
-        "name": "Crosta & Mollica pizza vegana",
-        "brand": "Crosta & Mollica",
-        "category": "Tilbúnir réttir",
-        "unit": "stk",
-        "priceBefore": 429,
-        "priceAfter": 999,
-        "percent": 132.87,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
       {
         "sku": "01000672",
         "name": "Sætar kartöflur",
@@ -1247,18 +1485,6 @@
         "priceBefore": 410,
         "priceAfter": 599,
         "percent": 46.1,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100273362",
-        "name": "Dove sturtusápa sandalwood & vanilla",
-        "brand": "Dove",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 399,
-        "priceAfter": 539,
-        "percent": 35.09,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -1499,6 +1725,18 @@
         "priceBefore": 305,
         "priceAfter": 349,
         "percent": 14.43,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100268964",
+        "name": "Suckerpunch súrar gúrkur bread&butter",
+        "brand": "Suckerpunch",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 699,
+        "priceAfter": 799,
+        "percent": 14.31,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -1787,6 +2025,18 @@
         "priceBefore": 499,
         "priceAfter": 549,
         "percent": 10.02,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100260320",
+        "name": "Dove 6pk sápustykki pink",
+        "brand": "Dove",
+        "category": "Snyrtivara",
+        "unit": "stk",
+        "priceBefore": 999,
+        "priceAfter": 1099,
+        "percent": 10.01,
         "allTimeLow": false,
         "allTimeHigh": true
       }
@@ -2273,18 +2523,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100265335",
-        "name": "Til hamingju smart súkkulaðidropar",
-        "brand": "Til hamingju",
-        "category": "Bakstur",
-        "unit": "stk",
-        "priceBefore": 435,
-        "priceAfter": 399,
-        "percent": -8.28,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "05000048",
         "name": "Góu hraunbitar",
         "brand": "Góu",
@@ -2391,6 +2629,18 @@
         "percent": -6.67,
         "allTimeLow": true,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100249594",
+        "name": "Hipp þurrmjólk 0-6mán",
+        "brand": "Hipp",
+        "category": "Börnin",
+        "unit": "stk",
+        "priceBefore": 1498,
+        "priceAfter": 1399,
+        "percent": -6.61,
+        "allTimeLow": true,
+        "allTimeHigh": false
       }
     ],
     "topIncreasesByAmount": [
@@ -2406,19 +2656,6 @@
         "amount": 2000,
         "allTimeLow": false,
         "allTimeHigh": true
-      },
-      {
-        "sku": "100265611",
-        "name": "Crosta & Mollica pizza vegana",
-        "brand": "Crosta & Mollica",
-        "category": "Tilbúnir réttir",
-        "unit": "stk",
-        "priceBefore": 429,
-        "priceAfter": 999,
-        "percent": 132.87,
-        "amount": 570,
-        "allTimeLow": false,
-        "allTimeHigh": false
       },
       {
         "sku": "100235277",
@@ -2798,19 +3035,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100273362",
-        "name": "Dove sturtusápa sandalwood & vanilla",
-        "brand": "Dove",
-        "category": "Snyrtivara",
-        "unit": "stk",
-        "priceBefore": 399,
-        "priceAfter": 539,
-        "percent": 35.09,
-        "amount": 140,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100248475",
         "name": "Salakis grískur feti",
         "brand": "Salakis",
@@ -2967,6 +3191,19 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100268964",
+        "name": "Suckerpunch súrar gúrkur bread&butter",
+        "brand": "Suckerpunch",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 699,
+        "priceAfter": 799,
+        "percent": 14.31,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100270368",
         "name": "Brushworks carving brush nr.17",
         "brand": "Brushworks",
@@ -3040,6 +3277,19 @@
         "priceBefore": 1489,
         "priceAfter": 1589,
         "percent": 6.72,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100255734",
+        "name": "Ripper raspberry lemon",
+        "brand": "Ripper",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 4790,
+        "priceAfter": 4890,
+        "percent": 2.09,
         "amount": 100,
         "allTimeLow": false,
         "allTimeHigh": true
@@ -3700,9 +3950,9 @@
   },
   "monthToDate": {
     "comparedTo": "2026-12-02",
-    "changedCount": 28,
-    "increasedCount": 9,
-    "decreasedCount": 19,
+    "changedCount": 34,
+    "increasedCount": 12,
+    "decreasedCount": 22,
     "avgPercentChange": 0,
     "topIncreases": [
       {
@@ -3726,6 +3976,18 @@
         "priceBefore": 579,
         "priceAfter": 680,
         "percent": 17.44,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100268964",
+        "name": "Suckerpunch súrar gúrkur bread&butter",
+        "brand": "Suckerpunch",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 699,
+        "priceAfter": 799,
+        "percent": 14.31,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -3798,6 +4060,30 @@
         "priceBefore": 1396,
         "priceAfter": 1479,
         "percent": 5.95,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100269916",
+        "name": "Brikk sörur",
+        "brand": "Brikk",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 2198,
+        "priceAfter": 2299,
+        "percent": 4.6,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100272909",
+        "name": "Aunt Mabel double chocolate cookie",
+        "brand": "Aunt Mabel",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 199,
+        "priceAfter": 205,
+        "percent": 3.02,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -3912,6 +4198,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100262701",
+        "name": "Buldak núðlur hot chicken cheese",
+        "brand": "Buldak",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 334,
+        "priceAfter": 320,
+        "percent": -4.19,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100269865",
         "name": "Ódýrt hangilæri úrbeinað",
         "brand": "Ódýrt",
@@ -4008,6 +4306,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "02000381",
+        "name": "Til hamingju gróft kókosmjöl",
+        "brand": "Til hamingju",
+        "category": "Bakstur",
+        "unit": "stk",
+        "priceBefore": 288,
+        "priceAfter": 286,
+        "percent": -0.69,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100270513",
         "name": "Mam snuð 16-36m air night sílikon",
         "brand": "Mam",
@@ -4029,6 +4339,18 @@
         "priceAfter": 288,
         "percent": -0.35,
         "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "03701239",
+        "name": "Maille old style sinnep",
+        "brand": "Maille",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 495,
+        "priceAfter": 494,
+        "percent": -0.2,
+        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -4081,6 +4403,32 @@
         "priceAfter": 680,
         "percent": 17.44,
         "amount": 101,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100269916",
+        "name": "Brikk sörur",
+        "brand": "Brikk",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 2198,
+        "priceAfter": 2299,
+        "percent": 4.6,
+        "amount": 101,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100268964",
+        "name": "Suckerpunch súrar gúrkur bread&butter",
+        "brand": "Suckerpunch",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 699,
+        "priceAfter": 799,
+        "percent": 14.31,
+        "amount": 100,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -4159,6 +4507,19 @@
         "priceAfter": 220,
         "percent": 7.32,
         "amount": 15,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100272909",
+        "name": "Aunt Mabel double chocolate cookie",
+        "brand": "Aunt Mabel",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 199,
+        "priceAfter": 205,
+        "percent": 3.02,
+        "amount": 6,
         "allTimeLow": false,
         "allTimeHigh": true
       }
@@ -4321,6 +4682,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100262701",
+        "name": "Buldak núðlur hot chicken cheese",
+        "brand": "Buldak",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 334,
+        "priceAfter": 320,
+        "percent": -4.19,
+        "amount": -14,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100270513",
         "name": "Mam snuð 16-36m air night sílikon",
         "brand": "Mam",
@@ -4386,6 +4760,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "02000381",
+        "name": "Til hamingju gróft kókosmjöl",
+        "brand": "Til hamingju",
+        "category": "Bakstur",
+        "unit": "stk",
+        "priceBefore": 288,
+        "priceAfter": 286,
+        "percent": -0.69,
+        "amount": -2,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100234293",
         "name": "Tokyo Sushi epli og mangó 4bitar",
         "brand": "Tokyo Sushi",
@@ -4396,6 +4783,19 @@
         "percent": -0.09,
         "amount": -1,
         "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "03701239",
+        "name": "Maille old style sinnep",
+        "brand": "Maille",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 495,
+        "priceAfter": 494,
+        "percent": -0.2,
+        "amount": -1,
+        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -5083,7 +5483,7 @@
           "sku": "100197549",
           "name": "Reykhólar reyktur lax hálf flök",
           "brand": "Reykhólar",
-          "price": 3479,
+          "price": 3189,
           "category": "Á brauð"
         },
         {
@@ -6408,7 +6808,7 @@
       "brand": "Nóatúns",
       "category": "Kjöt",
       "changes": 2,
-      "days": 7,
+      "days": 8,
       "lastPrice": 9797
     },
     {
@@ -6417,7 +6817,7 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 19,
-      "days": 133,
+      "days": 134,
       "lastPrice": 189
     },
     {
@@ -6426,7 +6826,7 @@
       "brand": "MS",
       "category": "Mjólkurvörur og egg",
       "changes": 3,
-      "days": 28,
+      "days": 29,
       "lastPrice": 698
     },
     {
@@ -6435,7 +6835,7 @@
       "brand": "Gourmet Quality",
       "category": "Frystivara",
       "changes": 3,
-      "days": 28,
+      "days": 29,
       "lastPrice": 3079
     },
     {
@@ -6444,7 +6844,7 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 13,
-      "days": 129,
+      "days": 130,
       "lastPrice": 199
     }
   ],
