@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-08",
+  "date": "2026-12-09",
   "source": "https://kronan.is/frysting-voruverds",
   "baseDate": "2026-09-23",
   "beforeDate": "2026-09-21",
@@ -697,8 +697,8 @@
       "sku": "100186563",
       "name": "First Price digestive kex",
       "brand": "First Price",
-      "price": 230,
-      "discountedPrice": 230,
+      "price": 225,
+      "discountedPrice": 225,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -708,9 +708,9 @@
       "priceAtFreeze": 240,
       "shelfSince": {
         "from": 240,
-        "to": 230,
-        "amount": -10,
-        "percent": -4.17
+        "to": 225,
+        "amount": -15,
+        "percent": -6.25
       },
       "shelfBefore": {
         "from": 240,
@@ -721,12 +721,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 3,
+      "falls": 4,
       "freezeCmp": {
         "from": 240,
-        "to": 230,
-        "amount": -10,
-        "percent": -4.17
+        "to": 225,
+        "amount": -15,
+        "percent": -6.25
       }
     },
     {
@@ -2487,8 +2487,8 @@
       "sku": "100183086",
       "name": "First Price kryddkexkökur",
       "brand": "First Price",
-      "price": 220,
-      "discountedPrice": 220,
+      "price": 210,
+      "discountedPrice": 210,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -2498,9 +2498,9 @@
       "priceAtFreeze": 230,
       "shelfSince": {
         "from": 230,
-        "to": 220,
-        "amount": -10,
-        "percent": -4.35
+        "to": 210,
+        "amount": -20,
+        "percent": -8.7
       },
       "shelfBefore": {
         "from": 230,
@@ -2511,12 +2511,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 1,
+      "falls": 2,
       "freezeCmp": {
         "from": 230,
-        "to": 220,
-        "amount": -10,
-        "percent": -4.35
+        "to": 210,
+        "amount": -20,
+        "percent": -8.7
       }
     },
     {
@@ -4853,8 +4853,8 @@
       "sku": "100186586",
       "name": "First Price tartalettur",
       "brand": "First Price",
-      "price": 264,
-      "discountedPrice": 264,
+      "price": 254,
+      "discountedPrice": 254,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -4864,9 +4864,9 @@
       "priceAtFreeze": 276,
       "shelfSince": {
         "from": 276,
-        "to": 264,
-        "amount": -12,
-        "percent": -4.35
+        "to": 254,
+        "amount": -22,
+        "percent": -7.97
       },
       "shelfBefore": {
         "from": 276,
@@ -4877,12 +4877,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 2,
+      "falls": 3,
       "freezeCmp": {
         "from": 276,
-        "to": 264,
-        "amount": -12,
-        "percent": -4.35
+        "to": 254,
+        "amount": -22,
+        "percent": -7.97
       }
     },
     {
@@ -9610,42 +9610,6 @@
       }
     },
     {
-      "sku": "100241067",
-      "name": "Grön Balance ávaxtastöng með fíkjum",
-      "brand": "Grön Balance",
-      "price": 269,
-      "discountedPrice": 269,
-      "onSale": false,
-      "pricePerKilo": null,
-      "chargedByWeight": false,
-      "baseComparisonUnit": "KG",
-      "categoryPath": "Börnin / Barnamatur / Millimál",
-      "frozenSince": "2026-11-20",
-      "priceAtFreeze": 269,
-      "shelfSince": {
-        "from": 269,
-        "to": 269,
-        "amount": 0,
-        "percent": 0
-      },
-      "shelfBefore": {
-        "from": 269,
-        "to": 269,
-        "amount": 0,
-        "percent": 0
-      },
-      "kgSince": null,
-      "kgBefore": null,
-      "rises": 0,
-      "falls": 0,
-      "freezeCmp": {
-        "from": 269,
-        "to": 269,
-        "amount": 0,
-        "percent": 0
-      }
-    },
-    {
       "sku": "100241068",
       "name": "Grön Balance ávaxtastöng með jarðarberjum",
       "brand": "Grön Balance",
@@ -12247,8 +12211,8 @@
       "sku": "100236719",
       "name": "Grön Balance kaffifilter brúnn nr 4",
       "brand": "Grön Balance",
-      "price": 404,
-      "discountedPrice": 404,
+      "price": 399,
+      "discountedPrice": 399,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -12258,9 +12222,9 @@
       "priceAtFreeze": 404,
       "shelfSince": {
         "from": 404,
-        "to": 404,
-        "amount": 0,
-        "percent": 0
+        "to": 399,
+        "amount": -5,
+        "percent": -1.24
       },
       "shelfBefore": {
         "from": 404,
@@ -12271,12 +12235,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 0,
+      "falls": 1,
       "freezeCmp": {
         "from": 404,
-        "to": 404,
-        "amount": 0,
-        "percent": 0
+        "to": 399,
+        "amount": -5,
+        "percent": -1.24
       }
     },
     {
@@ -12381,8 +12345,8 @@
       "sku": "100250771",
       "name": "Grön Balance kjúklingabaunir",
       "brand": "Grön Balance",
-      "price": 156,
-      "discountedPrice": 156,
+      "price": 146,
+      "discountedPrice": 146,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -12392,9 +12356,9 @@
       "priceAtFreeze": 170,
       "shelfSince": {
         "from": 170,
-        "to": 156,
-        "amount": -14,
-        "percent": -8.24
+        "to": 146,
+        "amount": -24,
+        "percent": -14.12
       },
       "shelfBefore": {
         "from": 170,
@@ -12405,12 +12369,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 1,
+      "falls": 2,
       "freezeCmp": {
         "from": 170,
-        "to": 156,
-        "amount": -14,
-        "percent": -8.24
+        "to": 146,
+        "amount": -24,
+        "percent": -14.12
       }
     },
     {
@@ -19419,8 +19383,8 @@
       "sku": "100271140",
       "name": "Krónu úrvals beikon",
       "brand": "Krónu",
-      "price": 1096,
-      "discountedPrice": 1096,
+      "price": 959,
+      "discountedPrice": 959,
       "onSale": false,
       "pricePerKilo": 2739,
       "chargedByWeight": true,
@@ -19430,9 +19394,9 @@
       "priceAtFreeze": 2739,
       "shelfSince": {
         "from": 1178,
-        "to": 1096,
-        "amount": -82,
-        "percent": -6.96
+        "to": 959,
+        "amount": -219,
+        "percent": -18.59
       },
       "shelfBefore": {
         "from": 1178,
@@ -19453,7 +19417,7 @@
         "percent": 0
       },
       "rises": 0,
-      "falls": 1,
+      "falls": 2,
       "freezeCmp": {
         "from": 2739,
         "to": 2739,
@@ -20289,25 +20253,25 @@
       "sku": "100221012",
       "name": "Ódýrt hamborgarhryggur úrbeinaður",
       "brand": "Ódýrt",
-      "price": 4678,
-      "discountedPrice": 4678,
+      "price": 4428,
+      "discountedPrice": 4428,
       "onSale": false,
-      "pricePerKilo": 2599,
+      "pricePerKilo": 2460,
       "chargedByWeight": true,
       "baseComparisonUnit": "KG",
       "categoryPath": "Kjöt / Unnin kjötvara / Reykt og saltað kjöt",
       "frozenSince": "2026-12-02",
-      "priceAtFreeze": 4678,
+      "priceAtFreeze": 4428,
       "shelfSince": null,
       "shelfBefore": null,
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 0,
+      "falls": 1,
       "freezeCmp": {
-        "from": 4678,
-        "to": 2599,
-        "amount": -2079,
+        "from": 4428,
+        "to": 2460,
+        "amount": -1968,
         "percent": -44.44
       }
     },
@@ -21573,8 +21537,8 @@
       "sku": "100270186",
       "name": "Ódýrt lárpera frosin",
       "brand": "Ódýrt",
-      "price": 699,
-      "discountedPrice": 699,
+      "price": 675,
+      "discountedPrice": 675,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -21584,9 +21548,9 @@
       "priceAtFreeze": 699,
       "shelfSince": {
         "from": 699,
-        "to": 699,
-        "amount": 0,
-        "percent": 0
+        "to": 675,
+        "amount": -24,
+        "percent": -3.43
       },
       "shelfBefore": {
         "from": 699,
@@ -21597,12 +21561,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 0,
+      "falls": 1,
       "freezeCmp": {
         "from": 699,
-        "to": 699,
-        "amount": 0,
-        "percent": 0
+        "to": 675,
+        "amount": -24,
+        "percent": -3.43
       }
     },
     {
