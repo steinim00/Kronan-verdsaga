@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-10",
+  "date": "2026-12-11",
   "source": "https://kronan.is/frysting-voruverds",
   "baseDate": "2026-09-23",
   "beforeDate": "2026-09-21",
@@ -22335,8 +22335,8 @@
       "sku": "100218814",
       "name": "Ódýrt samlokubrauð",
       "brand": "Ódýrt",
-      "price": 414,
-      "discountedPrice": 414,
+      "price": 410,
+      "discountedPrice": 410,
       "onSale": false,
       "pricePerKilo": null,
       "chargedByWeight": false,
@@ -22346,9 +22346,9 @@
       "priceAtFreeze": 420,
       "shelfSince": {
         "from": 420,
-        "to": 414,
-        "amount": -6,
-        "percent": -1.43
+        "to": 410,
+        "amount": -10,
+        "percent": -2.38
       },
       "shelfBefore": {
         "from": 420,
@@ -22359,12 +22359,12 @@
       "kgSince": null,
       "kgBefore": null,
       "rises": 0,
-      "falls": 1,
+      "falls": 2,
       "freezeCmp": {
         "from": 420,
-        "to": 414,
-        "amount": -6,
-        "percent": -1.43
+        "to": 410,
+        "amount": -10,
+        "percent": -2.38
       }
     },
     {
