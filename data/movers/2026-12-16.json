@@ -1,10 +1,10 @@
 {
   "date": "2026-12-16",
   "comparedTo": "2026-12-15",
-  "productCount": 8824,
-  "changedCount": 13,
-  "increasedCount": 4,
-  "decreasedCount": 9,
+  "productCount": 8822,
+  "changedCount": 19,
+  "increasedCount": 6,
+  "decreasedCount": 13,
   "avgPercentChange": 0,
   "topIncreases": [
     {
@@ -32,6 +32,18 @@
       "allTimeHigh": false
     },
     {
+      "sku": "01900027",
+      "name": "Ljóma smjörlíki",
+      "brand": "Ljóma",
+      "category": "Mjólkurvörur og egg",
+      "unit": "stk",
+      "priceBefore": 464,
+      "priceAfter": 479,
+      "percent": 3.23,
+      "allTimeLow": false,
+      "allTimeHigh": false
+    },
+    {
       "sku": "100196076",
       "name": "Skalottlaukur",
       "brand": "",
@@ -54,9 +66,33 @@
       "percent": 1.59,
       "allTimeLow": false,
       "allTimeHigh": true
+    },
+    {
+      "sku": "02400069",
+      "name": "MS smjör 500gr",
+      "brand": "MS",
+      "category": "Mjólkurvörur og egg",
+      "unit": "stk",
+      "priceBefore": 849,
+      "priceAfter": 859,
+      "percent": 1.18,
+      "allTimeLow": false,
+      "allTimeHigh": false
     }
   ],
   "topDecreases": [
+    {
+      "sku": "100274514",
+      "name": "MS mascarpone m.súkkulaðibragði",
+      "brand": "MS",
+      "category": "Mjólkurvörur og egg",
+      "unit": "stk",
+      "priceBefore": 799,
+      "priceAfter": 720,
+      "percent": -9.89,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    },
     {
       "sku": "01000661",
       "name": "Rósakál í pakka",
@@ -91,6 +127,18 @@
       "priceAfter": 199,
       "percent": -9.13,
       "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "100136418",
+      "name": "Pik-Nik kartöflustrá 255g",
+      "brand": "Pik-Nik",
+      "category": "Laugardags",
+      "unit": "stk",
+      "priceBefore": 649,
+      "priceAfter": 599,
+      "percent": -7.7,
+      "allTimeLow": false,
       "allTimeHigh": false
     },
     {
@@ -164,6 +212,30 @@
       "percent": -1.58,
       "allTimeLow": true,
       "allTimeHigh": false
+    },
+    {
+      "sku": "02400210",
+      "name": "MS jólaostakakaka með blönduðum skógarberjum",
+      "brand": "MS",
+      "category": "Jólin",
+      "unit": "stk",
+      "priceBefore": 1999,
+      "priceAfter": 1970,
+      "percent": -1.45,
+      "allTimeLow": false,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "100001107",
+      "name": "KEA hamborgarhryggur m/beini",
+      "brand": "KEA",
+      "category": "Kjöt",
+      "unit": "KG",
+      "priceBefore": 2896,
+      "priceAfter": 2880,
+      "percent": -0.55,
+      "allTimeLow": true,
+      "allTimeHigh": false
     }
   ],
   "topIncreasesByAmount": [
@@ -194,6 +266,19 @@
       "allTimeHigh": false
     },
     {
+      "sku": "01900027",
+      "name": "Ljóma smjörlíki",
+      "brand": "Ljóma",
+      "category": "Mjólkurvörur og egg",
+      "unit": "stk",
+      "priceBefore": 464,
+      "priceAfter": 479,
+      "percent": 3.23,
+      "amount": 15,
+      "allTimeLow": false,
+      "allTimeHigh": false
+    },
+    {
       "sku": "100196076",
       "name": "Skalottlaukur",
       "brand": "",
@@ -218,9 +303,48 @@
       "amount": 10,
       "allTimeLow": false,
       "allTimeHigh": true
+    },
+    {
+      "sku": "02400069",
+      "name": "MS smjör 500gr",
+      "brand": "MS",
+      "category": "Mjólkurvörur og egg",
+      "unit": "stk",
+      "priceBefore": 849,
+      "priceAfter": 859,
+      "percent": 1.18,
+      "amount": 10,
+      "allTimeLow": false,
+      "allTimeHigh": false
     }
   ],
   "topDecreasesByAmount": [
+    {
+      "sku": "100274514",
+      "name": "MS mascarpone m.súkkulaðibragði",
+      "brand": "MS",
+      "category": "Mjólkurvörur og egg",
+      "unit": "stk",
+      "priceBefore": 799,
+      "priceAfter": 720,
+      "percent": -9.89,
+      "amount": -79,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "100136418",
+      "name": "Pik-Nik kartöflustrá 255g",
+      "brand": "Pik-Nik",
+      "category": "Laugardags",
+      "unit": "stk",
+      "priceBefore": 649,
+      "priceAfter": 599,
+      "percent": -7.7,
+      "amount": -50,
+      "allTimeLow": false,
+      "allTimeHigh": false
+    },
     {
       "sku": "01000661",
       "name": "Rósakál í pakka",
@@ -232,6 +356,19 @@
       "percent": -9.77,
       "amount": -39,
       "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "02400210",
+      "name": "MS jólaostakakaka með blönduðum skógarberjum",
+      "brand": "MS",
+      "category": "Jólin",
+      "unit": "stk",
+      "priceBefore": 1999,
+      "priceAfter": 1970,
+      "percent": -1.45,
+      "amount": -29,
+      "allTimeLow": false,
       "allTimeHigh": false
     },
     {
@@ -257,6 +394,19 @@
       "priceAfter": 199,
       "percent": -9.13,
       "amount": -20,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "100001107",
+      "name": "KEA hamborgarhryggur m/beini",
+      "brand": "KEA",
+      "category": "Kjöt",
+      "unit": "KG",
+      "priceBefore": 2896,
+      "priceAfter": 2880,
+      "percent": -0.55,
+      "amount": -16,
       "allTimeLow": true,
       "allTimeHigh": false
     },
@@ -341,10 +491,10 @@
   ],
   "weekly": {
     "comparedTo": "2026-12-08",
-    "changedCount": 115,
-    "increasedCount": 32,
-    "decreasedCount": 83,
-    "avgPercentChange": -0.01,
+    "changedCount": 119,
+    "increasedCount": 34,
+    "decreasedCount": 85,
+    "avgPercentChange": -0.02,
     "topIncreases": [
       {
         "sku": "100206748",
@@ -515,18 +665,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "02400210",
-        "name": "MS jólaostakakaka með blönduðum skógarberjum",
-        "brand": "MS",
-        "category": "Jólin",
-        "unit": "stk",
-        "priceBefore": 1880,
-        "priceAfter": 1999,
-        "percent": 6.33,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100272251",
         "name": "Neutral þvottaduft storvask",
         "brand": "Neutral",
@@ -537,6 +675,18 @@
         "percent": 5.76,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "02400210",
+        "name": "MS jólaostakakaka með blönduðum skógarberjum",
+        "brand": "MS",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 1880,
+        "priceAfter": 1970,
+        "percent": 4.79,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "100253418",
@@ -621,6 +771,18 @@
         "percent": 3.52,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "01900027",
+        "name": "Ljóma smjörlíki",
+        "brand": "Ljóma",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 464,
+        "priceAfter": 479,
+        "percent": 3.23,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "100265107",
@@ -729,6 +891,18 @@
         "percent": 1.59,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "02400069",
+        "name": "MS smjör 500gr",
+        "brand": "MS",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 849,
+        "priceAfter": 859,
+        "percent": 1.18,
+        "allTimeLow": false,
+        "allTimeHigh": false
       }
     ],
     "topDecreases": [
@@ -829,6 +1003,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100274514",
+        "name": "MS mascarpone m.súkkulaðibragði",
+        "brand": "MS",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 799,
+        "priceAfter": 720,
+        "percent": -9.89,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "01000661",
         "name": "Rósakál í pakka",
         "brand": "",
@@ -874,6 +1060,18 @@
         "priceAfter": 199,
         "percent": -9.13,
         "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100136418",
+        "name": "Pik-Nik kartöflustrá 255g",
+        "brand": "Pik-Nik",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 649,
+        "priceAfter": 599,
+        "percent": -7.7,
+        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -1307,30 +1505,6 @@
         "percent": -2,
         "allTimeLow": true,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100249498",
-        "name": "bowl & basket hnetusmjör creamy",
-        "brand": "bowl & basket",
-        "category": "Á brauð",
-        "unit": "stk",
-        "priceBefore": 549,
-        "priceAfter": 539,
-        "percent": -1.82,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100249208",
-        "name": "bowl & basket hnetusmjör chunky",
-        "brand": "bowl & basket",
-        "category": "Á brauð",
-        "unit": "stk",
-        "priceBefore": 549,
-        "priceAfter": 539,
-        "percent": -1.82,
-        "allTimeLow": true,
-        "allTimeHigh": false
       }
     ],
     "topIncreasesByAmount": [
@@ -1439,19 +1613,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "02400210",
-        "name": "MS jólaostakakaka með blönduðum skógarberjum",
-        "brand": "MS",
-        "category": "Jólin",
-        "unit": "stk",
-        "priceBefore": 1880,
-        "priceAfter": 1999,
-        "percent": 6.33,
-        "amount": 119,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100273333",
         "name": "Kjörís töfraflaugar lalla 8stk",
         "brand": "Kjörís",
@@ -1461,6 +1622,19 @@
         "priceAfter": 949,
         "percent": 12.98,
         "amount": 109,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "02400210",
+        "name": "MS jólaostakakaka með blönduðum skógarberjum",
+        "brand": "MS",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 1880,
+        "priceAfter": 1970,
+        "percent": 4.79,
+        "amount": 90,
         "allTimeLow": false,
         "allTimeHigh": false
       },
@@ -1621,6 +1795,19 @@
         "allTimeHigh": true
       },
       {
+        "sku": "01900027",
+        "name": "Ljóma smjörlíki",
+        "brand": "Ljóma",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 464,
+        "priceAfter": 479,
+        "percent": 3.23,
+        "amount": 15,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
         "sku": "02100056",
         "name": "Haust heilhveitikex",
         "brand": "Haust",
@@ -1723,6 +1910,19 @@
         "amount": 10,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "02400069",
+        "name": "MS smjör 500gr",
+        "brand": "MS",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 849,
+        "priceAfter": 859,
+        "percent": 1.18,
+        "amount": 10,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "100200578",
@@ -1896,6 +2096,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100274514",
+        "name": "MS mascarpone m.súkkulaðibragði",
+        "brand": "MS",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 799,
+        "priceAfter": 720,
+        "percent": -9.89,
+        "amount": -79,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100250887",
         "name": "Häagen-Dazs strawberries&cream",
         "brand": "Häagen-Dazs",
@@ -1945,6 +2158,19 @@
         "percent": -5.89,
         "amount": -50,
         "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100136418",
+        "name": "Pik-Nik kartöflustrá 255g",
+        "brand": "Pik-Nik",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 649,
+        "priceAfter": 599,
+        "percent": -7.7,
+        "amount": -50,
+        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -2182,6 +2408,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100001107",
+        "name": "KEA hamborgarhryggur m/beini",
+        "brand": "KEA",
+        "category": "Kjöt",
+        "unit": "KG",
+        "priceBefore": 2899,
+        "priceAfter": 2880,
+        "percent": -0.66,
+        "amount": -19,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100242427",
         "name": "Ömmubakstur vegan laufabrauð",
         "brand": "Ömmubakstur",
@@ -2362,54 +2601,15 @@
         "amount": -10,
         "allTimeLow": true,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100249208",
-        "name": "bowl & basket hnetusmjör chunky",
-        "brand": "bowl & basket",
-        "category": "Á brauð",
-        "unit": "stk",
-        "priceBefore": 549,
-        "priceAfter": 539,
-        "percent": -1.82,
-        "amount": -10,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100230967",
-        "name": "Gestus möndlumjöl",
-        "brand": "Gestus",
-        "category": "Bakstur",
-        "unit": "stk",
-        "priceBefore": 499,
-        "priceAfter": 489,
-        "percent": -2,
-        "amount": -10,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100186586",
-        "name": "First Price tartalettur",
-        "brand": "First Price",
-        "category": "Brauð, kökur og kex",
-        "unit": "stk",
-        "priceBefore": 264,
-        "priceAfter": 254,
-        "percent": -3.79,
-        "amount": -10,
-        "allTimeLow": true,
-        "allTimeHigh": false
       }
     ]
   },
   "monthly": {
     "comparedTo": "2026-11-14",
-    "changedCount": 382,
-    "increasedCount": 162,
+    "changedCount": 383,
+    "increasedCount": 163,
     "decreasedCount": 220,
-    "comparableCount": 8210,
+    "comparableCount": 8208,
     "avgPercentChange": 0.03,
     "avgPercentChangeProjected": 0.03,
     "isPartialPeriod": false,
@@ -3971,19 +4171,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "02400210",
-        "name": "MS jólaostakakaka með blönduðum skógarberjum",
-        "brand": "MS",
-        "category": "Jólin",
-        "unit": "stk",
-        "priceBefore": 1880,
-        "priceAfter": 1999,
-        "percent": 6.33,
-        "amount": 119,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100273333",
         "name": "Kjörís töfraflaugar lalla 8stk",
         "brand": "Kjörís",
@@ -4242,6 +4429,19 @@
         "amount": 91,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "02400210",
+        "name": "MS jólaostakakaka með blönduðum skógarberjum",
+        "brand": "MS",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 1880,
+        "priceAfter": 1970,
+        "percent": 4.79,
+        "amount": 90,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "100243827",
@@ -4925,9 +5125,9 @@
   },
   "monthToDate": {
     "comparedTo": "2026-12-02",
-    "changedCount": 146,
-    "increasedCount": 44,
-    "decreasedCount": 102,
+    "changedCount": 149,
+    "increasedCount": 46,
+    "decreasedCount": 103,
     "avgPercentChange": -0.01,
     "topIncreases": [
       {
@@ -5219,18 +5419,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "02400210",
-        "name": "MS jólaostakakaka með blönduðum skógarberjum",
-        "brand": "MS",
-        "category": "Jólin",
-        "unit": "stk",
-        "priceBefore": 1880,
-        "priceAfter": 1999,
-        "percent": 6.33,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100254313",
         "name": "BelOrta jarðarber 500g",
         "brand": "BelOrta",
@@ -5253,6 +5441,18 @@
         "percent": 5.76,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "02400210",
+        "name": "MS jólaostakakaka með blönduðum skógarberjum",
+        "brand": "MS",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 1880,
+        "priceAfter": 1970,
+        "percent": 4.79,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "100269916",
@@ -5337,6 +5537,18 @@
         "percent": 3.52,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "01900027",
+        "name": "Ljóma smjörlíki",
+        "brand": "Ljóma",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 464,
+        "priceAfter": 479,
+        "percent": 3.23,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "100272909",
@@ -5457,6 +5669,18 @@
         "percent": 1.92,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "02400069",
+        "name": "MS smjör 500gr",
+        "brand": "MS",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 849,
+        "priceAfter": 859,
+        "percent": 1.18,
+        "allTimeLow": false,
+        "allTimeHigh": false
       }
     ],
     "topDecreases": [
@@ -5650,6 +5874,18 @@
         "priceAfter": 1099,
         "percent": -8.11,
         "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100136418",
+        "name": "Pik-Nik kartöflustrá 255g",
+        "brand": "Pik-Nik",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 649,
+        "priceAfter": 599,
+        "percent": -7.7,
+        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -6047,18 +6283,6 @@
         "percent": -2.7,
         "allTimeLow": true,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100266143",
-        "name": "General Mills cocoa puffs 731g",
-        "brand": "General Mills",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 1490,
-        "priceAfter": 1450,
-        "percent": -2.68,
-        "allTimeLow": true,
-        "allTimeHigh": false
       }
     ],
     "topIncreasesByAmount": [
@@ -6193,19 +6417,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "02400210",
-        "name": "MS jólaostakakaka með blönduðum skógarberjum",
-        "brand": "MS",
-        "category": "Jólin",
-        "unit": "stk",
-        "priceBefore": 1880,
-        "priceAfter": 1999,
-        "percent": 6.33,
-        "amount": 119,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100273333",
         "name": "Kjörís töfraflaugar lalla 8stk",
         "brand": "Kjörís",
@@ -6256,6 +6467,19 @@
         "amount": 100,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "02400210",
+        "name": "MS jólaostakakaka með blönduðum skógarberjum",
+        "brand": "MS",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 1880,
+        "priceAfter": 1970,
+        "percent": 4.79,
+        "amount": 90,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "100254313",
@@ -6505,6 +6729,19 @@
         "allTimeHigh": true
       },
       {
+        "sku": "01900027",
+        "name": "Ljóma smjörlíki",
+        "brand": "Ljóma",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 464,
+        "priceAfter": 479,
+        "percent": 3.23,
+        "amount": 15,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
         "sku": "02100056",
         "name": "Haust heilhveitikex",
         "brand": "Haust",
@@ -6594,6 +6831,19 @@
         "amount": 10,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "02400069",
+        "name": "MS smjör 500gr",
+        "brand": "MS",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 849,
+        "priceAfter": 859,
+        "percent": 1.18,
+        "amount": 10,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "100200578",
@@ -6866,6 +7116,19 @@
         "priceBefore": 899,
         "priceAfter": 849,
         "percent": -5.56,
+        "amount": -50,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100136418",
+        "name": "Pik-Nik kartöflustrá 255g",
+        "brand": "Pik-Nik",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 649,
+        "priceAfter": 599,
+        "percent": -7.7,
         "amount": -50,
         "allTimeLow": false,
         "allTimeHigh": false
@@ -7269,19 +7532,6 @@
         "priceBefore": 509,
         "priceAfter": 495,
         "percent": -2.75,
-        "amount": -14,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100262701",
-        "name": "Buldak núðlur hot chicken cheese",
-        "brand": "Buldak",
-        "category": "Eldamennskan",
-        "unit": "stk",
-        "priceBefore": 334,
-        "priceAfter": 320,
-        "percent": -4.19,
         "amount": -14,
         "allTimeLow": true,
         "allTimeHigh": false
