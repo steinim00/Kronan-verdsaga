@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-17",
+  "date": "2026-12-18",
   "source": "https://kronan.is/frysting-voruverds",
   "baseDate": "2026-09-23",
   "beforeDate": "2026-09-21",
@@ -3927,7 +3927,7 @@
     },
     {
       "sku": "100236741",
-      "name": "First Price smábrauð 10stk",
+      "name": "First Price smábrauð 12stk",
       "brand": "First Price",
       "price": 369,
       "discountedPrice": 369,
@@ -4457,7 +4457,7 @@
     },
     {
       "sku": "100247377",
-      "name": "First Price súkkulaði hnappar",
+      "name": "First Price súkkulaðihjúpur hnappar",
       "brand": "First Price",
       "price": 165,
       "discountedPrice": 165,
@@ -20325,7 +20325,7 @@
       "baseComparisonUnit": "KG",
       "categoryPath": "Jólin / Hangikjöt / Hangikjöt",
       "frozenSince": "2026-11-25",
-      "priceAtFreeze": 8168,
+      "priceAtFreeze": 7308,
       "shelfSince": null,
       "shelfBefore": null,
       "kgSince": null,
@@ -20333,10 +20333,10 @@
       "rises": 0,
       "falls": 2,
       "freezeCmp": {
-        "from": 8168,
+        "from": 7308,
         "to": 4299,
-        "amount": -3869,
-        "percent": -47.37
+        "amount": -3009,
+        "percent": -41.17
       }
     },
     {
