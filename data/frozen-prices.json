@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-18",
+  "date": "2026-12-19",
   "source": "https://kronan.is/frysting-voruverds",
   "baseDate": "2026-09-23",
   "beforeDate": "2026-09-21",
@@ -20343,26 +20343,26 @@
       "sku": "100269865",
       "name": "Ódýrt hangilæri úrbeinað",
       "brand": "Ódýrt",
-      "price": 10798,
-      "discountedPrice": 10798,
+      "price": 11068,
+      "discountedPrice": 11068,
       "onSale": false,
       "pricePerKilo": 5399,
       "chargedByWeight": true,
       "baseComparisonUnit": "KG",
       "categoryPath": "Jólin / Hangikjöt / Hangikjöt",
       "frozenSince": "2026-11-25",
-      "priceAtFreeze": 10798,
+      "priceAtFreeze": 11068,
       "shelfSince": null,
       "shelfBefore": null,
       "kgSince": null,
       "kgBefore": null,
-      "rises": 0,
+      "rises": 1,
       "falls": 1,
       "freezeCmp": {
-        "from": 10798,
+        "from": 11068,
         "to": 5399,
-        "amount": -5399,
-        "percent": -50
+        "amount": -5669,
+        "percent": -51.22
       }
     },
     {
