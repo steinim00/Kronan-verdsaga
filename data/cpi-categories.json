@@ -1,50 +1,50 @@
 {
   "Ávextir": {
-    "month": "2026M11",
-    "index": 104.8,
-    "monthChangePercent": -0.33,
-    "yearChangePercent": 3.5
+    "month": "2026M12",
+    "index": 105.9,
+    "monthChangePercent": 1.03,
+    "yearChangePercent": 5.9
   },
   "Grænmeti": {
-    "month": "2026M11",
-    "index": 103.3,
-    "monthChangePercent": -0.15,
-    "yearChangePercent": 3.9
+    "month": "2026M12",
+    "index": 104.1,
+    "monthChangePercent": 0.77,
+    "yearChangePercent": 4.1
   },
   "Tilbúnir réttir": {
-    "month": "2026M11",
-    "index": 103.3,
-    "monthChangePercent": -0.08,
-    "yearChangePercent": 3.2
+    "month": "2026M12",
+    "index": 103.1,
+    "monthChangePercent": -0.14,
+    "yearChangePercent": 3.1
   },
   "Fiskur": {
-    "month": "2026M11",
-    "index": 112.5,
-    "monthChangePercent": 0.1,
+    "month": "2026M12",
+    "index": 112.4,
+    "monthChangePercent": -0.1,
     "yearChangePercent": 12.4
   },
   "Kjöt": {
-    "month": "2026M11",
-    "index": 104.9,
-    "monthChangePercent": -0.09,
-    "yearChangePercent": 4.2
+    "month": "2026M12",
+    "index": 105,
+    "monthChangePercent": 0.11,
+    "yearChangePercent": 5
   },
   "Mjólkurvörur og egg": {
-    "month": "2026M11",
-    "index": 104.6,
-    "monthChangePercent": -0.58,
-    "yearChangePercent": 4.7
+    "month": "2026M12",
+    "index": 105,
+    "monthChangePercent": 0.42,
+    "yearChangePercent": 5
   },
   "Drykkir": {
-    "month": "2026M11",
-    "index": 101.9,
-    "monthChangePercent": -0.14,
-    "yearChangePercent": 1.6
+    "month": "2026M12",
+    "index": 101.7,
+    "monthChangePercent": -0.22,
+    "yearChangePercent": 1.7
   },
   "Brauð, kökur og kex": {
-    "month": "2026M11",
-    "index": 102.2,
-    "monthChangePercent": -0.42,
-    "yearChangePercent": 2.2
+    "month": "2026M12",
+    "index": 102.3,
+    "monthChangePercent": 0.12,
+    "yearChangePercent": 2.3
   }
 }
