@@ -1,675 +1,150 @@
 {
-  "date": "2026-12-22",
-  "comparedTo": "2026-12-21",
-  "productCount": 8833,
-  "changedCount": 26,
-  "increasedCount": 23,
-  "decreasedCount": 3,
-  "avgPercentChange": 0.02,
+  "date": "2026-12-23",
+  "comparedTo": "2026-12-22",
+  "productCount": 8808,
+  "changedCount": 5,
+  "increasedCount": 3,
+  "decreasedCount": 2,
+  "avgPercentChange": 0,
   "topIncreases": [
     {
-      "sku": "100270579",
-      "name": "Tarczynski ham frankfurters",
-      "brand": "Tarczynski",
-      "category": "Kjöt",
+      "sku": "100260641",
+      "name": "Ideal Fruits bláber 500g",
+      "brand": "Ideal Fruits",
+      "category": "Ávextir",
       "unit": "stk",
-      "priceBefore": 399,
-      "priceAfter": 599,
-      "percent": 50.13,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100248276",
-      "name": "Espuna salchichón cular skorin",
-      "brand": "Espuna",
-      "category": "Á brauð",
-      "unit": "stk",
-      "priceBefore": 299,
-      "priceAfter": 399,
-      "percent": 33.44,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100270580",
-      "name": "Tarczynski krakowska from turkey",
-      "brand": "Tarczynski",
-      "category": "Kjöt",
-      "unit": "stk",
-      "priceBefore": 1099,
-      "priceAfter": 1299,
-      "percent": 18.2,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100270581",
-      "name": "Tarczynski krakowska from pork",
-      "brand": "Tarczynski",
-      "category": "Kjöt",
-      "unit": "stk",
-      "priceBefore": 1099,
-      "priceAfter": 1299,
-      "percent": 18.2,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100253423",
-      "name": "sellerírót",
-      "brand": "",
-      "category": "Grænmeti",
-      "unit": "stk",
-      "priceBefore": 198,
-      "priceAfter": 229,
-      "percent": 15.66,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100268735",
-      "name": "Morliny berlinki pylsur classic",
-      "brand": "Morliny",
-      "category": "Kjöt",
-      "unit": "stk",
-      "priceBefore": 699,
-      "priceAfter": 799,
-      "percent": 14.31,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100236291",
-      "name": "Citterio tagliofresco prosciuttio san daniele",
-      "brand": "Citterio",
-      "category": "Á brauð",
-      "unit": "stk",
-      "priceBefore": 699,
-      "priceAfter": 799,
-      "percent": 14.31,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100267776",
-      "name": "Nicks ísstykki peanuts & caramel",
-      "brand": "Nicks",
-      "category": "Laugardags",
-      "unit": "stk",
-      "priceBefore": 905,
-      "priceAfter": 999,
-      "percent": 10.39,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100218388",
-      "name": "Aspas grænn búnt 250gr",
-      "brand": "",
-      "category": "Grænmeti",
-      "unit": "stk",
-      "priceBefore": 998,
-      "priceAfter": 1098,
-      "percent": 10.02,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100270462",
-      "name": "Devodier salumi dell'emilia mix",
-      "brand": "Devodier",
-      "category": "Á brauð",
-      "unit": "stk",
-      "priceBefore": 1199,
-      "priceAfter": 1299,
-      "percent": 8.34,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100267645",
-      "name": "Lambi salernispappír afmælispakki 16stk",
-      "brand": "Lambi",
-      "category": "Heimilið",
-      "unit": "stk",
-      "priceBefore": 1399,
-      "priceAfter": 1499,
-      "percent": 7.15,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100211377",
-      "name": "Citterio tagliofresco beef bresaola",
-      "brand": "Citterio",
-      "category": "Á brauð",
-      "unit": "stk",
-      "priceBefore": 749,
-      "priceAfter": 799,
+      "priceBefore": 1498,
+      "priceAfter": 1598,
       "percent": 6.68,
       "allTimeLow": false,
       "allTimeHigh": true
     },
     {
-      "sku": "100253545",
-      "name": "bökunarkartöflur",
+      "sku": "100225252",
+      "name": "Bláber 500g",
       "brand": "",
-      "category": "Grænmeti",
+      "category": "Ávextir",
       "unit": "stk",
-      "priceBefore": 112,
-      "priceAfter": 119,
-      "percent": 6.25,
+      "priceBefore": 1390,
+      "priceAfter": 1479,
+      "percent": 6.4,
       "allTimeLow": false,
       "allTimeHigh": true
     },
     {
-      "sku": "100246305",
-      "name": "Lambi eldhúsrúllur",
-      "brand": "Lambi",
-      "category": "Heimilið",
+      "sku": "100265534",
+      "name": "BelOrta jarðarber 250gr",
+      "brand": "BelOrta",
+      "category": "Ávextir",
       "unit": "stk",
-      "priceBefore": 599,
-      "priceAfter": 629,
-      "percent": 5.01,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100261773",
-      "name": "Andrex salernispappír 12stk",
-      "brand": "Andrex",
-      "category": "Heimilið",
-      "unit": "stk",
-      "priceBefore": 1399,
-      "priceAfter": 1459,
-      "percent": 4.29,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100249450",
-      "name": "Nocco dós sveinki jr.",
-      "brand": "Nocco",
-      "category": "Drykkir",
-      "unit": "stk",
-      "priceBefore": 298,
-      "priceAfter": 305,
-      "percent": 2.35,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "02500241",
-      "name": "MS jólajógúrt með jarðarberjum",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 270,
-      "priceAfter": 275,
-      "percent": 1.85,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "02500198",
-      "name": "MS engjaþykkni með karamellubragði og korni",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 280,
-      "priceAfter": 285,
-      "percent": 1.79,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "02500254",
-      "name": "MS engjaþykkni með jarðarberjum og korni",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 280,
-      "priceAfter": 285,
-      "percent": 1.79,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100141895",
-      "name": "MS engjaþykkni með stracciatella og stjörnukorni",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 280,
-      "priceAfter": 285,
-      "percent": 1.79,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100179798",
-      "name": "Lambi salernispappír 12stk",
-      "brand": "Lambi",
-      "category": "Heimilið",
-      "unit": "stk",
-      "priceBefore": 1280,
-      "priceAfter": 1299,
-      "percent": 1.48,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100247204",
-      "name": "MS rjómaostur hreinn",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 710,
-      "priceAfter": 720,
-      "percent": 1.41,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "02500222",
-      "name": "MS jólaengjaþykkni með kornkúlum",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 284,
-      "priceAfter": 285,
-      "percent": 0.35,
+      "priceBefore": 989,
+      "priceAfter": 998,
+      "percent": 0.91,
       "allTimeLow": false,
       "allTimeHigh": true
     }
   ],
   "topDecreases": [
     {
-      "sku": "100206748",
-      "name": "Eat me þroskað mangó",
-      "brand": "Eat me",
-      "category": "Ávextir",
+      "sku": "100201675",
+      "name": "Grön Balance haframjöl fínt",
+      "brand": "Grön Balance",
+      "category": "Morgunmatur og heilsubót",
       "unit": "stk",
-      "priceBefore": 798,
-      "priceAfter": 698,
-      "percent": -12.53,
-      "allTimeLow": false,
+      "priceBefore": 380,
+      "priceAfter": 372,
+      "percent": -2.11,
+      "allTimeLow": true,
       "allTimeHigh": false
     },
     {
-      "sku": "100253494",
-      "name": "Lime",
-      "brand": "",
-      "category": "Ávextir",
+      "sku": "100260159",
+      "name": "Náttúrulega Gott handgert eplagranóla",
+      "brand": "Náttúrulega Gott",
+      "category": "Morgunmatur og heilsubót",
       "unit": "stk",
-      "priceBefore": 96,
-      "priceAfter": 89,
-      "percent": -7.29,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100271790",
-      "name": "CP aromatic crispy duck kit",
-      "brand": "CP",
-      "category": "Kjöt",
-      "unit": "stk",
-      "priceBefore": 4299,
-      "priceAfter": 3999,
-      "percent": -6.98,
+      "priceBefore": 1149,
+      "priceAfter": 1146,
+      "percent": -0.26,
       "allTimeLow": true,
       "allTimeHigh": false
     }
   ],
   "topIncreasesByAmount": [
     {
-      "sku": "100270579",
-      "name": "Tarczynski ham frankfurters",
-      "brand": "Tarczynski",
-      "category": "Kjöt",
+      "sku": "100260641",
+      "name": "Ideal Fruits bláber 500g",
+      "brand": "Ideal Fruits",
+      "category": "Ávextir",
       "unit": "stk",
-      "priceBefore": 399,
-      "priceAfter": 599,
-      "percent": 50.13,
-      "amount": 200,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100270580",
-      "name": "Tarczynski krakowska from turkey",
-      "brand": "Tarczynski",
-      "category": "Kjöt",
-      "unit": "stk",
-      "priceBefore": 1099,
-      "priceAfter": 1299,
-      "percent": 18.2,
-      "amount": 200,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100270581",
-      "name": "Tarczynski krakowska from pork",
-      "brand": "Tarczynski",
-      "category": "Kjöt",
-      "unit": "stk",
-      "priceBefore": 1099,
-      "priceAfter": 1299,
-      "percent": 18.2,
-      "amount": 200,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100248276",
-      "name": "Espuna salchichón cular skorin",
-      "brand": "Espuna",
-      "category": "Á brauð",
-      "unit": "stk",
-      "priceBefore": 299,
-      "priceAfter": 399,
-      "percent": 33.44,
-      "amount": 100,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100268735",
-      "name": "Morliny berlinki pylsur classic",
-      "brand": "Morliny",
-      "category": "Kjöt",
-      "unit": "stk",
-      "priceBefore": 699,
-      "priceAfter": 799,
-      "percent": 14.31,
-      "amount": 100,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100236291",
-      "name": "Citterio tagliofresco prosciuttio san daniele",
-      "brand": "Citterio",
-      "category": "Á brauð",
-      "unit": "stk",
-      "priceBefore": 699,
-      "priceAfter": 799,
-      "percent": 14.31,
-      "amount": 100,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100218388",
-      "name": "Aspas grænn búnt 250gr",
-      "brand": "",
-      "category": "Grænmeti",
-      "unit": "stk",
-      "priceBefore": 998,
-      "priceAfter": 1098,
-      "percent": 10.02,
-      "amount": 100,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100270462",
-      "name": "Devodier salumi dell'emilia mix",
-      "brand": "Devodier",
-      "category": "Á brauð",
-      "unit": "stk",
-      "priceBefore": 1199,
-      "priceAfter": 1299,
-      "percent": 8.34,
-      "amount": 100,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100267645",
-      "name": "Lambi salernispappír afmælispakki 16stk",
-      "brand": "Lambi",
-      "category": "Heimilið",
-      "unit": "stk",
-      "priceBefore": 1399,
-      "priceAfter": 1499,
-      "percent": 7.15,
-      "amount": 100,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100267776",
-      "name": "Nicks ísstykki peanuts & caramel",
-      "brand": "Nicks",
-      "category": "Laugardags",
-      "unit": "stk",
-      "priceBefore": 905,
-      "priceAfter": 999,
-      "percent": 10.39,
-      "amount": 94,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100261773",
-      "name": "Andrex salernispappír 12stk",
-      "brand": "Andrex",
-      "category": "Heimilið",
-      "unit": "stk",
-      "priceBefore": 1399,
-      "priceAfter": 1459,
-      "percent": 4.29,
-      "amount": 60,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100211377",
-      "name": "Citterio tagliofresco beef bresaola",
-      "brand": "Citterio",
-      "category": "Á brauð",
-      "unit": "stk",
-      "priceBefore": 749,
-      "priceAfter": 799,
+      "priceBefore": 1498,
+      "priceAfter": 1598,
       "percent": 6.68,
-      "amount": 50,
+      "amount": 100,
       "allTimeLow": false,
       "allTimeHigh": true
     },
     {
-      "sku": "100253423",
-      "name": "sellerírót",
+      "sku": "100225252",
+      "name": "Bláber 500g",
       "brand": "",
-      "category": "Grænmeti",
+      "category": "Ávextir",
       "unit": "stk",
-      "priceBefore": 198,
-      "priceAfter": 229,
-      "percent": 15.66,
-      "amount": 31,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100246305",
-      "name": "Lambi eldhúsrúllur",
-      "brand": "Lambi",
-      "category": "Heimilið",
-      "unit": "stk",
-      "priceBefore": 599,
-      "priceAfter": 629,
-      "percent": 5.01,
-      "amount": 30,
+      "priceBefore": 1390,
+      "priceAfter": 1479,
+      "percent": 6.4,
+      "amount": 89,
       "allTimeLow": false,
       "allTimeHigh": true
     },
     {
-      "sku": "100179798",
-      "name": "Lambi salernispappír 12stk",
-      "brand": "Lambi",
-      "category": "Heimilið",
+      "sku": "100265534",
+      "name": "BelOrta jarðarber 250gr",
+      "brand": "BelOrta",
+      "category": "Ávextir",
       "unit": "stk",
-      "priceBefore": 1280,
-      "priceAfter": 1299,
-      "percent": 1.48,
-      "amount": 19,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100247204",
-      "name": "MS rjómaostur hreinn",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 710,
-      "priceAfter": 720,
-      "percent": 1.41,
-      "amount": 10,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100253545",
-      "name": "bökunarkartöflur",
-      "brand": "",
-      "category": "Grænmeti",
-      "unit": "stk",
-      "priceBefore": 112,
-      "priceAfter": 119,
-      "percent": 6.25,
-      "amount": 7,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100249450",
-      "name": "Nocco dós sveinki jr.",
-      "brand": "Nocco",
-      "category": "Drykkir",
-      "unit": "stk",
-      "priceBefore": 298,
-      "priceAfter": 305,
-      "percent": 2.35,
-      "amount": 7,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "02500241",
-      "name": "MS jólajógúrt með jarðarberjum",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 270,
-      "priceAfter": 275,
-      "percent": 1.85,
-      "amount": 5,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "02500198",
-      "name": "MS engjaþykkni með karamellubragði og korni",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 280,
-      "priceAfter": 285,
-      "percent": 1.79,
-      "amount": 5,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "02500254",
-      "name": "MS engjaþykkni með jarðarberjum og korni",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 280,
-      "priceAfter": 285,
-      "percent": 1.79,
-      "amount": 5,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100141895",
-      "name": "MS engjaþykkni með stracciatella og stjörnukorni",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 280,
-      "priceAfter": 285,
-      "percent": 1.79,
-      "amount": 5,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "02500222",
-      "name": "MS jólaengjaþykkni með kornkúlum",
-      "brand": "MS",
-      "category": "Mjólkurvörur og egg",
-      "unit": "stk",
-      "priceBefore": 284,
-      "priceAfter": 285,
-      "percent": 0.35,
-      "amount": 1,
+      "priceBefore": 989,
+      "priceAfter": 998,
+      "percent": 0.91,
+      "amount": 9,
       "allTimeLow": false,
       "allTimeHigh": true
     }
   ],
   "topDecreasesByAmount": [
     {
-      "sku": "100271790",
-      "name": "CP aromatic crispy duck kit",
-      "brand": "CP",
-      "category": "Kjöt",
+      "sku": "100201675",
+      "name": "Grön Balance haframjöl fínt",
+      "brand": "Grön Balance",
+      "category": "Morgunmatur og heilsubót",
       "unit": "stk",
-      "priceBefore": 4299,
-      "priceAfter": 3999,
-      "percent": -6.98,
-      "amount": -300,
+      "priceBefore": 380,
+      "priceAfter": 372,
+      "percent": -2.11,
+      "amount": -8,
       "allTimeLow": true,
       "allTimeHigh": false
     },
     {
-      "sku": "100206748",
-      "name": "Eat me þroskað mangó",
-      "brand": "Eat me",
-      "category": "Ávextir",
+      "sku": "100260159",
+      "name": "Náttúrulega Gott handgert eplagranóla",
+      "brand": "Náttúrulega Gott",
+      "category": "Morgunmatur og heilsubót",
       "unit": "stk",
-      "priceBefore": 798,
-      "priceAfter": 698,
-      "percent": -12.53,
-      "amount": -100,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100253494",
-      "name": "Lime",
-      "brand": "",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 96,
-      "priceAfter": 89,
-      "percent": -7.29,
-      "amount": -7,
-      "allTimeLow": false,
+      "priceBefore": 1149,
+      "priceAfter": 1146,
+      "percent": -0.26,
+      "amount": -3,
+      "allTimeLow": true,
       "allTimeHigh": false
     }
   ],
   "weekly": {
-    "comparedTo": "2026-12-15",
-    "changedCount": 99,
-    "increasedCount": 55,
-    "decreasedCount": 44,
-    "avgPercentChange": 0.01,
+    "comparedTo": "2026-12-16",
+    "changedCount": 86,
+    "increasedCount": 52,
+    "decreasedCount": 34,
+    "avgPercentChange": 0.02,
     "topIncreases": [
       {
         "sku": "100255051",
@@ -816,6 +291,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100265534",
+        "name": "BelOrta jarðarber 250gr",
+        "brand": "BelOrta",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 998,
+        "percent": 11.01,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100267776",
         "name": "Nicks ísstykki peanuts & caramel",
         "brand": "Nicks",
@@ -876,18 +363,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100265534",
-        "name": "BelOrta jarðarber 250gr",
-        "brand": "BelOrta",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 899,
-        "priceAfter": 989,
-        "percent": 10.01,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100262225",
         "name": "High5 steinefnatöflur jarðarberja & kiwi",
         "brand": "High5",
@@ -944,6 +419,30 @@
         "priceBefore": 1199,
         "priceAfter": 1299,
         "percent": 8.34,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100260641",
+        "name": "Ideal Fruits bláber 500g",
+        "brand": "Ideal Fruits",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1479,
+        "priceAfter": 1598,
+        "percent": 8.05,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100225252",
+        "name": "Bláber 500g",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1370,
+        "priceAfter": 1479,
+        "percent": 7.96,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -1104,18 +603,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "01900027",
-        "name": "Ljóma smjörlíki",
-        "brand": "Ljóma",
-        "category": "Mjólkurvörur og egg",
-        "unit": "stk",
-        "priceBefore": 464,
-        "priceAfter": 479,
-        "percent": 3.23,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100253123",
         "name": "paprika orange",
         "brand": "",
@@ -1126,18 +613,6 @@
         "percent": 2.87,
         "allTimeLow": false,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100196076",
-        "name": "Skalottlaukur",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 389,
-        "priceAfter": 399,
-        "percent": 2.57,
-        "allTimeLow": false,
-        "allTimeHigh": true
       },
       {
         "sku": "01000593",
@@ -1248,18 +723,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100225252",
-        "name": "Bláber 500g",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1370,
-        "priceAfter": 1390,
-        "percent": 1.46,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100247204",
         "name": "MS rjómaostur hreinn",
         "brand": "MS",
@@ -1270,6 +733,18 @@
         "percent": 1.41,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "100253498",
+        "name": "sítrónur",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 87,
+        "priceAfter": 88,
+        "percent": 1.15,
+        "allTimeLow": false,
+        "allTimeHigh": false
       }
     ],
     "topDecreases": [
@@ -1358,6 +833,30 @@
         "allTimeHigh": false
       },
       {
+        "sku": "00900369",
+        "name": "Græn vínber",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1559,
+        "priceAfter": 1299,
+        "percent": -16.68,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "00900370",
+        "name": "Rauð vínber",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1679,
+        "priceAfter": 1399,
+        "percent": -16.68,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100274769",
         "name": "Nozeco mimosa",
         "brand": "Nozeco",
@@ -1394,18 +893,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "00900369",
-        "name": "Græn vínber",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1500,
-        "priceAfter": 1299,
-        "percent": -13.4,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100206748",
         "name": "Eat me þroskað mangó",
         "brand": "Eat me",
@@ -1430,30 +917,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100274514",
-        "name": "MS mascarpone m.súkkulaðibragði",
-        "brand": "MS",
-        "category": "Mjólkurvörur og egg",
-        "unit": "stk",
-        "priceBefore": 799,
-        "priceAfter": 720,
-        "percent": -9.89,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "01000661",
-        "name": "Rósakál í pakka",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 399,
-        "priceAfter": 360,
-        "percent": -9.77,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100270094",
         "name": "Freyju konfekt 440g",
         "brand": "Freyju",
@@ -1462,30 +925,6 @@
         "priceBefore": 2986,
         "priceAfter": 2695,
         "percent": -9.75,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100224217",
-        "name": "High5 orkugel með hindberjabragði",
-        "brand": "High5",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 219,
-        "priceAfter": 199,
-        "percent": -9.13,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100224216",
-        "name": "High5 orkugel með sítrónubragði",
-        "brand": "High5",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 219,
-        "priceAfter": 199,
-        "percent": -9.13,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -1499,18 +938,6 @@
         "priceAfter": 4999,
         "percent": -9.09,
         "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100136418",
-        "name": "Pik-Nik kartöflustrá 255g",
-        "brand": "Pik-Nik",
-        "category": "Laugardags",
-        "unit": "stk",
-        "priceBefore": 649,
-        "priceAfter": 599,
-        "percent": -7.7,
-        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -1547,18 +974,6 @@
         "priceAfter": 8499,
         "percent": -5.56,
         "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "00900370",
-        "name": "Rauð vínber",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1476,
-        "priceAfter": 1399,
-        "percent": -5.22,
-        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -1634,18 +1049,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "04400041",
-        "name": "Kötlu ljós púðursykur",
-        "brand": "Kötlu",
-        "category": "Bakstur",
-        "unit": "stk",
-        "priceBefore": 229,
-        "priceAfter": 218,
-        "percent": -4.8,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100264582",
         "name": "Lee Kum Kee teriyaki sósa",
         "brand": "Lee Kum Kee",
@@ -1706,50 +1109,14 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100272383",
-        "name": "Extra refreshers tropical flavour",
-        "brand": "Extra",
-        "category": "Laugardags",
+        "sku": "100201675",
+        "name": "Grön Balance haframjöl fínt",
+        "brand": "Grön Balance",
+        "category": "Morgunmatur og heilsubót",
         "unit": "stk",
-        "priceBefore": 510,
-        "priceAfter": 499,
-        "percent": -2.16,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100272382",
-        "name": "Extra refreshers bubblemint",
-        "brand": "Extra",
-        "category": "Laugardags",
-        "unit": "stk",
-        "priceBefore": 510,
-        "priceAfter": 499,
-        "percent": -2.16,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100272384",
-        "name": "Extra refreshers spearmint",
-        "brand": "Extra",
-        "category": "Laugardags",
-        "unit": "stk",
-        "priceBefore": 510,
-        "priceAfter": 499,
-        "percent": -2.16,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100230967",
-        "name": "Gestus möndlumjöl",
-        "brand": "Gestus",
-        "category": "Bakstur",
-        "unit": "stk",
-        "priceBefore": 499,
-        "priceAfter": 489,
-        "percent": -2,
+        "priceBefore": 380,
+        "priceAfter": 372,
+        "percent": -2.11,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -1766,38 +1133,26 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100272789",
-        "name": "Kristjáns ostaslaufur 4 stk",
-        "brand": "Kristjáns",
-        "category": "Brauð, kökur og kex",
+        "sku": "100239131",
+        "name": "Avókadó Hass 700g",
+        "brand": "",
+        "category": "Ávextir",
         "unit": "stk",
-        "priceBefore": 569,
-        "priceAfter": 560,
-        "percent": -1.58,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "02400210",
-        "name": "MS jólaostakakaka með blönduðum skógarberjum",
-        "brand": "MS",
-        "category": "Jólin",
-        "unit": "stk",
-        "priceBefore": 1999,
-        "priceAfter": 1970,
-        "percent": -1.45,
+        "priceBefore": 639,
+        "priceAfter": 629,
+        "percent": -1.56,
         "allTimeLow": false,
         "allTimeHigh": false
       },
       {
-        "sku": "100001107",
-        "name": "KEA hamborgarhryggur m/beini",
-        "brand": "KEA",
-        "category": "Kjöt",
-        "unit": "KG",
-        "priceBefore": 2896,
-        "priceAfter": 2880,
-        "percent": -0.55,
+        "sku": "100260159",
+        "name": "Náttúrulega Gott handgert eplagranóla",
+        "brand": "Náttúrulega Gott",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 1149,
+        "priceAfter": 1146,
+        "percent": -0.26,
         "allTimeLow": true,
         "allTimeHigh": false
       }
@@ -1904,6 +1259,32 @@
         "priceAfter": 1649,
         "percent": 10.01,
         "amount": 150,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100260641",
+        "name": "Ideal Fruits bláber 500g",
+        "brand": "Ideal Fruits",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1479,
+        "priceAfter": 1598,
+        "percent": 8.05,
+        "amount": 119,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100225252",
+        "name": "Bláber 500g",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1370,
+        "priceAfter": 1479,
+        "percent": 7.96,
+        "amount": 109,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -2038,6 +1419,19 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100265534",
+        "name": "BelOrta jarðarber 250gr",
+        "brand": "BelOrta",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 998,
+        "percent": 11.01,
+        "amount": 99,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "05500211",
         "name": "Lýsi hákarlalýsisperlur",
         "brand": "Lýsi",
@@ -2060,19 +1454,6 @@
         "priceAfter": 999,
         "percent": 10.39,
         "amount": 94,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100265534",
-        "name": "BelOrta jarðarber 250gr",
-        "brand": "BelOrta",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 899,
-        "priceAfter": 989,
-        "percent": 10.01,
-        "amount": 90,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -2233,19 +1614,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100225252",
-        "name": "Bláber 500g",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1370,
-        "priceAfter": 1390,
-        "percent": 1.46,
-        "amount": 20,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100253124",
         "name": "paprika græn",
         "brand": "",
@@ -2272,32 +1640,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100260641",
-        "name": "Ideal Fruits bláber 500g",
-        "brand": "Ideal Fruits",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1479,
-        "priceAfter": 1498,
-        "percent": 1.28,
-        "amount": 19,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "01900027",
-        "name": "Ljóma smjörlíki",
-        "brand": "Ljóma",
-        "category": "Mjólkurvörur og egg",
-        "unit": "stk",
-        "priceBefore": 464,
-        "priceAfter": 479,
-        "percent": 3.23,
-        "amount": 15,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100253122",
         "name": "paprika rauð",
         "brand": "",
@@ -2311,19 +1653,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100196076",
-        "name": "Skalottlaukur",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 389,
-        "priceAfter": 399,
-        "percent": 2.57,
-        "amount": 10,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100247204",
         "name": "MS rjómaostur hreinn",
         "brand": "MS",
@@ -2335,19 +1664,6 @@
         "amount": 10,
         "allTimeLow": false,
         "allTimeHigh": true
-      },
-      {
-        "sku": "02400069",
-        "name": "MS smjör 500gr",
-        "brand": "MS",
-        "category": "Mjólkurvörur og egg",
-        "unit": "stk",
-        "priceBefore": 849,
-        "priceAfter": 859,
-        "percent": 1.18,
-        "amount": 10,
-        "allTimeLow": false,
-        "allTimeHigh": false
       },
       {
         "sku": "100151295",
@@ -2450,6 +1766,45 @@
         "priceAfter": 285,
         "percent": 1.79,
         "amount": 5,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100141895",
+        "name": "MS engjaþykkni með stracciatella og stjörnukorni",
+        "brand": "MS",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 280,
+        "priceAfter": 285,
+        "percent": 1.79,
+        "amount": 5,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "01000593",
+        "name": "Blaðlaukur",
+        "brand": "",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 165,
+        "priceAfter": 169,
+        "percent": 2.42,
+        "amount": 4,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100274500",
+        "name": "After Eight hindberja",
+        "brand": "After Eight",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 695,
+        "priceAfter": 699,
+        "percent": 0.58,
+        "amount": 4,
         "allTimeLow": false,
         "allTimeHigh": true
       }
@@ -2560,6 +1915,32 @@
         "allTimeHigh": false
       },
       {
+        "sku": "00900370",
+        "name": "Rauð vínber",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1679,
+        "priceAfter": 1399,
+        "percent": -16.68,
+        "amount": -280,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "00900369",
+        "name": "Græn vínber",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1559,
+        "priceAfter": 1299,
+        "percent": -16.68,
+        "amount": -260,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100274772",
         "name": "Nozeco brut 750ml",
         "brand": "Nozeco",
@@ -2596,19 +1977,6 @@
         "percent": -16.33,
         "amount": -204,
         "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "00900369",
-        "name": "Græn vínber",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1500,
-        "priceAfter": 1299,
-        "percent": -13.4,
-        "amount": -201,
-        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -2651,32 +2019,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100274514",
-        "name": "MS mascarpone m.súkkulaðibragði",
-        "brand": "MS",
-        "category": "Mjólkurvörur og egg",
-        "unit": "stk",
-        "priceBefore": 799,
-        "priceAfter": 720,
-        "percent": -9.89,
-        "amount": -79,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "00900370",
-        "name": "Rauð vínber",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1476,
-        "priceAfter": 1399,
-        "percent": -5.22,
-        "amount": -77,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100270016",
         "name": "Tesa límband glært 15mm x 33m",
         "brand": "Tesa",
@@ -2703,19 +2045,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100136418",
-        "name": "Pik-Nik kartöflustrá 255g",
-        "brand": "Pik-Nik",
-        "category": "Laugardags",
-        "unit": "stk",
-        "priceBefore": 649,
-        "priceAfter": 599,
-        "percent": -7.7,
-        "amount": -50,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100267553",
         "name": "Elitesse bitar í kassa",
         "brand": "Elitesse",
@@ -2725,19 +2054,6 @@
         "priceAfter": 495,
         "percent": -7.48,
         "amount": -40,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "01000661",
-        "name": "Rósakál í pakka",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 399,
-        "priceAfter": 360,
-        "percent": -9.77,
-        "amount": -39,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -2752,19 +2068,6 @@
         "percent": -5.22,
         "amount": -30,
         "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "02400210",
-        "name": "MS jólaostakakaka með blönduðum skógarberjum",
-        "brand": "MS",
-        "category": "Jólin",
-        "unit": "stk",
-        "priceBefore": 1999,
-        "priceAfter": 1970,
-        "percent": -1.45,
-        "amount": -29,
-        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -2872,32 +2175,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100224217",
-        "name": "High5 orkugel með hindberjabragði",
-        "brand": "High5",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 219,
-        "priceAfter": 199,
-        "percent": -9.13,
-        "amount": -20,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100224216",
-        "name": "High5 orkugel með sítrónubragði",
-        "brand": "High5",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 219,
-        "priceAfter": 199,
-        "percent": -9.13,
-        "amount": -20,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100274745",
         "name": "Lenor ilmperlur gold orchid",
         "brand": "Lenor",
@@ -2907,19 +2184,6 @@
         "priceAfter": 680,
         "percent": -2.72,
         "amount": -19,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100001107",
-        "name": "KEA hamborgarhryggur m/beini",
-        "brand": "KEA",
-        "category": "Kjöt",
-        "unit": "KG",
-        "priceBefore": 2896,
-        "priceAfter": 2880,
-        "percent": -0.55,
-        "amount": -16,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -2937,80 +2201,28 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100272383",
-        "name": "Extra refreshers tropical flavour",
-        "brand": "Extra",
-        "category": "Laugardags",
+        "sku": "100239131",
+        "name": "Avókadó Hass 700g",
+        "brand": "",
+        "category": "Ávextir",
         "unit": "stk",
-        "priceBefore": 510,
-        "priceAfter": 499,
-        "percent": -2.16,
-        "amount": -11,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100272382",
-        "name": "Extra refreshers bubblemint",
-        "brand": "Extra",
-        "category": "Laugardags",
-        "unit": "stk",
-        "priceBefore": 510,
-        "priceAfter": 499,
-        "percent": -2.16,
-        "amount": -11,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100272384",
-        "name": "Extra refreshers spearmint",
-        "brand": "Extra",
-        "category": "Laugardags",
-        "unit": "stk",
-        "priceBefore": 510,
-        "priceAfter": 499,
-        "percent": -2.16,
-        "amount": -11,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "04400041",
-        "name": "Kötlu ljós púðursykur",
-        "brand": "Kötlu",
-        "category": "Bakstur",
-        "unit": "stk",
-        "priceBefore": 229,
-        "priceAfter": 218,
-        "percent": -4.8,
-        "amount": -11,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100230967",
-        "name": "Gestus möndlumjöl",
-        "brand": "Gestus",
-        "category": "Bakstur",
-        "unit": "stk",
-        "priceBefore": 499,
-        "priceAfter": 489,
-        "percent": -2,
+        "priceBefore": 639,
+        "priceAfter": 629,
+        "percent": -1.56,
         "amount": -10,
-        "allTimeLow": true,
+        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
-        "sku": "100272789",
-        "name": "Kristjáns ostaslaufur 4 stk",
-        "brand": "Kristjáns",
-        "category": "Brauð, kökur og kex",
+        "sku": "100201675",
+        "name": "Grön Balance haframjöl fínt",
+        "brand": "Grön Balance",
+        "category": "Morgunmatur og heilsubót",
         "unit": "stk",
-        "priceBefore": 569,
-        "priceAfter": 560,
-        "percent": -1.58,
-        "amount": -9,
+        "priceBefore": 380,
+        "priceAfter": 372,
+        "percent": -2.11,
+        "amount": -8,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -3026,15 +2238,28 @@
         "amount": -6,
         "allTimeLow": true,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100260159",
+        "name": "Náttúrulega Gott handgert eplagranóla",
+        "brand": "Náttúrulega Gott",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 1149,
+        "priceAfter": 1146,
+        "percent": -0.26,
+        "amount": -3,
+        "allTimeLow": true,
+        "allTimeHigh": false
       }
     ]
   },
   "monthly": {
-    "comparedTo": "2026-11-20",
-    "changedCount": 323,
+    "comparedTo": "2026-11-21",
+    "changedCount": 325,
     "increasedCount": 141,
-    "decreasedCount": 182,
-    "comparableCount": 8332,
+    "decreasedCount": 184,
+    "comparableCount": 8307,
     "avgPercentChange": 0.07,
     "avgPercentChangeProjected": 0.07,
     "isPartialPeriod": false,
@@ -3102,7 +2327,7 @@
       },
       {
         "sku": "100269438",
-        "name": "Home Fashion servíettur modern colours red 33x33cm",
+        "name": "Home Fashion servíettur rauðar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -3317,6 +2542,18 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100260641",
+        "name": "Ideal Fruits bláber 500g",
+        "brand": "Ideal Fruits",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1370,
+        "priceAfter": 1598,
+        "percent": 16.64,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100268735",
         "name": "Morliny berlinki pylsur classic",
         "brand": "Morliny",
@@ -3438,7 +2675,7 @@
       },
       {
         "sku": "100266563",
-        "name": "Home Fashion servíettur bleikar 33x33",
+        "name": "Home Fashion servíettur ljós bleikar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -3450,7 +2687,7 @@
       },
       {
         "sku": "100266564",
-        "name": "Home Fashion servíettur bláar 33x33",
+        "name": "Home Fashion servíettur ljósbláar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -3462,7 +2699,7 @@
       },
       {
         "sku": "100266565",
-        "name": "Home Fashion servíettur brúngráar 33x33",
+        "name": "Home Fashion servíettur brúngráar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -3619,18 +2856,6 @@
       {
         "sku": "100272875",
         "name": "BioTechUSA 100% mysuprótein 400g vanilla",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272878",
-        "name": "BioTechUSA 100% mysuprótein 400g natural",
         "brand": "BioTechUSA",
         "category": "Morgunmatur og heilsubót",
         "unit": "stk",
@@ -4440,6 +3665,19 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100260641",
+        "name": "Ideal Fruits bláber 500g",
+        "brand": "Ideal Fruits",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1370,
+        "priceAfter": 1598,
+        "percent": 16.64,
+        "amount": 228,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100270579",
         "name": "Tarczynski ham frankfurters",
         "brand": "Tarczynski",
@@ -4649,7 +3887,7 @@
       },
       {
         "sku": "100269438",
-        "name": "Home Fashion servíettur modern colours red 33x33cm",
+        "name": "Home Fashion servíettur rauðar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -4674,19 +3912,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100260641",
-        "name": "Ideal Fruits bláber 500g",
-        "brand": "Ideal Fruits",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1370,
-        "priceAfter": 1498,
-        "percent": 9.34,
-        "amount": 128,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100273333",
         "name": "Kjörís töfraflaugar lalla 8stk",
         "brand": "Kjörís",
@@ -4698,6 +3923,19 @@
         "amount": 109,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100225252",
+        "name": "Bláber 500g",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1370,
+        "priceAfter": 1479,
+        "percent": 7.96,
+        "amount": 109,
+        "allTimeLow": false,
+        "allTimeHigh": true
       },
       {
         "sku": "100250130",
@@ -4877,19 +4115,6 @@
         "priceBefore": 799,
         "priceAfter": 899,
         "percent": 12.52,
-        "amount": 100,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100264672",
-        "name": "Corte Parma skinka iberico cebo",
-        "brand": "Corte Parma",
-        "category": "Á brauð",
-        "unit": "stk",
-        "priceBefore": 899,
-        "priceAfter": 999,
-        "percent": 11.12,
         "amount": 100,
         "allTimeLow": false,
         "allTimeHigh": true
@@ -5550,9 +4775,9 @@
   },
   "monthToDate": {
     "comparedTo": "2026-12-02",
-    "changedCount": 214,
+    "changedCount": 216,
     "increasedCount": 86,
-    "decreasedCount": 128,
+    "decreasedCount": 130,
     "avgPercentChange": 0.01,
     "topIncreases": [
       {
@@ -5569,7 +4794,7 @@
       },
       {
         "sku": "100269438",
-        "name": "Home Fashion servíettur modern colours red 33x33cm",
+        "name": "Home Fashion servíettur rauðar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -5797,7 +5022,7 @@
       },
       {
         "sku": "100266563",
-        "name": "Home Fashion servíettur bleikar 33x33",
+        "name": "Home Fashion servíettur ljós bleikar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -5809,7 +5034,7 @@
       },
       {
         "sku": "100266564",
-        "name": "Home Fashion servíettur bláar 33x33",
+        "name": "Home Fashion servíettur ljósbláar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -5821,7 +5046,7 @@
       },
       {
         "sku": "100266565",
-        "name": "Home Fashion servíettur brúngráar 33x33",
+        "name": "Home Fashion servíettur brúngráar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -5936,6 +5161,30 @@
         "priceBefore": 1199,
         "priceAfter": 1299,
         "percent": 8.34,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100260641",
+        "name": "Ideal Fruits bláber 500g",
+        "brand": "Ideal Fruits",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1479,
+        "priceAfter": 1598,
+        "percent": 8.05,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100225252",
+        "name": "Bláber 500g",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1370,
+        "priceAfter": 1479,
+        "percent": 7.96,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -6128,30 +5377,6 @@
         "priceBefore": 1899,
         "priceAfter": 1995,
         "percent": 5.06,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100253122",
-        "name": "paprika rauð",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 199,
-        "priceAfter": 209,
-        "percent": 5.03,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100246305",
-        "name": "Lambi eldhúsrúllur",
-        "brand": "Lambi",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 599,
-        "priceAfter": 629,
-        "percent": 5.01,
         "allTimeLow": false,
         "allTimeHigh": true
       }
@@ -6969,7 +6194,7 @@
       },
       {
         "sku": "100269438",
-        "name": "Home Fashion servíettur modern colours red 33x33cm",
+        "name": "Home Fashion servíettur rauðar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -6977,6 +6202,19 @@
         "priceAfter": 495,
         "percent": 41.83,
         "amount": 146,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100260641",
+        "name": "Ideal Fruits bláber 500g",
+        "brand": "Ideal Fruits",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1479,
+        "priceAfter": 1598,
+        "percent": 8.05,
+        "amount": 119,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -6992,6 +6230,19 @@
         "amount": 109,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100225252",
+        "name": "Bláber 500g",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1370,
+        "priceAfter": 1479,
+        "percent": 7.96,
+        "amount": 109,
+        "allTimeLow": false,
+        "allTimeHigh": true
       },
       {
         "sku": "100250130",
@@ -7307,7 +6558,7 @@
       },
       {
         "sku": "100266563",
-        "name": "Home Fashion servíettur bleikar 33x33",
+        "name": "Home Fashion servíettur ljós bleikar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -7320,7 +6571,7 @@
       },
       {
         "sku": "100266564",
-        "name": "Home Fashion servíettur bláar 33x33",
+        "name": "Home Fashion servíettur ljósbláar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -7333,7 +6584,7 @@
       },
       {
         "sku": "100266565",
-        "name": "Home Fashion servíettur brúngráar 33x33",
+        "name": "Home Fashion servíettur brúngráar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -7380,32 +6631,6 @@
         "priceAfter": 999,
         "percent": 3.52,
         "amount": 34,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100239131",
-        "name": "Avókadó Hass 700g",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 598,
-        "priceAfter": 629,
-        "percent": 5.18,
-        "amount": 31,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100246305",
-        "name": "Lambi eldhúsrúllur",
-        "brand": "Lambi",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 599,
-        "priceAfter": 629,
-        "percent": 5.01,
-        "amount": 30,
         "allTimeLow": false,
         "allTimeHigh": true
       }
@@ -8198,16 +7423,16 @@
       ],
       "mostExpensive": [
         {
-          "sku": "100265982",
-          "name": "Bob's jarðarber 400g",
-          "brand": "Bob's",
-          "price": 1498,
-          "category": "Ávextir"
-        },
-        {
           "sku": "100260641",
           "name": "Ideal Fruits bláber 500g",
           "brand": "Ideal Fruits",
+          "price": 1598,
+          "category": "Ávextir"
+        },
+        {
+          "sku": "100265982",
+          "name": "Bob's jarðarber 400g",
+          "brand": "Bob's",
           "price": 1498,
           "category": "Ávextir"
         },
@@ -8219,17 +7444,17 @@
           "category": "Ávextir"
         },
         {
+          "sku": "100225252",
+          "name": "Bláber 500g",
+          "brand": "",
+          "price": 1479,
+          "category": "Ávextir"
+        },
+        {
           "sku": "00900370",
           "name": "Rauð vínber",
           "brand": "",
           "price": 1399,
-          "category": "Ávextir"
-        },
-        {
-          "sku": "100225252",
-          "name": "Bláber 500g",
-          "brand": "",
-          "price": 1390,
           "category": "Ávextir"
         }
       ]
@@ -8450,7 +7675,7 @@
           "sku": "100132055",
           "name": "Goða lambahryggur frosinn",
           "brand": "Goða",
-          "price": 9198,
+          "price": 10118,
           "category": "Frystivara"
         },
         {
@@ -9041,31 +8266,31 @@
           "category": "Börnin"
         },
         {
-          "sku": "100264779",
-          "name": "Haakaa sílikon frystibox",
-          "brand": "Haakaa",
-          "price": 4490,
+          "sku": "100251278",
+          "name": "Lansinoh mjólkursafnari",
+          "brand": "Lansinoh",
+          "price": 3139,
           "category": "Börnin"
         },
         {
-          "sku": "100264771",
-          "name": "Haakaa glerpeli 120ml",
-          "brand": "Haakaa",
-          "price": 4490,
+          "sku": "100268979",
+          "name": "Libero bleiur mega up&go nr. 6, 13-20kg",
+          "brand": "Libero",
+          "price": 3099,
           "category": "Börnin"
         },
         {
-          "sku": "100265009",
-          "name": "Haakaa barnamatarskeið grá",
-          "brand": "Haakaa",
-          "price": 4190,
+          "sku": "100268981",
+          "name": "Libero bleiur mega up&go nr. 5, 9-14kg",
+          "brand": "Libero",
+          "price": 3099,
           "category": "Börnin"
         },
         {
-          "sku": "100264782",
-          "name": "Haakaa fæðunet grátt",
-          "brand": "Haakaa",
-          "price": 4190,
+          "sku": "100268983",
+          "name": "Libero bleiur comfort mega nr. 6, 13-20kg",
+          "brand": "Libero",
+          "price": 3099,
           "category": "Börnin"
         }
       ]
@@ -10029,9 +9254,9 @@
       "name": "BelOrta jarðarber 250gr",
       "brand": "BelOrta",
       "category": "Ávextir",
-      "changes": 3,
-      "days": 9,
-      "lastPrice": 989
+      "changes": 4,
+      "days": 10,
+      "lastPrice": 998
     },
     {
       "sku": "100253423",
@@ -10039,7 +9264,7 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 23,
-      "days": 148,
+      "days": 149,
       "lastPrice": 229
     },
     {
@@ -10048,7 +9273,7 @@
       "brand": "Ódýrt",
       "category": "Jólin",
       "changes": 3,
-      "days": 22,
+      "days": 23,
       "lastPrice": 8908
     },
     {
@@ -10057,17 +9282,17 @@
       "brand": "KEA",
       "category": "Kjöt",
       "changes": 2,
-      "days": 16,
+      "days": 17,
       "lastPrice": 8928
     },
     {
-      "sku": "100253122",
-      "name": "paprika rauð",
+      "sku": "100004511",
+      "name": "Hnúðkál",
       "brand": "",
       "category": "Grænmeti",
-      "changes": 14,
-      "days": 144,
-      "lastPrice": 209
+      "changes": 3,
+      "days": 31,
+      "lastPrice": 265
     }
   ],
   "shrinkflationAlerts": []
