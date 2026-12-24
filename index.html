@@ -289,34 +289,69 @@
     searchDebounce = setTimeout(runSearch, 150);
   });
 
-  async function runSearch() {
-    const q = searchInputEl.value.trim().toLowerCase();
+  // Leitin hunsar hástafi og broddstafi, svo "mjolk" finnur líka mjólk.
+  const fold = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae"); // stafir
+  // Lægra er betra: heilt orð, svo endir orðs (nýmjólk er mjólk), upphaf orðs (mjólkursúkkulaði), annars staðar.
+  function termRank(p, term) {
+    if (p.words.includes(term)) return 0;
+    if (p.words.some((w) => w.endsWith(term))) return term.length > 4 ? 0 : 1; // "te" á ekki að finna latte jafnt og te
+    if (p.words.some((w) => w.startsWith(term))) return 2;
+    if (p.foldedName.includes(term)) return 3;
+    if (p.foldedBrand.includes(term) || p.sku.includes(term)) return 4;
+    return null;
+  }
+  function searchProducts(index, q) {
+    const terms = fold(q).split(/\s+/).filter(Boolean);
+    const hits = [];
+    for (const p of index) {
+      if (!p.words) {
+        p.foldedName = fold(p.name);
+        p.foldedBrand = fold(p.brand);
+        p.words = p.foldedName.split(/[^a-z0-9]+/);
+        p.category = (p.categoryPath || "").split("/")[0].trim();
+      }
+      const ranks = terms.map((t) => termRank(p, t));
+      if (!ranks.includes(null)) hits.push({ p, rank: ranks.reduce((a, b) => a + b, 0) });
+    }
+    // Innan sama flokks leitarniðurstaðna fer sá vöruflokkur fremst sem á flestar vörur sem passa vel.
+    const perCategory = {};
+    for (const h of hits) if (h.rank <= terms.length) perCategory[h.p.category] = (perCategory[h.p.category] || 0) + 1;
+    const main = Object.keys(perCategory).sort((a, b) => perCategory[b] - perCategory[a])[0];
+    for (const h of hits) h.order = h.rank <= terms.length ? (h.p.category === main ? 0 : 1) : 2 + h.rank;
+    return hits.sort((a, b) => a.order - b.order || a.rank - b.rank || a.p.name.length - b.p.name.length).slice(0, 20).map((h) => h.p);
+  }
 
+  async function runSearch() {
+    const q = searchInputEl.value.trim();
     if (q.length < 2) { searchResultsEl.innerHTML = ""; return; }
 
     const index = await ensureIndexLoaded();
-    let matches = index.filter((p) =>
-      p.name.toLowerCase().includes(q) || p.sku.includes(q) || (p.brand && p.brand.toLowerCase().includes(q))
-    ).slice(0, 20);
-
+    if (searchInputEl.value.trim() !== q) return; // notandinn skrifaði meira á meðan
+    const matches = searchProducts(index, q);
     if (matches.length === 0) {
-      searchResultsEl.innerHTML = '<div class="search-result">Ekkert fannst</div>';
+      searchResultsEl.innerHTML = '<div class="search-empty">Ekkert fannst</div>';
       return;
     }
     searchResultsEl.innerHTML = matches.map((p) => `
-      <div class="search-result" data-sku="${p.sku}" data-name="${p.name.replace(/"/g, '&quot;')}" data-brand="${(p.brand||"").replace(/"/g, '&quot;')}" data-category="${(p.categoryPath ? p.categoryPath.split("/")[0].trim() : "").replace(/"/g, '&quot;')}">
-        <div class="sr-name">${p.name}</div>
-        <div class="sr-meta">${[p.categoryPath ? catName(p.categoryPath.split("/")[0].trim()) : null, p.brand].filter(Boolean).join(" · ")}</div>
-      </div>
+      <button type="button" class="search-result" data-sku="${p.sku}">
+        ${categoryIconSvg(p.category)}
+        <span><span class="sr-name">${p.name.replace(/\u00a0/g, " ")}</span><span class="sr-meta">${[p.category ? catName(p.category) : null, p.brand].filter(Boolean).join(" · ")}</span></span>
+        ${p.price != null ? tagHtml(p.price) : ""}
+      </button>
     `).join("");
-    searchResultsEl.querySelectorAll(".search-result[data-sku]").forEach((el) => {
+    searchResultsEl.scrollTop = 0;
+    searchResultsEl.querySelectorAll(".search-result").forEach((el, i) => {
       el.addEventListener("click", () => {
-        openProduct(el.dataset.sku, el.dataset.name, el.dataset.brand, el.dataset.category);
+        const p = matches[i];
+        openProduct(p.sku, p.name, p.brand, p.category);
         searchResultsEl.innerHTML = "";
         searchInputEl.value = "";
       });
     });
   }
+  searchInputEl.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") searchResultsEl.querySelector(".search-result")?.click();
+  });
 
   document.addEventListener("click", (e) => {
     if (!e.target.closest(".toolbar")) searchResultsEl.innerHTML = "";
@@ -733,8 +768,8 @@
     if (!frozenSkuSetPromise) {
       frozenSkuSetPromise = fetch("data/frozen-prices.json", { cache: "no-cache" })
         .then((r) => (r.ok ? r.json() : { products: [] }))
-        .then((d) => ({ skus: new Set((d.products || []).map((p) => String(p.sku))), ended: !!d.ended, freezeEnd: d.freezeEnd }))
-        .catch(() => ({ skus: new Set(), ended: false }));
+        .then((d) => ({ ...d, skus: new Set((d.products || []).map((p) => String(p.sku))), ended: !!d.ended, freezeEnd: d.freezeEnd }))
+        .catch(() => ({ skus: new Set(), products: [], ended: false }));
     }
     return frozenSkuSetPromise;
   }
@@ -774,6 +809,7 @@
       <button class="fav-toggle ${fav ? "active" : ""}" id="favToggleBtn">
         ${fav ? "★ Í eftirlæti — fjarlægja" : "☆ Bæta í eftirlæti"}
       </button>
+      ${isFrozen ? `<div class="anova-box" style="margin-top:16px;"><strong>Verðfrystingin</strong><br>${frozenLines(frozenInfo.products.find((p) => String(p.sku) === String(sku)), frozenInfo)}</div>` : ""}
       ${categoryHtml}
     `;
     document.getElementById("shareBtn").addEventListener("click", (e) => shareProduct(e.currentTarget, sku, name));
@@ -961,7 +997,7 @@
   // Verðmiðinn: talan stór, einingin lítil.
   function tagHtml(price, unit) {
     const u = unit && unit.toLowerCase() !== "stk" ? "kr/" + unit.toLowerCase() : "kr";
-    return `<div class="tag">${fmtNum(price)}<small>${u}</small></div>`;
+    return `<div class="tag${price >= 10000 ? " long" : ""}">${fmtNum(price)}<small>${u}</small></div>`;
   }
 
   function renderList(items, direction, sortMode) {
@@ -1228,11 +1264,11 @@
     return `<span class="${c.amount > 0 ? "up" : "down"}">${fmtAmount(c.amount)} (${fmtPercent(c.percent ?? 0)})</span>${label}${kgNote}`;
   }
 
-  function frozenLines(p) {
-    const base = fmtDateShort(frozenCache.baseDate || "2026-09-23");
-    const before = frozenCache.beforeDate ? fmtDateShort(frozenCache.beforeDate) : "—";
+  function frozenLines(p, info) {
+    const base = fmtDateShort(info.baseDate || "2026-09-23");
+    const before = info.beforeDate ? fmtDateShort(info.beforeDate) : "—";
     const rows = [
-      frozenCache.ended ? `<strong>${frozenChange(p.sinceEnd, `Frá lokum frystingar (${fmtDateShort(frozenCache.endDate)})`)}</strong>` : "",
+      info.ended ? `<strong>${frozenChange(p.sinceEnd, `Frá lokum frystingar (${fmtDateShort(info.endDate)})`)}</strong>` : "",
       frozenChange(p.shelfSince, `Verð á miða frá ${base}`),
       p.chargedByWeight ? frozenChange(p.kgSince, `Kílóverð frá ${base}`) : "",
       p.priceAtFreeze != null ? frozenChange(p.freezeCmp, `Verð við frystingu hjá Krónunni (${fmtISKUnit(p.priceAtFreeze, p.chargedByWeight ? "kg" : null)})`) : "",
@@ -1240,13 +1276,13 @@
       p.chargedByWeight ? frozenChange(p.kgBefore, `2 dögum fyrr, kílóverð`) : "",
     ].filter(Boolean);
     rows.push(`Hækkanir: ${p.rises || 0} · Lækkanir: ${p.falls || 0}`);
-    return rows.join("<br>") + ` · ${p.sku}`;
+    return rows.join("<br>");
   }
 
   let frozenCache = null;
   let frozenFilter = "";
   let frozenCategory = "";
-  let frozenSort = "name";
+  let frozenSort = "change";
   let frozenHideUnchanged = false;
   let frozenOnlyRisen = false;
   const FROZEN_PAGE = 50;
@@ -1271,14 +1307,14 @@
       const cats = [...new Set(all.map((p) => (p.categoryPath || "").split("/")[0].trim()).filter(Boolean))].sort();
       contentEl.innerHTML = `
         ${frozenFigs(all)}
-        <p class="fine">${frozenCache.ended ? "Vörur sem Krónan sagði að væru með" : "Vörur sem Krónan segir að séu með"} frystu verði til og með 31. desember 2026 (<a href="https://kronan.is/frysting-voruverds" target="_blank" rel="noopener">kronan.is/frysting-voruverds</a>). ${frozenCache.ended ? "Verðin uppfærast daglega." : "Listinn sækist daglega."} (${all.length} vörunúmer)</p>
+        <p class="fine">Heimild: <a href="https://kronan.is/frysting-voruverds" target="_blank" rel="noopener">kronan.is/frysting-voruverds</a>. ${frozenCache.ended ? "Verðin uppfærast daglega." : "Listinn sækist daglega."} Smelltu á vöru til að sjá verðsöguna.</p>
         <div class="filters">
         <input id="frozenFilterInput" class="search-input" placeholder="Sía eftir nafni eða vörunúmeri…" value="${frozenFilter.replace(/"/g,'&quot;')}" autocomplete="off" />
         <select id="frozenCategorySelect" aria-label="Flokkur" class="extremes-category-select">
           <option value="">Allir flokkar</option>
           ${cats.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === frozenCategory ? "selected" : ""}>${catName(c)}</option>`).join("")}
         </select>
-          <select id="frozenSortSelect" class="extremes-category-select" aria-label="Raða">${frozenCache.ended ? `<option value="endUp" ${frozenSort === "endUp" ? "selected" : ""}>Mest hækkun eftir frystingu (%)</option>` : ""}<option value="name" ${frozenSort === "name" ? "selected" : ""}>Nafn</option><option value="pctUp" ${frozenSort === "pctUp" ? "selected" : ""}>Mest hækkun (%)</option><option value="pctDown" ${frozenSort === "pctDown" ? "selected" : ""}>Mest lækkun (%)</option><option value="rises" ${frozenSort === "rises" ? "selected" : ""}>Flestar hækkanir</option><option value="falls" ${frozenSort === "falls" ? "selected" : ""}>Flestar lækkanir</option></select>
+          <select id="frozenSortSelect" class="extremes-category-select" aria-label="Raða">${frozenCache.ended ? `<option value="endUp" ${frozenSort === "endUp" ? "selected" : ""}>Mest hækkun eftir frystingu (%)</option>` : ""}<option value="change" ${frozenSort === "change" ? "selected" : ""}>Mesta breyting</option><option value="name" ${frozenSort === "name" ? "selected" : ""}>Nafn</option><option value="pctUp" ${frozenSort === "pctUp" ? "selected" : ""}>Mest hækkun (%)</option><option value="pctDown" ${frozenSort === "pctDown" ? "selected" : ""}>Mest lækkun (%)</option><option value="rises" ${frozenSort === "rises" ? "selected" : ""}>Flestar hækkanir</option><option value="falls" ${frozenSort === "falls" ? "selected" : ""}>Flestar lækkanir</option></select>
         </div>
         <div class="checks">
           <label><input type="checkbox" id="frozenHideUnchanged" ${frozenHideUnchanged ? "checked" : ""} /> Fela vörur á sama verði og 23. sept.</label>
@@ -1311,6 +1347,12 @@
           return dir * (y - x) || a.name.localeCompare(b.name, "is");
         };
         if (frozenSort === "endUp") items.sort(byNum((p) => p.sinceEnd?.percent ?? null, 1));
+        else if (frozenSort === "change") {
+          // Vigtarvörur eftir kílóverði; verð á miða sveiflast með þyngd pakkans.
+          const real = (p) => (p.chargedByWeight ? p.kgSince?.percent ?? null : pct(p));
+          items.sort(byNum((p) => (real(p) == null ? null : Math.abs(real(p))), 1));
+        }
+        else if (frozenSort === "name") items.sort((a, b) => a.name.localeCompare(b.name, "is"));
         else if (frozenSort === "pctUp") items.sort(byNum(pct, 1));
         else if (frozenSort === "pctDown") items.sort(byNum(pct, -1));
         else if (frozenSort === "rises") items.sort(byNum((p) => p.rises || 0, 1));
@@ -1324,15 +1366,12 @@
           return `
             <div class="line frozen-line" data-sku="${p.sku}" data-name="${p.name.replace(/"/g,'&quot;')}" data-brand="${(p.brand||"").replace(/"/g,'&quot;')}" data-category="${category.replace(/"/g,'&quot;')}">
               <div class="line-icon">${categoryIconSvg(category)}</div>
-              <div><div class="name">${p.name}</div><div class="meta">${metaLine({ category, brand: p.brand })}</div></div>
+              <div><div class="name">${p.name.replace(/\u00a0/g, " ")}</div><div class="meta">${metaLine({ category, brand: p.brand })}</div></div>
               <div class="frozen-change">${frozenMain(p)}</div>
               ${tagHtml(price, unit)}
-              <details><summary>Nánar</summary>${frozenLines(p)}</details>
             </div>`;
         }).join("") + (items.length > frozenLimit ? `<button type="button" class="see-more-btn" id="frozenMore">Sýna fleiri (${items.length - frozenLimit} eftir)</button>` : "");
         document.getElementById("frozenMore")?.addEventListener("click", () => { frozenLimit += FROZEN_PAGE; draw(true); });
-        // "Nánar" á ekki að opna verðsögugluggann.
-        listEl.querySelectorAll("details").forEach((d) => d.addEventListener("click", (e) => e.stopPropagation()));
         attachLineClicks(listEl);
       }
       document.getElementById("frozenCategorySelect").addEventListener("change", (e) => { frozenCategory = e.target.value; draw(); });
@@ -1742,49 +1781,28 @@
     `;
   }
 
+  // "sunnudögum" / "Sundays"
+  const onDays = (name) => name.toLowerCase().replace(/dagur$/, "dögum");
+
   function weekdayBarChart(days) {
-    const w = 640, h = 220, padL = 36, padR = 12, padT = 14, padB = 30;
-    const plotW = w - padL - padR, plotH = h - padT - padB;
     const maxVal = Math.max(1, ...days.map(([, d]) => Math.max(d.up, d.down)));
-    const n = days.length || 1;
-    const groupW = plotW / n;
-    const barW = Math.min(26, groupW * 0.34);
+    const bar = (n, cls) => `<div class="${cls}"><i style="width:${(n / maxVal) * 100}%"></i><b>${fmtNum(n)}</b></div>`;
+    return `<div class="weekdays">
+        <p class="weekday-key"><span class="up">Hækkanir</span><span class="down">Lækkanir</span></p>
+        ${days.map(([name, d]) => `<div class="weekday"><span>${dayName(name)}</span><div>${bar(d.up, "up")}${bar(d.down, "down")}</div></div>`).join("")}
+      </div>`;
+  }
 
-    const yTicks = 4;
-    const yAxis = Array.from({ length: yTicks + 1 }, (_, i) => {
-      const v = Math.round((maxVal * i) / yTicks);
-      const y = padT + plotH - (v / maxVal) * plotH;
-      return `
-        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--rule)" stroke-width="1" />
-        <text x="${padL - 6}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="13" fill="var(--ink-faint)">${v}</text>
-      `;
-    }).join("");
-
-    const bars = days.map(([name, d], i) => {
-      const cx = padL + groupW * i + groupW / 2;
-      const upH = (d.up / maxVal) * plotH;
-      const downH = (d.down / maxVal) * plotH;
-      const upX = cx - barW - 2;
-      const downX = cx + 2;
-      const upY = padT + plotH - upH;
-      const downY = padT + plotH - downH;
-      return `
-        <rect x="${upX.toFixed(1)}" y="${upY.toFixed(1)}" width="${barW.toFixed(1)}" height="${upH.toFixed(1)}" fill="var(--up)" rx="2" />
-        <rect x="${downX.toFixed(1)}" y="${downY.toFixed(1)}" width="${barW.toFixed(1)}" height="${downH.toFixed(1)}" fill="var(--down)" rx="2" />
-        <text x="${cx.toFixed(1)}" y="${h - padB + 16}" text-anchor="middle" font-size="13" fill="var(--ink-faint)">${dayName(name).slice(0, 3)}</text>
-      `;
-    }).join("");
-
+  // Svarið í einni setningu, reiknað úr gögnunum.
+  function weekdayAnswerHtml(days, totalUp) {
+    const by = (key, dir) => [...days].sort((a, b) => dir * (a[1][key] - b[1][key]))[0];
+    const [quiet, q] = by("up", 1), [upDay, u] = by("up", -1), [downDay, d] = by("down", -1);
+    const few = q.up < totalUp * 0.03;
     return `
-      <div style="display:flex; gap:16px; align-items:center; font-size:15px; margin-bottom:6px;">
-        <span><span style="display:inline-block; width:9px; height:9px; background:var(--up); border-radius:2px; margin-right:4px;"></span>Hækkanir</span>
-        <span><span style="display:inline-block; width:9px; height:9px; background:var(--down); border-radius:2px; margin-right:4px;"></span>Lækkanir</span>
-      </div>
-      <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
-        ${yAxis}
-        ${bars}
-      </svg>
-    `;
+      <h2 class="answer">${few ? "Nær engar" : "Fæstar"} hækkanir mælast á ${onDays(quiet)}</h2>
+      <p class="answer-text">Þá hafa mælst ${fmtNum(q.up)} hækkanir af ${fmtNum(totalUp)}. ${upDay === downDay
+        ? `Bæði hækkanir (${fmtNum(u.up)}) og lækkanir (${fmtNum(d.down)}) mælast oftast á ${onDays(upDay)}.`
+        : `Hækkanir mælast oftast á ${onDays(upDay)} (${fmtNum(u.up)}) og lækkanir á ${onDays(downDay)} (${fmtNum(d.down)}).`}</p>`;
   }
 
   async function renderStatsView() {
@@ -1824,47 +1842,33 @@
       </tr>
     `).join("");
 
-    const weekdayChartHtml = weekdayBarChart(days);
-
     contentEl.innerHTML = `
       <div class="stats-view">
+      ${weekdayAnswerHtml(days, totalUp)}
+      ${weekdayBarChart(days)}
+      <p class="fine">Verðin eru sótt einu sinni á dag, oftast að morgni. Breyting sem mælist á sunnudegi getur því hafa orðið á laugardegi.</p>
       <div class="totals">
         <div class="fig"><b>${fmtNum(totalDays)}</b>dagar í gagnasafninu</div>
         <div class="fig"><b>${fmtNum(totalUp)}</b>hækkanir skráðar</div>
         <div class="fig"><b>${fmtNum(totalDown)}</b>lækkanir skráðar</div>
       </div>
-      <div class="section-label">Hækkanir og lækkanir eftir vikudegi</div>
-      <p class="fine">
-        p-gildin bera hvern dag saman við alla hina dagana til samans (Welch t-próf) — rautt/feitletrað þýðir að sá dagur sker sig marktækt úr (p &lt; 0,05). "p (samtals)" prófar heildarumfang breytinga þann dag (hækkanir og lækkanir saman), óháð stefnu. Athugið: þetta er ekki leiðrétt fyrir margfeldissamanburð, svo taktu þetta sem vísbendingu frekar en endanlegan úrskurð.
-      </p>
-      <div class="chart-range-tabs" id="weekdayViewTabs" style="margin:0 0 10px;">
-        <button type="button" class="chart-range-tab active" data-view="table">Tafla</button>
-        <button type="button" class="chart-range-tab" data-view="chart">Línurit</button>
-      </div>
-      <div id="weekdayTableWrap">
+      <details class="nerds">
+        <summary>Fyrir tölfræðinörda</summary>
         <div class="table-scroll">
           <table class="anova-table" style="min-width:600px;">
             <thead><tr><th>Vikudagur</th><th>Dagar</th><th>▲ fjöldi</th><th>▼ fjöldi</th><th>p (▲)</th><th>p (▼)</th><th>p (samtals)</th></tr></thead>
             <tbody>${weekdayRows}</tbody>
           </table>
         </div>
-      </div>
-      <div id="weekdayChartWrap" hidden>${weekdayChartHtml}</div>
-
-      <div class="section-label">ANOVA-próf</div>
-      ${anovaHtml(stats.anovaUp, "hækkunarhlutfalli")}
-      ${anovaHtml(stats.anovaDown, "lækkunarhlutfalli")}
+        <p class="fine">
+          p-gildin bera hvern dag saman við alla hina dagana til samans (Welch t-próf) — rautt/feitletrað þýðir að sá dagur sker sig marktækt úr (p &lt; 0,05). "p (samtals)" prófar heildarumfang breytinga þann dag (hækkanir og lækkanir saman), óháð stefnu. Athugið: þetta er ekki leiðrétt fyrir margfeldissamanburð, svo taktu þetta sem vísbendingu frekar en endanlegan úrskurð.
+        </p>
+        <div class="section-label">ANOVA-próf</div>
+        ${anovaHtml(stats.anovaUp, "hækkunarhlutfalli")}
+        ${anovaHtml(stats.anovaDown, "lækkunarhlutfalli")}
+      </details>
       </div>
     `;
-
-    contentEl.querySelectorAll("#weekdayViewTabs .chart-range-tab").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        contentEl.querySelectorAll("#weekdayViewTabs .chart-range-tab").forEach((b) => b.classList.toggle("active", b === btn));
-        const showChart = btn.dataset.view === "chart";
-        document.getElementById("weekdayTableWrap").hidden = showChart;
-        document.getElementById("weekdayChartWrap").hidden = !showChart;
-      });
-    });
 
     contentEl.querySelectorAll(".anova-more-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1876,9 +1880,10 @@
     });
   }
 
+  const dec = (v) => String(v).replace(".", DECIMAL);
   function anovaDetailTable(anova) {
     const rows = (anova.groupStats || []).map((g) =>
-      `<tr><td>${dayName(g.weekday)}</td><td>${g.n}</td><td>${g.mean}%</td></tr>`
+      `<tr><td>${dayName(g.weekday)}</td><td>${g.n}</td><td>${dec(g.mean)}%</td></tr>`
     ).join("");
     return `
       <button type="button" class="anova-more-btn">Sjá ítarlegri tölur ▼</button>
@@ -1890,10 +1895,10 @@
         <table class="anova-table" style="margin-top:6px;">
           <tbody>
             <tr><td>Frelsisgráður (milli/innan)</td><td>${anova.df1} / ${anova.df2}</td></tr>
-            <tr><td>Kvaðratsumma milli hópa (SSB)</td><td>${anova.ssBetween}</td></tr>
-            <tr><td>Kvaðratsumma innan hópa (SSW)</td><td>${anova.ssWithin}</td></tr>
-            <tr><td>Meðalkvaðratsumma milli (MSB)</td><td>${anova.msBetween}</td></tr>
-            <tr><td>Meðalkvaðratsumma innan (MSW)</td><td>${anova.msWithin}</td></tr>
+            <tr><td>Kvaðratsumma milli hópa (SSB)</td><td>${dec(anova.ssBetween)}</td></tr>
+            <tr><td>Kvaðratsumma innan hópa (SSW)</td><td>${dec(anova.ssWithin)}</td></tr>
+            <tr><td>Meðalkvaðratsumma milli (MSB)</td><td>${dec(anova.msBetween)}</td></tr>
+            <tr><td>Meðalkvaðratsumma innan (MSW)</td><td>${dec(anova.msWithin)}</td></tr>
             <tr><td>Fjöldi mælinga (N)</td><td>${anova.n}</td></tr>
             <tr><td>Fjöldi hópa (k)</td><td>${anova.groups}</td></tr>
           </tbody>
@@ -1911,7 +1916,7 @@
     if (anova.f == null) {
       const sig = anova.p < 0.05;
       return `<div class="anova-box">
-        <strong>ANOVA — ${label}:</strong> engin dreifni innan hópa (p = ${anova.p})<br>
+        <strong>ANOVA — ${label}:</strong> engin dreifni innan hópa (p = ${dec(anova.p)})<br>
         ${sig
           ? `Marktækur munur á ${label} eftir vikudegi.`
           : `Enginn marktækur munur á ${label} eftir vikudegi.`}
@@ -1920,7 +1925,7 @@
     }
     const sig = anova.p < 0.05;
     return `<div class="anova-box">
-      <strong>ANOVA — ${label}:</strong> F(${anova.df1}, ${anova.df2}) = ${anova.f}, p = ${anova.p < 0.001 ? "<0,001" : anova.p.toFixed(3).replace(".", ",")}<br>
+      <strong>ANOVA — ${label}:</strong> F(${anova.df1}, ${anova.df2}) = ${dec(anova.f)}, p = ${anova.p < 0.001 ? "<0,001" : anova.p.toFixed(3).replace(".", ",")}<br>
       ${sig
         ? `Marktækur munur á ${label} eftir vikudegi (p < 0,05).`
         : `Enginn marktækur munur á ${label} eftir vikudegi (p ≥ 0,05) — munurinn sem sést gæti verið tilviljun.`}
