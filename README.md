@@ -142,6 +142,9 @@ ekkert build-skref, engin bakenda-þjónusta þarf að keyra.
   þar sem hún er til
 - **Shrinkflation-viðvörun** — fyrir vigtarvörur: ef stykkjaverð er
   óbreytt en kg-verð hækkar, birtist rautt viðvörunarborði efst á síðunni
+- **Hlekkir** — hver vara, flokkur og flipi á sinn hlekk, t.d.
+  `#vara-100191286`, `#flokkur-Kjöt` og `#fryst` (enska síðan: `#product-…`,
+  `#category-…`, `#frozen`)
 - **Eftirlætisvörur** — vistast í `localStorage` í vafranum þínum, fylgir
   ekki milli tækja
 - **Dagatal** — veldu hvaða skráðan dag sem er til að skoða

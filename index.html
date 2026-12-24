@@ -3,7 +3,21 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Verðþróun</title>
+<title>Verðþróun hjá Krónunni – hækkanir og lækkanir á hverjum degi</title>
+<meta name="description" content="Sjáðu hvaða vörur hækka og lækka hjá Krónunni, verðsögu hverrar vöru og hvað gerist eftir verðfrystinguna. Uppfært daglega.">
+<link rel="canonical" href="https://steinim00.github.io/Kronan-verdsaga/">
+<link rel="alternate" hreflang="is" href="https://steinim00.github.io/Kronan-verdsaga/">
+<link rel="alternate" hreflang="en" href="https://steinim00.github.io/Kronan-verdsaga/index-en.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="is_IS">
+<meta property="og:url" content="https://steinim00.github.io/Kronan-verdsaga/">
+<meta property="og:title" content="Verðþróun hjá Krónunni">
+<meta property="og:description" content="Sjáðu hvaða vörur hækka og lækka hjá Krónunni, verðsögu hverrar vöru og hvað gerist eftir verðfrystinguna. Uppfært daglega.">
+<meta property="og:image" content="https://steinim00.github.io/Kronan-verdsaga/assets/deilimynd-is.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Línurit yfir verðþróun hjá Krónunni">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="assets/kronan-emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -1351,6 +1365,87 @@
     if (!e.target.closest(".toolbar")) searchResultsEl.innerHTML = "";
   });
 
+  // ---------- hlekkir (#fryst, #vara-<vörunúmer>, #flokkur-<nafn>) ----------
+  const VIEW_SLUGS = { overview: "yfirlit", extremes: "ofgar", stats: "tolfraedi", frozen: "fryst" };
+  const PRODUCT_PREFIX = "#vara-", CATEGORY_PREFIX = "#flokkur-";
+  const BASE_TITLE = document.title;
+  let ready = null; // init(): gluggarnir þurfa gögn dagsins (currentMovers)
+  let modalToken = 0; // hækkar við hverja opnun/lokun svo seint svar yfirskrifi ekki nýrri glugga
+
+  function viewUrl() {
+    return currentView === "overview" ? location.pathname + location.search : "#" + VIEW_SLUGS[currentView];
+  }
+
+  function showModal(hash, title) {
+    const wasOpen = modalBackdrop.classList.contains("open");
+    modalBackdrop.classList.add("open");
+    document.title = title + " – " + BASE_TITLE;
+    if (location.hash !== hash) {
+      // Úr einum glugga í annan: sama færsla, svo "til baka" loki alltaf glugganum.
+      if (wasOpen) history.replaceState(history.state, "", hash);
+      else history.pushState({ modal: true }, "", hash);
+    }
+    return ++modalToken;
+  }
+  function hideModal() {
+    modalToken++;
+    modalBackdrop.classList.remove("open");
+    document.title = BASE_TITLE;
+  }
+  function closeModal() {
+    if (!modalBackdrop.classList.contains("open")) return;
+    hideModal();
+    if (history.state?.modal) history.back();
+    else history.replaceState(null, "", viewUrl());
+  }
+
+  async function openProductBySku(sku) {
+    const token = ++modalToken;
+    modalBackdrop.classList.add("open");
+    modalContent.innerHTML = '<div class="status">Sæki vöru…</div>';
+    let p = null, hist = { h: [] };
+    try {
+      p = (await ensureIndexLoaded()).find((x) => x.sku === sku);
+      if (!p) hist = await fetchHistory(sku);
+      await ready;
+    } catch { /* birt sem "fannst ekki" hér að neðan */ }
+    if (token !== modalToken) return;
+    if (!p && !hist.h.length) { modalContent.innerHTML = '<div class="status">Þessi vara fannst ekki.</div>'; return; }
+    openProduct(sku, p ? p.name : "Vara " + sku, p?.brand || "", p?.categoryPath ? p.categoryPath.split("/")[0].trim() : "");
+  }
+
+  async function applyRoute() {
+    let hash = "";
+    try { hash = decodeURIComponent(location.hash); } catch { /* ógildur hlekkur → forsíða */ }
+    const sku = hash.startsWith(PRODUCT_PREFIX) ? hash.slice(PRODUCT_PREFIX.length) : "";
+    if (/^\d+$/.test(sku)) { openProductBySku(sku); return; }
+    if (hash.startsWith(CATEGORY_PREFIX)) {
+      // Aðeins þekktir flokkar: textinn kemur úr hlekknum og fer inn í síðuna.
+      const name = hash.slice(CATEGORY_PREFIX.length);
+      const token = modalToken;
+      const [trends] = await Promise.all([ensureCategoryTrendsLoaded(), ready]);
+      if (token !== modalToken) return; // notandinn opnaði annað á meðan
+      if (Object.hasOwn(trends, name)) { openCategory(name); return; }
+    }
+    hideModal();
+    const view = Object.keys(VIEW_SLUGS).find((v) => "#" + VIEW_SLUGS[v] === hash) || "overview";
+    setView(view);
+  }
+
+  async function shareProduct(btn, sku, name) {
+    const url = location.origin + location.pathname + PRODUCT_PREFIX + sku;
+    if (navigator.share) {
+      try { await navigator.share({ title: name, url }); return; }
+      catch (e) { if (e.name === "AbortError") return; }
+    }
+    const label = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = "Hlekkur afritaður ✓";
+      setTimeout(() => { btn.textContent = label; }, 2000);
+    } catch { window.prompt("Afritaðu hlekkinn:", url); }
+  }
+
   // ---------- product detail modal ----------
   function fmtDateLong(dateStr) {
     const DAY_NAMES = ["Sunnudagurinn", "Mánudagurinn", "Þriðjudagurinn", "Miðvikudagurinn", "Fimmtudagurinn", "Föstudagurinn", "Laugardagurinn"];
@@ -1683,7 +1778,7 @@
   }
 
   async function openProduct(sku, name, brand, category) {
-    modalBackdrop.classList.add("open");
+    const token = showModal(PRODUCT_PREFIX + sku, name);
     modalContent.innerHTML = '<div class="status">Sæki verðsögu…</div>';
 
     const hist = await fetchHistory(sku);
@@ -1701,6 +1796,7 @@
       ? [{ date: FREEZE_MARKER_DATE, label: "23. sept." }, ...(frozenInfo.ended ? [{ date: frozenInfo.freezeEnd, label: "31. des." }] : [])]
       : null;
 
+    if (token !== modalToken) return;
     modalContent.innerHTML = `
       <h2>${name}</h2>
       <div class="modal-meta">${sku}${brand ? " · " + brand : ""}</div>
@@ -1712,11 +1808,13 @@
       </div>
       <a href="${kronanProductUrl(sku, name)}" target="_blank" rel="noopener" class="kronan-product-link">Skoða vöruna hjá Krónunni ↗</a>
       ${priceChartHtml()}
+      <button type="button" class="fav-toggle" id="shareBtn">Deila vöru</button>
       <button class="fav-toggle ${fav ? "active" : ""}" id="favToggleBtn">
         ${fav ? "★ Í eftirlæti — fjarlægja" : "☆ Bæta í eftirlæti"}
       </button>
       ${categoryHtml}
     `;
+    document.getElementById("shareBtn").addEventListener("click", (e) => shareProduct(e.currentTarget, sku, name));
     document.getElementById("favToggleBtn").addEventListener("click", () => {
       toggleFavorite(sku, name, brand);
       openProduct(sku, name, brand, category); // re-render to flip button state
@@ -1766,7 +1864,7 @@
   }
 
   async function openCategory(name) {
-    modalBackdrop.classList.add("open");
+    const token = showModal(CATEGORY_PREFIX + encodeURIComponent(name), name);
     modalContent.innerHTML = '<div class="status">Sæki verðþróun flokks…</div>';
 
     const trends = await ensureCategoryTrendsLoaded();
@@ -1804,6 +1902,7 @@
 
     const hagstofaHtml = await hagstofaCategoryHtml(name);
 
+    if (token !== modalToken) return;
     modalContent.innerHTML = `
       <h2>${name}</h2>
       <div class="modal-meta">Vöruflokkur · meðalverðbreyting síðan ${points.length ? fmtDateShort(points[0][0]) : "upphaf"}</div>
@@ -1844,9 +1943,9 @@
     `;
   }
 
-  document.getElementById("modalClose").addEventListener("click", () => modalBackdrop.classList.remove("open"));
+  document.getElementById("modalClose").addEventListener("click", closeModal);
   modalBackdrop.addEventListener("click", (e) => {
-    if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    if (e.target === modalBackdrop) closeModal();
   });
 
   // ---------- movers rendering ----------
@@ -1976,14 +2075,19 @@
 
   let currentView = "overview"; // "overview" | "extremes"
   const viewTabsEl = document.getElementById("viewTabs");
+  function setView(view) {
+    if (view === currentView) return;
+    currentView = view;
+    viewTabsEl.querySelectorAll(".view-tab").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+    rangeTabsEl.style.display = view === "overview" ? "" : "none";
+    sortTabsEl.style.display = view === "overview" ? "" : "none";
+    renderRangeView();
+  }
   viewTabsEl.querySelectorAll(".view-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (btn.dataset.view === currentView) return;
-      currentView = btn.dataset.view;
-      viewTabsEl.querySelectorAll(".view-tab").forEach((b) => b.classList.toggle("active", b === btn));
-      rangeTabsEl.style.display = currentView === "overview" ? "" : "none";
-      sortTabsEl.style.display = currentView === "overview" ? "" : "none";
-      renderRangeView();
+      setView(btn.dataset.view);
+      history.pushState(null, "", viewUrl());
     });
   });
 
@@ -2880,9 +2984,12 @@
   aboutSideTab.addEventListener("click", () => openAbout());
   aboutClose.addEventListener("click", closeAbout);
   aboutOverlay.addEventListener("click", (e) => { if (e.target === aboutOverlay) closeAbout(); });
-  document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeAbout(); });
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return;
+    if (document.body.classList.contains("about-open")) closeAbout(); else closeModal(); });
 
-  init();
+  window.addEventListener("popstate", applyRoute);
+  ready = init();
+  applyRoute();
   renderFavorites();
   loadCpi();
 </script>
