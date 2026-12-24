@@ -53,7 +53,7 @@
     </nav></div>
     <section class="hero band only-overview">
       <div><h1 id="heroTitle">Verðin í Krónunni, dag frá degi</h1><p id="heroText"></p></div>
-      <div class="hero-chart" id="heroChart"></div>
+      <div class="receipt" id="heroReceipt"></div>
     </section>
     <div class="figs band only-overview"><div id="heroCounts"></div><div id="headerCpi"></div></div>
     <div class="view-head band"><h1 id="viewTitle"></h1><p id="viewText"></p></div>
@@ -1611,56 +1611,34 @@
       .filter((r) => r.pts.length > 1)
       .map((r) => ({ ...r, pct: Math.round((r.pts.at(-1)[1] / r.pts[0][1] - 1) * 1000) / 10 }))
       .sort((a, b) => b.pct - a.pct);
-    const box = document.getElementById("heroChart");
+    const box = document.getElementById("heroReceipt");
     if (rows.length < 3) { box.innerHTML = ""; return; }
-    const top = rows[0], second = rows[1], last = rows.at(-1);
+    const top = rows[0];
     const start = rows.map((r) => r.pts[0][0]).sort()[0];
-    const p = (n) => fmtNum(Math.abs(n), 1) + "%";
     if (top.pct > 0) {
-      document.getElementById("heroTitle").textContent = `${catName(top.name)} upp um ${p(top.pct)} frá ${fmtDateShort(start)}`;
-      document.getElementById("heroText").textContent =
-        `${second.pct > 0 ? `Næst kemur ${catName(second.name)} með ${p(second.pct)}. ` : ""}${last.pct < 0 ? `Mest hefur verðið lækkað í flokknum ${catName(last.name)}, um ${p(last.pct)}. ` : ""}Línurnar sýna meðalverðbreytingu í hverjum vöruflokki.`;
+      document.getElementById("heroTitle").textContent = `${catName(top.name)} upp um ${fmtNum(top.pct, 1)}% frá ${fmtDateShort(start)}`;
+      document.getElementById("heroText").textContent = "Svona hefur meðalverðið breyst í vöruflokkunum. Smelltu á flokk til að sjá þróunina.";
     }
 
-    const W = box.clientWidth, H = box.clientHeight;
-    if (!W) return;
-    const named = [...new Set([...rows.slice(0, 3), last])];
-    const small = W < 520, label = (r) => `${catName(r.name)} ${fmtPercent(r.pct)}`;
-    const R = Math.min(W * 0.46, Math.max(...named.map((r) => label(r).length)) * (small ? 7 : 8.2) + 14);
-    const L = 34, T = 14, B = 26;
-    const t = (d) => Date.parse(d), t0 = t(start), t1 = t(date);
-    const vals = rows.flatMap((r) => r.pts.map((q) => (q[1] / r.pts[0][1] - 1) * 100));
-    const lo = Math.min(-1, ...vals), hi = Math.max(1, ...vals);
-    const x = (d) => L + ((t(d) - t0) / (t1 - t0)) * (W - L - R);
-    const y = (v) => T + ((hi - v) / (hi - lo)) * (H - T - B);
-    const step = [1, 2, 5, 10, 20, 50].find((s) => (hi - lo) / s <= 6) || 100;
-    let grid = "";
-    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
-      grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink)" stroke-width="${v === 0 ? 1.5 : 1}" opacity="${v === 0 ? 1 : 0.16}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? "+" : ""}${fmtNum(v)}%</text>`;
-    }
-    let months = "";
-    for (const d = new Date(start.slice(0, 7) + "-01T00:00:00Z"); d.getTime() <= t1; d.setUTCMonth(d.getUTCMonth() + 1)) {
-      const iso = d.toISOString().slice(0, 10);
-      if (iso >= start && x(iso) < W - R - 20) months += `<text x="${x(iso)}" y="${H - 4}">${MONTH_NAMES[d.getUTCMonth()].slice(0, 3)}</text>`;
-    }
-    const path = (r) => "M" + r.pts.map((q) => `${x(q[0]).toFixed(1)} ${y((q[1] / r.pts[0][1] - 1) * 100).toFixed(1)}`).join("L");
-    const line = (r, a) => `<path d="${path(r)}" fill="none" stroke-linejoin="round" stroke-linecap="round" ${a}/>`;
-    // merkimiðar færðir í sundur svo þeir skarist ekki
-    const labels = named.map((r) => ({ r, y: y(r.pct) })).sort((a, b) => a.y - b.y);
-    const gap = small ? 18 : 21;
-    labels.forEach((l, i) => { if (i) l.y = Math.max(l.y, labels[i - 1].y + gap); });
-    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Verðþróun vöruflokka frá ${fmtDateShort(start)}">${grid}${months}
-      ${rows.filter((r) => !named.includes(r)).map((r) => line(r, 'stroke="var(--ink)" stroke-width="1" opacity=".5"')).join("")}
-      ${named.slice(1).map((r) => line(r, 'stroke="var(--ink)" stroke-width="2.5"')).join("")}
-      ${line(top, 'stroke="var(--up)" stroke-width="5"')}
-      ${labels.map(({ r, y: ly }) => `<circle cx="${W - R}" cy="${y(r.pct)}" r="${r === top ? 6 : 4}" fill="${r === top ? "var(--up)" : "var(--ink)"}"/><text class="lbl" data-category="${esc(r.name)}" x="${W - R + 11}" y="${ly + 5}" ${r === top ? 'style="fill:var(--up)"' : ""}>${label(r)}</text>`).join("")}</svg>`;
-    box.querySelectorAll(".lbl").forEach((el) => el.addEventListener("click", () => openCategory(el.dataset.category)));
+    // Kvittunin: flokkarnir sem hafa hækkað mest og lækkað mest.
+    const up = rows.filter((r) => r.pct > 0).slice(0, 5);
+    const down = rows.filter((r) => r.pct < 0).slice(-3).reverse();
+    const max = Math.max(...[...up, ...down].map((r) => Math.abs(r.pct)));
+    const row = (r) => `
+      <button type="button" class="r-row ${r.pct > 0 ? "up" : "down"}" data-category="${esc(r.name)}">
+        ${categoryIconSvg(r.name)}<span>${catName(r.name)}</span>
+        <i style="width:${Math.max(3, (Math.abs(r.pct) / max) * 100)}%"></i><b>${fmtPercent(r.pct)}</b>
+      </button>`;
+    const group = (title, list) => (list.length ? `<h3>${title}</h3>${list.map(row).join("")}` : "");
+    box.innerHTML = `<div class="paper">
+        <p class="r-head">Verðbreyting frá ${fmtDateShort(start)}</p>
+        ${group("Mest upp", up)}
+        ${group("Mest niður", down)}
+        <p class="r-foot"><span>${fmtNum(currentMovers.productCount)} vörur skoðaðar</span><span>${fmtDateShort(date)} ${date.slice(0, 4)}</span></p>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>`;
+    box.querySelectorAll(".r-row").forEach((el) => el.addEventListener("click", () => openCategory(el.dataset.category)));
   }
-  let heroWidth = 0;
-  new ResizeObserver(([e]) => {
-    const w = Math.round(e.contentRect.width);
-    if (w && w !== heroWidth) { heroWidth = w; if (currentMovers) renderHero(); }
-  }).observe(document.getElementById("heroChart"));
 
   const VIEW_HEADS = {
     frozen: ["Fryst verð", "Vörurnar sem Krónan segir að haldi sama verði til og með 31. desember 2026, bornar saman við raunverulegt verð."],

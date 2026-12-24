@@ -61,11 +61,20 @@ h1, h2, h3, .section-label, .tag, .fig b, .percent, .modal-price { font-stretch:
 .hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 56px; align-items: center; padding-block: 36px 28px; }
 .hero h1, .view-head h1 { margin: 0; font-size: clamp(42px, 5.6vw, 80px); line-height: .95; letter-spacing: -.015em; font-weight: 900; text-wrap: balance; }
 .hero p, .view-head p { margin: 18px 0 0; font-size: 18px; max-width: 34em; }
-.hero-chart { position: relative; height: 380px; }
-.hero-chart svg { display: block; width: 100%; height: 100%; overflow: visible; }
-.hero-chart text { font-size: 13px; fill: var(--ink); }
-.hero-chart .lbl { font-size: 15px; font-weight: 700; cursor: pointer; }
-.hero-chart .lbl:hover { text-decoration: underline; }
+/* kassakvittun: hvítur strimill með rifnum endum */
+.receipt { justify-self: center; width: min(100%, 520px); filter: drop-shadow(10px 12px 0 rgba(28,26,20,.16)); }
+.paper { --z: 9px; background: #fff; padding: 30px 32px 32px; rotate: 1.6deg;
+  --edge: conic-gradient(from -45deg at bottom, #000 90deg, #0000 0) 0 100% / calc(2 * var(--z)) var(--z) repeat-x;
+  mask: conic-gradient(from 135deg at top, #000 90deg, #0000 0) 0 0 / calc(2 * var(--z)) var(--z) repeat-x, var(--edge), linear-gradient(#000 0 0) 0 50% / 100% calc(100% - 2 * var(--z) + 3px) no-repeat; }
+.receipt .r-head { font-stretch: 75%; font-weight: 800; font-size: 32px; line-height: 1.1; text-align: center; margin: 0; max-width: none; }
+.paper h3 { margin: 16px 0 4px; padding-top: 12px; border-top: 2px dashed var(--ink); font-size: 18px; line-height: 1.2; }
+.r-row { display: grid; grid-template-columns: 24px minmax(0, 1fr) 27% 72px; gap: 10px; align-items: center; width: 100%; min-height: 38px; padding: 0; border: 0; background: none; text-align: left; font-weight: 600; line-height: 1.2; }
+.r-row:hover span { text-decoration: underline; text-underline-offset: 3px; }
+.r-row .cat-icon { width: 24px; height: 24px; }
+.r-row i { height: 14px; justify-self: end; background: currentColor; } .r-row b { font-stretch: 75%; font-weight: 800; font-size: 22px; text-align: right; }
+.r-row.up :is(i, b) { color: var(--up); } .r-row.down :is(i, b) { color: var(--down); }
+.receipt .r-foot { display: flex; justify-content: space-between; gap: 12px; margin: 14px 0 14px; padding-top: 12px; border-top: 2px dashed var(--ink); font-size: 14px; max-width: none; }
+.barcode { height: 40px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, #0000 2px 5px, var(--ink) 5px 9px, #0000 9px 11px, var(--ink) 11px 12px, #0000 12px 16px, var(--ink) 16px 19px, #0000 19px 23px); }
 .view-head { padding-block: 40px 44px; }
 .figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 32px; padding-block: 0 32px; }
 .fig { border-top: 2px solid var(--ink); padding-top: 12px; font-size: 15px; line-height: 1.35; }
@@ -199,8 +208,7 @@ main { padding-block: 32px 72px; }
 .about-text { padding: 44px 40px; } .about-text h2 { font-size: 36px; line-height: 1; margin: 0 48px 16px 0; }
 
 @media (max-width: 1080px) {
-  .hero { grid-template-columns: 1fr; padding-block: 28px 24px; } .hero-chart { height: 320px; }
-  .two-col-grid { gap: 24px; }
+  .hero { grid-template-columns: 1fr; padding-block: 28px 24px; }   .two-col-grid { gap: 24px; }
   .line { grid-template-columns: minmax(0, 1fr) auto 96px; gap: 0 12px; } .line > .line-icon { display: none; }
   .frozen-line { grid-template-columns: minmax(0, 1fr) auto 140px; } .frozen-line details { grid-column: 1 / -1; }
   #categoriesContent { grid-template-columns: 1fr; }
@@ -216,8 +224,8 @@ main { padding-block: 32px 72px; }
 @media (max-width: 520px) {
   .wordmark { font-size: 26px; gap: 9px; } .wordmark img { height: 52px; } .wordmark i { display: none; }
   .col-up, .col-down { padding: 20px 14px 8px; margin-inline: -6px; }
-  .view-tabs { gap: 22px; } .hero-chart { height: 270px; } .hero-chart .lbl { font-size: 13px; }
-  .hero p, .view-head p { font-size: 17px; }
+  .view-tabs { gap: clamp(14px, 5.6vw, 22px); }   .hero p, .view-head p { font-size: 17px; }
+  .paper { padding: 28px 18px 32px; rotate: .8deg; } .r-row { grid-template-columns: 24px minmax(0, 1fr) 18% 66px; gap: 8px; font-size: 15px; } .receipt .r-head { font-size: 27px; }
   .controls > * { width: 100%; } .controls button { flex: 1; padding: 0 6px; }
   .modal { padding: 24px 18px 40px; } .modal h2 { font-size: 32px; } .modal-price { font-size: 54px; }
   .line, .modal .line { grid-template-columns: minmax(0, 1fr) auto 84px; } .tag { font-size: 25px; padding-inline: 8px; } .line .percent { font-size: 20px; }
