@@ -64,7 +64,7 @@ h1, h2, h3, .section-label, .tag, .fig b, .percent, .modal-price { font-stretch:
 .view-tab:hover { border-color: rgba(28,26,20,.3); }
 .view-tab.active { border-color: var(--ink); font-weight: 800; }
 
-.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 56px; align-items: center; padding-block: 36px 28px; }
+.hero { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 8fr); gap: 24px 56px; align-items: center; padding-block: 40px 56px; }
 .hero h1, .view-head h1 { margin: 0; font-size: clamp(42px, 5.6vw, 80px); line-height: .95; letter-spacing: -.015em; font-weight: 900; text-wrap: balance; }
 .hero p, .view-head p { margin: 18px 0 0; font-size: 18px; max-width: 34em; }
 /* kassakvittun: hvítur strimill með rifnum endum */
@@ -82,7 +82,7 @@ h1, h2, h3, .section-label, .tag, .fig b, .percent, .modal-price { font-stretch:
 .receipt .r-foot { display: flex; justify-content: space-between; gap: 12px; margin: 14px 0 14px; padding-top: 12px; border-top: 2px dashed var(--ink); font-size: 14px; max-width: none; }
 .barcode { height: 40px; background: repeating-linear-gradient(90deg, var(--ink) 0 2px, #0000 2px 5px, var(--ink) 5px 9px, #0000 9px 11px, var(--ink) 11px 12px, #0000 12px 16px, var(--ink) 16px 19px, #0000 19px 23px); }
 .view-head { padding-block: 40px 44px; }
-.figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 32px; padding-block: 0 32px; }
+.figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 32px; padding-block: 32px 0; }
 .fig { border-top: 2px solid var(--ink); padding-top: 12px; font-size: 15px; line-height: 1.35; }
 .fig b { display: block; font-size: clamp(38px, 4vw, 56px); line-height: 1; letter-spacing: -.01em; margin-bottom: 4px; }
 .fig-logo { height: 15px; width: auto; vertical-align: -1px; margin-right: 3px; }
@@ -191,6 +191,7 @@ main { padding-block: 32px 72px; }
 .me h2 { font-size: 44px; line-height: 1; margin: 0 0 14px; }
 .me p { font-size: 18px; max-width: 48ch; margin: 0 0 22px; }
 .me .links { display: flex; flex-wrap: wrap; gap: 12px; }
+.independent { flex-basis: 100%; margin: 0; font-weight: 600; }
 .site-footer { border-top: 1px solid var(--rule); padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 15px; }
 
 /* ---- vörugluggi: spjald frá hægri ---- */
@@ -221,7 +222,7 @@ main { padding-block: 32px 72px; }
 .about-text { padding: 44px 40px; } .about-text h2 { font-size: 36px; line-height: 1; margin: 0 48px 16px 0; }
 
 @media (max-width: 1080px) {
-  .hero { grid-template-columns: 1fr; padding-block: 28px 24px; }   .two-col-grid { gap: 24px; }
+  .hero { grid-template-columns: 1fr; padding-block: 32px 44px; }   .two-col-grid { gap: 24px; }
   .line { grid-template-columns: minmax(0, 1fr) auto 96px; gap: 0 12px; } .line > .line-icon { display: none; }
   .frozen-line { grid-template-columns: minmax(0, 1fr) auto 140px; } .frozen-line details { grid-column: 1 / -1; }
   .shelves { grid-template-columns: repeat(4, minmax(0, 1fr)); }
