@@ -1,0 +1,2010 @@
+<!doctype html>
+<html lang="is">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Verðþróun hjá Krónunni – hækkanir og lækkanir á hverjum degi</title>
+<meta name="robots" content="noindex">
+<meta name="description" content="Sjáðu hvaða vörur hækka og lækka hjá Krónunni, verðsögu hverrar vöru og hvað gerist eftir verðfrystinguna. Uppfært daglega.">
+<link rel="canonical" href="https://steinim00.github.io/Kronan-verdsaga/">
+<link rel="alternate" hreflang="is" href="https://steinim00.github.io/Kronan-verdsaga/">
+<link rel="alternate" hreflang="en" href="https://steinim00.github.io/Kronan-verdsaga/index-en.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="is_IS">
+<meta property="og:url" content="https://steinim00.github.io/Kronan-verdsaga/">
+<meta property="og:title" content="Verðþróun hjá Krónunni">
+<meta property="og:description" content="Sjáðu hvaða vörur hækka og lækka hjá Krónunni, verðsögu hverrar vöru og hvað gerist eftir verðfrystinguna. Uppfært daglega.">
+<meta property="og:image" content="https://steinim00.github.io/Kronan-verdsaga/assets/deilimynd-is.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Línurit yfir verðþróun hjá Krónunni">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/kronan-emblem.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/ny.css">
+</head>
+<body data-view="overview">
+  <div class="top">
+    <header class="bar band">
+      <a class="wordmark" href="./ny.html">Verðþróun<small>hjá Krónunni, dag frá degi</small></a>
+      <div class="toolbar">
+        <input class="search-input" id="searchInput" type="search" placeholder="Leita að vöru…" aria-label="Leita að vöru" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="date-picker" id="datePicker">
+        <button type="button" class="date-picker-toggle" id="dateToggle" aria-haspopup="true" aria-expanded="false" title="Velja dag"><span id="dateLabel">Dagatal</span> ▾</button>
+        <div class="date-picker-panel" id="datePanel" hidden>
+          <div class="date-picker-nav">
+            <button type="button" id="prevMonthBtn" aria-label="Fyrri mánuður">‹</button>
+            <span id="monthLabel"></span>
+            <button type="button" id="nextMonthBtn" aria-label="Næsti mánuður">›</button>
+          </div>
+          <div class="date-picker-weekdays"><span>M</span><span>Þ</span><span>M</span><span>F</span><span>F</span><span>L</span><span>S</span></div>
+          <div class="date-picker-grid" id="dateGrid"></div>
+        </div>
+      </div>
+    </header>
+    <div class="band"><nav class="view-tabs" id="viewTabs" aria-label="Síðuhlutar">
+      <button type="button" class="view-tab active" data-view="overview">Yfirlit</button>
+      <button type="button" class="view-tab" data-view="frozen">Fryst verð</button>
+      <button type="button" class="view-tab" data-view="extremes">Öfgar í verði</button>
+      <button type="button" class="view-tab" data-view="stats">Tölfræði</button>
+    </nav></div>
+    <section class="hero band only-overview">
+      <div><h1 id="heroTitle">Verðin í Krónunni, dag frá degi</h1><p id="heroText"></p></div>
+      <div class="hero-chart" id="heroChart"></div>
+    </section>
+    <div class="figs band only-overview"><div id="heroCounts"></div><div id="headerCpi"></div></div>
+    <div class="view-head band"><h1 id="viewTitle"></h1><p id="viewText"></p></div>
+  </div>
+
+  <main class="band">
+    <div class="shrink-alert" id="shrinkAlert" hidden></div>
+    <div class="controls only-overview">
+      <div class="range-tabs" id="rangeTabs" role="group" aria-label="Tímabil">
+        <button type="button" class="range-tab active" data-range="daily">Sólarhringur</button>
+        <button type="button" class="range-tab" data-range="weekly">Vika</button>
+        <button type="button" class="range-tab" data-range="monthly">Mánuður</button>
+      </div>
+      <div class="sort-tabs" id="sortTabs" role="group" aria-label="Röðun">
+        <button type="button" class="sort-tab active" data-sort="percent">Eftir %</button>
+        <button type="button" class="sort-tab" data-sort="amount">Eftir kr.</button>
+      </div>
+    </div>
+    <div id="content"><div class="status">Sæki verð…</div></div>
+  </main>
+
+  <section class="band" id="favoritesCard" style="display:none;">
+    <h2 class="section-label">Mínar vörur</h2>
+    <div id="favoritesContent"></div>
+  </section>
+
+  <div class="only-overview"><section class="cats band" id="categoriesCard" style="display:none;">
+    <h2 class="section-label">Hvar breytast verðin?</h2>
+    <p class="sub">Fjöldi vara sem <b style="color:var(--down)">lækkuðu</b> og <b style="color:var(--up)">hækkuðu</b>, af þeim sem breyttust mest. Smelltu á flokk til að sjá þróunina.</p>
+    <div id="categoriesContent"></div>
+  </section></div>
+
+  <section class="me band">
+    <img src="assets/steini-avatar-wide.jpg" alt="Þorsteinn Magnússon" loading="lazy">
+    <div>
+      <h2>Þorsteinn Magnússon</h2>
+      <p>Þorsteinn heiti ég, viðskiptafræðingur og lærður ljósmyndari á bak við þessa síðu. Get mætt í viðtal með skömmum fyrirvara.</p>
+      <div class="links"><a class="kronan-product-link" href="assets/ferilskra.pdf" target="_blank" rel="noopener">Ferilskráin</a><button type="button" class="fav-toggle" id="aboutLink">Nánar um mig</button></div>
+    </div>
+  </section>
+  <footer class="site-footer band">
+    <span>© Þorsteinn Magnússon 2026</span>
+    <span>S: 772-8818 · <a href="mailto:steinim00@gmail.com">steinim00@gmail.com</a> · <a href="index-en.html">English</a></span>
+  </footer>
+
+  <div class="about-overlay" id="aboutOverlay" aria-hidden="true">
+    <div class="about-card">
+      <button class="about-close" id="aboutClose" aria-label="Loka">✕</button>
+      <div class="avatar">
+        <img src="assets/steini-avatar.jpg" alt="Þorsteinn Magnússon">
+      </div>
+      <div class="about-text">
+        <h2>Þorsteinn Magnússon</h2>
+        <p class="about-body" style="margin-top:14px;">
+          Hæ! Þorsteinn heiti ég og er hugsuðurinn á bak við þessa síðu. Hér má
+          sjá verðþróun hjá Krónunni, bæði hækkanir og lækkanir, byggða beint á
+          API-kerfi Krónunnar.
+        </p>
+        <p class="about-body">
+          Ég er með BS í viðskiptafræði og er einnig lærður ljósmyndari. Ég
+          get mætt í viðtal með skömmum fyrirvara.
+        </p>
+        <p class="about-body">
+          Ég er nokkuð hugmyndaríkur og er duglegur að fá misgóðar hugmyndir.
+          Þessi síða er ágætis dæmi um hugmynd sem ég gerði frá grunni.
+        </p>
+        <p class="about-body">
+          <a href="assets/ferilskra.pdf" target="_blank" rel="noopener" class="about-link">Ferilskráin</a>
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Verðsaga" tabindex="-1">
+      <button class="modal-close" id="modalClose" aria-label="Loka">✕</button>
+      <div id="modalContent"></div>
+    </div>
+  </div>
+
+<script>
+  // Sniðgengur skyndiminni (cache) hjá GitHub Pages CDN-inu, sem hefur
+  // stundum haldið í gamlar JSON-skrár lengur en einn sólarhring þrátt
+  // fyrir að daglega keyrslan hafi þegar uppfært þær í repo-inu. Með því
+  // að bæta dagsetningunni við sem "cache-buster" er tryggt að minnsta
+  // kosti ein ný sókn í upprunagögnin eigi sér stað á dag.
+  const CACHE_BUST = new Date().toISOString().slice(0, 10);
+  function withCacheBust(url) {
+    return url + (url.includes("?") ? "&" : "?") + "v=" + CACHE_BUST;
+  }
+
+  const contentEl = document.getElementById("content");
+  const dateLabelEl = document.getElementById("dateLabel");
+  const dateSelectEl = {
+    el: document.getElementById("datePicker"),
+    toggle: document.getElementById("dateToggle"),
+    panel: document.getElementById("datePanel"),
+    grid: document.getElementById("dateGrid"),
+    monthLabel: document.getElementById("monthLabel"),
+    prevBtn: document.getElementById("prevMonthBtn"),
+    nextBtn: document.getElementById("nextMonthBtn"),
+  };
+  const searchInputEl = document.getElementById("searchInput");
+  const searchResultsEl = document.getElementById("searchResults");
+  const modalBackdrop = document.getElementById("modalBackdrop");
+  const modalContent = document.getElementById("modalContent");
+  const favoritesCard = document.getElementById("favoritesCard");
+  const favoritesContent = document.getElementById("favoritesContent");
+
+  let currentMovers = null;
+  let productIndex = null; // loaded lazily on first search
+
+  // ---------- formatting ----------
+  // Chrome styður ekki "is-IS" í Intl og fellur aftur á enskt snið
+  // (1,179 / 0.06), svo við sníðum sjálf: punktur í þúsundum, komma í broti.
+  function fmtNum(n, maxDecimals = 0) {
+    const [int, frac] = String(Number(Math.abs(n).toFixed(maxDecimals))).split(".");
+    const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return (n < 0 && Number(Math.abs(n).toFixed(maxDecimals)) !== 0 ? "-" : "") + grouped + (frac ? "," + frac : "");
+  }
+  function fmtISK(n) {
+    return fmtNum(n) + " kr";
+  }
+  // Shows the unit next to the price when it's not a plain per-item price
+  // (e.g. "1.598 kr/kg" for weight-priced goods, just "399 kr" for stk).
+  function fmtISKUnit(n, unit) {
+    const base = fmtNum(n) + " kr";
+    if (!unit || unit.toLowerCase() === "stk") return base;
+    return base + "/" + unit;
+  }
+  function fmtPercent(n) {
+    const formatted = fmtNum(Math.abs(n), 2);
+    return (n > 0 ? "+" : n < 0 ? "-" : "") + formatted + "%";
+  }
+  function fmtAmount(n, unit) {
+    const formatted = fmtNum(Math.abs(Math.round(n)));
+    const sign = n > 0 ? "+" : n < 0 ? "-" : "";
+    const suffix = unit && unit.toLowerCase() !== "stk" ? "/" + unit : "";
+    return `${sign}${formatted} kr${suffix}`;
+  }
+
+  // ---------- favorites (localStorage) ----------
+  const FAV_KEY = "kronan-verdsaga-favorites";
+  function getFavorites() {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; } catch { return []; }
+  }
+  function setFavorites(list) {
+    localStorage.setItem(FAV_KEY, JSON.stringify(list));
+  }
+  function isFavorite(sku) {
+    return getFavorites().some((f) => f.sku === sku);
+  }
+  function toggleFavorite(sku, name, brand) {
+    const list = getFavorites();
+    const idx = list.findIndex((f) => f.sku === sku);
+    if (idx >= 0) list.splice(idx, 1);
+    else list.push({ sku, name, brand });
+    setFavorites(list);
+    renderFavorites();
+  }
+
+  async function renderFavorites() {
+    const favs = getFavorites();
+    if (favs.length === 0) { favoritesCard.style.display = "none"; return; }
+    favoritesCard.style.display = "";
+    favoritesContent.innerHTML = '<div class="status" style="padding:12px 0;">Sæki verð…</div>';
+
+    const rows = await Promise.all(favs.map(async (f) => {
+      const hist = await fetchHistory(f.sku);
+      const last = hist.h[hist.h.length - 1];
+      const prev = hist.h[hist.h.length - 2];
+      const price = last ? last[1] : null;
+      let trend = "";
+      if (last && prev && prev[1]) {
+        const pct = ((last[1] - prev[1]) / prev[1]) * 100;
+        if (pct > 0) trend = `<span style="color:var(--up)">▲ ${fmtPercent(pct)}</span>`;
+        else if (pct < 0) trend = `<span style="color:var(--down)">▼ ${fmtPercent(pct)}</span>`;
+      }
+      return `
+        <div class="fav-line">
+          <span class="name" data-sku="${f.sku}" data-name="${f.name}" data-brand="${f.brand || ""}">${f.name}</span>
+          <span>${price != null ? fmtISK(price) : "—"} ${trend}</span>
+        </div>
+      `;
+    }));
+    favoritesContent.innerHTML = rows.join("");
+    favoritesContent.querySelectorAll(".name[data-sku]").forEach((el) => {
+      el.addEventListener("click", () => openProduct(el.dataset.sku, el.dataset.name, el.dataset.brand));
+    });
+  }
+
+  // ---------- data fetching ----------
+  async function fetchHistory(sku) {
+    try {
+      const res = await fetch(withCacheBust(`data/history/${sku}.json`));
+      const data = res.ok ? await res.json() : { h: [] };
+      // Sparse encoding: history only has rows where the price actually
+      // CHANGED. Extend the last known price forward to the latest date
+      // we have data for, so the chart doesn't look like it stopped
+      // updating just because nothing changed recently.
+      const latestKnownDate = currentMovers?.date;
+      if (data.h.length > 0 && latestKnownDate) {
+        const last = data.h[data.h.length - 1];
+        if (last[0] !== latestKnownDate) {
+          data.h = [...data.h, [latestKnownDate, last[1], last[2]]];
+        }
+      }
+      return data;
+    } catch {
+      return { h: [] };
+    }
+  }
+
+  async function ensureIndexLoaded() {
+    if (productIndex) return productIndex;
+    const res = await fetch(withCacheBust("data/products-index.json"));
+    productIndex = res.ok ? await res.json() : [];
+    return productIndex;
+  }
+
+  // ---------- search ----------
+  let searchDebounce;
+  searchInputEl.addEventListener("input", () => {
+    clearTimeout(searchDebounce);
+    searchDebounce = setTimeout(runSearch, 150);
+  });
+
+  async function runSearch() {
+    const q = searchInputEl.value.trim().toLowerCase();
+
+    if (q.length < 2) { searchResultsEl.innerHTML = ""; return; }
+
+    const index = await ensureIndexLoaded();
+    let matches = index.filter((p) =>
+      p.name.toLowerCase().includes(q) || p.sku.includes(q) || (p.brand && p.brand.toLowerCase().includes(q))
+    ).slice(0, 20);
+
+    if (matches.length === 0) {
+      searchResultsEl.innerHTML = '<div class="search-result">Ekkert fannst</div>';
+      return;
+    }
+    searchResultsEl.innerHTML = matches.map((p) => `
+      <div class="search-result" data-sku="${p.sku}" data-name="${p.name.replace(/"/g, '&quot;')}" data-brand="${(p.brand||"").replace(/"/g, '&quot;')}" data-category="${(p.categoryPath ? p.categoryPath.split("/")[0].trim() : "").replace(/"/g, '&quot;')}">
+        <div class="sr-name">${p.name}</div>
+        <div class="sr-meta">${[p.categoryPath ? p.categoryPath.split("/")[0].trim() : null, p.brand].filter(Boolean).join(" · ")}</div>
+      </div>
+    `).join("");
+    searchResultsEl.querySelectorAll(".search-result[data-sku]").forEach((el) => {
+      el.addEventListener("click", () => {
+        openProduct(el.dataset.sku, el.dataset.name, el.dataset.brand, el.dataset.category);
+        searchResultsEl.innerHTML = "";
+        searchInputEl.value = "";
+      });
+    });
+  }
+
+  document.addEventListener("click", (e) => {
+    if (!e.target.closest(".toolbar")) searchResultsEl.innerHTML = "";
+  });
+
+  // ---------- hlekkir (#fryst, #vara-<vörunúmer>, #flokkur-<nafn>) ----------
+  const VIEW_SLUGS = { overview: "yfirlit", extremes: "ofgar", stats: "tolfraedi", frozen: "fryst" };
+  const PRODUCT_PREFIX = "#vara-", CATEGORY_PREFIX = "#flokkur-";
+  const BASE_TITLE = document.title;
+  let ready = null; // init(): gluggarnir þurfa gögn dagsins (currentMovers)
+  let modalToken = 0; // hækkar við hverja opnun/lokun svo seint svar yfirskrifi ekki nýrri glugga
+
+  function viewUrl() {
+    return currentView === "overview" ? location.pathname + location.search : "#" + VIEW_SLUGS[currentView];
+  }
+
+  function showModal(hash, title) {
+    const wasOpen = modalBackdrop.classList.contains("open");
+    modalBackdrop.classList.add("open");
+    document.title = title + " – " + BASE_TITLE;
+    if (location.hash !== hash) {
+      // Úr einum glugga í annan: sama færsla, svo "til baka" loki alltaf glugganum.
+      if (wasOpen) history.replaceState(history.state, "", hash);
+      else history.pushState({ modal: true }, "", hash);
+    }
+    return ++modalToken;
+  }
+  function hideModal() {
+    modalToken++;
+    modalBackdrop.classList.remove("open");
+    document.title = BASE_TITLE;
+  }
+  function closeModal() {
+    if (!modalBackdrop.classList.contains("open")) return;
+    hideModal();
+    if (history.state?.modal) history.back();
+    else history.replaceState(null, "", viewUrl());
+  }
+
+  async function openProductBySku(sku) {
+    const token = ++modalToken;
+    modalBackdrop.classList.add("open");
+    modalContent.innerHTML = '<div class="status">Sæki vöru…</div>';
+    let p = null, hist = { h: [] };
+    try {
+      p = (await ensureIndexLoaded()).find((x) => x.sku === sku);
+      if (!p) hist = await fetchHistory(sku);
+      await ready;
+    } catch { /* birt sem "fannst ekki" hér að neðan */ }
+    if (token !== modalToken) return;
+    if (!p && !hist.h.length) { modalContent.innerHTML = '<div class="status">Þessi vara fannst ekki.</div>'; return; }
+    openProduct(sku, p ? p.name : "Vara " + sku, p?.brand || "", p?.categoryPath ? p.categoryPath.split("/")[0].trim() : "");
+  }
+
+  async function applyRoute() {
+    let hash = "";
+    try { hash = decodeURIComponent(location.hash); } catch { /* ógildur hlekkur → forsíða */ }
+    const sku = hash.startsWith(PRODUCT_PREFIX) ? hash.slice(PRODUCT_PREFIX.length) : "";
+    if (/^\d+$/.test(sku)) { openProductBySku(sku); return; }
+    if (hash.startsWith(CATEGORY_PREFIX)) {
+      // Aðeins þekktir flokkar: textinn kemur úr hlekknum og fer inn í síðuna.
+      const name = hash.slice(CATEGORY_PREFIX.length);
+      const token = modalToken;
+      const [trends] = await Promise.all([ensureCategoryTrendsLoaded(), ready]);
+      if (token !== modalToken) return; // notandinn opnaði annað á meðan
+      if (Object.hasOwn(trends, name)) { openCategory(name); return; }
+    }
+    hideModal();
+    const view = Object.keys(VIEW_SLUGS).find((v) => "#" + VIEW_SLUGS[v] === hash) || "overview";
+    setView(view);
+  }
+
+  async function shareProduct(btn, sku, name) {
+    const url = location.origin + location.pathname + PRODUCT_PREFIX + sku;
+    if (navigator.share) {
+      try { await navigator.share({ title: name, url }); return; }
+      catch (e) { if (e.name === "AbortError") return; }
+    }
+    const label = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = "Hlekkur afritaður ✓";
+      setTimeout(() => { btn.textContent = label; }, 2000);
+    } catch { window.prompt("Afritaðu hlekkinn:", url); }
+  }
+
+  // ---------- product detail modal ----------
+  function fmtDateLong(dateStr) {
+    const DAY_NAMES = ["Sunnudagurinn", "Mánudagurinn", "Þriðjudagurinn", "Miðvikudagurinn", "Fimmtudagurinn", "Föstudagurinn", "Laugardagurinn"];
+    const [y, m, d] = dateStr.split("-").map(Number);
+    const date = new Date(y, m - 1, d);
+    const dayName = DAY_NAMES[date.getDay()];
+    const monthName = MONTH_NAMES[m - 1];
+    return `${dayName} ${d}. ${monthName}`;
+  }
+
+  function fmtDateShort(dateStr) {
+    const [y, m, d] = dateStr.split("-").map(Number);
+    return `${d}. ${MONTH_NAMES[m - 1]}`;
+  }
+
+  const CHART_RANGE_OPTIONS = [
+    { key: "all", label: "Allt", months: null },
+    { key: "1m", label: "1 mán", months: 1 },
+  ];
+
+  function niceNum(range, round) {
+    if (!(range > 0)) return 1;
+    const exponent = Math.floor(Math.log10(range));
+    const fraction = range / Math.pow(10, exponent);
+    let niceFraction;
+    if (round) {
+      if (fraction < 1.5) niceFraction = 1;
+      else if (fraction < 3) niceFraction = 2;
+      else if (fraction < 7) niceFraction = 5;
+      else niceFraction = 10;
+    } else {
+      if (fraction <= 1) niceFraction = 1;
+      else if (fraction <= 2) niceFraction = 2;
+      else if (fraction <= 5) niceFraction = 5;
+      else niceFraction = 10;
+    }
+    return niceFraction * Math.pow(10, exponent);
+  }
+
+  function computeYAxis(values, anchorZero) {
+    const dataMin = Math.min(...values);
+    const dataMax = Math.max(...values);
+    let yMin = anchorZero ? Math.min(0, dataMin) : dataMin;
+    let yMax = anchorZero ? Math.max(0, dataMax) : dataMax;
+    if (yMin === yMax) yMax = yMin + 1;
+    // Smá "andrými" fyrir ofan/neðan gögnin þegar ekki er fest við núll,
+    // svo línan snerti ekki jaðra grafsins.
+    if (!anchorZero) {
+      const pad = (yMax - yMin) * 0.12 || 1;
+      yMin -= pad;
+      yMax += pad;
+    }
+    const step = niceNum((yMax - yMin) / 4, true);
+    yMin = Math.floor(yMin / step) * step;
+    yMax = Math.ceil(yMax / step) * step;
+    const ticks = [];
+    for (let v = yMin; v <= yMax + step * 0.001; v += step) ticks.push(Math.round(v * 100) / 100);
+    return { yMin, yMax, ticks };
+  }
+
+  // Síar punktalistann eftir völdu tímabili (Allt/12/6/3/1 mán). Ef sagan
+  // byrjar fyrir tímabilið er nýjasta verðið FYRIR upphaf tímabilsins
+  // "flutt fram" sem punktur á sjálfum upphafsdeginum, svo línan byrji
+  // með réttu verði í stað þess að byrja í tómarúmi.
+  function filterPointsByRange(points, rangeKey) {
+    const opt = CHART_RANGE_OPTIONS.find((r) => r.key === rangeKey) || CHART_RANGE_OPTIONS[0];
+    if (!opt.months || points.length === 0) return points;
+    const lastDate = points[points.length - 1][0];
+    const [ly, lm, ld] = lastDate.split("-").map(Number);
+    const cutoff = new Date(Date.UTC(ly, lm - 1, ld));
+    cutoff.setUTCMonth(cutoff.getUTCMonth() - opt.months);
+    const cutoffStr = `${cutoff.getUTCFullYear()}-${String(cutoff.getUTCMonth() + 1).padStart(2, "0")}-${String(cutoff.getUTCDate()).padStart(2, "0")}`;
+
+    let anchor = null;
+    const within = [];
+    for (const p of points) {
+      if (p[0] < cutoffStr) anchor = p;
+      else within.push(p);
+    }
+    if (anchor && (within.length === 0 || within[0][0] !== cutoffStr)) {
+      within.unshift([cutoffStr, anchor[1], anchor[2]]);
+    }
+    return within.length ? within : points.slice(-1);
+  }
+
+  function chartSvgHtml(points, axisFormatter, anchorZero, marker) {
+    if (points.length < 2) {
+      return `
+        <div class="spark-wrap">
+          <div class="empty">Ekki næg gögn fyrir línurit á þessu tímabili</div>
+        </div>
+      `;
+    }
+    const small = innerWidth < 600;
+    const w = small ? 380 : 600, h = 250, padL = 70, padR = 14, padT = 14, padB = 30;
+    const plotW = w - padL - padR, plotH = h - padT - padB;
+
+    const prices = points.map((p) => p[1]);
+    const { yMin, yMax, ticks } = computeYAxis(prices, anchorZero);
+    const yRange = (yMax - yMin) || 1;
+
+    // X-ásinn er hlutfallslegur við raunverulegan tíma, ekki bara
+    // stökum-röð punkta — mikilvægt núna þegar sagan er "gisin" (bara
+    // punktur skráður þegar verð breytist), svo bilið milli punkta getur
+    // verið mjög misjafnt (dagur á milli, eða margar vikur).
+    const times = points.map((p) => new Date(p[0] + "T00:00:00Z").getTime());
+    const tMin = times[0], tMax = times[times.length - 1];
+    const tRange = tMax - tMin || 1;
+
+    const xFor = (t) => padL + ((t - tMin) / tRange) * plotW;
+    const yFor = (v) => padT + plotH - ((v - yMin) / yRange) * plotH;
+
+    const coords = points.map((p, i) => [xFor(times[i]), yFor(p[1])]);
+
+    // Þrepa-lína (step line) í stað beinnar skálínu milli punkta: verðið
+    // var óbreytt þangað til það stökk — ská-lína myndi gefa ranglega í
+    // skyn stigvaxandi breytingu.
+    let path = `M${coords[0][0]},${coords[0][1]}`;
+    for (let i = 1; i < coords.length; i++) {
+      const [x, y] = coords[i];
+      const [, prevY] = coords[i - 1];
+      path += ` L${x},${prevY} L${x},${y}`;
+    }
+    const last = coords[coords.length - 1];
+
+    const yAxis = ticks.map((v) => {
+      const y = yFor(v);
+      return `
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--rule)" stroke-width="1" />
+        <text x="${padL - 8}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="13" fill="var(--ink-faint)">${axisFormatter(v)}</text>
+      `;
+    }).join("");
+
+    const monthTicks = [];
+    {
+      const seen = new Set();
+      const cursor = new Date(tMin);
+      cursor.setUTCDate(1);
+      cursor.setUTCHours(0, 0, 0, 0);
+      while (cursor.getTime() <= tMax) {
+        const key = `${cursor.getUTCFullYear()}-${cursor.getUTCMonth()}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          const t = Math.max(cursor.getTime(), tMin);
+          monthTicks.push({ t, label: `${MONTH_NAMES[cursor.getUTCMonth()].slice(0, 3)} ${cursor.getUTCFullYear()}` });
+        }
+        cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+      }
+    }
+    let thinned = monthTicks;
+    const maxLabels = small ? 4 : 6;
+    // Fyrsti mánuðurinn er oft aðeins nokkrir dagar; sleppa honum ef hann rekst á þann næsta.
+    if (thinned.length > 1 && xFor(thinned[1].t) - xFor(thinned[0].t) < 62) thinned = thinned.slice(1);
+    if (thinned.length > maxLabels) {
+      const step = Math.ceil(thinned.length / maxLabels);
+      thinned = thinned.filter((_, i) => i % step === 0);
+    }
+    const xAxis = thinned.map(({ t, label }) => {
+      const x = xFor(t).toFixed(1);
+      return `
+        <line x1="${x}" y1="${padT}" x2="${x}" y2="${h - padB}" stroke="var(--rule)" stroke-width="1" />
+        <text x="${x}" y="${h - padB + 17}" text-anchor="middle" font-size="13" fill="var(--ink-faint)">${label}</text>
+      `;
+    }).join("");
+
+    // Lóðrétt rauð lína á tiltekinni dagsetningu (t.d. 23. sept. hjá frystum vörum).
+    let markerSvg = "";
+    for (const mk of marker || []) {
+      const mt = new Date(mk.date + "T00:00:00Z").getTime();
+      if (mt >= tMin && mt <= tMax) {
+        const mx = xFor(mt).toFixed(1);
+        const anchor = Number(mx) > w - 90 ? "end" : "start";
+        const tx = anchor === "end" ? Number(mx) - 4 : Number(mx) + 4;
+        markerSvg += `
+          <line x1="${mx}" y1="${padT}" x2="${mx}" y2="${h - padB}" stroke="#d62828" stroke-width="2" />
+          <text x="${tx}" y="${padT + 11}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="#d62828">${mk.label}</text>`;
+      }
+    }
+
+    const dots = coords.map(([x, y]) => `<circle class="spark-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" />`).join("");
+    const hitAreas = coords.map(([x, y], i) => `
+      <circle class="spark-hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="transparent"
+        data-date="${points[i][0]}" data-price="${points[i][1]}" data-time="${times[i]}" data-x="${x}" data-y="${y}" />
+    `).join("");
+
+    return `
+      <div class="spark-wrap">
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;" preserveAspectRatio="xMidYMid meet">
+          ${xAxis}
+          ${yAxis}
+          ${markerSvg}
+          <path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+          ${dots}
+          <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.5" fill="var(--brand)" stroke="var(--ink)" stroke-width="1.5" />
+          ${hitAreas}
+          <rect class="spark-hitzone" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" />
+        </svg>
+        <div class="spark-tooltip" id="sparkTooltip"></div>
+      </div>
+    `;
+  }
+
+  function priceChartHtml() {
+    return `
+      <div class="chart-block">
+        <div class="chart-range-tabs">
+          ${CHART_RANGE_OPTIONS.map((r) => `<button type="button" class="chart-range-tab${r.key === "all" ? " active" : ""}" data-range="${r.key}">${r.label}</button>`).join("")}
+        </div>
+        <div class="chart-canvas"></div>
+      </div>
+    `;
+  }
+
+  function wirePriceChart(root, allPoints, valueFormatter, axisFormatter, anchorZero, marker) {
+    const block = root.querySelector(".chart-block");
+    if (!block) return;
+    const canvas = block.querySelector(".chart-canvas");
+    const tabs = Array.from(block.querySelectorAll(".chart-range-tab"));
+    const fmtVal = valueFormatter || fmtISK;
+    const fmtAxis = axisFormatter || fmtVal;
+
+    function render(rangeKey) {
+      const filtered = filterPointsByRange(allPoints, rangeKey);
+      canvas.innerHTML = chartSvgHtml(filtered, fmtAxis, anchorZero, marker);
+      wireChartHover(canvas, fmtVal);
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.toggle("active", b === btn));
+        render(btn.dataset.range);
+      });
+    });
+
+    render("all");
+  }
+
+  function wireChartHover(root, valueFormatter) {
+    const fmt = valueFormatter || fmtISK;
+    const wrap = root.querySelector(".spark-wrap");
+    const tooltip = root.querySelector("#sparkTooltip");
+    if (!wrap || !tooltip) return;
+    const svg = wrap.querySelector("svg");
+    const hitzone = wrap.querySelector(".spark-hitzone");
+    if (!svg || !hitzone) return;
+    const vb = svg.viewBox.baseVal;
+    const w = vb.width, h = vb.height;
+
+    const pts = Array.from(wrap.querySelectorAll(".spark-hit")).map((el) => ({
+      x: Number(el.dataset.x),
+      y: Number(el.dataset.y),
+      date: el.dataset.date,
+      price: Number(el.dataset.price),
+      time: Number(el.dataset.time),
+    }));
+    if (!pts.length) return;
+
+    // Finnur "þrepið" (segment) sem músin er stödd í — verðið helst
+    // óbreytt frá punkti i þangað til næsti punktur tekur við, svo
+    // punktur i er rétta verðið fyrir alla daga þar á milli.
+    function pointForX(mx) {
+      if (mx <= pts[0].x) return pts[0];
+      if (mx >= pts[pts.length - 1].x) return pts[pts.length - 1];
+      let lo = 0, hi = pts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (pts[mid].x <= mx) lo = mid; else hi = mid - 1;
+      }
+      return pts[lo];
+    }
+
+    // Reiknar nákvæma dagsetningu undir músinni með því að brúa (interpolate)
+    // milli tímastimpla nágrannapunktanna, svo dagurinn sem sýndur er passi
+    // við x-staðsetninguna, ekki bara næsta skráða punkt.
+    function dateForX(mx, segStart) {
+      const i = pts.indexOf(segStart);
+      const next = pts[i + 1];
+      if (!next || mx <= segStart.x) return segStart.date;
+      const frac = Math.min(1, Math.max(0, (mx - segStart.x) / (next.x - segStart.x)));
+      const t = segStart.time + frac * (next.time - segStart.time);
+      const d = new Date(t);
+      const y = d.getUTCFullYear(), m = String(d.getUTCMonth() + 1).padStart(2, "0"), day = String(d.getUTCDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function handleMove(clientX) {
+      const rect = svg.getBoundingClientRect();
+      const relX = clientX - rect.left;
+      const mx = (relX / rect.width) * w;
+      const seg = pointForX(mx);
+      const date = dateForX(mx, seg);
+      tooltip.innerHTML = `<strong>${fmt(seg.price)}</strong><br>${fmtDateShort(date)}`;
+      tooltip.style.left = `${(Math.min(Math.max(mx, 0), w) / w) * 100}%`;
+      tooltip.style.top = `${(seg.y / h) * 100}%`;
+      tooltip.style.display = "block";
+    }
+
+    hitzone.addEventListener("mousemove", (e) => handleMove(e.clientX));
+    hitzone.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+    hitzone.addEventListener("touchstart", (e) => {
+      if (e.touches[0]) { e.preventDefault(); handleMove(e.touches[0].clientX); }
+    }, { passive: false });
+    hitzone.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) { e.preventDefault(); handleMove(e.touches[0].clientX); }
+    }, { passive: false });
+    wrap.addEventListener("touchend", () => { tooltip.style.display = "none"; });
+  }
+
+  // Krónan byggir vörusíðuslóðir sínar svona:
+  // kronan.is/vara/{vörunúmer}-{nafn-vörunnar-í-lágstöfum-með-bandstrikum}
+  function kronanProductUrl(sku, name) {
+    const slug = (name || "")
+      .toLowerCase()
+      .replace(/á/g, "a").replace(/é/g, "e").replace(/í/g, "i")
+      .replace(/ó/g, "o").replace(/ú/g, "u").replace(/ý/g, "y")
+      .replace(/ö/g, "o").replace(/þ/g, "th").replace(/æ/g, "ae").replace(/ð/g, "d")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    return `https://kronan.is/vara/${sku}${slug ? "-" + slug : ""}`;
+  }
+
+  // Vörunúmer sem Krónan hefur fryst verð á (úr data/frozen-prices.json).
+  const FREEZE_MARKER_DATE = "2026-09-23";
+  let frozenSkuSetPromise = null;
+  function loadFrozenSkus() {
+    if (!frozenSkuSetPromise) {
+      frozenSkuSetPromise = fetch("data/frozen-prices.json", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : { products: [] }))
+        .then((d) => ({ skus: new Set((d.products || []).map((p) => String(p.sku))), ended: !!d.ended, freezeEnd: d.freezeEnd }))
+        .catch(() => ({ skus: new Set(), ended: false }));
+    }
+    return frozenSkuSetPromise;
+  }
+
+  async function openProduct(sku, name, brand, category) {
+    const token = showModal(PRODUCT_PREFIX + sku, name);
+    modalContent.innerHTML = '<div class="status">Sæki verðsögu…</div>';
+
+    const hist = await fetchHistory(sku);
+    const points = hist.h; // [[date, price, pricePerKiloOrNull], ...]
+    const prices = points.map((p) => p[1]);
+    const currentPrice = prices[prices.length - 1];
+    const low = prices.length ? Math.min(...prices) : null;
+    const high = prices.length ? Math.max(...prices) : null;
+
+    const fav = isFavorite(sku);
+    const categoryHtml = category ? await categoryIndexSummaryHtml(category) : "";
+    const frozenInfo = await loadFrozenSkus();
+    const isFrozen = frozenInfo.skus.has(String(sku));
+    const freezeMarker = isFrozen
+      ? [{ date: FREEZE_MARKER_DATE, label: "23. sept." }, ...(frozenInfo.ended ? [{ date: frozenInfo.freezeEnd, label: "31. des." }] : [])]
+      : null;
+
+    if (token !== modalToken) return;
+    modalContent.innerHTML = `
+      <h2>${name}</h2>
+      <div class="modal-meta">${sku}${brand ? " · " + brand : ""}</div>
+      <div class="modal-price">${currentPrice != null ? fmtISK(currentPrice) : "—"}</div>
+      <div class="modal-badges">
+        ${currentPrice != null && currentPrice === low ? '<span class="badge-tag">Lægsta verð sem sést hefur</span>' : ""}
+        ${currentPrice != null && currentPrice === high && low !== high ? '<span class="badge-tag">Hæsta verð sem sést hefur</span>' : ""}
+        ${isFrozen ? `<span class="badge-tag" style="background:var(--up);border-color:var(--up);color:#fff;">${frozenInfo.ended ? "Var á frystu verði til 31. des. (rauðar línur)" : "Fryst verð hjá Krónunni (rauð lína: 23. sept.)"}</span>` : ""}
+      </div>
+      <a href="${kronanProductUrl(sku, name)}" target="_blank" rel="noopener" class="kronan-product-link">Skoða vöruna hjá Krónunni ↗</a>
+      ${priceChartHtml()}
+      <button type="button" class="fav-toggle" id="shareBtn">Deila vöru</button>
+      <button class="fav-toggle ${fav ? "active" : ""}" id="favToggleBtn">
+        ${fav ? "★ Í eftirlæti — fjarlægja" : "☆ Bæta í eftirlæti"}
+      </button>
+      ${categoryHtml}
+    `;
+    document.getElementById("shareBtn").addEventListener("click", (e) => shareProduct(e.currentTarget, sku, name));
+    document.getElementById("favToggleBtn").addEventListener("click", () => {
+      toggleFavorite(sku, name, brand);
+      openProduct(sku, name, brand, category); // re-render to flip button state
+    });
+    wirePriceChart(modalContent, points, fmtISK, (v) => fmtISK(Math.round(v)), false, freezeMarker);
+    modalContent.querySelectorAll(".cat-link").forEach((el) => {
+      el.addEventListener("click", () => openCategory(el.dataset.category));
+    });
+  }
+
+  async function categoryIndexSummaryHtml(category) {
+    const trends = await ensureCategoryTrendsLoaded();
+    const points = trends[category] || [];
+    const values = points.map((p) => p[1]);
+    const current = values.length ? values[values.length - 1] : null;
+    const base = values.length ? values[0] : null;
+    const changeFromStart = base ? Math.round(((current - base) / base) * 1000) / 10 : null;
+
+    const subs = await ensureCategorySubindicesLoaded();
+    const hagstofaLine = subs[category]
+      ? ` · Hagstofan: ${fmtCpiPercent(subs[category].yearChangePercent)} á ári`
+      : "";
+
+    return `
+      <div class="anova-box" style="margin-top:16px;">
+        <strong>Flokkurinn <span class="cat-link" data-category="${category.replace(/"/g,'&quot;')}">${category}</span>:</strong><br>
+        ${changeFromStart != null ? `${changeFromStart > 0 ? "+" : ""}${fmtIndex(changeFromStart)}% frá upphafi` : "engin gögn ennþá"}${hagstofaLine}
+      </div>
+    `;
+  }
+
+  // ---------- category trend modal ----------
+  let categoryTrends = null;
+  async function ensureCategoryTrendsLoaded() {
+    if (categoryTrends) return categoryTrends;
+    try {
+      const res = await fetch(withCacheBust("data/category-trends.json"));
+      categoryTrends = res.ok ? await res.json() : {};
+    } catch {
+      categoryTrends = {};
+    }
+    return categoryTrends;
+  }
+
+  function fmtIndex(n) {
+    return fmtNum(n, 1);
+  }
+
+  async function openCategory(name) {
+    const token = showModal(CATEGORY_PREFIX + encodeURIComponent(name), name);
+    modalContent.innerHTML = '<div class="status">Sæki verðþróun flokks…</div>';
+
+    const trends = await ensureCategoryTrendsLoaded();
+    const points = trends[name] || [];
+    const values = points.map((p) => p[1]);
+    const current = values.length ? values[values.length - 1] : null;
+    const base = values.length ? values[0] : null;
+    const changeFromStart = base ? Math.round(((current - base) / base) * 1000) / 10 : null;
+
+    // Síaðu vörurnar frá núverandi movers eftir flokki
+    const categoryIncreases = currentMovers ? (currentRange === "weekly" ? currentMovers.weekly.topIncreasesByAmount : currentMovers.topIncreasesByAmount)
+      .filter((it) => it.category === name) : [];
+    const categoryDecreases = currentMovers ? (currentRange === "weekly" ? currentMovers.weekly.topDecreasesByAmount : currentMovers.topDecreasesByAmount)
+      .filter((it) => it.category === name) : [];
+
+    const productsHtml = categoryIncreases.length || categoryDecreases.length
+      ? `
+        <div style="margin-top:20px;">
+          <div class="section-label">Vörur sem breyttust</div>
+          ${categoryIncreases.length ? `
+            <div style="margin-bottom:16px;">
+              <div style="color:var(--up); font-weight:700; margin-bottom:6px;">Hækkuðu (${categoryIncreases.length})</div>
+              ${renderList(categoryIncreases, "up", currentSort)}
+            </div>
+          ` : ""}
+          ${categoryDecreases.length ? `
+            <div>
+              <div style="color:var(--down); font-weight:700; margin-bottom:6px;">Lækkuðu (${categoryDecreases.length})</div>
+              ${renderList(categoryDecreases, "down", currentSort)}
+            </div>
+          ` : ""}
+        </div>
+      `
+      : `<div class="empty" style="margin-top:20px;">Engar vörur í þessum flokki breyttust á þessu tímabili.</div>`;
+
+    const hagstofaHtml = await hagstofaCategoryHtml(name);
+
+    if (token !== modalToken) return;
+    modalContent.innerHTML = `
+      <h2>${name}</h2>
+      <div class="modal-meta">Vöruflokkur · meðalverðbreyting síðan ${points.length ? fmtDateShort(points[0][0]) : "upphaf"}</div>
+      <div class="modal-price ${changeFromStart > 0 ? "up" : changeFromStart < 0 ? "down" : ""}">${changeFromStart != null ? `${changeFromStart > 0 ? "+" : ""}${fmtIndex(changeFromStart)}%` : "—"}</div>
+      ${priceChartHtml()}
+      <div class="modal-meta" style="margin-top:10px;">Meðaltal af verðbreytingu allra vara í flokknum miðað við fyrstu verðmynd — ekki opinber vísitala.</div>
+      ${hagstofaHtml}
+      ${productsHtml}
+    `;
+    wirePriceChart(modalContent, points, (v) => {
+      const pct = base ? ((v - base) / base) * 100 : 0;
+      return `${pct > 0 ? "+" : ""}${fmtIndex(Math.round(pct * 10) / 10)}%`;
+    }, undefined, true);
+    attachLineClicks(modalContent);
+  }
+
+  let categorySubindices = null;
+  async function ensureCategorySubindicesLoaded() {
+    if (categorySubindices === null) {
+      try {
+        const res = await fetch(withCacheBust("data/cpi-categories.json"));
+        categorySubindices = res.ok ? await res.json() : {};
+      } catch {
+        categorySubindices = {};
+      }
+    }
+    return categorySubindices;
+  }
+  async function hagstofaCategoryHtml(name) {
+    const subs = await ensureCategorySubindicesLoaded();
+    const c = subs[name];
+    if (!c) return "";
+    return `
+      <div class="anova-box" style="margin-top:16px;">
+        <strong>Samkvæmt Hagstofunni (opinber undirvísitala, ${fmtCpiMonth(c.month)}):</strong><br>
+        ${fmtIndex(c.index)} stig · mánaðarbreyting ${fmtCpiPercent(c.monthChangePercent)} · ársbreyting ${fmtCpiPercent(c.yearChangePercent)}
+      </div>
+    `;
+  }
+
+  document.getElementById("modalClose").addEventListener("click", closeModal);
+  modalBackdrop.addEventListener("click", (e) => {
+    if (e.target === modalBackdrop) closeModal();
+  });
+
+  // ---------- movers rendering ----------
+  const CATEGORY_ICONS = {
+    "Ávextir": '<circle cx="8" cy="9.3" r="5.2" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <ellipse cx="6" cy="7.5" rx="1.3" ry="0.7" fill="#ffffff" opacity="0.4"/> <path d="M8 4.3c0-1 .3-1.6 1-2.1" stroke="#2a2822" stroke-width="1.1" fill="none" stroke-linecap="round"/> <path d="M8.8 3c1.2-1.2 3-.2 2.4 1.3-.6 1.3-2.6.8-2.7-1.1z" fill="#2a2822"/>',
+    "Grænmeti": '<path d="M9.3 4.2l-3.6 9.6a1 1 0 001.8.7l3.6-9.6z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M9.2 4.4c-.8-1.4-.4-2.7-1.4-3.4 M8.7 3.2c-1.4-.2-1.8-1.4-3-1.4 M9.8 3.6c.6-1.4 2-1.6 2.2-2.6" stroke="#2a2822" stroke-width="1.1" fill="none" stroke-linecap="round"/>',
+    "Tilbúnir réttir": '<path d="M3 8h10a5 5 0 01-10 0z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M6 4.5c0-1 .8-1 .8-2M8 3.5c0-1 .8-1 .8-2M10 4.5c0-1 .8-1 .8-2" stroke="#2a2822" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>',
+    "Fiskur": '<path d="M2 8c3-4 9-4 12 0-3 4-9 4-12 0z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <circle cx="4.3" cy="7" r="0.7" fill="#2a2822"/> <path d="M14 8l2.2-2.2v4.4z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/>',
+    "Kjöt": '<path d="M6 3c3-1 6 2 5 5s-4 2-6 4c-1 1-3 1-3-1s2-2 3-3c-2-1-2-4 1-5z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/>',
+    "Frystivara": '<g stroke="#2a2822" stroke-width="1.3" stroke-linecap="round"> <path d="M8 1.5v13M2.8 4.75l10.4 6.5M2.8 11.25l10.4-6.5"/> </g> <g fill="#FFE800" stroke="#2a2822" stroke-width="0.6"><circle cx="8" cy="1.5" r="1"/><circle cx="8" cy="14.5" r="1"/></g>',
+    "Á brauð": '<path d="M3 14V6a5 5 0 0110 0v8z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <circle cx="8" cy="9.3" r="1.6" fill="#2a2822"/>',
+    "Mjólkurvörur og egg": '<ellipse cx="6" cy="10.5" rx="3.5" ry="4.2" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M11 3h4l1 2v9h-5z" fill="#fff" stroke="#2a2822" stroke-width="0.7"/> <path d="M11 3l2.5 2L16 3" stroke="#2a2822" stroke-width="0.7" fill="none"/>',
+    "Vegan": '<path d="M3 13c0-6 4-10 10-10 0 6-4 10-10 10z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M3 13c3-3 5-5 10-10" stroke="#2a2822" stroke-width="1" fill="none"/>',
+    "Morgunmatur og heilsubót": '<path d="M2 8h12a6 6 0 01-12 0z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M8 8V2" stroke="#2a2822" stroke-width="1.3" stroke-linecap="round"/> <circle cx="8" cy="2" r="1.1" fill="#2a2822"/>',
+    "Brauð, kökur og kex": '<path d="M2 14V8a6 6 0 0112 0v6z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M2 11h12" stroke="#2a2822" stroke-width="0.8" opacity="0.6"/>',
+    "Lífrænt vottað": '<circle cx="8" cy="8" r="6.5" fill="none" stroke="#2a2822" stroke-width="1.2"/> <path d="M5.3 10.7c0-3.2 2.2-5.4 5.4-5.4 0 3.2-2.2 5.4-5.4 5.4z" fill="#FFE800" stroke="#2a2822" stroke-width="0.6"/>',
+    "Bakstur": '<rect x="3" y="7" width="10" height="2.2" rx="1.1" fill="#FFE800" stroke="#2a2822" stroke-width="0.7"/> <circle cx="2" cy="8" r="1.4" fill="#2a2822"/><circle cx="14" cy="8" r="1.4" fill="#2a2822"/>',
+    "Laugardags": '<path d="M8 1l1.8 4.6L15 6l-3.7 3.2L12.4 15 8 12.3 3.6 15l1.1-5.8L1 6l5.2-.4z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/>',
+    "Eldamennskan": '<path d="M3 7h10v4a5 5 0 01-10 0z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M2 7h12" stroke="#2a2822" stroke-width="1.2" stroke-linecap="round"/> <path d="M8 4.2c.8-.6.8-1.4 0-2.2-.4.8-1 .8-.6 1.6.2.4.4.4.6.6z" fill="#2a2822"/>',
+    "Heimilið": '<path d="M2 8l6-5 6 5v6.2a.8.8 0 01-.8.8H2.8a.8.8 0 01-.8-.8z" fill="#FFE800" stroke="#2a2822" stroke-width="0.7"/> <path d="M1.3 8.6L8 3l6.7 5.6" stroke="#2a2822" stroke-width="1.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/> <rect x="6.8" y="9.5" width="2.4" height="5" fill="#2a2822"/>',
+    "Börnin": '<path d="M6 2h4v2l1 1v8a1 1 0 01-1 1H6a1 1 0 01-1-1V5l1-1z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M5 8h6" stroke="#2a2822" stroke-width="1" opacity="0.6"/>',
+    "Á ferðinni": '<path d="M4 4h8l-1 10H5z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M4 4c0-1.2 1.2-2 4-2s4 .8 4 2z" fill="#2a2822"/>',
+    "Snyrtivara": '<rect x="5" y="6" width="6" height="8" rx="1.4" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M7 6V3.3h2V6" stroke="#2a2822" stroke-width="1" fill="none"/> <rect x="6.3" y="1.6" width="3.4" height="1.6" rx="0.6" fill="#2a2822"/>',
+    "Drykkir": '<path d="M4 3h8l-1 11H5z" fill="#fff" stroke="#2a2822" stroke-width="0.8"/> <path d="M4.6 6.5h6.8l-.7 7.5H5.3z" fill="#FFE800" stroke="#2a2822" stroke-width="0.5"/>',
+    "Heitir drykkir": '<path d="M3 5h8v6a4 4 0 01-8 0z" fill="#FFE800" stroke="#2a2822" stroke-width="0.8"/> <path d="M11 6h1.5a2 2 0 010 4H11" stroke="#2a2822" stroke-width="1.2" fill="none"/> <path d="M5 3c0-1 1-1 1-2M8 3c0-1 1-1 1-2" stroke="#2a2822" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.6"/>',
+    "Dýrin": '<g fill="#FFE800" stroke="#2a2822" stroke-width="0.6"> <circle cx="5" cy="5" r="1.4"/><circle cx="9" cy="4" r="1.4"/><circle cx="12" cy="6.5" r="1.4"/> <circle cx="8" cy="11" r="2.8"/> </g>',
+    "Óskilgreint": '<circle cx="8" cy="8" r="6.5" fill="none" stroke="#2a2822" stroke-width="1.2"/> <path d="M6 6.5a2 2 0 113 1.7c-.6.4-1 .8-1 1.8" stroke="#2a2822" stroke-width="1.2" fill="none" stroke-linecap="round"/> <circle cx="8" cy="11.7" r="0.5" fill="#2a2822"/>',
+  };
+
+  function categoryIconSvg(name) {
+    const inner = CATEGORY_ICONS[name];
+    if (!inner) return `<svg class="cat-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M1.5 8.2 8 1.7h6.3V8l-6.5 6.5z" fill="#FFE800" stroke="#2a2822" stroke-width=".8"/><circle cx="11.6" cy="4.4" r="1.1" fill="#2a2822"/></svg>`;
+    return `<svg class="cat-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">${inner}</svg>`;
+  }
+
+  function metaLine(it) {
+    const catHtml = it.category ? `<span class="cat-link" data-category="${it.category.replace(/"/g,'&quot;')}">${it.category}</span>` : "";
+    return [catHtml, it.brand].filter(Boolean).join(" · ");
+  }
+
+  const esc = (v) => String(v || "").replace(/"/g, "&quot;");
+  const lineAttrs = (it) => `data-sku="${it.sku}" data-name="${esc(it.name)}" data-brand="${esc(it.brand)}" data-category="${esc(it.category)}"`;
+  // Verðmiðinn: talan stór, einingin lítil.
+  function tagHtml(price, unit) {
+    const u = unit && unit.toLowerCase() !== "stk" ? "kr/" + unit.toLowerCase() : "kr";
+    return `<div class="tag">${fmtNum(price)}<small>${u}</small></div>`;
+  }
+
+  function renderList(items, direction, sortMode) {
+    if (!items || items.length === 0) return '<div class="empty">Engar breytingar</div>';
+    return items.map((it) => `
+      <div class="line ${direction}" ${lineAttrs(it)}>
+        <div class="line-icon">${categoryIconSvg(it.category)}</div>
+        <div><div class="name">${it.name}</div><div class="meta">${metaLine(it)}${it.returned ? ' <span class="returned-tag" title="Varan var á þessu verði eða hærra síðustu 30 daga á undan, t.d. fyrir tilboð">↩ aftur í fyrra verð</span>' : ""}</div></div>
+        <div class="delta"><div class="percent">${sortMode === "amount" ? fmtAmount(it.amount) : fmtPercent(it.percent)}</div><div class="prices">áður ${fmtNum(it.priceBefore)} kr</div></div>
+        ${tagHtml(it.priceAfter, it.unit)}
+      </div>
+    `).join("");
+  }
+
+  // Shows the first 4 movers; the rest render hidden and are revealed by
+  // a single shared "sjá fleiri" button below both columns.
+  const MOVERS_PREVIEW_COUNT = 8;
+  function renderMoversSection(items, direction, sortMode) {
+    if (!items || items.length === 0) return renderList(items, direction, sortMode);
+    const visible = items.slice(0, MOVERS_PREVIEW_COUNT);
+    const extra = items.slice(MOVERS_PREVIEW_COUNT);
+    if (extra.length === 0) return `<div class="movers-block">${renderList(visible, direction, sortMode)}</div>`;
+    return `
+      <div class="movers-block">
+        <div class="movers-visible">${renderList(visible, direction, sortMode)}</div>
+        <div class="movers-extra" hidden>${renderList(extra, direction, sortMode)}</div>
+      </div>
+    `;
+  }
+
+  function attachSeeMoreToggle(root, totalExtra) {
+    const btn = root.querySelector(".see-more-btn");
+    if (!btn) return;
+    btn.addEventListener("click", () => {
+      const extras = root.querySelectorAll(".movers-extra");
+      const collapsed = extras.length > 0 && extras[0].hasAttribute("hidden");
+      extras.forEach((extra) => {
+        if (collapsed) extra.removeAttribute("hidden");
+        else extra.setAttribute("hidden", "");
+      });
+      btn.textContent = collapsed ? "Sýna færri" : `Sjá fleiri (${totalExtra})`;
+    });
+  }
+
+  function renderExtreme(item) {
+    if (!item) return '<div class="empty">Engin gögn</div>';
+    return `
+      <div class="line" ${lineAttrs(item)}>
+        <div class="line-icon">${categoryIconSvg(item.category)}</div>
+        <div><div class="name">${item.name}</div><div class="meta">${metaLine(item)}</div></div>
+        <div></div>
+        ${tagHtml(item.price)}
+      </div>
+    `;
+  }
+
+  function renderExtremeList(items) {
+    if (!items || items.length === 0) return '<div class="empty">Engin gögn</div>';
+    return items.map(renderExtreme).join("");
+  }
+
+  function renderVolatile(items) {
+    if (!items || items.length === 0) return '<div class="empty">Ekki nóg gögn ennþá — kemur eftir nokkra daga</div>';
+    return items.map((it) => `
+      <div class="line" ${lineAttrs(it)}>
+        <div class="line-icon">${categoryIconSvg(it.category)}</div>
+        <div><div class="name">${it.name}</div><div class="meta">${metaLine(it)}</div></div>
+        <div class="delta"><div class="percent">${it.changes} breytingar</div><div class="prices">á ${it.days} dögum</div></div>
+        ${tagHtml(it.lastPrice)}
+      </div>
+    `).join("");
+  }
+
+  function attachLineClicks(root) {
+    root.querySelectorAll(".line[data-sku]").forEach((el) => {
+      const open = () => openProduct(el.dataset.sku, el.dataset.name, el.dataset.brand, el.dataset.category);
+      el.tabIndex = 0;
+      el.addEventListener("click", open);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === el) open(); });
+    });
+    root.querySelectorAll(".cat-link").forEach((el) => {
+      el.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openCategory(el.dataset.category);
+      });
+    });
+  }
+
+  let currentView = "overview"; // "overview" | "extremes"
+  const viewTabsEl = document.getElementById("viewTabs");
+  function setView(view) {
+    if (view === currentView) return;
+    currentView = view;
+    viewTabsEl.querySelectorAll(".view-tab").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
+    rangeTabsEl.style.display = view === "overview" ? "" : "none";
+    sortTabsEl.style.display = view === "overview" ? "" : "none";
+    renderRangeView();
+  }
+  viewTabsEl.querySelectorAll(".view-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.view === currentView) return;
+      setView(btn.dataset.view);
+      history.pushState(null, "", viewUrl());
+    });
+  });
+
+  let currentRange = "daily";
+  let rangeChosen = false; // hefur notandinn sjálfur valið tímabil?
+  const rangeTabsEl = document.getElementById("rangeTabs");
+  rangeTabsEl.querySelectorAll(".range-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.range === currentRange) return;
+      rangeChosen = true;
+      currentRange = btn.dataset.range;
+      rangeTabsEl.querySelectorAll(".range-tab").forEach((b) => b.classList.toggle("active", b === btn));
+      renderRangeView();
+    });
+  });
+
+  let currentSort = "percent"; // "percent" | "amount"
+  const sortTabsEl = document.getElementById("sortTabs");
+  sortTabsEl.querySelectorAll(".sort-tab").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      if (btn.dataset.sort === currentSort) return;
+      currentSort = btn.dataset.sort;
+      sortTabsEl.querySelectorAll(".sort-tab").forEach((b) => b.classList.toggle("active", b === btn));
+      renderRangeView();
+    });
+  });
+
+  const EMPTY_RANGE = { comparedTo: null, increasedCount: 0, decreasedCount: 0, topIncreases: [], topDecreases: [], topIncreasesByAmount: [], topDecreasesByAmount: [] };
+  function rangeData(movers, range) {
+    if (range === "weekly") return movers.weekly || EMPTY_RANGE;
+    if (range === "monthly") return movers.monthly || EMPTY_RANGE;
+    if (range === "mtd") return movers.monthToDate || EMPTY_RANGE;
+    return movers;
+  }
+
+  const shrinkAlertEl = document.getElementById("shrinkAlert");
+
+  function renderShrinkAlert(alerts) {
+    if (!alerts || alerts.length === 0) { shrinkAlertEl.hidden = true; return; }
+    const items = alerts.slice(0, 8).map((a) =>
+      `<li>${a.name}${a.brand ? " · " + a.brand : ""} — kg-verð upp ${fmtPercent(a.percent)} (${fmtISK(a.price)} óbreytt)</li>`
+    ).join("");
+    shrinkAlertEl.innerHTML = `
+      <strong>⚠ Grunur um shrinkflation</strong>
+      Verðið á miðanum er óbreytt, en kílóverðið hækkaði samt — sem þýðir að pakkningin sjálf hefur líklega minnkað:
+      <ul>${items}</ul>
+      ${alerts.length > 8 ? `<div style="margin-top:4px;">...og ${alerts.length - 8} til viðbótar.</div>` : ""}
+    `;
+    shrinkAlertEl.hidden = false;
+  }
+
+  function renderMovers(movers) {
+    currentMovers = movers;
+    if (!rangeChosen) {
+      const changed = (r) => (r?.increasedCount || 0) + (r?.decreasedCount || 0) > 0;
+      currentRange = !changed(movers) && changed(movers.weekly) ? "weekly" : "daily";
+      rangeTabsEl.querySelectorAll(".range-tab").forEach((b) => b.classList.toggle("active", b.dataset.range === currentRange));
+    }
+    dateLabelEl.textContent = fmtDateShort(movers.date);
+    renderShrinkAlert(movers.shrinkflationAlerts);
+    renderHeaderMetrics();
+    renderHero();
+    renderRangeView();
+  }
+
+  function renderRangeView() {
+    renderViewHead();
+    if (!currentMovers) return;
+    renderHeroCounts();
+    renderCategoryBreakdown(rangeData(currentMovers, currentRange));
+    if (currentView === "extremes") { renderExtremesView(); return; }
+    if (currentView === "stats") { renderStatsView(); return; }
+    if (currentView === "frozen") { renderFrozenView(); return; }
+    if (currentView === "hourly") { renderHourlyView(); return; }
+    renderOverviewView();
+  }
+
+  let hourlyIndexCache = null;
+  let hourlyDayCache = new Map();
+
+  async function renderHourlyView() {
+    contentEl.innerHTML = skeletonHtml();
+    try {
+      if (hourlyIndexCache === null) {
+        hourlyIndexCache = await fetchJson("data/hourly/index.json");
+      }
+      if (hourlyIndexCache.length === 0) {
+        contentEl.innerHTML = '<div class="status">Engar klukkutíma-athuganir skráðar ennþá — þær byrja að birtast eftir að fyrsta klukkutíma-keyrslan hefur farið fram.</div>';
+        return;
+      }
+
+      const latestDay = hourlyIndexCache[hourlyIndexCache.length - 1];
+      if (!hourlyDayCache.has(latestDay)) {
+        hourlyDayCache.set(latestDay, await fetchJson(`data/hourly/${latestDay}.json`));
+      }
+      const events = hourlyDayCache.get(latestDay);
+
+      if (events.length === 0) {
+        contentEl.innerHTML = `<div class="status">Engar verðbreytingar skráðar ${fmtDateShort(latestDay)} ennþá.</div>`;
+        return;
+      }
+
+      // Nýjustu breytingarnar efst.
+      const sorted = [...events].sort((a, b) => b.time.localeCompare(a.time));
+      const rows = sorted.map((e) => `
+        <div class="line" data-sku="${e.sku}" data-name="${e.name.replace(/"/g,'&quot;')}" data-brand="${(e.brand||"").replace(/"/g,'&quot;')}" data-category="${(e.category||"").replace(/"/g,'&quot;')}">
+          <div class="line-icon">${categoryIconSvg(e.category)}</div>
+          <div class="name">${e.name}</div>
+          <div class="percent ${e.percent > 0 ? "up" : e.percent < 0 ? "down" : ""}">${fmtPercent(e.percent)}</div>
+          <div class="meta">${metaLine(e)} · kl. ${e.time}</div>
+          <div class="prices">${fmtISKUnit(e.priceBefore, e.unit)} → ${fmtISKUnit(e.priceAfter, e.unit)}</div>
+        </div>
+      `).join("");
+
+      contentEl.innerHTML = `
+        <div class="section-label">Verðbreytingar eftir klukkustund — ${fmtDateShort(latestDay)}</div>
+        <p class="fine">
+          Athugað á klukkutíma fresti (þegar keyrslan er virk) — sýnir nákvæmlega hvenær yfir daginn verð breyttust, ekki bara að þau breyttust.
+        </p>
+        ${rows}
+      `;
+      attachLineClicks(contentEl);
+    } catch (e) {
+      showRetryError(contentEl, e, renderHourlyView);
+    }
+  }
+
+
+
+  function frozenChange(c, label) {
+    if (!c) return `${label}: engin gögn`;
+    const cls = c.amount > 0 ? "up" : c.amount < 0 ? "down" : "";
+    const sign = c.amount > 0 ? "+" : "";
+    return `${label}: <span class="${cls}">${sign}${fmtNum(c.amount)} kr (${c.percent == null ? "—" : fmtPercent(c.percent)})</span>`;
+  }
+
+  function frozenFigs(all) {
+    const key = frozenCache.ended ? "sinceEnd" : "shelfSince";
+    const has = all.filter((p) => p[key]);
+    const up = has.filter((p) => p[key].amount > 0);
+    const down = has.filter((p) => p[key].amount < 0).length;
+    const kgSame = frozenCache.ended ? 0 : up.filter((p) => p.chargedByWeight && p.kgSince && p.kgSince.amount === 0).length;
+    const since = frozenCache.ended ? "31. desember" : fmtDateShort(frozenCache.baseDate || "2026-09-23");
+    const fig = (n, label) => `<div class="fig"><b>${fmtNum(n)}</b>${label}</div>`;
+    const kgNote = !kgSame ? "" : `, en kílóverðið er óbreytt hjá ${kgSame === up.length ? "þeim öllum" : kgSame + " þeirra"}`;
+    return `<div class="totals">
+        ${fig(up.length, `hafa hækkað frá ${since}${kgNote}`)}
+        ${fig(down, `hafa lækkað frá ${since}`)}
+        ${fig(has.length - up.length - down, "standa í stað")}
+      </div>
+      ${frozenCache.ended ? "" : '<p class="range-note">Frystingunni lýkur 31. desember. Frá 1. janúar sýnir þessi síða hvaða vörur hækka eftir það.</p>'}`;
+  }
+
+  // Aðaltala línunnar: breyting frá lokum frystingar eftir áramót, annars verð á miða frá viðmiðsdegi.
+  function frozenMain(p) {
+    const c = frozenCache.ended ? p.sinceEnd : p.shelfSince;
+    if (!c) return "engin gögn";
+    if (c.amount === 0) return "óbreytt";
+    const label = !frozenCache.ended && p.chargedByWeight ? " á miða" : "";
+    const kgNote = label && p.kgSince && p.kgSince.amount === 0 ? "<br>kílóverð óbreytt" : "";
+    return `<span class="${c.amount > 0 ? "up" : "down"}">${fmtAmount(c.amount)} (${fmtPercent(c.percent ?? 0)})</span>${label}${kgNote}`;
+  }
+
+  function frozenLines(p) {
+    const base = fmtDateShort(frozenCache.baseDate || "2026-09-23");
+    const before = frozenCache.beforeDate ? fmtDateShort(frozenCache.beforeDate) : "—";
+    const rows = [
+      frozenCache.ended ? `<strong>${frozenChange(p.sinceEnd, `Frá lokum frystingar (${fmtDateShort(frozenCache.endDate)})`)}</strong>` : "",
+      frozenChange(p.shelfSince, `Verð á miða frá ${base}`),
+      p.chargedByWeight ? frozenChange(p.kgSince, `Kílóverð frá ${base}`) : "",
+      p.priceAtFreeze != null ? frozenChange(p.freezeCmp, `Verð við frystingu hjá Krónunni (${fmtISKUnit(p.priceAtFreeze, p.chargedByWeight ? "kg" : null)})`) : "",
+      frozenChange(p.shelfBefore, `2 dögum fyrr, miði (${before} → ${base})`),
+      p.chargedByWeight ? frozenChange(p.kgBefore, `2 dögum fyrr, kílóverð`) : "",
+    ].filter(Boolean);
+    rows.push(`Hækkanir: ${p.rises || 0} · Lækkanir: ${p.falls || 0}`);
+    return rows.join("<br>") + ` · ${p.sku}`;
+  }
+
+  let frozenCache = null;
+  let frozenFilter = "";
+  let frozenCategory = "";
+  let frozenSort = "name";
+  let frozenHideUnchanged = false;
+  let frozenOnlyRisen = false;
+  const FROZEN_PAGE = 50;
+  let frozenLimit = FROZEN_PAGE;
+
+  async function renderFrozenView() {
+    contentEl.innerHTML = skeletonHtml();
+    try {
+      // no-cache: endurstaðfestir alltaf við netþjóninn, svo gömul útgáfa úr skyndiminni vafrans
+      // (án nýrra reita) valdi ekki villum.
+      if (frozenCache === null) {
+        const res = await fetch("data/frozen-prices.json", { cache: "no-cache" });
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        frozenCache = await res.json();
+        if (frozenCache.ended) { frozenSort = "endUp"; renderViewHead(); }
+      }
+      const all = frozenCache.products || [];
+      if (all.length === 0) {
+        contentEl.innerHTML = `<div class="status">Engin vörunúmer með frystu verði fundust ennþá.</div>`;
+        return;
+      }
+      const cats = [...new Set(all.map((p) => (p.categoryPath || "").split("/")[0].trim()).filter(Boolean))].sort();
+      contentEl.innerHTML = `
+        ${frozenFigs(all)}
+        <p class="fine">${frozenCache.ended ? "Vörur sem Krónan sagði að væru með" : "Vörur sem Krónan segir að séu með"} frystu verði til og með 31. desember 2026 (<a href="https://kronan.is/frysting-voruverds" target="_blank" rel="noopener">kronan.is/frysting-voruverds</a>). ${frozenCache.ended ? "Verðin uppfærast daglega." : "Listinn sækist daglega."} (${all.length} vörunúmer)</p>
+        <div class="filters">
+        <input id="frozenFilterInput" class="search-input" placeholder="Sía eftir nafni eða vörunúmeri…" value="${frozenFilter.replace(/"/g,'&quot;')}" autocomplete="off" />
+        <select id="frozenCategorySelect" aria-label="Flokkur" class="extremes-category-select">
+          <option value="">Allir flokkar</option>
+          ${cats.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === frozenCategory ? "selected" : ""}>${c}</option>`).join("")}
+        </select>
+          <select id="frozenSortSelect" class="extremes-category-select" aria-label="Raða">${frozenCache.ended ? `<option value="endUp" ${frozenSort === "endUp" ? "selected" : ""}>Mest hækkun eftir frystingu (%)</option>` : ""}<option value="name" ${frozenSort === "name" ? "selected" : ""}>Nafn</option><option value="pctUp" ${frozenSort === "pctUp" ? "selected" : ""}>Mest hækkun (%)</option><option value="pctDown" ${frozenSort === "pctDown" ? "selected" : ""}>Mest lækkun (%)</option><option value="rises" ${frozenSort === "rises" ? "selected" : ""}>Flestar hækkanir</option><option value="falls" ${frozenSort === "falls" ? "selected" : ""}>Flestar lækkanir</option></select>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="frozenHideUnchanged" ${frozenHideUnchanged ? "checked" : ""} /> Fela vörur á sama verði og 23. sept.</label>
+          ${frozenCache.ended ? `<label><input type="checkbox" id="frozenOnlyRisen" ${frozenOnlyRisen ? "checked" : ""} /> Aðeins vörur sem hafa hækkað eftir frystingu</label>` : ""}
+          <span id="frozenCount"></span>
+        </div>
+        <div id="frozenList"></div>
+      `;
+      const listEl = document.getElementById("frozenList");
+      function draw(keepLimit = false) {
+        if (!keepLimit) frozenLimit = FROZEN_PAGE;
+        const q = frozenFilter.trim().toLowerCase();
+        const items = all.filter((p) => {
+          const cat = (p.categoryPath || "").split("/")[0].trim();
+          if (frozenCategory && cat !== frozenCategory) return false;
+          if (frozenOnlyRisen && !(p.sinceEnd && p.sinceEnd.amount > 0)) return false;
+          if (frozenHideUnchanged) {
+            // Sama verð og 23. sept.: verð á miða óbreytt (og kílóverð líka fyrir vigtarvörur).
+            const same = p.shelfSince && p.shelfSince.amount === 0 && (!p.chargedByWeight || (p.kgSince && p.kgSince.amount === 0));
+            if (same) return false;
+          }
+          return !q || p.name.toLowerCase().includes(q) || String(p.sku).includes(q) || (p.brand || "").toLowerCase().includes(q);
+        });
+        const pct = (p) => (p.shelfSince && p.shelfSince.percent != null ? p.shelfSince.percent : null);
+        const byNum = (get, dir) => (a, b) => {
+          const x = get(a), y = get(b);
+          if (x == null && y == null) return 0;
+          if (x == null) return 1;
+          if (y == null) return -1;
+          return dir * (y - x) || a.name.localeCompare(b.name, "is");
+        };
+        if (frozenSort === "endUp") items.sort(byNum((p) => p.sinceEnd?.percent ?? null, 1));
+        else if (frozenSort === "pctUp") items.sort(byNum(pct, 1));
+        else if (frozenSort === "pctDown") items.sort(byNum(pct, -1));
+        else if (frozenSort === "rises") items.sort(byNum((p) => p.rises || 0, 1));
+        else if (frozenSort === "falls") items.sort(byNum((p) => p.falls || 0, 1));
+        document.getElementById("frozenCount").textContent = `${items.length} / ${all.length} vörur sýndar`;
+        if (items.length === 0) { listEl.innerHTML = '<div class="empty">Engar vörur passa við síuna.</div>'; return; }
+        listEl.innerHTML = items.slice(0, frozenLimit).map((p) => {
+          const category = (p.categoryPath || "").split("/")[0].trim();
+          const unit = p.chargedByWeight ? p.baseComparisonUnit : null;
+          const price = p.chargedByWeight && p.pricePerKilo != null ? p.pricePerKilo : p.price;
+          return `
+            <div class="line frozen-line" data-sku="${p.sku}" data-name="${p.name.replace(/"/g,'&quot;')}" data-brand="${(p.brand||"").replace(/"/g,'&quot;')}" data-category="${category.replace(/"/g,'&quot;')}">
+              <div class="line-icon">${categoryIconSvg(category)}</div>
+              <div><div class="name">${p.name}</div><div class="meta">${metaLine({ category, brand: p.brand })}</div></div>
+              <div class="frozen-change">${frozenMain(p)}</div>
+              ${tagHtml(price, unit)}
+              <details><summary>Nánar</summary>${frozenLines(p)}</details>
+            </div>`;
+        }).join("") + (items.length > frozenLimit ? `<button type="button" class="see-more-btn" id="frozenMore">Sýna fleiri (${items.length - frozenLimit} eftir)</button>` : "");
+        document.getElementById("frozenMore")?.addEventListener("click", () => { frozenLimit += FROZEN_PAGE; draw(true); });
+        // "Nánar" á ekki að opna verðsögugluggann.
+        listEl.querySelectorAll("details").forEach((d) => d.addEventListener("click", (e) => e.stopPropagation()));
+        attachLineClicks(listEl);
+      }
+      document.getElementById("frozenCategorySelect").addEventListener("change", (e) => { frozenCategory = e.target.value; draw(); });
+      document.getElementById("frozenSortSelect").addEventListener("change", (e) => { frozenSort = e.target.value; draw(); });
+      document.getElementById("frozenHideUnchanged").addEventListener("change", (e) => { frozenHideUnchanged = e.target.checked; draw(); });
+      document.getElementById("frozenOnlyRisen")?.addEventListener("change", (e) => { frozenOnlyRisen = e.target.checked; draw(); });
+      document.getElementById("frozenFilterInput").addEventListener("input", (e) => { frozenFilter = e.target.value; draw(); });
+      draw();
+    } catch (e) {
+      showRetryError(contentEl, e, renderFrozenView);
+    }
+  }
+
+  let currentExtremesCategory = "";
+
+  function renderExtremesView() {
+    const movers = currentMovers;
+    const byCat = movers.extremesByCategory || {};
+    const categories = Object.keys(byCat).sort();
+    const data = currentExtremesCategory && byCat[currentExtremesCategory]
+      ? byCat[currentExtremesCategory]
+      : { cheapest: movers.cheapest, mostExpensive: movers.mostExpensive };
+
+    contentEl.innerHTML = `
+      <select id="extremesCategorySelect" class="extremes-category-select">
+        <option value="">Allir flokkar</option>
+        ${categories.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === currentExtremesCategory ? "selected" : ""}>${c}</option>`).join("")}
+      </select>
+      <div class="two-col-grid">
+        <section>
+          <div class="section-label">Ódýrast</div>
+          ${renderExtremeList(data.cheapest)}
+        </section>
+        <section>
+          <div class="section-label">Dýrast</div>
+          ${renderExtremeList(data.mostExpensive)}
+        </section>
+      </div>
+      <div class="section-label">Óstöðugustu verðin</div>
+      ${renderVolatile(movers.mostVolatile)}
+    `;
+    document.getElementById("extremesCategorySelect").addEventListener("change", (e) => {
+      currentExtremesCategory = e.target.value;
+      renderExtremesView();
+    });
+    attachLineClicks(contentEl);
+  }
+
+  function renderOverviewView() {
+    const movers = currentMovers;
+    const rd = rangeData(movers, currentRange);
+
+    if (currentRange !== "daily" && !rd.comparedTo) {
+      const messages = {
+        weekly: "Ekki nóg gögn ennþá til að bera saman við síðustu viku — kemur eftir nokkra daga.",
+        monthly: "Ekki nóg gögn ennþá til að bera saman við síðasta mánuð — kemur eftir því sem sagan lengist.",
+        mtd: "Engin fyrri verðmynd til í þessum mánuði ennþá til að bera saman við — kemur á morgun.",
+      };
+      contentEl.innerHTML = `<div class="status">${messages[currentRange] || "Ekki nóg gögn ennþá."}</div>`;
+      return;
+    }
+
+    const upList = currentSort === "amount" ? rd.topIncreasesByAmount : rd.topIncreases;
+    const downList = currentSort === "amount" ? rd.topDecreasesByAmount : rd.topDecreases;
+    const totalExtra = Math.max((upList?.length || 0) - MOVERS_PREVIEW_COUNT, 0) + Math.max((downList?.length || 0) - MOVERS_PREVIEW_COUNT, 0);
+
+    contentEl.innerHTML = `
+      ${!rangeChosen && currentRange === "weekly" ? `<p class="range-note">Engar verðbreytingar síðasta sólarhringinn — hér er síðasta vika.</p>` : ""}
+      <div class="two-col-grid">
+        <section class="col-up">
+          <h2 class="section-label up">Mestu hækkanir</h2>
+          <p class="sub">${rd.increasedCount ?? 0} vörur hækkuðu${rd.returnedCount ? `, þar af fóru ${rd.returnedCount} aftur í fyrra verð` : ""}</p>
+          ${renderMoversSection(upList, "up", currentSort)}
+        </section>
+        <section class="col-down">
+          <h2 class="section-label down">Mestu lækkanir</h2>
+          <p class="sub">${rd.decreasedCount ?? 0} vörur lækkuðu</p>
+          ${renderMoversSection(downList, "down", currentSort)}
+        </section>
+      </div>
+      ${totalExtra > 0 ? `<button type="button" class="see-more-btn">Sjá fleiri (${totalExtra})</button>` : ""}
+    `;
+    attachLineClicks(contentEl);
+    attachSeeMoreToggle(contentEl, totalExtra);
+  }
+
+  function skeletonHtml() {
+    const row = () => `
+      <div class="skeleton-row">
+        <span class="skeleton-bar skeleton-icon"></span>
+        <span class="skeleton-bar" style="width:${60 + Math.random() * 30}%;"></span>
+        <span class="skeleton-bar" style="width:36px;"></span>
+      </div>
+    `;
+    const col = () => Array.from({ length: 4 }).map(row).join("");
+    return `<div class="two-col-grid"><section>${col()}</section><section>${col()}</section></div>`;
+  }
+
+  // Sækir JSON með tímamörkum svo notandinn hangi ekki endalaust á
+  // skeleton-hleðslu ef netið er hægt/dautt — kastar villu með .status
+  // (HTTP-kóða) eða .isTimeout svo við getum sýnt réttu skilaboðin.
+  async function fetchJson(url, timeoutMs = 15000) {
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), timeoutMs);
+    try {
+      const res = await fetch(withCacheBust(url), { signal: controller.signal });
+      clearTimeout(timer);
+      if (!res.ok) {
+        const err = new Error(`HTTP ${res.status}`);
+        err.status = res.status;
+        throw err;
+      }
+      return await res.json();
+    } catch (e) {
+      clearTimeout(timer);
+      if (e.name === "AbortError") {
+        const timeoutErr = new Error("timeout");
+        timeoutErr.isTimeout = true;
+        throw timeoutErr;
+      }
+      throw e;
+    }
+  }
+
+  // Sýnir vinaleg villuskilaboð + "Reyna aftur" hnapp í staðinn fyrir að
+  // skeleton-hleðslan hangi endalaust eða síðan sýni tóma/ruglingslega síðu.
+  function showRetryError(container, err, retryFn) {
+    const message = err?.isTimeout
+      ? "Þetta er að taka lengri tíma en venjulega — netið gæti verið hægt eða óstöðugt."
+      : "Ekki tókst að sækja gögnin. Athugaðu nettenginguna þína.";
+    container.innerHTML = `
+      <div class="status status-error">
+        ${message}
+        <button type="button" class="retry-btn">Reyna aftur</button>
+      </div>
+    `;
+    container.querySelector(".retry-btn").addEventListener("click", retryFn);
+  }
+
+  async function loadDate(date) {
+    contentEl.innerHTML = skeletonHtml();
+    try {
+      const movers = await fetchJson(`data/movers/${date}.json`);
+      renderMovers(movers);
+    } catch (e) {
+      if (e.status === 404) {
+        contentEl.innerHTML = '<div class="status">Fann engin gögn fyrir þennan dag.</div>';
+      } else {
+        showRetryError(contentEl, e, () => loadDate(date));
+      }
+    }
+  }
+
+  // ---------- calendar date picker ----------
+  const MONTH_NAMES = ["janúar","febrúar","mars","apríl","maí","júní","júlí","ágúst","september","október","nóvember","desember"];
+  let availableDates = [];
+  let selectedDate = null;
+  let viewYear = 0, viewMonth = 0; // viewMonth is 0-indexed
+
+  function openDatePanel() {
+    dateSelectEl.panel.hidden = false;
+    dateSelectEl.toggle.setAttribute("aria-expanded", "true");
+  }
+  function closeDatePanel() {
+    dateSelectEl.panel.hidden = true;
+    dateSelectEl.toggle.setAttribute("aria-expanded", "false");
+  }
+  dateSelectEl.toggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    dateSelectEl.panel.hidden ? openDatePanel() : closeDatePanel();
+  });
+  document.addEventListener("click", (e) => {
+    if (!dateSelectEl.el.contains(e.target)) closeDatePanel();
+  });
+  dateSelectEl.prevBtn.addEventListener("click", () => shiftMonth(-1));
+  dateSelectEl.nextBtn.addEventListener("click", () => shiftMonth(1));
+
+  function shiftMonth(delta) {
+    viewMonth += delta;
+    if (viewMonth < 0) { viewMonth = 11; viewYear--; }
+    if (viewMonth > 11) { viewMonth = 0; viewYear++; }
+    renderCalendarGrid();
+  }
+
+  function renderCalendarGrid() {
+    const first = new Date(viewYear, viewMonth, 1);
+    const daysInMonth = new Date(viewYear, viewMonth + 1, 0).getDate();
+    const startOffset = (first.getDay() + 6) % 7; // Monday-first
+
+    dateSelectEl.monthLabel.textContent = `${MONTH_NAMES[viewMonth]} ${viewYear}`;
+
+    const minDate = availableDates[0];
+    const maxDate = availableDates[availableDates.length - 1];
+    const minY = +minDate.slice(0, 4), minM = +minDate.slice(5, 7) - 1;
+    const maxY = +maxDate.slice(0, 4), maxM = +maxDate.slice(5, 7) - 1;
+    dateSelectEl.prevBtn.disabled = viewYear < minY || (viewYear === minY && viewMonth <= minM);
+    dateSelectEl.nextBtn.disabled = viewYear > maxY || (viewYear === maxY && viewMonth >= maxM);
+
+    let html = "";
+    for (let i = 0; i < startOffset; i++) html += `<span class="empty-cell"></span>`;
+    for (let day = 1; day <= daysInMonth; day++) {
+      const dateStr = `${viewYear}-${String(viewMonth + 1).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+      const hasData = availableDates.includes(dateStr);
+      const isSelected = dateStr === selectedDate;
+      html += `<button type="button" class="${hasData ? "has-data" : ""} ${isSelected ? "selected" : ""}" data-date="${dateStr}" ${hasData ? "" : "disabled"}>${day}</button>`;
+    }
+    dateSelectEl.grid.innerHTML = html;
+    dateSelectEl.grid.querySelectorAll("button[data-date]:not([disabled])").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedDate = btn.dataset.date;
+        loadDate(selectedDate);
+        closeDatePanel();
+        renderCalendarGrid();
+      });
+    });
+  }
+
+  function initDatePicker(dates) {
+    availableDates = dates.slice().sort();
+    selectedDate = availableDates[availableDates.length - 1];
+    const [y, m] = selectedDate.split("-").map(Number);
+    viewYear = y;
+    viewMonth = m - 1;
+    renderCalendarGrid();
+  }
+
+  const CPI_MONTH_NAMES = ["janúar","febrúar","mars","apríl","maí","júní","júlí","ágúst","september","október","nóvember","desember"];
+  function fmtCpiMonth(m) {
+    // "2026M05" -> "maí 2026"
+    if (!m) return "";
+    const [y, mm] = m.split("M");
+    return `${CPI_MONTH_NAMES[Number(mm) - 1]} ${y}`;
+  }
+  function fmtCpiPercent(p) {
+    if (p === null || p === undefined || Number.isNaN(p)) return "—";
+    const sign = p > 0 ? "+" : "";
+    return `${sign}${p.toFixed(2)}%`.replace(".", ",");
+  }
+  function cpiDirClass(p) {
+    if (p === null || p === undefined) return "";
+    return p > 0 ? "up" : p < 0 ? "down" : "";
+  }
+
+  const headerCpi = document.getElementById("headerCpi");
+
+  let cachedCpiData = null;
+  let cpiLoaded = false;
+
+  async function loadCpi() {
+    try {
+      const res = await fetch(withCacheBust("data/cpi.json"));
+      cachedCpiData = res.ok ? await res.json() : null;
+    } catch (e) {
+      cachedCpiData = null;
+    }
+    cpiLoaded = true;
+    renderHeaderMetrics();
+  }
+
+  function renderHeaderMetrics() {
+    const fig = (val, label, title) => `<div class="fig" title="${title}"><b>${fmtCpiPercent(val)}</b>${label}</div>`;
+    const parts = [];
+    const m = currentMovers?.monthly;
+    const pct = m?.isPartialPeriod ? m.avgPercentChangeProjected : m?.avgPercentChange;
+    if (pct != null) {
+      parts.push(fig(pct, `Meðalbreyting hjá Krónunni á mánuði${m.isPartialPeriod ? " (áætlað)" : ""}`,
+        "Meðaltal % breytingu yfir öll samanburðarhæf vörunúmer síðasta mánuð (óbreyttar vörur teljast sem 0%) — ekki opinber tala"));
+    }
+    const food = cachedCpiData?.food;
+    if (food) parts.push(fig(food.monthChangePercent, `Matvælavísitala Hagstofunnar á mánuði, ${fmtCpiPercent(food.yearChangePercent)} á ári`, fmtCpiMonth(food.month)));
+    headerCpi.innerHTML = parts.join("");
+  }
+
+  const RANGE_WORDS = { daily: "síðasta sólarhring", weekly: "síðustu viku", monthly: "síðasta mánuð" };
+  function renderHeroCounts() {
+    const rd = rangeData(currentMovers, currentRange);
+    document.getElementById("heroCounts").innerHTML = [["increasedCount", "hækkuðu"], ["decreasedCount", "lækkuðu"]]
+      .map(([k, w]) => `<div class="fig"><b>${fmtNum(rd[k] ?? 0)}</b>vörur ${w} ${RANGE_WORDS[currentRange]}</div>`).join("");
+  }
+
+  // ---------- forsíðufréttin: verðþróun flokka ----------
+  async function renderHero() {
+    const all = await ensureCategoryTrendsLoaded();
+    const date = currentMovers?.date;
+    const rows = Object.entries(all)
+      .filter(([n]) => n !== "Óskilgreint")
+      .map(([name, pts]) => ({ name, pts: pts.filter((p) => p[0] <= date) }))
+      .filter((r) => r.pts.length > 1)
+      .map((r) => ({ ...r, pct: Math.round((r.pts.at(-1)[1] / r.pts[0][1] - 1) * 1000) / 10 }))
+      .sort((a, b) => b.pct - a.pct);
+    const box = document.getElementById("heroChart");
+    if (rows.length < 3) { box.innerHTML = ""; return; }
+    const top = rows[0], second = rows[1], last = rows.at(-1);
+    const start = rows.map((r) => r.pts[0][0]).sort()[0];
+    const p = (n) => fmtNum(Math.abs(n), 1) + "%";
+    if (top.pct > 0) {
+      document.getElementById("heroTitle").textContent = `${top.name} upp um ${p(top.pct)} frá ${fmtDateShort(start)}`;
+      document.getElementById("heroText").textContent =
+        `${second.pct > 0 ? `Næst kemur ${second.name} með ${p(second.pct)}. ` : ""}${last.pct < 0 ? `Mest hefur verðið lækkað í flokknum ${last.name}, um ${p(last.pct)}. ` : ""}Línurnar sýna meðalverðbreytingu í hverjum vöruflokki.`;
+    }
+
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W) return;
+    const named = [...new Set([...rows.slice(0, 3), last])];
+    const small = W < 520, label = (r) => `${r.name} ${fmtPercent(r.pct)}`;
+    const R = Math.min(W * 0.46, Math.max(...named.map((r) => label(r).length)) * (small ? 7 : 8.2) + 14);
+    const L = 34, T = 14, B = 26;
+    const t = (d) => Date.parse(d), t0 = t(start), t1 = t(date);
+    const vals = rows.flatMap((r) => r.pts.map((q) => (q[1] / r.pts[0][1] - 1) * 100));
+    const lo = Math.min(-1, ...vals), hi = Math.max(1, ...vals);
+    const x = (d) => L + ((t(d) - t0) / (t1 - t0)) * (W - L - R);
+    const y = (v) => T + ((hi - v) / (hi - lo)) * (H - T - B);
+    const step = [1, 2, 5, 10, 20, 50].find((s) => (hi - lo) / s <= 6) || 100;
+    let grid = "";
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink)" stroke-width="${v === 0 ? 1.5 : 1}" opacity="${v === 0 ? 1 : 0.16}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? "+" : ""}${fmtNum(v)}%</text>`;
+    }
+    let months = "";
+    for (const d = new Date(start.slice(0, 7) + "-01T00:00:00Z"); d.getTime() <= t1; d.setUTCMonth(d.getUTCMonth() + 1)) {
+      const iso = d.toISOString().slice(0, 10);
+      if (iso >= start && x(iso) < W - R - 20) months += `<text x="${x(iso)}" y="${H - 4}">${MONTH_NAMES[d.getUTCMonth()].slice(0, 3)}</text>`;
+    }
+    const path = (r) => "M" + r.pts.map((q) => `${x(q[0]).toFixed(1)} ${y((q[1] / r.pts[0][1] - 1) * 100).toFixed(1)}`).join("L");
+    const line = (r, a) => `<path d="${path(r)}" fill="none" stroke-linejoin="round" stroke-linecap="round" ${a}/>`;
+    // merkimiðar færðir í sundur svo þeir skarist ekki
+    const labels = named.map((r) => ({ r, y: y(r.pct) })).sort((a, b) => a.y - b.y);
+    const gap = small ? 18 : 21;
+    labels.forEach((l, i) => { if (i) l.y = Math.max(l.y, labels[i - 1].y + gap); });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Verðþróun vöruflokka frá ${fmtDateShort(start)}">${grid}${months}
+      ${rows.filter((r) => !named.includes(r)).map((r) => line(r, 'stroke="var(--ink)" stroke-width="1" opacity=".5"')).join("")}
+      ${named.slice(1).map((r) => line(r, 'stroke="var(--ink)" stroke-width="2.5"')).join("")}
+      ${line(top, 'stroke="var(--up)" stroke-width="5"')}
+      ${labels.map(({ r, y: ly }) => `<circle cx="${W - R}" cy="${y(r.pct)}" r="${r === top ? 6 : 4}" fill="${r === top ? "var(--up)" : "var(--ink)"}"/><text class="lbl" data-category="${esc(r.name)}" x="${W - R + 11}" y="${ly + 5}" ${r === top ? 'style="fill:var(--up)"' : ""}>${label(r)}</text>`).join("")}</svg>`;
+    box.querySelectorAll(".lbl").forEach((el) => el.addEventListener("click", () => openCategory(el.dataset.category)));
+  }
+  let heroWidth = 0;
+  new ResizeObserver(([e]) => {
+    const w = Math.round(e.contentRect.width);
+    if (w && w !== heroWidth) { heroWidth = w; if (currentMovers) renderHero(); }
+  }).observe(document.getElementById("heroChart"));
+
+  const VIEW_HEADS = {
+    frozen: ["Fryst verð", "Vörurnar sem Krónan segir að haldi sama verði til og með 31. desember 2026, bornar saman við raunverulegt verð."],
+    extremes: ["Ódýrast, dýrast og óstöðugast", "Vörurnar á endum verðbilsins og þær sem skipta oftast um verð."],
+    stats: ["Hvaða vikudaga breytast verðin?", "Allar skráðar hækkanir og lækkanir, flokkaðar eftir vikudegi."],
+  };
+  function renderViewHead() {
+    document.body.dataset.view = currentView;
+    const h = VIEW_HEADS[currentView];
+    if (h && currentView === "frozen" && frozenCache?.ended) {
+      h[0] = "Hvað gerðist eftir verðfrystinguna?";
+      h[1] = "Vörurnar sem Krónan sagði að héldu sama verði til og með 31. desember 2026, og hvað þær kosta núna.";
+    }
+    if (h) { document.getElementById("viewTitle").textContent = h[0]; document.getElementById("viewText").textContent = h[1]; }
+  }
+
+  const categoriesCard = document.getElementById("categoriesCard");
+  const categoriesContent = document.getElementById("categoriesContent");
+
+  let weekdayStatsCache = null;
+  async function ensureWeekdayStatsLoaded() {
+    if (weekdayStatsCache === null) {
+      weekdayStatsCache = await fetchJson("data/weekday-stats.json");
+    }
+    return weekdayStatsCache;
+  }
+
+  function tukeyTable(pairs, label) {
+    if (!pairs) {
+      return `<div class="anova-box"><strong>Tukey HSD — ${label}:</strong> ekki reiknanlegt (ANOVA sjálft var ekki reiknanlegt fyrir þennan mælikvarða).</div>`;
+    }
+    const rows = pairs.map((p) => `
+      <tr>
+        <td>${p.a} – ${p.b}</td>
+        <td>${p.diff > 0 ? "+" : ""}${p.diff}</td>
+        <td>${p.q}</td>
+        <td>${p.p < 0.001 ? "<0,001" : p.p.toFixed(3).replace(".", ",")}</td>
+        <td>${p.p < 0.05 ? '<strong style="color:var(--up);">Já</strong>' : "Nei"}</td>
+      </tr>
+    `).join("");
+    const anySig = pairs.some((p) => p.p < 0.05);
+    return `
+      <div class="anova-box">
+        <strong>Tukey HSD — ${label}:</strong> parasamanburður milli allra vikudaga, leiðréttur fyrir margfeldissamanburð (ólíkt p-gildunum í töflunni hér fyrir ofan).<br>
+        ${anySig ? "Að minnsta kosti eitt par er marktækt frábrugðið." : "Ekkert einstakt par nær marktekt (p ≥ 0,05 fyrir öll pör) — jafnvel þótt heildar-ANOVA sé marktæk getur þetta gerst þegar úrtakið á hvern dag er lítið; paraprófið er varfærnara."}
+        <div class="table-scroll">
+          <table class="anova-table" style="margin-top:8px; min-width:420px;">
+            <thead><tr><th>Pör</th><th>Munur</th><th>q</th><th>p</th><th>Marktækt?</th></tr></thead>
+            <tbody>${rows}</tbody>
+          </table>
+        </div>
+      </div>
+    `;
+  }
+
+  function weekdayTrendCorrelationHtml(data, label, corr) {
+    if (!corr) {
+      return `<div class="anova-box"><strong>Fylgni — ${label}:</strong> ekki reiknanlegt.</div>`;
+    }
+    const { r, n, df, p } = corr;
+    const sig = p != null && p < 0.05;
+    const strength = Math.abs(r) < 0.3 ? "veik" : Math.abs(r) < 0.7 ? "miðlungs" : "sterk";
+    return `
+      <div class="anova-box">
+        <strong>Pearson-fylgni — ${label}:</strong> r = ${r} (${strength}, ${r > 0 ? "jákvæð" : "neikvæð"}), byggt á ${n} vikudögum (df=${df})${p != null ? `, p = ${p < 0.001 ? "<0,001" : p.toFixed(3).replace(".", ",")}` : ""}.<br>
+        ${p == null
+          ? "Of fáir vikudagar til að meta p-gildi."
+          : sig
+            ? `Marktæk fylgni — vísbending um að ${label} ${r > 0 ? "hækki" : "lækki"} eftir því sem líður á vikuna (mánudagur→sunnudagur).`
+            : "Ekki marktæk fylgni (p ≥ 0,05) — engin greinileg stígandi/lækkandi tilhneiging yfir vikuna."}
+      </div>
+    `;
+  }
+
+  function hourCorrelationHtml(data) {
+    if (!data || !data.n) {
+      return `<div class="anova-box">Ekki nóg gögn ennþá til að reikna fylgni.</div>`;
+    }
+    return `
+      <p class="fine">
+        x = röð vikudags (mánudagur=1…sunnudagur=7), y = breytingahlutfall þann vikudag — prófar hvort það sé stígandi eða lækkandi tilhneiging eftir því sem líður á vikuna.
+      </p>
+      ${weekdayTrendCorrelationHtml(data, "hækkunarhlutfall eftir vikudegi", data.up)}
+      ${weekdayTrendCorrelationHtml(data, "lækkunarhlutfall eftir vikudegi", data.down)}
+    `;
+  }
+
+  function weekdayBarChart(days) {
+    const w = 640, h = 220, padL = 36, padR = 12, padT = 14, padB = 30;
+    const plotW = w - padL - padR, plotH = h - padT - padB;
+    const maxVal = Math.max(1, ...days.map(([, d]) => Math.max(d.up, d.down)));
+    const n = days.length || 1;
+    const groupW = plotW / n;
+    const barW = Math.min(26, groupW * 0.34);
+
+    const yTicks = 4;
+    const yAxis = Array.from({ length: yTicks + 1 }, (_, i) => {
+      const v = Math.round((maxVal * i) / yTicks);
+      const y = padT + plotH - (v / maxVal) * plotH;
+      return `
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--rule)" stroke-width="1" />
+        <text x="${padL - 6}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="13" fill="var(--ink-faint)">${v}</text>
+      `;
+    }).join("");
+
+    const bars = days.map(([name, d], i) => {
+      const cx = padL + groupW * i + groupW / 2;
+      const upH = (d.up / maxVal) * plotH;
+      const downH = (d.down / maxVal) * plotH;
+      const upX = cx - barW - 2;
+      const downX = cx + 2;
+      const upY = padT + plotH - upH;
+      const downY = padT + plotH - downH;
+      return `
+        <rect x="${upX.toFixed(1)}" y="${upY.toFixed(1)}" width="${barW.toFixed(1)}" height="${upH.toFixed(1)}" fill="var(--up)" rx="2" />
+        <rect x="${downX.toFixed(1)}" y="${downY.toFixed(1)}" width="${barW.toFixed(1)}" height="${downH.toFixed(1)}" fill="var(--down)" rx="2" />
+        <text x="${cx.toFixed(1)}" y="${h - padB + 16}" text-anchor="middle" font-size="13" fill="var(--ink-faint)">${name.slice(0, 3)}</text>
+      `;
+    }).join("");
+
+    return `
+      <div style="display:flex; gap:16px; align-items:center; font-size:15px; margin-bottom:6px;">
+        <span><span style="display:inline-block; width:9px; height:9px; background:var(--up); border-radius:2px; margin-right:4px;"></span>Hækkanir</span>
+        <span><span style="display:inline-block; width:9px; height:9px; background:var(--down); border-radius:2px; margin-right:4px;"></span>Lækkanir</span>
+      </div>
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
+        ${yAxis}
+        ${bars}
+      </svg>
+    `;
+  }
+
+  async function renderStatsView() {
+    contentEl.innerHTML = skeletonHtml();
+    let stats;
+    try {
+      stats = await ensureWeekdayStatsLoaded();
+    } catch (e) {
+      showRetryError(contentEl, e, renderStatsView);
+      return;
+    }
+    const days = Object.entries(stats.days || {});
+    if (days.length === 0) {
+      contentEl.innerHTML = '<div class="status">Engin tölfræði til ennþá.</div>';
+      return;
+    }
+
+    const totalDays = days.reduce((s, [, d]) => s + d.days, 0);
+    const totalUp = days.reduce((s, [, d]) => s + d.up, 0);
+    const totalDown = days.reduce((s, [, d]) => s + d.down, 0);
+
+    const fmtP = (p) => {
+      if (p == null) return "—";
+      const label = p < 0.001 ? "<0,001" : p.toFixed(3).replace(".", ",");
+      return p < 0.05 ? `<strong style="color:var(--up);">${label}</strong>` : label;
+    };
+
+    const weekdayRows = days.map(([name, d]) => `
+      <tr>
+        <td>${name}</td>
+        <td>${d.days}</td>
+        <td>${d.up}</td>
+        <td>${d.down}</td>
+        <td>${fmtP(d.pUp)}</td>
+        <td>${fmtP(d.pDown)}</td>
+        <td>${fmtP(d.pCombined)}</td>
+      </tr>
+    `).join("");
+
+    const weekdayChartHtml = weekdayBarChart(days);
+
+    contentEl.innerHTML = `
+      <div class="stats-view">
+      <div class="totals">
+        <div class="fig"><b>${fmtNum(totalDays)}</b>dagar í gagnasafninu</div>
+        <div class="fig"><b>${fmtNum(totalUp)}</b>hækkanir skráðar</div>
+        <div class="fig"><b>${fmtNum(totalDown)}</b>lækkanir skráðar</div>
+      </div>
+      <div class="section-label">Hækkanir og lækkanir eftir vikudegi</div>
+      <p class="fine">
+        p-gildin bera hvern dag saman við alla hina dagana til samans (Welch t-próf) — rautt/feitletrað þýðir að sá dagur sker sig marktækt úr (p &lt; 0,05). "p (samtals)" prófar heildarumfang breytinga þann dag (hækkanir og lækkanir saman), óháð stefnu. Athugið: þetta er ekki leiðrétt fyrir margfeldissamanburð, svo taktu þetta sem vísbendingu frekar en endanlegan úrskurð.
+      </p>
+      <div class="chart-range-tabs" id="weekdayViewTabs" style="margin:0 0 10px;">
+        <button type="button" class="chart-range-tab active" data-view="table">Tafla</button>
+        <button type="button" class="chart-range-tab" data-view="chart">Línurit</button>
+      </div>
+      <div id="weekdayTableWrap">
+        <div class="table-scroll">
+          <table class="anova-table" style="min-width:600px;">
+            <thead><tr><th>Vikudagur</th><th>Dagar</th><th>▲ fjöldi</th><th>▼ fjöldi</th><th>p (▲)</th><th>p (▼)</th><th>p (samtals)</th></tr></thead>
+            <tbody>${weekdayRows}</tbody>
+          </table>
+        </div>
+      </div>
+      <div id="weekdayChartWrap" hidden>${weekdayChartHtml}</div>
+
+      <div class="section-label">ANOVA-próf</div>
+      ${anovaHtml(stats.anovaUp, "hækkunarhlutfalli")}
+      ${anovaHtml(stats.anovaDown, "lækkunarhlutfalli")}
+      </div>
+    `;
+
+    contentEl.querySelectorAll("#weekdayViewTabs .chart-range-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        contentEl.querySelectorAll("#weekdayViewTabs .chart-range-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        const showChart = btn.dataset.view === "chart";
+        document.getElementById("weekdayTableWrap").hidden = showChart;
+        document.getElementById("weekdayChartWrap").hidden = !showChart;
+      });
+    });
+
+    contentEl.querySelectorAll(".anova-more-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const detail = btn.nextElementSibling;
+        const collapsed = detail.hasAttribute("hidden");
+        if (collapsed) { detail.removeAttribute("hidden"); btn.textContent = "Fela ítarlegri tölur ▲"; }
+        else { detail.setAttribute("hidden", ""); btn.textContent = "Sjá ítarlegri tölur ▼"; }
+      });
+    });
+  }
+
+  function anovaDetailTable(anova) {
+    const rows = (anova.groupStats || []).map((g) =>
+      `<tr><td>${g.weekday}</td><td>${g.n}</td><td>${g.mean}%</td></tr>`
+    ).join("");
+    return `
+      <button type="button" class="anova-more-btn">Sjá ítarlegri tölur ▼</button>
+      <div class="anova-detail" hidden>
+        <table class="anova-table">
+          <thead><tr><th>Vikudagur</th><th>n</th><th>Meðaltal</th></tr></thead>
+          <tbody>${rows}</tbody>
+        </table>
+        <table class="anova-table" style="margin-top:6px;">
+          <tbody>
+            <tr><td>Frelsisgráður (milli/innan)</td><td>${anova.df1} / ${anova.df2}</td></tr>
+            <tr><td>Kvaðratsumma milli hópa (SSB)</td><td>${anova.ssBetween}</td></tr>
+            <tr><td>Kvaðratsumma innan hópa (SSW)</td><td>${anova.ssWithin}</td></tr>
+            <tr><td>Meðalkvaðratsumma milli (MSB)</td><td>${anova.msBetween}</td></tr>
+            <tr><td>Meðalkvaðratsumma innan (MSW)</td><td>${anova.msWithin}</td></tr>
+            <tr><td>Fjöldi mælinga (N)</td><td>${anova.n}</td></tr>
+            <tr><td>Fjöldi hópa (k)</td><td>${anova.groups}</td></tr>
+          </tbody>
+        </table>
+      </div>
+    `;
+  }
+
+  function anovaHtml(anova, label) {
+    if (!anova) {
+      return `<div class="anova-box">
+        <strong>ANOVA — ${label}:</strong> ekki nóg gögn ennþá — vantar a.m.k. tvær mælingar á sama vikudegi til að geta reiknað dreifni innan hóps. Kemur sjálfkrafa eftir því sem fleiri vikur safnast.
+      </div>`;
+    }
+    if (anova.f == null) {
+      const sig = anova.p < 0.05;
+      return `<div class="anova-box">
+        <strong>ANOVA — ${label}:</strong> engin dreifni innan hópa (p = ${anova.p})<br>
+        ${sig
+          ? `Marktækur munur á ${label} eftir vikudegi.`
+          : `Enginn marktækur munur á ${label} eftir vikudegi.`}
+        ${anovaDetailTable(anova)}
+      </div>`;
+    }
+    const sig = anova.p < 0.05;
+    return `<div class="anova-box">
+      <strong>ANOVA — ${label}:</strong> F(${anova.df1}, ${anova.df2}) = ${anova.f}, p = ${anova.p < 0.001 ? "<0,001" : anova.p.toFixed(3).replace(".", ",")}<br>
+      ${sig
+        ? `Marktækur munur á ${label} eftir vikudegi (p < 0,05).`
+        : `Enginn marktækur munur á ${label} eftir vikudegi (p ≥ 0,05) — munurinn sem sést gæti verið tilviljun.`}
+      ${anovaDetailTable(anova)}
+    </div>`;
+  }
+
+  function renderCategoryBreakdown(movers) {
+    const counts = new Map(); // category -> { up, down }
+    for (const it of movers.topIncreases || []) {
+      const cat = it.category || "Óflokkað";
+      const entry = counts.get(cat) || { up: 0, down: 0 };
+      entry.up += 1;
+      counts.set(cat, entry);
+    }
+    for (const it of movers.topDecreases || []) {
+      const cat = it.category || "Óflokkað";
+      const entry = counts.get(cat) || { up: 0, down: 0 };
+      entry.down += 1;
+      counts.set(cat, entry);
+    }
+
+    if (counts.size === 0) { categoriesCard.style.display = "none"; return; }
+
+    const rows = [...counts.entries()].sort((a, b) => (b[1].up + b[1].down) - (a[1].up + a[1].down));
+    categoriesCard.style.display = "";
+    const most = Math.max(...rows.map(([, c]) => Math.max(c.up, c.down)));
+    categoriesContent.innerHTML = rows.map(([name, { up, down }]) => `
+      <div class="category-row">
+        <span class="category-name category-link" data-category="${name.replace(/"/g,'&quot;')}">${name}</span>
+        <span class="cbar down">${down ? `${down}<i style="width:${(down / most) * 75}%"></i>` : ""}</span>
+        <span class="cbar up">${up ? `<i style="width:${(up / most) * 75}%"></i>${up}` : ""}</span>
+      </div>
+    `).join("");
+    categoriesContent.querySelectorAll(".category-link").forEach((el) => {
+      el.addEventListener("click", () => openCategory(el.dataset.category));
+    });
+  }
+
+  // ---------- init ----------
+  async function init() {
+    try {
+      const dates = await fetchJson("data/movers/index.json");
+
+      if (dates.length === 0) {
+        contentEl.innerHTML = '<div class="status">Engin gögn ennþá — fyrsta keyrslan safnar grunnverði, samanburður birtist daginn eftir.</div>';
+        return;
+      }
+
+      initDatePicker(dates);
+
+      await loadDate(dates[dates.length - 1]);
+    } catch (e) {
+      showRetryError(contentEl, e, init);
+    }
+  }
+
+  const aboutLink = document.getElementById("aboutLink");
+  const aboutOverlay = document.getElementById("aboutOverlay");
+  const aboutClose = document.getElementById("aboutClose");
+
+  function openAbout() {
+    document.body.classList.add("about-open");
+    aboutOverlay.classList.add("open");
+    aboutOverlay.setAttribute("aria-hidden", "false");
+  }
+  function closeAbout() {
+    document.body.classList.remove("about-open");
+    aboutOverlay.classList.remove("open");
+    aboutOverlay.setAttribute("aria-hidden", "true");
+  }
+  aboutLink.addEventListener("click", (e) => { e.preventDefault(); openAbout(); });
+  aboutClose.addEventListener("click", closeAbout);
+  aboutOverlay.addEventListener("click", (e) => { if (e.target === aboutOverlay) closeAbout(); });
+  document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return;
+    if (document.body.classList.contains("about-open")) closeAbout(); else closeModal(); });
+
+  window.addEventListener("popstate", applyRoute);
+  ready = init();
+  applyRoute();
+  renderFavorites();
+  loadCpi();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f73ecffe20c04aab9148398d5bdc6c89"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
