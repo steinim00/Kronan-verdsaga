@@ -54,7 +54,8 @@
     <div class="figs band only-overview"><div id="heroCounts"></div><div id="headerCpi"></div></div>
     <section class="hero band only-overview">
       <div><h1 id="heroTitle">Prices at Krónan, day by day</h1><p id="heroText"></p></div>
-      <div class="receipt" id="heroReceipt"></div>
+      <div class="picks" id="heroPicks"></div>
+      <div class="card index-card" id="heroIndex" hidden></div>
     </section>
     <div class="view-head band"><h1 id="viewTitle"></h1><p id="viewText"></p></div>
   </div>
@@ -261,7 +262,7 @@
       const latestKnownDate = currentMovers?.date;
       if (data.h.length > 0 && latestKnownDate) {
         const last = data.h[data.h.length - 1];
-        if (last[0] !== latestKnownDate) {
+        if (last[0] < latestKnownDate) {
           data.h = [...data.h, [latestKnownDate, last[1], last[2]]];
         }
       }
@@ -762,6 +763,21 @@
     return frozenSkuSetPromise;
   }
 
+  // Síðasta verðbreyting vörunnar í orðum. Miðaverð vigtarvöru sveiflast með
+  // þyngd pakkans, svo þar er kílóverðið borið saman.
+  function lastChangeHtml(points) {
+    if (points.length < 2) return "";
+    const pairs = points.slice(1).map((p, i) => [points[i], p]);
+    const byKilo = pairs.some(([a, b]) => a[2] && b[2] && Math.abs((b[1] / a[1]) / (b[2] / a[2]) - 1) > 0.02);
+    const k = byKilo ? 2 : 1;
+    const hit = pairs.reverse().find(([a, b]) => a[k] && b[k] && Math.abs(b[k] - a[k]) > (byKilo ? 2 : 0));
+    if (!hit) return `<p class="last-change">${byKilo ? "Same price per kilo" : "Same price"} since ${fmtDateShort(points[0][0])}</p>`;
+    const [a, b] = hit;
+    const diff = b[k] - a[k];
+    const verb = byKilo ? (diff > 0 ? "Price per kilo went up" : "Price per kilo went down") : (diff > 0 ? "Went up" : "Went down");
+    return `<p class="last-change"><strong class="${diff > 0 ? "up" : "down"}">${verb} ${fmtISK(Math.abs(diff))}</strong> (${fmtPercent((diff / a[k]) * 100)})<br>${fmtDateShort(b[0])}, previously ${fmtISK(a[k])}</p>`;
+  }
+
   async function openProduct(sku, name, brand, category) {
     const token = showModal(PRODUCT_PREFIX + sku, name);
     modalContent.innerHTML = '<div class="status">Fetching price history…</div>';
@@ -785,7 +801,7 @@
     modalContent.innerHTML = `
       <div class="cat-head">${categoryIconSvg(category)}<h2>${name}</h2></div>
       <div class="modal-meta">${sku}${brand ? " · " + brand : ""}</div>
-      <div class="modal-price">${currentPrice != null ? fmtISK(currentPrice) : "—"}</div>
+      <div class="price-head"><div class="modal-price">${currentPrice != null ? fmtISK(currentPrice) : "—"}</div>${lastChangeHtml(points)}</div>
       <div class="modal-badges">
         ${currentPrice != null && currentPrice === low ? '<span class="badge-tag">Lowest price seen</span>' : ""}
         ${currentPrice != null && currentPrice === high && low !== high ? '<span class="badge-tag">Highest price seen</span>' : ""}
@@ -1000,9 +1016,9 @@
     `).join("");
   }
 
-  // Shows the first 4 movers; the rest render hidden and are revealed by
+  // Shows the first few movers (færri á síma); the rest render hidden and are revealed by
   // a single shared "sjá fleiri" button below both columns.
-  const MOVERS_PREVIEW_COUNT = 8;
+  const MOVERS_PREVIEW_COUNT = matchMedia("(max-width: 820px)").matches ? 5 : 8;
   function renderMoversSection(items, direction, sortMode) {
     if (!items || items.length === 0) return renderList(items, direction, sortMode);
     const visible = items.slice(0, MOVERS_PREVIEW_COUNT);
@@ -1158,6 +1174,7 @@
     renderViewHead();
     if (!currentMovers) return;
     renderHeroCounts();
+    renderHeroPicks();
     renderCategoryBreakdown(rangeData(currentMovers, currentRange));
     if (currentView === "extremes") { renderExtremesView(); return; }
     if (currentView === "stats") { renderStatsView(); return; }
@@ -1642,6 +1659,23 @@
       .map(([k, w]) => `<div class="fig"><b>${fmtNum(rd[k] ?? 0)}</b>products ${w} ${RANGE_WORDS[currentRange]}</div>`).join("");
   }
 
+  // Varan sem hækkaði mest í krónum á tímabilinu og sú sem lækkaði mest.
+  function renderHeroPicks() {
+    const rd = rangeData(currentMovers, currentRange);
+    const ups = rd.topIncreasesByAmount || [];
+    const pick = (it, cls, title) => (it ? `
+      <button type="button" class="card pick ${cls}" ${lineAttrs(it)}>
+        ${categoryIconSvg(it.category)}
+        <span><small>${title} ${RANGE_WORDS[currentRange]}</small><strong>${it.name}</strong>
+          <span class="pick-price"><b>${fmtAmount(it.amount, it.unit?.toLowerCase())}</b><span>from ${fmtNum(it.priceBefore)} to ${fmtNum(it.priceAfter)} kr</span></span></span>
+      </button>` : "");
+    const box = document.getElementById("heroPicks");
+    box.innerHTML = pick(ups.find((it) => !it.returned) || ups[0], "up", "Biggest rise in ISK")
+      + pick((rd.topDecreasesByAmount || [])[0], "down", "Biggest drop in ISK");
+    box.hidden = !box.innerHTML;
+    box.querySelectorAll(".pick").forEach((el) => el.addEventListener("click", () => openProduct(el.dataset.sku, el.dataset.name, el.dataset.brand, el.dataset.category)));
+  }
+
   // ---------- forsíðufréttin: verðþróun flokka ----------
   async function renderHero() {
     const all = await ensureCategoryTrendsLoaded();
@@ -1652,8 +1686,9 @@
       .filter((r) => r.pts.length > 1)
       .map((r) => ({ ...r, pct: Math.round((r.pts.at(-1)[1] / r.pts[0][1] - 1) * 1000) / 10 }))
       .sort((a, b) => b.pct - a.pct);
-    const box = document.getElementById("heroReceipt");
-    if (rows.length < 3) { box.innerHTML = ""; return; }
+    const box = document.getElementById("heroIndex");
+    box.hidden = rows.length < 3;
+    if (box.hidden) return;
     const top = rows[0];
     const start = rows.map((r) => r.pts[0][0]).sort()[0];
     if (top.pct > 0) {
@@ -1661,23 +1696,17 @@
       document.getElementById("heroText").textContent = "How average prices have changed by category. Click a category to see its trend.";
     }
 
-    // Kvittunin: flokkarnir sem hafa hækkað mest og lækkað mest.
-    const up = rows.filter((r) => r.pct > 0).slice(0, 5);
-    const down = rows.filter((r) => r.pct < 0).slice(-3).reverse();
-    const max = Math.max(...[...up, ...down].map((r) => Math.abs(r.pct)));
+    // Flokkarnir sem hafa hækkað mest og lækkað mest, á sameiginlegum ás með núlli.
+    const shown = [...rows.filter((r) => r.pct > 0).slice(0, 5), ...rows.filter((r) => r.pct < 0).slice(-3)];
+    const lo = Math.min(0, ...shown.map((r) => r.pct));
+    const span = Math.max(0, ...shown.map((r) => r.pct)) - lo || 1;
+    const at = (v) => ((v - lo) / span) * 100;
     const row = (r) => `
       <button type="button" class="r-row ${r.pct > 0 ? "up" : "down"}" data-category="${esc(r.name)}">
         ${categoryIconSvg(r.name)}<span>${catName(r.name)}</span>
-        <i style="width:${Math.max(3, (Math.abs(r.pct) / max) * 100)}%"></i><b>${fmtPercent(r.pct)}</b>
+        <span class="r-track" style="--zero:${at(0)}%"><i style="left:${at(Math.min(0, r.pct))}%;width:${(Math.abs(r.pct) / span) * 100}%"></i></span><b>${fmtPercent(r.pct)}</b>
       </button>`;
-    const group = (title, list) => (list.length ? `<h3>${title}</h3>${list.map(row).join("")}` : "");
-    box.innerHTML = `<div class="paper">
-        <p class="r-head">Price change since ${fmtDateShort(start)}</p>
-        ${group("Biggest rises", up)}
-        ${group("Biggest falls", down)}
-        <p class="r-foot"><span>${fmtNum(currentMovers.productCount)} products checked</span><span>${fmtDateShort(date)} ${date.slice(0, 4)}</span></p>
-        <div class="barcode" aria-hidden="true"></div>
-      </div>`;
+    box.innerHTML = `<h2 class="section-label">Categories since ${fmtDateShort(start)}</h2>${shown.map(row).join("")}`;
     box.querySelectorAll(".r-row").forEach((el) => el.addEventListener("click", () => openCategory(el.dataset.category)));
   }
 
