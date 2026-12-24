@@ -163,6 +163,7 @@
   let productIndex = null; // loaded lazily on first search
 
   // Birtingarheiti; enska síðan (src/buildEnglish.js) setur þýðingar hér inn.
+  const DECIMAL = ".";
   const CATEGORY_LABELS = {"Ávextir":"Fruit","Grænmeti":"Vegetables","Kjöt":"Meat","Fiskur":"Fish","Á brauð":"Bread toppings","Mjólkurvörur og egg":"Dairy & eggs","Morgunmatur og heilsubót":"Breakfast & health","Brauð, kökur og kex":"Bread, cakes & biscuits","Bakstur":"Baking","Drykkir":"Drinks","Heitir drykkir":"Hot drinks","Dýrin":"Pets","Eldamennskan":"Cooking","Frystivara":"Frozen food","Heimilið":"Household","Hrekkjavaka":"Halloween","Jólin":"Christmas","Laugardags":"Sweets & snacks","Lífrænt vottað":"Certified organic","Snyrtivara":"Toiletries","Tilbúnir réttir":"Ready meals","Vegan":"Vegan","Á ferðinni":"On the go","Börnin":"Kids","Bolla bolla":"Bun Day","Óskilgreint":"Other","Óflokkað":"Other"}, DAY_LABELS = {"Mánudagur":"Monday","Þriðjudagur":"Tuesday","Miðvikudagur":"Wednesday","Fimmtudagur":"Thursday","Föstudagur":"Friday","Laugardagur":"Saturday","Sunnudagur":"Sunday"};
   const catName = (n) => CATEGORY_LABELS[n] || n;
   const dayName = (n) => DAY_LABELS[n] || n;
@@ -1544,7 +1545,7 @@
   function fmtCpiPercent(p) {
     if (p === null || p === undefined || Number.isNaN(p)) return "—";
     const sign = p > 0 ? "+" : "";
-    return `${sign}${p.toFixed(2)}%`.replace(".", ",");
+    return `${sign}${p.toFixed(2)}%`.replace(".", DECIMAL);
   }
   function cpiDirClass(p) {
     if (p === null || p === undefined) return "";

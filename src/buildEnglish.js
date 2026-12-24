@@ -37,6 +37,7 @@ const T = [
   ['{ overview: "yfirlit", extremes: "ofgar", stats: "tolfraedi", frozen: "fryst" }', '{ overview: "overview", extremes: "extremes", stats: "statistics", frozen: "frozen" }'],
   ['"#vara-"', '"#product-"'], ['"#flokkur-"', '"#category-"'],
   // talnasnið
+  ['const DECIMAL = ",";', 'const DECIMAL = ".";'],
   ['"."); // þús', '","); // þús'], ['"," + frac', '"." + frac'], ['.toFixed(3).replace(".", ",")', ".toFixed(3)"], ["<0,001", "<0.001"],
   ["return `${d}. ${MONTH_NAMES[m - 1]}`;", "return `${d} ${MONTH_NAMES[m - 1]}`;"],
   ['["janúar","febrúar","mars","apríl","maí","júní","júlí","ágúst","september","október","nóvember","desember"]', '["January","February","March","April","May","June","July","August","September","October","November","December"]'],
