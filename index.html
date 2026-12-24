@@ -411,6 +411,9 @@
     gap: 8px;
     margin-bottom: 16px;
   }
+  .returned-tag { display: inline-block; font-size: 10px; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 1px 6px; white-space: nowrap; }
+  .range-note { font-size: 12px; margin: 0 0 12px; }
+
   .view-tab {
     font-family: inherit;
     font-size: 12px;
@@ -1182,22 +1185,29 @@
   let productIndex = null; // loaded lazily on first search
 
   // ---------- formatting ----------
+  // Chrome styður ekki "is-IS" í Intl og fellur aftur á enskt snið
+  // (1,179 / 0.06), svo við sníðum sjálf: punktur í þúsundum, komma í broti.
+  function fmtNum(n, maxDecimals = 0) {
+    const [int, frac] = String(Number(Math.abs(n).toFixed(maxDecimals))).split(".");
+    const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    return (n < 0 && Number(Math.abs(n).toFixed(maxDecimals)) !== 0 ? "-" : "") + grouped + (frac ? "," + frac : "");
+  }
   function fmtISK(n) {
-    return new Intl.NumberFormat("is-IS").format(n) + " kr";
+    return fmtNum(n) + " kr";
   }
   // Shows the unit next to the price when it's not a plain per-item price
   // (e.g. "1.598 kr/kg" for weight-priced goods, just "399 kr" for stk).
   function fmtISKUnit(n, unit) {
-    const base = new Intl.NumberFormat("is-IS").format(n) + " kr";
+    const base = fmtNum(n) + " kr";
     if (!unit || unit.toLowerCase() === "stk") return base;
     return base + "/" + unit;
   }
   function fmtPercent(n) {
-    const formatted = new Intl.NumberFormat("is-IS", { maximumFractionDigits: 2 }).format(Math.abs(n));
+    const formatted = fmtNum(Math.abs(n), 2);
     return (n > 0 ? "+" : n < 0 ? "-" : "") + formatted + "%";
   }
   function fmtAmount(n, unit) {
-    const formatted = new Intl.NumberFormat("is-IS").format(Math.abs(Math.round(n)));
+    const formatted = fmtNum(Math.abs(Math.round(n)));
     const sign = n > 0 ? "+" : n < 0 ? "-" : "";
     const suffix = unit && unit.toLowerCase() !== "stk" ? "/" + unit : "";
     return `${sign}${formatted} kr${suffix}`;
@@ -1486,15 +1496,15 @@
 
     // Lóðrétt rauð lína á tiltekinni dagsetningu (t.d. 23. sept. hjá frystum vörum).
     let markerSvg = "";
-    if (marker) {
-      const mt = new Date(marker.date + "T00:00:00Z").getTime();
+    for (const mk of marker || []) {
+      const mt = new Date(mk.date + "T00:00:00Z").getTime();
       if (mt >= tMin && mt <= tMax) {
         const mx = xFor(mt).toFixed(1);
         const anchor = Number(mx) > w - 90 ? "end" : "start";
         const tx = anchor === "end" ? Number(mx) - 4 : Number(mx) + 4;
-        markerSvg = `
+        markerSvg += `
           <line x1="${mx}" y1="${padT}" x2="${mx}" y2="${h - padB}" stroke="#d62828" stroke-width="2" />
-          <text x="${tx}" y="${padT + 11}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#d62828">${marker.label}</text>`;
+          <text x="${tx}" y="${padT + 11}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#d62828">${mk.label}</text>`;
       }
     }
 
@@ -1647,8 +1657,8 @@
     if (!frozenSkuSetPromise) {
       frozenSkuSetPromise = fetch("data/frozen-prices.json", { cache: "no-cache" })
         .then((r) => (r.ok ? r.json() : { products: [] }))
-        .then((d) => new Set((d.products || []).map((p) => String(p.sku))))
-        .catch(() => new Set());
+        .then((d) => ({ skus: new Set((d.products || []).map((p) => String(p.sku))), ended: !!d.ended, freezeEnd: d.freezeEnd }))
+        .catch(() => ({ skus: new Set(), ended: false }));
     }
     return frozenSkuSetPromise;
   }
@@ -1666,8 +1676,11 @@
 
     const fav = isFavorite(sku);
     const categoryHtml = category ? await categoryIndexSummaryHtml(category) : "";
-    const isFrozen = (await loadFrozenSkus()).has(String(sku));
-    const freezeMarker = isFrozen ? { date: FREEZE_MARKER_DATE, label: "23. sept." } : null;
+    const frozenInfo = await loadFrozenSkus();
+    const isFrozen = frozenInfo.skus.has(String(sku));
+    const freezeMarker = isFrozen
+      ? [{ date: FREEZE_MARKER_DATE, label: "23. sept." }, ...(frozenInfo.ended ? [{ date: frozenInfo.freezeEnd, label: "31. des." }] : [])]
+      : null;
 
     modalContent.innerHTML = `
       <h2>${name}</h2>
@@ -1676,7 +1689,7 @@
       <div class="modal-badges">
         ${currentPrice != null && currentPrice === low ? '<span class="badge-tag">Lægsta verð sem sést hefur</span>' : ""}
         ${currentPrice != null && currentPrice === high && low !== high ? '<span class="badge-tag">Hæsta verð sem sést hefur</span>' : ""}
-        ${isFrozen ? '<span class="badge-tag" style="background:#d62828;color:#fff;">Fryst verð hjá Krónunni (rauð lína: 23. sept.)</span>' : ""}
+        ${isFrozen ? `<span class="badge-tag" style="background:#d62828;color:#fff;">${frozenInfo.ended ? "Var á frystu verði til 31. des. (rauðar línur)" : "Fryst verð hjá Krónunni (rauð lína: 23. sept.)"}</span>` : ""}
       </div>
       <a href="${kronanProductUrl(sku, name)}" target="_blank" rel="noopener" class="kronan-product-link">Skoða vöruna hjá Krónunni ↗</a>
       ${priceChartHtml()}
@@ -1730,7 +1743,7 @@
   }
 
   function fmtIndex(n) {
-    return new Intl.NumberFormat("is-IS", { maximumFractionDigits: 1 }).format(n);
+    return fmtNum(n, 1);
   }
 
   async function openCategory(name) {
@@ -1860,7 +1873,7 @@
     return items.map((it) => `
       <div class="line ${direction}" data-sku="${it.sku}" data-name="${it.name.replace(/"/g,'&quot;')}" data-brand="${(it.brand||"").replace(/"/g,'&quot;')}" data-category="${(it.category||"").replace(/"/g,'&quot;')}">
         <div class="line-icon">${categoryIconSvg(it.category)}</div>
-        <div class="name">${it.name}</div>
+        <div class="name">${it.name}${it.returned ? ' <span class="returned-tag" title="Varan var á þessu verði eða hærra síðustu 30 daga á undan, t.d. fyrir tilboð">↩ aftur í fyrra verð</span>' : ""}</div>
         <div class="percent">${sortMode === "amount" ? fmtAmount(it.amount, it.unit) : fmtPercent(it.percent)}</div>
         <div class="meta">${metaLine(it)}</div>
         <div class="prices">${fmtISKUnit(it.priceBefore, it.unit)} → ${fmtISKUnit(it.priceAfter, it.unit)}</div>
@@ -1956,10 +1969,12 @@
   });
 
   let currentRange = "daily";
+  let rangeChosen = false; // hefur notandinn sjálfur valið tímabil?
   const rangeTabsEl = document.getElementById("rangeTabs");
   rangeTabsEl.querySelectorAll(".range-tab").forEach((btn) => {
     btn.addEventListener("click", () => {
       if (btn.dataset.range === currentRange) return;
+      rangeChosen = true;
       currentRange = btn.dataset.range;
       rangeTabsEl.querySelectorAll(".range-tab").forEach((b) => b.classList.toggle("active", b === btn));
       renderRangeView();
@@ -2003,6 +2018,11 @@
 
   function renderMovers(movers) {
     currentMovers = movers;
+    if (!rangeChosen) {
+      const changed = (r) => (r?.increasedCount || 0) + (r?.decreasedCount || 0) > 0;
+      currentRange = !changed(movers) && changed(movers.weekly) ? "weekly" : "daily";
+      rangeTabsEl.querySelectorAll(".range-tab").forEach((b) => b.classList.toggle("active", b.dataset.range === currentRange));
+    }
     dateLabelEl.textContent = fmtDateLong(movers.date);
     renderShrinkAlert(movers.shrinkflationAlerts);
     renderHeaderMetrics();
@@ -2050,7 +2070,7 @@
         <div class="line" data-sku="${e.sku}" data-name="${e.name.replace(/"/g,'&quot;')}" data-brand="${(e.brand||"").replace(/"/g,'&quot;')}" data-category="${(e.category||"").replace(/"/g,'&quot;')}">
           <div class="line-icon">${categoryIconSvg(e.category)}</div>
           <div class="name">${e.name}</div>
-          <div class="percent ${e.percent > 0 ? "up" : e.percent < 0 ? "down" : ""}">${e.percent > 0 ? "+" : ""}${e.percent}%</div>
+          <div class="percent ${e.percent > 0 ? "up" : e.percent < 0 ? "down" : ""}">${fmtPercent(e.percent)}</div>
           <div class="meta">${metaLine(e)} · kl. ${e.time}</div>
           <div class="prices">${fmtISKUnit(e.priceBefore, e.unit)} → ${fmtISKUnit(e.priceAfter, e.unit)}</div>
         </div>
@@ -2075,13 +2095,23 @@
     if (!c) return `${label}: engin gögn`;
     const cls = c.amount > 0 ? "up" : c.amount < 0 ? "down" : "";
     const sign = c.amount > 0 ? "+" : "";
-    return `${label}: <span class="${cls}">${sign}${new Intl.NumberFormat("is-IS").format(c.amount)} kr (${c.percent == null ? "—" : fmtPercent(c.percent)})</span>`;
+    return `${label}: <span class="${cls}">${sign}${fmtNum(c.amount)} kr (${c.percent == null ? "—" : fmtPercent(c.percent)})</span>`;
+  }
+
+  function frozenSummary(all) {
+    if (!frozenCache.ended) return `Frystingunni lýkur 31. desember. Frá 1. janúar sýnir þessi flipi hvaða vörur hækka eftir það.`;
+    const known = all.filter((p) => p.sinceEnd);
+    const cmp = known.length;
+    const up = known.filter((p) => p.sinceEnd.amount > 0).length;
+    const down = known.filter((p) => p.sinceEnd.amount < 0).length;
+    return `Frystingunni lauk 31. desember 2026. Síðan þá hafa <strong>${up} af ${cmp}</strong> vörum hækkað og ${down} lækkað.`;
   }
 
   function frozenLines(p) {
     const base = fmtDateShort(frozenCache.baseDate || "2026-09-23");
     const before = frozenCache.beforeDate ? fmtDateShort(frozenCache.beforeDate) : "—";
     const rows = [
+      frozenCache.ended ? `<strong>${frozenChange(p.sinceEnd, `Frá lokum frystingar (${fmtDateShort(frozenCache.endDate)})`)}</strong>` : "",
       frozenChange(p.shelfSince, `Verð á miða frá ${base}`),
       p.chargedByWeight ? frozenChange(p.kgSince, `Kílóverð frá ${base}`) : "",
       p.priceAtFreeze != null ? frozenChange(p.freezeCmp, `Verð við frystingu hjá Krónunni (${fmtISKUnit(p.priceAtFreeze, p.chargedByWeight ? "kg" : null)})`) : "",
@@ -2097,6 +2127,7 @@
   let frozenCategory = "";
   let frozenSort = "name";
   let frozenHideUnchanged = false;
+  let frozenOnlyRisen = false;
 
   async function renderFrozenView() {
     contentEl.innerHTML = skeletonHtml();
@@ -2107,6 +2138,7 @@
         const res = await fetch("data/frozen-prices.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         frozenCache = await res.json();
+        if (frozenCache.ended) frozenSort = "endUp";
       }
       const all = frozenCache.products || [];
       if (all.length === 0) {
@@ -2115,16 +2147,18 @@
       }
       const cats = [...new Set(all.map((p) => (p.categoryPath || "").split("/")[0].trim()).filter(Boolean))].sort();
       contentEl.innerHTML = `
-        <div class="section-label">Vörur með frystu verði samkvæmt Krónunni</div>
-        <p style="font-size:11px; color:var(--ink-faint); margin:-4px 0 12px;">Vörur sem Krónan segir að séu með frystu verði til og með 31. desember 2026 (<a href="https://kronan.is/frysting-voruverds" target="_blank" rel="noopener">kronan.is/frysting-voruverds</a>). Listinn sækist daglega. (${all.length} vörunúmer)</p>
+        <div class="section-label">${frozenCache.ended ? "Hvað gerðist eftir verðfrystinguna?" : "Vörur með frystu verði samkvæmt Krónunni"}</div>
+        <p class="range-note">${frozenSummary(all)}</p>
+        <p style="font-size:11px; color:var(--ink-faint); margin:-4px 0 12px;">${frozenCache.ended ? "Vörur sem Krónan sagði að væru með" : "Vörur sem Krónan segir að séu með"} frystu verði til og með 31. desember 2026 (<a href="https://kronan.is/frysting-voruverds" target="_blank" rel="noopener">kronan.is/frysting-voruverds</a>). ${frozenCache.ended ? "Verðin uppfærast daglega." : "Listinn sækist daglega."} (${all.length} vörunúmer)</p>
         <select id="frozenCategorySelect" class="extremes-category-select">
           <option value="">Allir flokkar</option>
           ${cats.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === frozenCategory ? "selected" : ""}>${c}</option>`).join("")}
         </select>
         <input id="frozenFilterInput" class="search-input" style="margin:8px 0 12px;" placeholder="Sía eftir nafni eða vörunúmeri…" value="${frozenFilter.replace(/"/g,'&quot;')}" autocomplete="off" />
         <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
-          <select id="frozenSortSelect" class="extremes-category-select" style="margin:0;" aria-label="Raða"><option value="name" ${frozenSort === "name" ? "selected" : ""}>Nafn</option><option value="pctUp" ${frozenSort === "pctUp" ? "selected" : ""}>Mest hækkun (%)</option><option value="pctDown" ${frozenSort === "pctDown" ? "selected" : ""}>Mest lækkun (%)</option><option value="rises" ${frozenSort === "rises" ? "selected" : ""}>Flestar hækkanir</option><option value="falls" ${frozenSort === "falls" ? "selected" : ""}>Flestar lækkanir</option></select>
+          <select id="frozenSortSelect" class="extremes-category-select" style="margin:0;" aria-label="Raða">${frozenCache.ended ? `<option value="endUp" ${frozenSort === "endUp" ? "selected" : ""}>Mest hækkun eftir frystingu (%)</option>` : ""}<option value="name" ${frozenSort === "name" ? "selected" : ""}>Nafn</option><option value="pctUp" ${frozenSort === "pctUp" ? "selected" : ""}>Mest hækkun (%)</option><option value="pctDown" ${frozenSort === "pctDown" ? "selected" : ""}>Mest lækkun (%)</option><option value="rises" ${frozenSort === "rises" ? "selected" : ""}>Flestar hækkanir</option><option value="falls" ${frozenSort === "falls" ? "selected" : ""}>Flestar lækkanir</option></select>
           <label style="font-size:12px; cursor:pointer;"><input type="checkbox" id="frozenHideUnchanged" ${frozenHideUnchanged ? "checked" : ""} /> Fela vörur á sama verði og 23. sept.</label>
+          ${frozenCache.ended ? `<label style="font-size:12px; cursor:pointer;"><input type="checkbox" id="frozenOnlyRisen" ${frozenOnlyRisen ? "checked" : ""} /> Aðeins vörur sem hafa hækkað eftir frystingu</label>` : ""}
           <span id="frozenCount" style="font-size:11px; color:var(--ink-faint);"></span>
         </div>
         <div id="frozenList"></div>
@@ -2135,6 +2169,7 @@
         const items = all.filter((p) => {
           const cat = (p.categoryPath || "").split("/")[0].trim();
           if (frozenCategory && cat !== frozenCategory) return false;
+          if (frozenOnlyRisen && !(p.sinceEnd && p.sinceEnd.amount > 0)) return false;
           if (frozenHideUnchanged) {
             // Sama verð og 23. sept.: verð á miða óbreytt (og kílóverð líka fyrir vigtarvörur).
             const same = p.shelfSince && p.shelfSince.amount === 0 && (!p.chargedByWeight || (p.kgSince && p.kgSince.amount === 0));
@@ -2150,7 +2185,8 @@
           if (y == null) return -1;
           return dir * (y - x) || a.name.localeCompare(b.name, "is");
         };
-        if (frozenSort === "pctUp") items.sort(byNum(pct, 1));
+        if (frozenSort === "endUp") items.sort(byNum((p) => p.sinceEnd?.percent ?? null, 1));
+        else if (frozenSort === "pctUp") items.sort(byNum(pct, 1));
         else if (frozenSort === "pctDown") items.sort(byNum(pct, -1));
         else if (frozenSort === "rises") items.sort(byNum((p) => p.rises || 0, 1));
         else if (frozenSort === "falls") items.sort(byNum((p) => p.falls || 0, 1));
@@ -2174,6 +2210,7 @@
       document.getElementById("frozenCategorySelect").addEventListener("change", (e) => { frozenCategory = e.target.value; draw(); });
       document.getElementById("frozenSortSelect").addEventListener("change", (e) => { frozenSort = e.target.value; draw(); });
       document.getElementById("frozenHideUnchanged").addEventListener("change", (e) => { frozenHideUnchanged = e.target.checked; draw(); });
+      document.getElementById("frozenOnlyRisen")?.addEventListener("change", (e) => { frozenOnlyRisen = e.target.checked; draw(); });
       document.getElementById("frozenFilterInput").addEventListener("input", (e) => { frozenFilter = e.target.value; draw(); });
       draw();
     } catch (e) {
@@ -2235,9 +2272,11 @@
     const totalExtra = Math.max((upList?.length || 0) - MOVERS_PREVIEW_COUNT, 0) + Math.max((downList?.length || 0) - MOVERS_PREVIEW_COUNT, 0);
 
     contentEl.innerHTML = `
+      ${!rangeChosen && currentRange === "weekly" ? `<p class="range-note">Engar verðbreytingar síðasta sólarhringinn — hér er síðasta vika.</p>` : ""}
       <div class="two-col-grid">
         <section class="col-up">
           <div class="section-label up">Mestu hækkanir (${rd.increasedCount ?? 0})</div>
+          ${rd.returnedCount ? `<div class="range-note">þar af ${rd.returnedCount} aftur í fyrra verð</div>` : ""}
           ${renderMoversSection(upList, "up", currentSort)}
         </section>
         <section class="col-down">
@@ -2453,7 +2492,7 @@
       parts.push(`
         <span class="header-cpi-item" title="Meðaltal % breytingu vegið yfir öll samanburðarhæf vörunúmer hjá Krónunni síðasta mánuð (óbreyttar vörur teljast sem 0%)${partialNote} — ekki opinber tala">
           <span class="header-cpi-label"><img src="assets/kronan-logo.png" alt="Krónan" class="header-cpi-emblem"> sl. mánuð${isPartial ? "*" : ""}</span>
-          <span class="header-cpi-val ${cls}">${kronanPct > 0 ? "+" : ""}${kronanPct}%</span>
+          <span class="header-cpi-val ${cls}">${fmtCpiPercent(kronanPct)}</span>
         </span>
       `);
     }

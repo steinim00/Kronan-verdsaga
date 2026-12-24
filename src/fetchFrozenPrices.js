@@ -14,6 +14,11 @@ const SNAPSHOT_DIR = new URL("../data/snapshots/", import.meta.url);
 const BASE_DATE = process.env.FROZEN_BASE_DATE || "2026-09-23";
 const DAYS_BEFORE = 2;
 
+// Síðasti dagur frystingarinnar. Eftir hann er síða Krónunnar ekki lesin
+// lengur: síðasti þekkti vörulistinn er geymdur og verð borin saman við
+// verðmyndina frá lokadeginum.
+export const FREEZE_END = "2026-12-31";
+
 function shiftDate(date, days) {
   const d = new Date(date + "T00:00:00Z");
   d.setUTCDate(d.getUTCDate() + days);
@@ -108,12 +113,50 @@ async function countChanges(skuSet, fromDate) {
   return counts;
 }
 
+// Vörulistinn: af síðu Krónunnar á meðan frystingin gildir, annars (eða ef
+// síðan bregst / skreppur óeðlilega saman) síðasti þekkti listi.
+async function resolveList(prev, date) {
+  const prevSkus = prev?.skus ?? [...(prev?.products ?? []).map((p) => p.sku), ...(prev?.missingSkus ?? [])];
+  const prevFreeze = new Map(
+    prev?.freezePrices
+      ? Object.entries(prev.freezePrices)
+      : (prev?.products ?? []).filter((p) => p.priceAtFreeze != null).map((p) => [p.sku, p.priceAtFreeze])
+  );
+  const kept = { skus: prevSkus, freezePrices: prevFreeze };
+
+  if (date > FREEZE_END && prevSkus.length > 0) {
+    console.log(`  Frystingu lauk ${FREEZE_END} — nota geymdan lista (${prevSkus.length} vörunúmer).`);
+    return kept;
+  }
+  try {
+    const page = await fetchPage();
+    if (page.skus.length === 0 || page.skus.length < prevSkus.length / 2) {
+      throw new Error(`aðeins ${page.skus.length} vörur merktar á síðunni (voru ${prevSkus.length})`);
+    }
+    console.log(`  ${page.skus.length} vörunúmer merkt "Fryst verð!" á ${PAGE_URL}`);
+    return { skus: page.skus, freezePrices: new Map([...prevFreeze, ...page.freezePrices]) };
+  } catch (err) {
+    if (prevSkus.length === 0) throw err;
+    console.log(`  Gat ekki lesið lista Krónunnar (${err.message}) — nota geymdan lista.`);
+    return kept;
+  }
+}
+
+// Krónan gefur ekki upp einingu á "priceAtFreeze": hjá vigtarvörum er það
+// stundum kílóverð og stundum verð á pakka. Pakkaverð sveiflast með þyngd og
+// er ekki samanburðarhæft, svo við berum bara saman þegar talan er
+// sannanlega kílóverðið sem við skráðum á viðmiðsdegi.
+export function comparableFreezePrice(p, freezePrice, baseKg) {
+  if (freezePrice == null) return null;
+  if (!p.chargedByWeight) return freezePrice;
+  return freezePrice === baseKg ? freezePrice : null;
+}
+
 // client má vera null (engin aðgangstóken): þá er nýjasta daglega verðmyndin
 // notuð fyrir núverandi verð.
 export async function fetchFrozenPrices(client, date) {
-  const { skus, freezePrices } = await fetchPage();
-  if (skus.length === 0) throw new Error("Fann engar vörur með 'Fryst verð!' á síðu Krónunnar — sleppi uppfærslu.");
-  console.log(`  ${skus.length} vörunúmer merkt "Fryst verð!" á ${PAGE_URL}`);
+  const prev = await readPrev();
+  const { skus, freezePrices } = await resolveList(prev, date);
 
   let current;
   let missing = [];
@@ -126,10 +169,18 @@ export async function fetchFrozenPrices(client, date) {
   }
   if (missing.length) console.log(`  ${missing.length} vörunúmer fundust ekki í API/verðmynd: ${missing.slice(0, 10).join(", ")}${missing.length > 10 ? "…" : ""}`);
 
-  const prev = await readPrev();
+  if (current.length === 0) throw new Error("engin verð fengust — held eldri skrá óbreyttri.");
+
   const firstSeen = new Map((prev?.products ?? []).map((p) => [p.sku, p.frozenSince ?? prev.date]));
   const base = await pricesAt(BASE_DATE);
   const before = await pricesAt(shiftDate(BASE_DATE, -DAYS_BEFORE));
+
+  const ended = date > FREEZE_END;
+  const end = ended ? await pricesAt(FREEZE_END) : null;
+  // Sumar vörur á listanum eru ekki í daglegu verðmyndunum. Fyrir þær gildir
+  // síðasta verð sem þessi skrá geymdi áður en frystingu lauk.
+  const endPrices = !ended ? null : prev?.endPrices
+    ?? Object.fromEntries((prev?.products ?? []).map((p) => [p.sku, { price: p.price, kg: p.chargedByWeight ? p.pricePerKilo : null }]));
 
   const counts = await countChanges(new Set(current.map((p) => p.sku)), BASE_DATE);
 
@@ -137,17 +188,21 @@ export async function fetchFrozenPrices(client, date) {
     .map((p) => {
       const b = base.prices.get(p.sku);
       const o = before.prices.get(p.sku);
+      const e = end?.prices.get(p.sku) ?? endPrices?.[p.sku];
+      const freezePrice = comparableFreezePrice(p, freezePrices.get(p.sku), b?.kg);
       return {
         ...p,
         frozenSince: firstSeen.get(p.sku) ?? date,
-        priceAtFreeze: freezePrices.get(p.sku) ?? null, // verð við frystingu skv. Krónunni (kg-verð fyrir vigtarvörur)
+        priceAtFreeze: freezePrice, // verð við frystingu skv. Krónunni (kg-verð fyrir vigtarvörur; null ef eining er óljós)
         shelfSince: change(b?.price, p.price), // verð á miða
         shelfBefore: change(o?.price, b?.price),
         kgSince: p.chargedByWeight ? change(b?.kg, p.pricePerKilo) : null, // kílóverð (vigtarvörur)
         kgBefore: p.chargedByWeight ? change(o?.kg, b?.kg) : null,
         rises: counts.get(p.sku)?.rises ?? 0, // fjöldi hækkana á verði á miða frá viðmiðsdegi
         falls: counts.get(p.sku)?.falls ?? 0,
-        freezeCmp: change(freezePrices.get(p.sku), unitPrice(p)), // núverandi (kg)verð vs. verð Krónunnar við frystingu
+        freezeCmp: change(freezePrice, unitPrice(p)), // núverandi (kg)verð vs. verð Krónunnar við frystingu
+        // Eftir frystingu: (kíló)verð nú á móti verðinu á lokadegi frystingar
+        sinceEnd: e ? change(p.chargedByWeight && e.kg != null ? e.kg : e.price, unitPrice(p)) : null,
       };
     })
     .sort((a, b) => a.name.localeCompare(b.name, "is"));
@@ -155,7 +210,11 @@ export async function fetchFrozenPrices(client, date) {
   await mkdir(new URL("../data/", import.meta.url), { recursive: true });
   await writeFile(
     OUT,
-    JSON.stringify({ date, source: PAGE_URL, baseDate: base.date, beforeDate: before.date, missingSkus: missing, products }, null, 2)
+    JSON.stringify({
+      date, source: PAGE_URL, baseDate: base.date, beforeDate: before.date,
+      freezeEnd: FREEZE_END, ended, endDate: end?.date ?? null, ...(endPrices && { endPrices }),
+      skus, freezePrices: Object.fromEntries(freezePrices), missingSkus: missing, products,
+    }, null, 2)
   );
   console.log(`Vistaði ${products.length} vörunúmer með frystu verði.`);
 }

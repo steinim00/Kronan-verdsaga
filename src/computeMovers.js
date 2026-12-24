@@ -145,7 +145,27 @@ function detectShrinkflation(today, prev) {
   return alerts.sort((a, b) => b.percent - a.percent);
 }
 
-function diffSnapshots(today, prev) {
+// Hækkun sem er bara lok tímabundinnar lækkunar (t.d. tilboð í nokkra daga):
+// varan var þegar á þessu verði eða hærra einhvern tímann síðustu
+// RETURN_WINDOW_DAYS daga fyrir samanburðardaginn. Skilar því verði, annars null.
+const RETURN_WINDOW_DAYS = 30;
+export function returnedToPrice(rows, col, compareDate, priceAfter) {
+  const windowStart = new Date(Date.parse(`${compareDate}T00:00:00Z`) - RETURN_WINDOW_DAYS * 86400000)
+    .toISOString().slice(0, 10);
+  let max = null;
+  for (let i = 0; i < rows.length; i++) {
+    const [from] = rows[i];
+    if (from > compareDate) break;
+    // Verð gildir þar til næsta röð tekur við (gisin skráning).
+    const until = rows[i + 1]?.[0];
+    if (until && until <= windowStart) continue;
+    const v = rows[i][col];
+    if (v != null && (max === null || v > max)) max = v;
+  }
+  return max !== null && max >= priceAfter ? max : null;
+}
+
+async function diffSnapshots(today, prev) {
   const prevBySku = new Map(prev.products.map((p) => [p.sku, p]));
   const changes = [];
   let comparableCount = 0;
@@ -178,7 +198,15 @@ function diffSnapshots(today, prev) {
     });
   }
 
-  changes.sort((a, b) => b.percent - a.percent);
+  for (const c of changes) {
+    if (c.percent <= 0) continue;
+    const { h } = await readHistory(c.sku);
+    if (returnedToPrice(h, c.unit === "stk" ? 1 : 2, prev.date, c.priceAfter) !== null) c.returned = true;
+  }
+  // Raunverulegar hækkanir fyrst, svo þær sem fóru bara aftur í fyrra verð.
+  const realFirst = (a, b) => (a.returned ? 1 : 0) - (b.returned ? 1 : 0);
+
+  changes.sort((a, b) => realFirst(a, b) || b.percent - a.percent);
   const topIncreases = changes.filter((c) => c.percent > 0).slice(0, MAX_MOVERS);
   const topDecreases = changes
     .filter((c) => c.percent < 0)
@@ -189,7 +217,7 @@ function diffSnapshots(today, prev) {
   // í stað prósentu — 2% hækkun á dýrri vöru getur verið meiri
   // krónutöluhækkun en 15% hækkun á ódýrri vöru.
   const withAmount = changes.map((c) => ({ ...c, amount: Math.round((c.priceAfter - c.priceBefore) * 100) / 100 }));
-  const topIncreasesByAmount = withAmount.filter((c) => c.amount > 0).sort((a, b) => b.amount - a.amount).slice(0, MAX_MOVERS);
+  const topIncreasesByAmount = withAmount.filter((c) => c.amount > 0).sort((a, b) => realFirst(a, b) || b.amount - a.amount).slice(0, MAX_MOVERS);
   const topDecreasesByAmount = withAmount.filter((c) => c.amount < 0).sort((a, b) => a.amount - b.amount).slice(0, MAX_MOVERS);
 
   // Meðaltal af % breytingu vegið yfir ÖLL samanburðarhæf vörunúmer
@@ -205,6 +233,7 @@ function diffSnapshots(today, prev) {
     changedCount: changes.length,
     increasedCount: changes.filter((c) => c.percent > 0).length,
     decreasedCount: changes.filter((c) => c.percent < 0).length,
+    returnedCount: changes.filter((c) => c.returned).length,
     comparableCount,
     avgPercentChange,
     topIncreases,
@@ -254,7 +283,7 @@ export async function computeMovers(todayDate) {
   } else {
     const prevDate = dates[todayIndex - 1];
     const prev = await loadSnapshot(prevDate);
-    daily = { comparedTo: prevDate, ...diffSnapshots(today, prev) };
+    daily = { comparedTo: prevDate, ...await diffSnapshots(today, prev) };
     await tagAllTimeOnLists([daily.topIncreases, daily.topDecreases, daily.topIncreasesByAmount, daily.topDecreasesByAmount]);
     shrinkflationAlerts = detectShrinkflation(today, prev);
 
@@ -266,7 +295,7 @@ export async function computeMovers(todayDate) {
     if (weeklyIndex >= 0) {
       const weekDate = dates[weeklyIndex];
       const weekSnap = await loadSnapshot(weekDate);
-      weekly = { comparedTo: weekDate, ...diffSnapshots(today, weekSnap) };
+      weekly = { comparedTo: weekDate, ...await diffSnapshots(today, weekSnap) };
       await tagAllTimeOnLists([weekly.topIncreases, weekly.topDecreases, weekly.topIncreasesByAmount, weekly.topDecreasesByAmount]);
     }
 
@@ -277,7 +306,7 @@ export async function computeMovers(todayDate) {
     if (monthlyIndex >= 0) {
       const monthDate = dates[monthlyIndex];
       const monthSnap = await loadSnapshot(monthDate);
-      monthly = { comparedTo: monthDate, ...diffSnapshots(today, monthSnap) };
+      monthly = { comparedTo: monthDate, ...await diffSnapshots(today, monthSnap) };
       await tagAllTimeOnLists([monthly.topIncreases, monthly.topDecreases, monthly.topIncreasesByAmount, monthly.topDecreasesByAmount]);
 
       // Á meðan sagan er styttri en 30 dagar er "mánaðar"-samanburðurinn í
@@ -309,7 +338,7 @@ export async function computeMovers(todayDate) {
     if (monthStartIndex >= 0 && monthStartIndex !== todayIndex) {
       const monthStartDate = dates[monthStartIndex];
       const monthStartSnap = await loadSnapshot(monthStartDate);
-      monthToDate = { comparedTo: monthStartDate, ...diffSnapshots(today, monthStartSnap) };
+      monthToDate = { comparedTo: monthStartDate, ...await diffSnapshots(today, monthStartSnap) };
       await tagAllTimeOnLists([monthToDate.topIncreases, monthToDate.topDecreases, monthToDate.topIncreasesByAmount, monthToDate.topDecreasesByAmount]);
     }
   }
@@ -324,6 +353,7 @@ export async function computeMovers(todayDate) {
     productCount: today.products.length,
     changedCount: daily.changedCount,
     increasedCount: daily.increasedCount,
+    returnedCount: daily.returnedCount ?? 0,
     decreasedCount: daily.decreasedCount,
     avgPercentChange: daily.avgPercentChange,
     topIncreases: daily.topIncreases,
@@ -334,6 +364,7 @@ export async function computeMovers(todayDate) {
       comparedTo: weekly.comparedTo,
       changedCount: weekly.changedCount,
       increasedCount: weekly.increasedCount,
+      returnedCount: weekly.returnedCount ?? 0,
       decreasedCount: weekly.decreasedCount,
       avgPercentChange: weekly.avgPercentChange,
       topIncreases: weekly.topIncreases,
@@ -345,6 +376,7 @@ export async function computeMovers(todayDate) {
       comparedTo: monthly.comparedTo,
       changedCount: monthly.changedCount,
       increasedCount: monthly.increasedCount,
+      returnedCount: monthly.returnedCount ?? 0,
       decreasedCount: monthly.decreasedCount,
       comparableCount: monthly.comparableCount,
       avgPercentChange: monthly.avgPercentChange,
@@ -360,6 +392,7 @@ export async function computeMovers(todayDate) {
       comparedTo: monthToDate.comparedTo,
       changedCount: monthToDate.changedCount,
       increasedCount: monthToDate.increasedCount,
+      returnedCount: monthToDate.returnedCount ?? 0,
       decreasedCount: monthToDate.decreasedCount,
       avgPercentChange: monthToDate.avgPercentChange,
       topIncreases: monthToDate.topIncreases,
