@@ -116,6 +116,9 @@ ekkert build-skref, engin bakenda-þjónusta þarf að keyra.
   21.→23. sept. (reiknað úr daglegu verðmyndunum; hægt að breyta
   viðmiðsdegi með `FROZEN_BASE_DATE`). Vörur sem eru ekki í verðmyndunum
   fá „engin gögn“.
+- Eftir 31. des. 2026 (`FREEZE_END`) er síða Krónunnar ekki lesin lengur:
+  síðasti þekkti listi er geymdur í skránni og flipinn sýnir verðbreytingu
+  hverrar vöru frá lokadegi frystingar (`sinceEnd`).
 
 **Öfgar í verði**
 - 5 ódýrustu og 5 dýrustu vörur, annaðhvort af öllum vörunúmerum eða
