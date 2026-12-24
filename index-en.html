@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" href="assets/kronan-emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-view="overview">
@@ -87,14 +87,14 @@
     <button type="button" class="see-more-btn" id="categoriesMore" hidden></button>
   </section></div>
 
-  <section class="me band">
+  <section class="band"><div class="me card">
     <img src="assets/steini-avatar-wide.jpg" alt="Þorsteinn Magnússon" loading="lazy">
     <div>
       <h2>Þorsteinn Magnússon</h2>
       <p>I'm Þorsteinn, a business graduate and trained photographer, and I made this site. Available for an interview at short notice.</p>
       <div class="links"><a class="kronan-product-link" href="assets/ferilskra.pdf" target="_blank" rel="noopener">My CV</a><button type="button" class="fav-toggle" id="aboutLink">More about me</button></div>
     </div>
-  </section>
+  </div></section>
   <footer class="site-footer band">
     <p class="independent">This site is independent and not affiliated with Krónan.</p>
     <span>© Þorsteinn Magnússon 2026</span>
@@ -783,13 +783,13 @@
 
     if (token !== modalToken) return;
     modalContent.innerHTML = `
-      <h2>${name}</h2>
+      <div class="cat-head">${categoryIconSvg(category)}<h2>${name}</h2></div>
       <div class="modal-meta">${sku}${brand ? " · " + brand : ""}</div>
       <div class="modal-price">${currentPrice != null ? fmtISK(currentPrice) : "—"}</div>
       <div class="modal-badges">
         ${currentPrice != null && currentPrice === low ? '<span class="badge-tag">Lowest price seen</span>' : ""}
         ${currentPrice != null && currentPrice === high && low !== high ? '<span class="badge-tag">Highest price seen</span>' : ""}
-        ${isFrozen ? `<span class="badge-tag" style="background:var(--up);border-color:var(--up);color:#fff;">${frozenInfo.ended ? "Price was frozen until 31 Dec (red lines)" : "Price frozen by Krónan (red line: 23 Sept)"}</span>` : ""}
+        ${isFrozen ? `<span class="badge-tag frost">${frozenInfo.ended ? "Price was frozen until 31 Dec (red lines)" : "Price frozen by Krónan (red line: 23 Sept)"}</span>` : ""}
       </div>
       <a href="${kronanProductUrl(sku, name)}" target="_blank" rel="noopener" class="kronan-product-link">View at Krónan ↗</a>
       ${priceChartHtml()}
@@ -1309,7 +1309,7 @@
           ${frozenCache.ended ? `<label><input type="checkbox" id="frozenOnlyRisen" ${frozenOnlyRisen ? "checked" : ""} /> Only products that went up after the freeze</label>` : ""}
           <span id="frozenCount"></span>
         </div>
-        <div id="frozenList"></div>
+        <div class="card" id="frozenList"></div>
       `;
       const listEl = document.getElementById("frozenList");
       function draw(keepLimit = false) {
@@ -1389,17 +1389,19 @@
         ${categories.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === currentExtremesCategory ? "selected" : ""}>${catName(c)}</option>`).join("")}
       </select>
       <div class="two-col-grid">
-        <section>
+        <section class="card">
           <div class="section-label">Cheapest</div>
           ${renderExtremeList(data.cheapest)}
         </section>
-        <section>
+        <section class="card">
           <div class="section-label">Most expensive</div>
           ${renderExtremeList(data.mostExpensive)}
         </section>
       </div>
-      <div class="section-label">Most volatile prices</div>
-      ${renderVolatile(movers.mostVolatile)}
+      <section class="card">
+        <div class="section-label">Most volatile prices</div>
+        ${renderVolatile(movers.mostVolatile)}
+      </section>
     `;
     document.getElementById("extremesCategorySelect").addEventListener("change", (e) => {
       currentExtremesCategory = e.target.value;
@@ -1625,7 +1627,7 @@
     const m = currentMovers?.monthly;
     const pct = m?.isPartialPeriod ? m.avgPercentChangeProjected : m?.avgPercentChange;
     if (pct != null) {
-      parts.push(fig(pct, `<img class="fig-logo" src="assets/kronan-logo.png" alt="Krónan"> Average change in a month${m.isPartialPeriod ? " (estimated)" : ""}`,
+      parts.push(fig(pct, `<img class="fig-logo" src="assets/kronan-logo-hreint.png" alt="Krónan"> Average change in a month${m.isPartialPeriod ? " (estimated)" : ""}`,
         "Average % change across all comparable products in the last month (unchanged products count as 0%). Not an official figure"));
     }
     const food = cachedCpiData?.food;
@@ -1775,15 +1777,17 @@
 
     contentEl.innerHTML = `
       <div class="stats-view">
+      <section class="card">
       ${weekdayAnswerHtml(days, totalUp)}
       ${weekdayBarChart(days)}
       <p class="fine">Prices are collected once a day, usually in the morning, so a change recorded on a Sunday may have happened on the Saturday.</p>
+      </section>
       <div class="totals">
         <div class="fig"><b>${fmtNum(totalDays)}</b>days in the dataset</div>
         <div class="fig"><b>${fmtNum(totalUp)}</b>increases recorded</div>
         <div class="fig"><b>${fmtNum(totalDown)}</b>decreases recorded</div>
       </div>
-      <details class="nerds">
+      <details class="nerds card">
         <summary>For statistics nerds</summary>
         <div class="table-scroll">
           <table class="anova-table" style="min-width:600px;">
