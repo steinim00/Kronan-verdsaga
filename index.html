@@ -21,7 +21,7 @@
 <link rel="icon" type="image/png" href="assets/kronan-emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/site.css">
 </head>
 <body data-view="overview">
@@ -87,14 +87,14 @@
     <button type="button" class="see-more-btn" id="categoriesMore" hidden></button>
   </section></div>
 
-  <section class="me band">
+  <section class="band"><div class="me card">
     <img src="assets/steini-avatar-wide.jpg" alt="Þorsteinn Magnússon" loading="lazy">
     <div>
       <h2>Þorsteinn Magnússon</h2>
       <p>Þorsteinn heiti ég, viðskiptafræðingur og lærður ljósmyndari á bak við þessa síðu. Get mætt í viðtal með skömmum fyrirvara.</p>
       <div class="links"><a class="kronan-product-link" href="assets/ferilskra.pdf" target="_blank" rel="noopener">Ferilskráin</a><button type="button" class="fav-toggle" id="aboutLink">Nánar um mig</button></div>
     </div>
-  </section>
+  </div></section>
   <footer class="site-footer band">
     <p class="independent">Síðan er óháð Krónunni og ekki á hennar vegum.</p>
     <span>© Þorsteinn Magnússon 2026</span>
@@ -795,13 +795,13 @@
 
     if (token !== modalToken) return;
     modalContent.innerHTML = `
-      <h2>${name}</h2>
+      <div class="cat-head">${categoryIconSvg(category)}<h2>${name}</h2></div>
       <div class="modal-meta">${sku}${brand ? " · " + brand : ""}</div>
       <div class="modal-price">${currentPrice != null ? fmtISK(currentPrice) : "—"}</div>
       <div class="modal-badges">
         ${currentPrice != null && currentPrice === low ? '<span class="badge-tag">Lægsta verð sem sést hefur</span>' : ""}
         ${currentPrice != null && currentPrice === high && low !== high ? '<span class="badge-tag">Hæsta verð sem sést hefur</span>' : ""}
-        ${isFrozen ? `<span class="badge-tag" style="background:var(--up);border-color:var(--up);color:#fff;">${frozenInfo.ended ? "Var á frystu verði til 31. des. (rauðar línur)" : "Fryst verð hjá Krónunni (rauð lína: 23. sept.)"}</span>` : ""}
+        ${isFrozen ? `<span class="badge-tag frost">${frozenInfo.ended ? "Var á frystu verði til 31. des. (rauðar línur)" : "Fryst verð hjá Krónunni (rauð lína: 23. sept.)"}</span>` : ""}
       </div>
       <a href="${kronanProductUrl(sku, name)}" target="_blank" rel="noopener" class="kronan-product-link">Skoða vöruna hjá Krónunni ↗</a>
       ${priceChartHtml()}
@@ -1321,7 +1321,7 @@
           ${frozenCache.ended ? `<label><input type="checkbox" id="frozenOnlyRisen" ${frozenOnlyRisen ? "checked" : ""} /> Aðeins vörur sem hafa hækkað eftir frystingu</label>` : ""}
           <span id="frozenCount"></span>
         </div>
-        <div id="frozenList"></div>
+        <div class="card" id="frozenList"></div>
       `;
       const listEl = document.getElementById("frozenList");
       function draw(keepLimit = false) {
@@ -1401,17 +1401,19 @@
         ${categories.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === currentExtremesCategory ? "selected" : ""}>${catName(c)}</option>`).join("")}
       </select>
       <div class="two-col-grid">
-        <section>
+        <section class="card">
           <div class="section-label">Ódýrast</div>
           ${renderExtremeList(data.cheapest)}
         </section>
-        <section>
+        <section class="card">
           <div class="section-label">Dýrast</div>
           ${renderExtremeList(data.mostExpensive)}
         </section>
       </div>
-      <div class="section-label">Óstöðugustu verðin</div>
-      ${renderVolatile(movers.mostVolatile)}
+      <section class="card">
+        <div class="section-label">Óstöðugustu verðin</div>
+        ${renderVolatile(movers.mostVolatile)}
+      </section>
     `;
     document.getElementById("extremesCategorySelect").addEventListener("change", (e) => {
       currentExtremesCategory = e.target.value;
@@ -1637,7 +1639,7 @@
     const m = currentMovers?.monthly;
     const pct = m?.isPartialPeriod ? m.avgPercentChangeProjected : m?.avgPercentChange;
     if (pct != null) {
-      parts.push(fig(pct, `<img class="fig-logo" src="assets/kronan-logo.png" alt="Krónan"> Meðalbreyting á mánuði${m.isPartialPeriod ? " (áætlað)" : ""}`,
+      parts.push(fig(pct, `<img class="fig-logo" src="assets/kronan-logo-hreint.png" alt="Krónan"> Meðalbreyting á mánuði${m.isPartialPeriod ? " (áætlað)" : ""}`,
         "Meðaltal % breytingu yfir öll samanburðarhæf vörunúmer síðasta mánuð (óbreyttar vörur teljast sem 0%) — ekki opinber tala"));
     }
     const food = cachedCpiData?.food;
@@ -1844,15 +1846,17 @@
 
     contentEl.innerHTML = `
       <div class="stats-view">
+      <section class="card">
       ${weekdayAnswerHtml(days, totalUp)}
       ${weekdayBarChart(days)}
       <p class="fine">Verðin eru sótt einu sinni á dag, oftast að morgni. Breyting sem mælist á sunnudegi getur því hafa orðið á laugardegi.</p>
+      </section>
       <div class="totals">
         <div class="fig"><b>${fmtNum(totalDays)}</b>dagar í gagnasafninu</div>
         <div class="fig"><b>${fmtNum(totalUp)}</b>hækkanir skráðar</div>
         <div class="fig"><b>${fmtNum(totalDown)}</b>lækkanir skráðar</div>
       </div>
-      <details class="nerds">
+      <details class="nerds card">
         <summary>Fyrir tölfræðinörda</summary>
         <div class="table-scroll">
           <table class="anova-table" style="min-width:600px;">
