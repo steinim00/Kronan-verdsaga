@@ -21,1134 +21,83 @@
 <link rel="icon" type="image/png" href="assets/kronan-emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #ffffff;
-    --paper-edge: #f0f0f0;
-    --ink: #2a2822;
-    --ink-faint: #8a8a86;
-    --up: #e53935;
-    --down: #43a047;
-    --rule: #e2e2e2;
-    --star: #b8912f;
-    --brand: #FFE800;
-    --backdrop: #ececea;
-  }
-
-  * { box-sizing: border-box; }
-  ::selection { background: var(--brand); color: var(--ink); }
-
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--backdrop);
-    background-image:
-      radial-gradient(circle at 20% 20%, rgba(0,0,0,0.03), transparent 60%),
-      radial-gradient(circle at 80% 80%, rgba(0,0,0,0.03), transparent 60%);
-    font-family: "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
-    color: var(--ink);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 48px 16px 96px;
-    gap: 20px;
-  }
-
-  .toolbar {
-    width: 100%;
-    max-width: 460px;
-    position: relative;
-  }
-
-  .page {
-    width: 100%;
-    max-width: 460px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .page-main, .page-sidebar {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .search-input {
-    width: 100%;
-    font-family: inherit;
-    font-size: 13px;
-    padding: 10px 12px;
-    border: 1.5px solid var(--brand);
-    border-radius: 8px;
-    background: var(--brand);
-    color: var(--ink);
-  }
-  .search-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
-  .search-input::placeholder { color: rgba(42,40,34,0.6); }
-
-  /* 16px: annars þysjar Safari á iPhone inn þegar smellt er í reitinn. */
-  @media (max-width: 859px) {
-    .search-input { font-size: 16px; }
-    .search-result { font-size: 14px; padding: 11px 12px; }
-    .search-result .sr-meta { font-size: 12px; }
-    .search-results { max-height: 50vh; }
-  }
-
-  .search-results {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    right: 0;
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    max-height: 280px;
-    overflow-y: auto;
-    z-index: 20;
-    box-shadow: 0 12px 24px -12px rgba(0,0,0,0.35);
-  }
-  .search-results:empty { display: none; }
-
-  .search-result {
-    padding: 8px 12px;
-    font-size: 12px;
-    border-bottom: 1px dotted var(--rule);
-    cursor: pointer;
-  }
-  .search-result:hover { background: var(--paper-edge); }
-  .search-result .sr-name { font-weight: 500; }
-  .search-result .sr-meta { color: var(--ink-faint); font-size: 10px; }
-
-  .shrink-alert {
-    background: #fdecea;
-    border: 1px solid #e53935;
-    border-left: 5px solid #e53935;
-    color: #8b1a15;
-    padding: 12px 14px;
-    margin-bottom: 16px;
-    font-size: 12px;
-    line-height: 1.6;
-    border-radius: 8px;
-  }
-  .shrink-alert strong { display: block; font-size: 13px; margin-bottom: 4px; color: #b71c1c; }
-  .shrink-alert ul { margin: 4px 0 0; padding-left: 18px; }
-  .shrink-alert li { margin-bottom: 2px; }
-
-  .receipt {
-    width: 100%;
-    max-width: 460px;
-    background: var(--paper);
-    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.35);
-    padding: 32px 28px 40px;
-    border-top: 4px solid var(--brand);
-    border-radius: 14px;
-    position: relative;
-  }
-
-  @media (max-width: 420px) {
-    .receipt { padding: 22px 16px 26px; border-radius: 10px; }
-    .store-logo { height: 70px; }
-    .subtitle { font-size: 12px; }
-    .header-top { gap: 12px; }
-    .header-cpi { font-size: 13px; gap: 16px; padding-top: 12px; margin-top: 14px; }
-    .lang-switch { width: 28px; height: 28px; }
-    .date-picker-toggle { padding: 7px 12px; }
-  }
-
-  /* Lítill Um mig fyrirvari í stað flokkakortsins á síma — sá kassi er
-     of mikið fyrir mjóan skjá, en fólk á samt að geta séð "Um mig" án
-     þess að skrolla alla leið niður í footer. */
-  .about-mobile-teaser { display: none; }
-  @media (max-width: 859px) {
-    #categoriesCard { display: none !important; }
-    .about-mobile-teaser {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      width: 100%;
-      background: var(--paper);
-      border: none;
-      border-top: 4px solid var(--brand);
-      border-radius: 14px;
-      box-shadow: 0 20px 40px -20px rgba(0,0,0,0.35);
-      padding: 14px 16px;
-      font-family: inherit;
-      text-align: left;
-      cursor: pointer;
-    }
-    .about-mobile-avatar {
-      flex: 0 0 auto;
-      width: 48px; height: 48px;
-      border-radius: 50%;
-      overflow: hidden;
-      background: var(--brand);
-    }
-    .about-mobile-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .about-mobile-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-    .about-mobile-name { font-weight: 700; font-size: 14px; color: var(--ink); }
-    .about-mobile-sub { font-size: 12px; color: var(--ink-faint); }
-  }
-
-
-  header { margin-bottom: 27px; }
-  .header-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .header-cpi {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 27px;
-    margin-top: 19px;
-    padding-top: 16px;
-    border-top: 1px dashed var(--rule);
-    font-size: 16px;
-    color: var(--ink-faint);
-    font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-  }
-  .header-cpi-item { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
-  .header-cpi-divider { width: 1px; align-self: stretch; background: var(--rule); }
-  .header-cpi-label { text-transform: uppercase; font-size: 13px; letter-spacing: 0.04em; }
-  .header-cpi-emblem { height: 14px; width: auto; vertical-align: -2px; }
-  .header-cpi-val { font-weight: 700; }
-  .header-cpi-val.up { color: var(--up); }
-  .header-cpi-val.down { color: var(--down); }
-  .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    width: 26px;
-    height: 26px;
-    overflow: hidden;
-    filter: grayscale(40%);
-    opacity: 0.85;
-  }
-  .lang-switch:hover { filter: none; opacity: 1; }
-  .lang-switch svg { width: 100%; height: 100%; display: block; }
-
-  .header-date {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    text-align: right;
-    font-size: 11px;
-    color: var(--ink-faint);
-  }
-
-  .store-badge { display: flex; flex-direction: row; align-items: center; gap: 14px; }
-  .store-logo { height: 70px; width: auto; display: block; }
-
-  .subtitle {
-    margin-top: 5px;
-    font-size: 16px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    color: var(--ink);
-  }
-
-  .date-picker { position: relative; }
-
-  .date-picker-toggle {
-    font-family: inherit;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: var(--brand);
-    border: 1.5px solid var(--brand);
-    border-radius: 999px;
-    color: var(--ink);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 6px 14px;
-    font-weight: 600;
-  }
-  .date-picker-toggle:hover { opacity: 0.85; }
-  .date-picker-toggle .caret { font-size: 9px; }
-
-  .date-picker-panel {
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    z-index: 20;
-    width: min(420px, 90vw);
-    background: var(--brand);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
-    padding: 22px;
-  }
-  .date-picker-panel .date-picker-weekdays span { color: var(--ink); opacity: 0.65; }
-  .date-picker-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-    font-size: 18px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .date-picker-nav button {
-    background: none;
-    border: none;
-    font-family: inherit;
-    font-size: 26px;
-    color: var(--ink);
-    cursor: pointer;
-    padding: 2px 14px;
-    line-height: 1;
-  }
-  .date-picker-nav button:disabled { color: var(--ink-faint); opacity: 0.3; cursor: default; }
-  .date-picker-weekdays, .date-picker-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-  }
-  .date-picker-weekdays span {
-    font-size: 14px;
-    text-align: center;
-    color: var(--ink-faint);
-    padding-bottom: 8px;
-  }
-  .date-picker-grid button {
-    position: relative;
-    font-family: inherit;
-    font-size: 16px;
-    background: none;
-    border: none;
-    border-radius: 999px;
-    aspect-ratio: 1;
-    cursor: pointer;
-    color: var(--ink-faint);
-    z-index: 0;
-  }
-  .date-picker-grid button.has-data { color: var(--ink); cursor: pointer; }
-  .date-picker-grid button:disabled { opacity: 0.3; cursor: default; }
-  .date-picker-grid button.has-data::before {
-    content: "";
-    position: absolute;
-    inset: 3px;
-    z-index: -1;
-    background-color: transparent;
-    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="white" d="M 49.4901125696,6.90508785529 c -1.7945443373,2.69181650595 -3.30196158063,4.90508785529 -3.33785246738,4.90508785529 c -0.035890886746,0 -0.418727012037,-0.514436043359 -0.849417652989,-1.14850837587 c -0.418727012037,-0.622108703598 -0.837454024074,-1.18439926262 -0.909235797566,-1.25618103611 c -0.0837454024074,-0.0598181445767 -1.50741724333,-0.0957090313227 -3.56516141677,-0.0837454024074 l -3.4335614987,0.035890886746 l 2.83538005293,2.50039844331 c 1.93810788428,1.71079893489 2.77556190836,2.52432570114 2.66788924812,2.58414384571 c -0.0957090313227,0.0478545156614 -0.753708621666,0.17945443373 -1.4834899855,0.299090722883 c -23.2214037247,3.68479770592 -38.3195034158,27.2172557824 -32.8999795172,51.2761135311 c 6.65177767693,29.5860543076 42.2196464422,41.9205557193 65.9315589524,22.8624948572 c 0.71781773492,-0.574254187936 1.60312627466,-1.25618103611 1.96203514212,-1.51938087225 c 28.688782139,-20.5654781055 17.09602572,-67.3552307933 -18.0052615176,-72.6670820318 c -0.921199426481,-0.143563546984 -1.87828973971,-0.299090722883 -2.12952594693,-0.346945238545 c -0.454617898783,-0.0837454024073 -0.454617898783,-0.0837454024073 5.86217816851,-5.95788719984 c 3.46945238545,-3.24214343606 6.42446872754,-5.99377808658 6.54410501669,-6.13734163357 c 0.227308949391,-0.251236207222 0.227308949391,-0.251236207222 -7.84814056846,-0.251236207222 l -8.07544951785,0 l -3.26607069389,4.90508785529 z"/></svg>');
-    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="white" d="M 49.4901125696,6.90508785529 c -1.7945443373,2.69181650595 -3.30196158063,4.90508785529 -3.33785246738,4.90508785529 c -0.035890886746,0 -0.418727012037,-0.514436043359 -0.849417652989,-1.14850837587 c -0.418727012037,-0.622108703598 -0.837454024074,-1.18439926262 -0.909235797566,-1.25618103611 c -0.0837454024074,-0.0598181445767 -1.50741724333,-0.0957090313227 -3.56516141677,-0.0837454024074 l -3.4335614987,0.035890886746 l 2.83538005293,2.50039844331 c 1.93810788428,1.71079893489 2.77556190836,2.52432570114 2.66788924812,2.58414384571 c -0.0957090313227,0.0478545156614 -0.753708621666,0.17945443373 -1.4834899855,0.299090722883 c -23.2214037247,3.68479770592 -38.3195034158,27.2172557824 -32.8999795172,51.2761135311 c 6.65177767693,29.5860543076 42.2196464422,41.9205557193 65.9315589524,22.8624948572 c 0.71781773492,-0.574254187936 1.60312627466,-1.25618103611 1.96203514212,-1.51938087225 c 28.688782139,-20.5654781055 17.09602572,-67.3552307933 -18.0052615176,-72.6670820318 c -0.921199426481,-0.143563546984 -1.87828973971,-0.299090722883 -2.12952594693,-0.346945238545 c -0.454617898783,-0.0837454024073 -0.454617898783,-0.0837454024073 5.86217816851,-5.95788719984 c 3.46945238545,-3.24214343606 6.42446872754,-5.99377808658 6.54410501669,-6.13734163357 c 0.227308949391,-0.251236207222 0.227308949391,-0.251236207222 -7.84814056846,-0.251236207222 l -8.07544951785,0 l -3.26607069389,4.90508785529 z"/></svg>');
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-    pointer-events: none;
-    transition: background-color 0.15s ease;
-  }
-  .date-picker-grid button.selected { color: var(--ink); font-weight: 700; }
-  .date-picker-grid button.selected::before { background-color: #ffffff; }
-  .date-picker-grid button.has-data:hover::before { background-color: var(--paper-edge); }
-  .date-picker-grid .empty-cell { visibility: hidden; }
-
-  .section-label {
-    margin: 22px 0 10px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .section-label.up { color: var(--up); }
-  .section-label.down { color: var(--down); }
-  .section-label::after { content: ""; flex: 1; border-top: 1px dashed var(--rule); }
-
-  @keyframes skeleton-shimmer {
-    0% { background-position: -220% 0; }
-    100% { background-position: 220% 0; }
-  }
-  .skeleton-row {
-    display: grid;
-    grid-template-columns: 20px 1fr auto;
-    gap: 2px 10px;
-    align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px dotted var(--rule);
-  }
-  .skeleton-bar {
-    height: 12px;
-    border-radius: 4px;
-    background: linear-gradient(90deg, var(--paper-edge) 25%, #f2f2f2 50%, var(--paper-edge) 75%);
-    background-size: 220% 100%;
-    animation: skeleton-shimmer 1.3s ease-in-out infinite;
-  }
-  .skeleton-icon { width: 20px; height: 20px; border-radius: 999px; }
-
-  .line {
-    display: grid;
-    grid-template-columns: 20px 1fr auto;
-    gap: 2px 10px;
-    padding: 8px 0;
-    border-bottom: 1px dotted var(--rule);
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .line-icon { grid-row: span 2; align-self: center; }
-  .line-icon svg { display: block; }
-  .line-icon:empty { width: 20px; }
-  .line:last-child { border-bottom: none; }
-  .line:hover .name { text-decoration: underline; }
-
-  .line .name { font-weight: 500; line-height: 1.3; }
-  .line .badge {
-    font-size: 9px;
-    color: var(--star);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-left: 6px;
-  }
-  .line .meta { grid-column: 1; font-size: 10px; color: var(--ink-faint); }
-  .line .prices { grid-column: 2; text-align: right; font-size: 10px; color: var(--ink-faint); }
-  .line .percent { grid-column: 2; text-align: right; font-weight: 700; font-size: 15px; }
-  .line .percent.up { color: var(--up); }
-  .line .percent.down { color: var(--down); }
-  .line.up .percent::before { content: "▲ "; }
-  .line.down .percent::before { content: "▼ "; }
-  .line.up .percent { color: var(--up); }
-  .line.down .percent { color: var(--down); }
-
-  .empty { font-size: 12px; color: var(--ink-faint); padding: 8px 0; font-style: italic; }
-
-  .view-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-  .returned-tag { display: inline-block; font-size: 10px; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 1px 6px; white-space: nowrap; }
-  /* Fryst verð: ein aðaltala í línu, hitt undir "Nánar" */
-  .line.frozen-line { grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 10px; padding: 10px 0; }
-  .frozen-line .line-icon { grid-row: 1 / 3; }
-  .frozen-line .name { grid-column: 2; grid-row: 1; }
-  .frozen-line .meta { grid-column: 2; grid-row: 2; font-size: 12px; }
-  .frozen-line .percent { grid-column: 3; grid-row: 1; white-space: nowrap; }
-  .frozen-line .frozen-change { grid-column: 3; grid-row: 2; text-align: right; font-size: 12px; color: #6b6b67; }
-  .frozen-line .frozen-change .up { color: var(--up); font-weight: 700; }
-  .frozen-line .frozen-change .down { color: #2e7d32; font-weight: 700; }
-  .frozen-line details { grid-column: 2 / 4; font-size: 12px; line-height: 1.6; color: #6b6b67; cursor: default; }
-  .frozen-line summary { cursor: pointer; width: fit-content; padding: 4px 0; text-decoration: underline; }
-  .range-note { font-size: 12px; margin: 0 0 12px; }
-
-  .view-tab {
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 4px 2px 8px;
-    color: var(--ink-faint);
-    cursor: pointer;
-  }
-  .view-tab:hover { color: var(--ink); }
-  .view-tab.active { color: var(--ink); border-bottom-color: var(--brand); }
-
-  .range-tabs {
-    display: flex;
-    gap: 6px;
-    margin-top: 16px;
-    margin-bottom: 16px;
-  }
-  .range-tab {
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: none;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    padding: 6px 14px;
-    color: var(--ink-faint);
-    cursor: pointer;
-  }
-  .range-tab:hover { color: var(--ink); }
-  .range-tab.active { background: var(--brand); color: var(--ink); border-color: var(--brand); }
-
-  .sort-tabs { display: flex; gap: 10px; margin-bottom: 14px; }
-  .sort-tab {
-    font-family: inherit;
-    font-size: 10px;
-    background: none;
-    border: none;
-    padding: 0;
-    color: var(--ink-faint);
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  .sort-tab.active { color: var(--ink); font-weight: 700; text-decoration: none; }
-
-  .see-more-btn {
-    display: block;
-    width: 100%;
-    font-family: inherit;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    background: none;
-    border: none;
-    border-top: 1px dashed var(--rule);
-    border-bottom: 1px dashed var(--rule);
-    color: var(--ink-faint);
-    padding: 10px 0;
-    margin: 4px 0 20px;
-    cursor: pointer;
-    text-align: center;
-  }
-  .see-more-btn:hover { color: var(--ink); }
-
-  .col-up, .col-down {
-    padding: 6px 10px;
-    margin: 0 -10px;
-    border-radius: 6px;
-  }
-  .extremes-category-select {
-    display: block;
-    appearance: none;
-    -webkit-appearance: none;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 10px 36px 10px 14px;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--paper) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="%232a2822" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat right 12px center;
-    background-size: 12px;
-    color: var(--ink);
-    margin-bottom: 16px;
-    cursor: pointer;
-    max-width: 100%;
-  }
-  .extremes-category-select:hover { border-color: var(--ink-faint); }
-  .extremes-category-select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
-
-  .col-up { background: rgba(229, 57, 53, 0.11); }
-  .col-down { background: rgba(67, 160, 71, 0.11); }
-  .col-up .line { border-bottom-color: rgba(229, 57, 53, 0.15); }
-  .col-down .line { border-bottom-color: rgba(67, 160, 71, 0.15); }
-  .col-up .name, .col-up .meta, .col-up .prices { color: var(--up); }
-  .col-down .name, .col-down .meta, .col-down .prices { color: var(--down); }
-  .col-up .meta, .col-up .prices { opacity: 0.75; }
-  .col-down .meta, .col-down .prices { opacity: 0.75; }
-  .col-up .cat-link:hover, .col-down .cat-link:hover { opacity: 1; text-decoration-style: solid; }
-
-  .cpi-index {
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.1;
-    margin-top: 4px;
-  }
-  .cpi-index-unit {
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--ink-faint);
-    margin-left: 6px;
-  }
-  .cpi-month { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
-  .cpi-rows { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
-  .cpi-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    padding-top: 6px;
-    border-top: 1px dotted var(--rule);
-  }
-  .cpi-row span:first-child { color: var(--ink-faint); }
-  .cpi-row span:last-child.up { color: var(--up); font-weight: 700; }
-  .cpi-row span:last-child.down { color: var(--down); font-weight: 700; }
-
-  .anova-box {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--rule);
-    font-size: 11px;
-    line-height: 1.5;
-    color: var(--ink-faint);
-  }
-  .anova-box strong { color: var(--ink); }
-  .anova-more-btn {
-    display: block;
-    margin-top: 6px;
-    font-family: inherit;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: none;
-    border: none;
-    color: var(--ink-faint);
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 0;
-  }
-  .anova-more-btn:hover { color: var(--ink); }
-  .anova-detail { margin-top: 8px; }
-  .stats-view, .stats-view .anova-table, .stats-view .anova-box, .stats-view .anova-more-btn {
-    font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-  }
-
-  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-  .anova-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 10px;
-    font-family: "JetBrains Mono", monospace;
-  }
-  .anova-table th, .anova-table td {
-    text-align: left;
-    padding: 3px 6px 3px 0;
-    border-bottom: 1px dotted var(--rule);
-  }
-  .anova-table th { color: var(--ink-faint); font-weight: 600; text-transform: uppercase; font-size: 9px; }
-  .anova-table td:last-child, .anova-table th:last-child { text-align: right; }
-
-  .category-row {
-    display: grid;
-    grid-template-columns: 1fr 32px 32px;
-    align-items: baseline;
-    gap: 4px;
-    font-size: 12px;
-    padding: 7px 0;
-    border-bottom: 1px dotted var(--rule);
-  }
-  .category-row:last-child { border-bottom: none; }
-  .category-row .category-name { color: var(--ink); }
-  .category-row .category-count { white-space: nowrap; font-size: 11px; font-weight: 700; text-align: right; }
-  .category-row .category-count.up { color: var(--up); }
-  .category-row .category-count.down { color: var(--down); }
-
-  .category-link, .cat-link {
-    cursor: pointer;
-    text-decoration: underline dotted;
-    text-underline-offset: 2px;
-  }
-  .category-link:hover, .cat-link:hover { color: var(--ink); text-decoration-style: solid; }
-
-  footer {
-    margin-top: 26px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--rule);
-    text-align: center;
-    font-size: 10px;
-    color: var(--ink-faint);
-    letter-spacing: 0.08em;
-  }
-
-  footer.site-footer {
-    max-width: 900px;
-    margin: 32px auto 0;
-    padding: 20px 16px 28px;
-    border-top: none;
-    text-align: center;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: normal;
-    color: var(--ink);
-  }
-  footer.site-footer a { color: var(--ink); text-decoration: underline; }
-  footer.site-footer a:hover { color: var(--up); }
-  footer.site-footer #aboutLink { display: inline-block; margin-top: 8px; }
-
-  .about-side-tab { display: none; }
-
-  /* Um mig sem alvöru kassi (sami stíll og hinir .receipt kassarnir)
-     vinstra megin í síðugrindinni sjálfri á breiðum skjám — ekki fljótandi. */
-  .about-box-desktop { display: none; }
-
-
-  /* ---------- Um mig: mjúk yfirlögn með óskörpum bakgrunni ---------- */
-  .page, footer.site-footer {
-    transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  body.about-open > .page,
-  body.about-open > footer.site-footer {
-    filter: blur(10px) saturate(1.1);
-    transform: scale(1.015);
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .about-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: rgba(20, 18, 10, 0);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.5s ease, background-color 0.5s ease;
-  }
-  .about-overlay.open {
-    opacity: 1;
-    background: rgba(20, 18, 10, 0.28);
-    pointer-events: auto;
-  }
-
-  .about-card {
-    background: #ffffff;
-    border-top: 5px solid var(--brand);
-    border-radius: 16px;
-    box-shadow: 0 30px 70px -20px rgba(0,0,0,0.55);
-    max-width: 585px;
-    width: 100%;
-    max-height: calc(100vh - 48px);
-    padding: 53px 43px 48px;
-    text-align: center;
-    position: relative;
-    overflow-x: hidden;
-    overflow-y: auto;
-    -webkit-overflow-scrolling: touch;
-    transform: translateY(28px) scale(0.95);
-    opacity: 0;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-  }
-  .about-overlay.open .about-card {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-
-  .about-close {
-    position: absolute; top: 14px; right: 16px;
-    background: none; border: none; font-size: 16px; cursor: pointer; color: var(--ink-faint);
-  }
-  .about-close:hover { color: var(--ink); }
-
-  .about-overlay .avatar {
-    width: calc(100% + 86px);
-    aspect-ratio: 16 / 9;
-    margin: -53px -43px 24px -43px;
-    border-radius: 16px 16px 0 0;
-    background: var(--brand); border: none;
-    display: flex; align-items: center; justify-content: center;
-    overflow: hidden;
-  }
-  .about-overlay .avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 46.5% 42%; display: block; }
-
-  .about-overlay h2 {
-    font-family: "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
-    font-weight: 700; font-size: 37px;
-    margin: 0 0 5px; color: var(--ink);
-  }
-  .about-body {
-    font-size: 17px; line-height: 1.7; color: var(--ink); text-align: left; margin: 0 0 21px;
-  }
-  .about-link {
-    color: var(--ink);
-    font-weight: 700;
-    text-decoration: underline;
-  }
-  .about-link:hover { opacity: 0.7; }
-
-  @media (min-width: 700px) {
-    .about-card {
-      display: grid;
-      grid-template-columns: 1fr 210px;
-      max-width: 760px;
-      padding: 0;
-      text-align: left;
-    }
-    .about-text {
-      grid-column: 1;
-      grid-row: 1;
-      min-width: 0;
-      padding: 53px 48px 53px 56px;
-    }
-    .about-overlay .avatar {
-      grid-column: 2;
-      grid-row: 1;
-      width: 210px;
-      aspect-ratio: auto;
-      height: 100%;
-      margin: 0;
-      border-radius: 0;
-      border: none;
-      background: var(--brand);
-    }
-    .about-overlay .avatar img { border-radius: 0; }
-    .about-close {
-      background: rgba(255,255,255,0.85);
-      border-radius: 999px;
-      width: 26px; height: 26px;
-      display: flex; align-items: center; justify-content: center;
-      z-index: 2;
-    }
-  }
-
-  .status { text-align: center; padding: 40px 0; font-size: 13px; color: var(--ink-faint); }
-  .status.status-error { color: var(--down); }
-  .retry-btn {
-    display: block;
-    margin: 14px auto 0;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    background: var(--brand);
-    color: var(--ink);
-    border: 1.5px solid var(--brand);
-    border-radius: 999px;
-    padding: 8px 20px;
-    cursor: pointer;
-  }
-  .retry-btn:hover { opacity: 0.85; }
-
-  /* Favorites */
-  .fav-line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dotted var(--rule); font-size: 13px; }
-  .fav-line .name { cursor: pointer; }
-  .fav-line .name:hover { text-decoration: underline; }
-  .fav-star-btn { background: none; border: none; cursor: pointer; font-size: 15px; color: var(--star); }
-
-  /* Product detail modal */
-  .modal-backdrop {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(20,18,14,0.55);
-    z-index: 50;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 48px 16px;
-    overflow-y: auto;
-  }
-  .modal-backdrop.open { display: flex; }
-
-  .modal {
-    background: var(--paper);
-    max-width: 420px;
-    width: 100%;
-    padding: 24px;
-    border-radius: 14px;
-    position: relative;
-  }
-  @media (min-width: 700px) {
-    .modal { max-width: 640px; padding: 30px; }
-  }
-  .modal-close {
-    position: absolute; top: 10px; right: 14px;
-    background: none; border: none; font-size: 18px; cursor: pointer; color: var(--ink-faint);
-  }
-  .modal h2 { font-family: "Fraunces", serif; font-size: 20px; margin: 0 0 2px; padding-right: 20px; }
-  .modal .modal-meta { font-size: 11px; color: var(--ink-faint); margin-bottom: 14px; }
-  .modal .modal-price { font-size: 24px; font-weight: 700; margin: 10px 0; }
-  .modal .modal-price.up { color: var(--up); }
-  .modal .modal-price.down { color: var(--down); }
-  .modal .modal-badges { display: flex; gap: 8px; margin-bottom: 10px; }
-  .modal .badge-tag {
-    font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em;
-    border: 1px solid var(--star); border-radius: 5px; color: var(--star); padding: 2px 6px;
-  }
-  .modal svg { width: 100%; height: auto; margin: 12px 0; display: block; }
-
-  .kronan-product-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--ink);
-    background: var(--brand);
-    border-radius: 999px;
-    padding: 6px 14px;
-    text-decoration: none;
-    margin-bottom: 8px;
-  }
-  .kronan-product-link:hover { background: var(--ink); color: var(--brand); }
-
-  .chart-block { margin: 14px 0; }
-  .chart-range-tabs {
-    display: flex; gap: 6px; margin-bottom: 10px; flex-wrap: wrap;
-  }
-  .chart-range-tab {
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--ink-faint);
-    background: none;
-    border: 1.5px solid var(--paper-edge);
-    border-radius: 999px;
-    padding: 4px 11px;
-    cursor: pointer;
-  }
-  .chart-range-tab:hover { color: var(--ink); }
-  .chart-range-tab.active { background: var(--brand); color: var(--ink); border-color: var(--brand); }
-
-  .spark-wrap { position: relative; }
-  .spark-dot { fill: var(--ink-faint); }
-  .spark-hit { cursor: crosshair; }
-  .spark-hitzone { cursor: crosshair; }
-  .spark-tooltip {
-    display: none;
-    position: absolute;
-    transform: translate(-50%, -130%);
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    line-height: 1.4;
-    padding: 5px 8px;
-    border-radius: 5px;
-    white-space: nowrap;
-    pointer-events: none;
-    z-index: 5;
-  }
-  .spark-tooltip::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    transform: translateX(-50%);
-    border: 4px solid transparent;
-    border-top-color: var(--ink);
-  }
-  .fav-toggle {
-    font-family: inherit; font-size: 12px; padding: 8px 14px;
-    border: 1px solid var(--star); border-radius: 8px; background: transparent; color: var(--star);
-    cursor: pointer; margin-top: 8px;
-  }
-  .fav-toggle.active { background: var(--star); color: var(--paper); }
-
-  /* ---------- Desktop layout ---------- */
-  .two-col-grid { display: flex; flex-direction: column; gap: 16px; }
-
-  @media (min-width: 860px) {
-    .page {
-      max-width: 1040px;
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      grid-template-rows: auto 1fr;
-      align-items: start;
-      gap: 32px 32px;
-    }
-    .page-main { max-width: none; grid-column: 1; grid-row: 1 / -1; }
-    .toolbar { grid-column: 2; grid-row: 1; }
-    .page-sidebar { grid-column: 2; grid-row: 3; position: sticky; top: 32px; }
-    .toolbar,
-    .page-main .receipt {
-      max-width: none;
-    }
-    .receipt { padding: 36px 44px 44px; }
-
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 40px;
-    }
-    .two-col-grid > section:first-child { grid-column: 1; }
-    .two-col-grid > section:last-child { grid-column: 2; }
-  }
-
-  /* 860-1299px: "Um mig" staflað í hægri dálkinn (undir leitinni, fyrir
-     ofan flokka-/eftirlætis-kassana) — sami kassi og á breiðari skjám,
-     bara staflaður í stað þriðja dálks (of þröngt fyrir 3 dálka hér). */
-  @media (min-width: 860px) and (max-width: 1299px) {
-    .about-box-desktop {
-      display: block;
-      grid-column: 2;
-      grid-row: 2;
-      text-align: left;
-      max-width: none;
-      margin-bottom: 0;
-    }
-    .about-box-avatar {
-      width: calc(100% + 44px);
-      aspect-ratio: 16 / 9;
-      margin: -26px -22px 16px -22px;
-      border-radius: 12px 12px 0 0;
-      overflow: hidden;
-      background: var(--brand);
-    }
-    .about-box-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 31% 43%; display: block; }
-    .about-box-name { font-family: "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif; font-weight: 700; font-size: 21px; margin: 0 0 4px; color: var(--ink); }
-    .about-box-p { font-size: 15px; line-height: 1.65; color: var(--ink); margin: 0 0 16px; }
-    .about-box-p .about-link { font-size: 15px; }
-  }
-
-  /* Extra-wide: two movers going the same direction can sit side by side */
-  @media (min-width: 1300px) {
-    .page { max-width: 1360px; }
-    .movers-visible, .movers-extra {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 20px;
-    }
-    .movers-extra[hidden] { display: none; }
-  }
-
-  /* Um mig sem alvöru kassi (sami stíll og hinir .receipt kassarnir)
-     vinstra megin í síðugrindinni sjálfri á breiðum skjám — ekki fljótandi.
-     Þessi regla þarf að koma EFTIR 860px/1300px reglunum í skjalinu svo hún
-     yfirskrifi þær rétt í cascade-röðinni. */
-  @media (min-width: 1300px) {
-    .about-side-tab { display: none; }
-    .page {
-      max-width: 1680px;
-      grid-template-columns: 300px minmax(0, 1fr) 300px;
-    }
-    .about-box-desktop {
-      display: block;
-      grid-column: 3;
-      grid-row: 2;
-      position: sticky;
-      top: 32px;
-      text-align: left;
-      max-width: none;
-    }
-    .page-main { grid-column: 2; }
-    .toolbar { grid-column: 3; }
-    .page-sidebar { grid-column: 1; grid-row: 1 / 3; }
-    .about-box-avatar {
-      width: calc(100% + 44px);
-      aspect-ratio: 16 / 9;
-      margin: -26px -22px 16px -22px;
-      border-radius: 12px 12px 0 0;
-      overflow: hidden;
-      background: var(--brand);
-    }
-    .about-box-avatar img { width: 100%; height: 100%; object-fit: cover; object-position: 31% 43%; display: block; }
-    .about-box-name { font-family: "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif; font-weight: 700; font-size: 23px; margin: 0 0 4px; color: var(--ink); }
-    .about-box-sub {
-      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--ink-faint); margin: 0 0 16px;
-    }
-    .about-box-p { font-size: 15px; line-height: 1.65; color: var(--ink); margin: 0 0 16px; }
-    .about-box-p .about-link { font-size: 15px; }
-    .about-box-desktop.receipt { padding: 28px 24px 30px; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-
-  <div class="page">
-    <div class="receipt about-box-desktop" id="aboutBoxDesktop">
-      <div class="about-box-avatar"><img src="assets/steini-avatar-wide.jpg" alt="Þorsteinn Magnússon"></div>
-      <h2 class="about-box-name">Þorsteinn Magnússon</h2>
-      <div class="about-box-bio" id="aboutBoxBio">
-        <p class="about-box-p" style="margin-top:14px;">
-          Þorsteinn heiti ég, viðskiptafræðingur og lærður ljósmyndari á bak
-          við þessa síðu. Get mætt í viðtal með skömmum fyrirvara.
-        </p>
-        <p class="about-box-p">
-          Sjá nánar:<br>
-          <a href="assets/ferilskra.pdf" target="_blank" rel="noopener" class="about-link">Ferilskráin</a>
-        </p>
+<body data-view="overview">
+  <div class="top">
+    <header class="bar band">
+      <a class="wordmark" href="./">Verðþróun<small>hjá Krónunni, dag frá degi</small></a>
+      <div class="toolbar">
+        <input class="search-input" id="searchInput" type="search" placeholder="Leita að vöru…" aria-label="Leita að vöru" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
       </div>
-    </div>
-
-    <div class="toolbar">
-      <input class="search-input" id="searchInput" placeholder="Leita að vöru…" autocomplete="off" />
-      <div class="search-results" id="searchResults"></div>
-    </div>
-
-    <div class="page-main">
-      <div class="receipt">
-        <div class="shrink-alert" id="shrinkAlert" hidden></div>
-
-        <header>
-          <div class="header-top">
-            <div>
-              <div class="store-badge">
-                <img src="assets/kronan-emblem.png" alt="Krónan" class="store-logo">
-                <div class="subtitle">Verðþróun</div>
-              </div>
-            </div>
-            <div class="header-date">
-              <span id="dateLabel">—</span>
-              <div class="date-picker" id="datePicker">
-                <button type="button" class="date-picker-toggle" id="dateToggle" aria-haspopup="true" aria-expanded="false">
-                  Dagatal <span class="caret">▾</span>
-                </button>
-                <div class="date-picker-panel" id="datePanel" hidden>
-                  <div class="date-picker-nav">
-                    <button type="button" id="prevMonthBtn" aria-label="Fyrri mánuður">‹</button>
-                    <span id="monthLabel"></span>
-                    <button type="button" id="nextMonthBtn" aria-label="Næsti mánuður">›</button>
-                  </div>
-                  <div class="date-picker-weekdays">
-                    <span>M</span><span>Þ</span><span>M</span><span>F</span><span>F</span><span>L</span><span>S</span>
-                  </div>
-                  <div class="date-picker-grid" id="dateGrid"></div>
-                </div>
-              </div>
-            </div>
+      <div class="date-picker" id="datePicker">
+        <button type="button" class="date-picker-toggle" id="dateToggle" aria-haspopup="true" aria-expanded="false" title="Velja dag"><span id="dateLabel">Dagatal</span> ▾</button>
+        <div class="date-picker-panel" id="datePanel" hidden>
+          <div class="date-picker-nav">
+            <button type="button" id="prevMonthBtn" aria-label="Fyrri mánuður">‹</button>
+            <span id="monthLabel"></span>
+            <button type="button" id="nextMonthBtn" aria-label="Næsti mánuður">›</button>
           </div>
-          <div class="header-cpi" id="headerCpi">
-            <span class="header-cpi-item"><span class="skeleton-bar" style="width:110px;height:18px;"></span></span>
-            <span class="header-cpi-divider" aria-hidden="true"></span>
-            <span class="header-cpi-item"><span class="skeleton-bar" style="width:140px;height:18px;"></span></span>
-          </div>
-        </header>
-
-        <div class="view-tabs" id="viewTabs">
-          <button type="button" class="view-tab active" data-view="overview">Yfirlit</button>
-          <button type="button" class="view-tab" data-view="extremes">Öfgar í verði</button>
-          <button type="button" class="view-tab" data-view="stats">Tölfræði</button>
-          <button type="button" class="view-tab" data-view="frozen">Fryst verð</button>
+          <div class="date-picker-weekdays"><span>M</span><span>Þ</span><span>M</span><span>F</span><span>F</span><span>L</span><span>S</span></div>
+          <div class="date-picker-grid" id="dateGrid"></div>
         </div>
-
-        <div class="range-tabs" id="rangeTabs">
-          <button type="button" class="range-tab active" data-range="daily">Síðasta sólarhring</button>
-          <button type="button" class="range-tab" data-range="weekly">Síðustu viku</button>
-          <button type="button" class="range-tab" data-range="monthly">Síðasta mánuð</button>
-        </div>
-        <div class="sort-tabs" id="sortTabs">
-          <button type="button" class="sort-tab active" data-sort="percent">Raða eftir %</button>
-          <button type="button" class="sort-tab" data-sort="amount">Raða eftir kr.</button>
-        </div>
-
-        <div id="content"><div class="two-col-grid"><section><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:70%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:60%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:80%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:55%;"></span><span class="skeleton-bar" style="width:36px;"></span></div></section><section><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:65%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:75%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:50%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:85%;"></span><span class="skeleton-bar" style="width:36px;"></span></div></section></div></div>
-
-        
       </div>
-    </div>
-
-    <div class="page-sidebar">
-      <button type="button" class="about-mobile-teaser" id="aboutMobileTeaser">
-        <span class="about-mobile-avatar"><img src="assets/steini-avatar-circle.jpg" alt="Þorsteinn Magnússon"></span>
-        <span class="about-mobile-text">
-          <span class="about-mobile-name">Þorsteinn Magnússon</span>
-          <span class="about-mobile-sub">Höfundur síðunnar — Um mig →</span>
-        </span>
-      </button>
-
-      <div class="receipt" id="categoriesCard" style="display:none;">
-        <div class="section-label">Verðþróun eftir vöruflokkum</div>
-        <div id="categoriesContent"></div>
-      </div>
-
-      <div class="receipt" id="favoritesCard" style="display:none;">
-        <div class="section-label">★ Mínar vörur</div>
-        <div id="favoritesContent"></div>
-      </div>
-    </div>
+    </header>
+    <div class="band"><nav class="view-tabs" id="viewTabs" aria-label="Síðuhlutar">
+      <button type="button" class="view-tab active" data-view="overview">Yfirlit</button>
+      <button type="button" class="view-tab" data-view="frozen">Fryst verð</button>
+      <button type="button" class="view-tab" data-view="extremes">Öfgar í verði</button>
+      <button type="button" class="view-tab" data-view="stats">Tölfræði</button>
+    </nav></div>
+    <section class="hero band only-overview">
+      <div><h1 id="heroTitle">Verðin í Krónunni, dag frá degi</h1><p id="heroText"></p></div>
+      <div class="hero-chart" id="heroChart"></div>
+    </section>
+    <div class="figs band only-overview"><div id="heroCounts"></div><div id="headerCpi"></div></div>
+    <div class="view-head band"><h1 id="viewTitle"></h1><p id="viewText"></p></div>
   </div>
 
-  <footer class="site-footer">
-    © Þorsteinn Magnússon 2026 · S: 772-8818 · Netfang: <a href="mailto:steinim00@gmail.com">steinim00@gmail.com</a><br><a href="#" id="aboutLink">Nánar um mig</a>
+  <main class="band">
+    <div class="shrink-alert" id="shrinkAlert" hidden></div>
+    <div class="controls only-overview">
+      <div class="range-tabs" id="rangeTabs" role="group" aria-label="Tímabil">
+        <button type="button" class="range-tab active" data-range="daily">Sólarhringur</button>
+        <button type="button" class="range-tab" data-range="weekly">Vika</button>
+        <button type="button" class="range-tab" data-range="monthly">Mánuður</button>
+      </div>
+      <div class="sort-tabs" id="sortTabs" role="group" aria-label="Röðun">
+        <button type="button" class="sort-tab active" data-sort="percent">Eftir %</button>
+        <button type="button" class="sort-tab" data-sort="amount">Eftir kr.</button>
+      </div>
+    </div>
+    <div id="content"><div class="status">Sæki verð…</div></div>
+  </main>
+
+  <section class="band" id="favoritesCard" style="display:none;">
+    <h2 class="section-label">Mínar vörur</h2>
+    <div id="favoritesContent"></div>
+  </section>
+
+  <div class="only-overview"><section class="cats band" id="categoriesCard" style="display:none;">
+    <h2 class="section-label">Hvar breytast verðin?</h2>
+    <p class="sub">Fjöldi vara sem <b style="color:var(--down)">lækkuðu</b> og <b style="color:var(--up)">hækkuðu</b>, af þeim sem breyttust mest. Smelltu á flokk til að sjá þróunina.</p>
+    <div id="categoriesContent"></div>
+  </section></div>
+
+  <section class="me band">
+    <img src="assets/steini-avatar-wide.jpg" alt="Þorsteinn Magnússon" loading="lazy">
+    <div>
+      <h2>Þorsteinn Magnússon</h2>
+      <p>Þorsteinn heiti ég, viðskiptafræðingur og lærður ljósmyndari á bak við þessa síðu. Get mætt í viðtal með skömmum fyrirvara.</p>
+      <div class="links"><a class="kronan-product-link" href="assets/ferilskra.pdf" target="_blank" rel="noopener">Ferilskráin</a><button type="button" class="fav-toggle" id="aboutLink">Nánar um mig</button></div>
+    </div>
+  </section>
+  <footer class="site-footer band">
+    <span>© Þorsteinn Magnússon 2026</span>
+    <span>S: 772-8818 · <a href="mailto:steinim00@gmail.com">steinim00@gmail.com</a> · <a href="index-en.html">English</a></span>
   </footer>
-
-  <button type="button" class="about-side-tab" id="aboutSideTab" aria-label="Um mig">Um mig</button>
-
 
   <div class="about-overlay" id="aboutOverlay" aria-hidden="true">
     <div class="about-card">
@@ -1179,8 +128,8 @@
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Verðsaga" tabindex="-1">
+      <button class="modal-close" id="modalClose" aria-label="Loka">✕</button>
       <div id="modalContent"></div>
     </div>
   </div>
@@ -1217,12 +166,17 @@
   let currentMovers = null;
   let productIndex = null; // loaded lazily on first search
 
+  // Birtingarheiti; enska síðan (src/buildEnglish.js) setur þýðingar hér inn.
+  const CATEGORY_LABELS = {}, DAY_LABELS = {};
+  const catName = (n) => CATEGORY_LABELS[n] || n;
+  const dayName = (n) => DAY_LABELS[n] || n;
+
   // ---------- formatting ----------
   // Chrome styður ekki "is-IS" í Intl og fellur aftur á enskt snið
   // (1,179 / 0.06), svo við sníðum sjálf: punktur í þúsundum, komma í broti.
   function fmtNum(n, maxDecimals = 0) {
     const [int, frac] = String(Number(Math.abs(n).toFixed(maxDecimals))).split(".");
-    const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+    const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, "."); // þúsundaskil
     return (n < 0 && Number(Math.abs(n).toFixed(maxDecimals)) !== 0 ? "-" : "") + grouped + (frac ? "," + frac : "");
   }
   function fmtISK(n) {
@@ -1349,7 +303,7 @@
     searchResultsEl.innerHTML = matches.map((p) => `
       <div class="search-result" data-sku="${p.sku}" data-name="${p.name.replace(/"/g, '&quot;')}" data-brand="${(p.brand||"").replace(/"/g, '&quot;')}" data-category="${(p.categoryPath ? p.categoryPath.split("/")[0].trim() : "").replace(/"/g, '&quot;')}">
         <div class="sr-name">${p.name}</div>
-        <div class="sr-meta">${[p.categoryPath ? p.categoryPath.split("/")[0].trim() : null, p.brand].filter(Boolean).join(" · ")}</div>
+        <div class="sr-meta">${[p.categoryPath ? catName(p.categoryPath.split("/")[0].trim()) : null, p.brand].filter(Boolean).join(" · ")}</div>
       </div>
     `).join("");
     searchResultsEl.querySelectorAll(".search-result[data-sku]").forEach((el) => {
@@ -1539,7 +493,8 @@
         </div>
       `;
     }
-    const w = 640, h = 230, padL = 64, padR = 14, padT = 14, padB = 30;
+    const small = innerWidth < 600;
+    const w = small ? 380 : 600, h = 250, padL = 70, padR = 14, padT = 14, padB = 30;
     const plotW = w - padL - padR, plotH = h - padT - padB;
 
     const prices = points.map((p) => p[1]);
@@ -1573,8 +528,8 @@
     const yAxis = ticks.map((v) => {
       const y = yFor(v);
       return `
-        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--paper-edge)" stroke-width="1" />
-        <text x="${padL - 8}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="11" fill="var(--ink-faint)">${axisFormatter(v)}</text>
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--rule)" stroke-width="1" />
+        <text x="${padL - 8}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="13" fill="var(--ink-faint)">${axisFormatter(v)}</text>
       `;
     }).join("");
 
@@ -1595,7 +550,9 @@
       }
     }
     let thinned = monthTicks;
-    const maxLabels = 7;
+    const maxLabels = small ? 4 : 6;
+    // Fyrsti mánuðurinn er oft aðeins nokkrir dagar; sleppa honum ef hann rekst á þann næsta.
+    if (thinned.length > 1 && xFor(thinned[1].t) - xFor(thinned[0].t) < 62) thinned = thinned.slice(1);
     if (thinned.length > maxLabels) {
       const step = Math.ceil(thinned.length / maxLabels);
       thinned = thinned.filter((_, i) => i % step === 0);
@@ -1603,8 +560,8 @@
     const xAxis = thinned.map(({ t, label }) => {
       const x = xFor(t).toFixed(1);
       return `
-        <line x1="${x}" y1="${padT}" x2="${x}" y2="${h - padB}" stroke="var(--paper-edge)" stroke-width="1" />
-        <text x="${x}" y="${h - padB + 17}" text-anchor="middle" font-size="11" fill="var(--ink-faint)">${label}</text>
+        <line x1="${x}" y1="${padT}" x2="${x}" y2="${h - padB}" stroke="var(--rule)" stroke-width="1" />
+        <text x="${x}" y="${h - padB + 17}" text-anchor="middle" font-size="13" fill="var(--ink-faint)">${label}</text>
       `;
     }).join("");
 
@@ -1618,7 +575,7 @@
         const tx = anchor === "end" ? Number(mx) - 4 : Number(mx) + 4;
         markerSvg += `
           <line x1="${mx}" y1="${padT}" x2="${mx}" y2="${h - padB}" stroke="#d62828" stroke-width="2" />
-          <text x="${tx}" y="${padT + 11}" text-anchor="${anchor}" font-size="11" font-weight="700" fill="#d62828">${mk.label}</text>`;
+          <text x="${tx}" y="${padT + 11}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="#d62828">${mk.label}</text>`;
       }
     }
 
@@ -1804,7 +761,7 @@
       <div class="modal-badges">
         ${currentPrice != null && currentPrice === low ? '<span class="badge-tag">Lægsta verð sem sést hefur</span>' : ""}
         ${currentPrice != null && currentPrice === high && low !== high ? '<span class="badge-tag">Hæsta verð sem sést hefur</span>' : ""}
-        ${isFrozen ? `<span class="badge-tag" style="background:#d62828;color:#fff;">${frozenInfo.ended ? "Var á frystu verði til 31. des. (rauðar línur)" : "Fryst verð hjá Krónunni (rauð lína: 23. sept.)"}</span>` : ""}
+        ${isFrozen ? `<span class="badge-tag" style="background:var(--up);border-color:var(--up);color:#fff;">${frozenInfo.ended ? "Var á frystu verði til 31. des. (rauðar línur)" : "Fryst verð hjá Krónunni (rauð lína: 23. sept.)"}</span>` : ""}
       </div>
       <a href="${kronanProductUrl(sku, name)}" target="_blank" rel="noopener" class="kronan-product-link">Skoða vöruna hjá Krónunni ↗</a>
       ${priceChartHtml()}
@@ -1840,7 +797,7 @@
 
     return `
       <div class="anova-box" style="margin-top:16px;">
-        <strong>Flokkurinn <span class="cat-link" data-category="${category.replace(/"/g,'&quot;')}">${category}</span>:</strong><br>
+        <strong>Flokkurinn <span class="cat-link" data-category="${category.replace(/"/g,'&quot;')}">${catName(category)}</span>:</strong><br>
         ${changeFromStart != null ? `${changeFromStart > 0 ? "+" : ""}${fmtIndex(changeFromStart)}% frá upphafi` : "engin gögn ennþá"}${hagstofaLine}
       </div>
     `;
@@ -1864,7 +821,7 @@
   }
 
   async function openCategory(name) {
-    const token = showModal(CATEGORY_PREFIX + encodeURIComponent(name), name);
+    const token = showModal(CATEGORY_PREFIX + encodeURIComponent(name), catName(name));
     modalContent.innerHTML = '<div class="status">Sæki verðþróun flokks…</div>';
 
     const trends = await ensureCategoryTrendsLoaded();
@@ -1883,16 +840,16 @@
     const productsHtml = categoryIncreases.length || categoryDecreases.length
       ? `
         <div style="margin-top:20px;">
-          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-faint); margin-bottom:8px;">Vörur sem breytust</div>
+          <div class="section-label">Vörur sem breyttust</div>
           ${categoryIncreases.length ? `
             <div style="margin-bottom:16px;">
-              <div style="font-size:11px; color:var(--up); font-weight:700; margin-bottom:6px;">▲ Hækkuðu (${categoryIncreases.length})</div>
+              <div style="color:var(--up); font-weight:700; margin-bottom:6px;">Hækkuðu (${categoryIncreases.length})</div>
               ${renderList(categoryIncreases, "up", currentSort)}
             </div>
           ` : ""}
           ${categoryDecreases.length ? `
             <div>
-              <div style="font-size:11px; color:var(--down); font-weight:700; margin-bottom:6px;">▼ Lækkuðu (${categoryDecreases.length})</div>
+              <div style="color:var(--down); font-weight:700; margin-bottom:6px;">Lækkuðu (${categoryDecreases.length})</div>
               ${renderList(categoryDecreases, "down", currentSort)}
             </div>
           ` : ""}
@@ -1904,7 +861,7 @@
 
     if (token !== modalToken) return;
     modalContent.innerHTML = `
-      <h2>${name}</h2>
+      <h2>${catName(name)}</h2>
       <div class="modal-meta">Vöruflokkur · meðalverðbreyting síðan ${points.length ? fmtDateShort(points[0][0]) : "upphaf"}</div>
       <div class="modal-price ${changeFromStart > 0 ? "up" : changeFromStart < 0 ? "down" : ""}">${changeFromStart != null ? `${changeFromStart > 0 ? "+" : ""}${fmtIndex(changeFromStart)}%` : "—"}</div>
       ${priceChartHtml()}
@@ -1977,31 +934,38 @@
 
   function categoryIconSvg(name) {
     const inner = CATEGORY_ICONS[name];
-    if (!inner) return "";
+    if (!inner) return `<svg class="cat-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M1.5 8.2 8 1.7h6.3V8l-6.5 6.5z" fill="#FFE800" stroke="#2a2822" stroke-width=".8"/><circle cx="11.6" cy="4.4" r="1.1" fill="#2a2822"/></svg>`;
     return `<svg class="cat-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">${inner}</svg>`;
   }
 
   function metaLine(it) {
-    const catHtml = it.category ? `<span class="cat-link" data-category="${it.category.replace(/"/g,'&quot;')}">${it.category}</span>` : "";
+    const catHtml = it.category ? `<span class="cat-link" data-category="${it.category.replace(/"/g,'&quot;')}">${catName(it.category)}</span>` : "";
     return [catHtml, it.brand].filter(Boolean).join(" · ");
+  }
+
+  const esc = (v) => String(v || "").replace(/"/g, "&quot;");
+  const lineAttrs = (it) => `data-sku="${it.sku}" data-name="${esc(it.name)}" data-brand="${esc(it.brand)}" data-category="${esc(it.category)}"`;
+  // Verðmiðinn: talan stór, einingin lítil.
+  function tagHtml(price, unit) {
+    const u = unit && unit.toLowerCase() !== "stk" ? "kr/" + unit.toLowerCase() : "kr";
+    return `<div class="tag">${fmtNum(price)}<small>${u}</small></div>`;
   }
 
   function renderList(items, direction, sortMode) {
     if (!items || items.length === 0) return '<div class="empty">Engar breytingar</div>';
     return items.map((it) => `
-      <div class="line ${direction}" data-sku="${it.sku}" data-name="${it.name.replace(/"/g,'&quot;')}" data-brand="${(it.brand||"").replace(/"/g,'&quot;')}" data-category="${(it.category||"").replace(/"/g,'&quot;')}">
+      <div class="line ${direction}" ${lineAttrs(it)}>
         <div class="line-icon">${categoryIconSvg(it.category)}</div>
-        <div class="name">${it.name}${it.returned ? ' <span class="returned-tag" title="Varan var á þessu verði eða hærra síðustu 30 daga á undan, t.d. fyrir tilboð">↩ aftur í fyrra verð</span>' : ""}</div>
-        <div class="percent">${sortMode === "amount" ? fmtAmount(it.amount, it.unit) : fmtPercent(it.percent)}</div>
-        <div class="meta">${metaLine(it)}</div>
-        <div class="prices">${fmtISKUnit(it.priceBefore, it.unit)} → ${fmtISKUnit(it.priceAfter, it.unit)}</div>
+        <div><div class="name">${it.name}</div><div class="meta">${metaLine(it)}${it.returned ? ' <span class="returned-tag" title="Varan var á þessu verði eða hærra síðustu 30 daga á undan, t.d. fyrir tilboð">↩ aftur í fyrra verð</span>' : ""}</div></div>
+        <div class="delta"><div class="percent">${sortMode === "amount" ? fmtAmount(it.amount) : fmtPercent(it.percent)}</div><div class="prices">áður ${fmtNum(it.priceBefore)} kr</div></div>
+        ${tagHtml(it.priceAfter, it.unit)}
       </div>
     `).join("");
   }
 
   // Shows the first 4 movers; the rest render hidden and are revealed by
   // a single shared "sjá fleiri" button below both columns.
-  const MOVERS_PREVIEW_COUNT = 4;
+  const MOVERS_PREVIEW_COUNT = 8;
   function renderMoversSection(items, direction, sortMode) {
     if (!items || items.length === 0) return renderList(items, direction, sortMode);
     const visible = items.slice(0, MOVERS_PREVIEW_COUNT);
@@ -2032,11 +996,11 @@
   function renderExtreme(item) {
     if (!item) return '<div class="empty">Engin gögn</div>';
     return `
-      <div class="line" data-sku="${item.sku}" data-name="${item.name.replace(/"/g,'&quot;')}" data-brand="${(item.brand||"").replace(/"/g,'&quot;')}" data-category="${(item.category||"").replace(/"/g,'&quot;')}">
+      <div class="line" ${lineAttrs(item)}>
         <div class="line-icon">${categoryIconSvg(item.category)}</div>
-        <div class="name">${item.name}</div>
-        <div class="percent">${fmtISK(item.price)}</div>
-        <div class="meta">${metaLine(item)}</div>
+        <div><div class="name">${item.name}</div><div class="meta">${metaLine(item)}</div></div>
+        <div></div>
+        ${tagHtml(item.price)}
       </div>
     `;
   }
@@ -2047,23 +1011,23 @@
   }
 
   function renderVolatile(items) {
-    if (!items || items.length === 0) {
-      return '<div class="empty">Ekki nóg gögn ennþá — kemur eftir nokkra daga</div>';
-    }
+    if (!items || items.length === 0) return '<div class="empty">Ekki nóg gögn ennþá — kemur eftir nokkra daga</div>';
     return items.map((it) => `
-      <div class="line" data-sku="${it.sku}" data-name="${it.name.replace(/"/g,'&quot;')}" data-brand="${(it.brand||"").replace(/"/g,'&quot;')}" data-category="${(it.category||"").replace(/"/g,'&quot;')}">
+      <div class="line" ${lineAttrs(it)}>
         <div class="line-icon">${categoryIconSvg(it.category)}</div>
-        <div class="name">${it.name}</div>
-        <div class="percent" style="color:var(--star);">${it.changes}×</div>
-        <div class="meta">${metaLine(it)}</div>
-        <div class="prices">á ${it.days} dögum</div>
+        <div><div class="name">${it.name}</div><div class="meta">${metaLine(it)}</div></div>
+        <div class="delta"><div class="percent">${it.changes} breytingar</div><div class="prices">á ${it.days} dögum</div></div>
+        ${tagHtml(it.lastPrice)}
       </div>
     `).join("");
   }
 
   function attachLineClicks(root) {
     root.querySelectorAll(".line[data-sku]").forEach((el) => {
-      el.addEventListener("click", () => openProduct(el.dataset.sku, el.dataset.name, el.dataset.brand, el.dataset.category));
+      const open = () => openProduct(el.dataset.sku, el.dataset.name, el.dataset.brand, el.dataset.category);
+      el.tabIndex = 0;
+      el.addEventListener("click", open);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === el) open(); });
     });
     root.querySelectorAll(".cat-link").forEach((el) => {
       el.addEventListener("click", (e) => {
@@ -2146,14 +1110,17 @@
       currentRange = !changed(movers) && changed(movers.weekly) ? "weekly" : "daily";
       rangeTabsEl.querySelectorAll(".range-tab").forEach((b) => b.classList.toggle("active", b.dataset.range === currentRange));
     }
-    dateLabelEl.textContent = fmtDateLong(movers.date);
+    dateLabelEl.textContent = fmtDateShort(movers.date);
     renderShrinkAlert(movers.shrinkflationAlerts);
     renderHeaderMetrics();
+    renderHero();
     renderRangeView();
   }
 
   function renderRangeView() {
+    renderViewHead();
     if (!currentMovers) return;
+    renderHeroCounts();
     renderCategoryBreakdown(rangeData(currentMovers, currentRange));
     if (currentView === "extremes") { renderExtremesView(); return; }
     if (currentView === "stats") { renderStatsView(); return; }
@@ -2201,7 +1168,7 @@
 
       contentEl.innerHTML = `
         <div class="section-label">Verðbreytingar eftir klukkustund — ${fmtDateShort(latestDay)}</div>
-        <p style="font-size:11px; color:var(--ink-faint); margin:-4px 0 12px;">
+        <p class="fine">
           Athugað á klukkutíma fresti (þegar keyrslan er virk) — sýnir nákvæmlega hvenær yfir daginn verð breyttust, ekki bara að þau breyttust.
         </p>
         ${rows}
@@ -2221,20 +1188,21 @@
     return `${label}: <span class="${cls}">${sign}${fmtNum(c.amount)} kr (${c.percent == null ? "—" : fmtPercent(c.percent)})</span>`;
   }
 
-  function frozenSummary(all) {
-    if (!frozenCache.ended) {
-      const has = all.filter((p) => p.shelfSince);
-      const up = has.filter((p) => p.shelfSince.amount > 0);
-      const down = has.filter((p) => p.shelfSince.amount < 0).length;
-      const same = has.length - up.length - down;
-      const kgSame = up.filter((p) => p.chargedByWeight && p.kgSince && p.kgSince.amount === 0).length;
-      return `Frá ${fmtDateShort(frozenCache.baseDate || "2026-09-23")} hafa <strong>${up.length}</strong> vörur hækkað á miða, <strong>${down}</strong> lækkað og <strong>${same}</strong> staðið í stað.${kgSame ? ` Kílóverðið er óbreytt hjá ${kgSame} þeirra sem hækkuðu.` : ""}<br>Frystingunni lýkur 31. desember. Frá 1. janúar sýnir þessi flipi hvaða vörur hækka eftir það.`;
-    }
-    const known = all.filter((p) => p.sinceEnd);
-    const cmp = known.length;
-    const up = known.filter((p) => p.sinceEnd.amount > 0).length;
-    const down = known.filter((p) => p.sinceEnd.amount < 0).length;
-    return `Frystingunni lauk 31. desember 2026. Síðan þá hafa <strong>${up} af ${cmp}</strong> vörum hækkað og ${down} lækkað.`;
+  function frozenFigs(all) {
+    const key = frozenCache.ended ? "sinceEnd" : "shelfSince";
+    const has = all.filter((p) => p[key]);
+    const up = has.filter((p) => p[key].amount > 0);
+    const down = has.filter((p) => p[key].amount < 0).length;
+    const kgSame = frozenCache.ended ? 0 : up.filter((p) => p.chargedByWeight && p.kgSince && p.kgSince.amount === 0).length;
+    const since = frozenCache.ended ? "31. desember" : fmtDateShort(frozenCache.baseDate || "2026-09-23");
+    const fig = (n, label) => `<div class="fig"><b>${fmtNum(n)}</b>${label}</div>`;
+    const kgNote = !kgSame ? "" : `, en kílóverðið er óbreytt hjá ${kgSame === up.length ? "þeim öllum" : kgSame + " þeirra"}`;
+    return `<div class="totals">
+        ${fig(up.length, `hafa hækkað frá ${since}${kgNote}`)}
+        ${fig(down, `hafa lækkað frá ${since}`)}
+        ${fig(has.length - up.length - down, "standa í stað")}
+      </div>
+      ${frozenCache.ended ? "" : '<p class="range-note">Frystingunni lýkur 31. desember. Frá 1. janúar sýnir þessi síða hvaða vörur hækka eftir það.</p>'}`;
   }
 
   // Aðaltala línunnar: breyting frá lokum frystingar eftir áramót, annars verð á miða frá viðmiðsdegi.
@@ -2280,7 +1248,7 @@
         const res = await fetch("data/frozen-prices.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         frozenCache = await res.json();
-        if (frozenCache.ended) frozenSort = "endUp";
+        if (frozenCache.ended) { frozenSort = "endUp"; renderViewHead(); }
       }
       const all = frozenCache.products || [];
       if (all.length === 0) {
@@ -2289,19 +1257,20 @@
       }
       const cats = [...new Set(all.map((p) => (p.categoryPath || "").split("/")[0].trim()).filter(Boolean))].sort();
       contentEl.innerHTML = `
-        <div class="section-label">${frozenCache.ended ? "Hvað gerðist eftir verðfrystinguna?" : "Vörur með frystu verði samkvæmt Krónunni"}</div>
-        <p class="range-note">${frozenSummary(all)}</p>
-        <p style="font-size:11px; color:var(--ink-faint); margin:-4px 0 12px;">${frozenCache.ended ? "Vörur sem Krónan sagði að væru með" : "Vörur sem Krónan segir að séu með"} frystu verði til og með 31. desember 2026 (<a href="https://kronan.is/frysting-voruverds" target="_blank" rel="noopener">kronan.is/frysting-voruverds</a>). ${frozenCache.ended ? "Verðin uppfærast daglega." : "Listinn sækist daglega."} (${all.length} vörunúmer)</p>
-        <select id="frozenCategorySelect" class="extremes-category-select">
+        ${frozenFigs(all)}
+        <p class="fine">${frozenCache.ended ? "Vörur sem Krónan sagði að væru með" : "Vörur sem Krónan segir að séu með"} frystu verði til og með 31. desember 2026 (<a href="https://kronan.is/frysting-voruverds" target="_blank" rel="noopener">kronan.is/frysting-voruverds</a>). ${frozenCache.ended ? "Verðin uppfærast daglega." : "Listinn sækist daglega."} (${all.length} vörunúmer)</p>
+        <div class="filters">
+        <input id="frozenFilterInput" class="search-input" placeholder="Sía eftir nafni eða vörunúmeri…" value="${frozenFilter.replace(/"/g,'&quot;')}" autocomplete="off" />
+        <select id="frozenCategorySelect" aria-label="Flokkur" class="extremes-category-select">
           <option value="">Allir flokkar</option>
-          ${cats.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === frozenCategory ? "selected" : ""}>${c}</option>`).join("")}
+          ${cats.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === frozenCategory ? "selected" : ""}>${catName(c)}</option>`).join("")}
         </select>
-        <input id="frozenFilterInput" class="search-input" style="margin:8px 0 12px;" placeholder="Sía eftir nafni eða vörunúmeri…" value="${frozenFilter.replace(/"/g,'&quot;')}" autocomplete="off" />
-        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
-          <select id="frozenSortSelect" class="extremes-category-select" style="margin:0;" aria-label="Raða">${frozenCache.ended ? `<option value="endUp" ${frozenSort === "endUp" ? "selected" : ""}>Mest hækkun eftir frystingu (%)</option>` : ""}<option value="name" ${frozenSort === "name" ? "selected" : ""}>Nafn</option><option value="pctUp" ${frozenSort === "pctUp" ? "selected" : ""}>Mest hækkun (%)</option><option value="pctDown" ${frozenSort === "pctDown" ? "selected" : ""}>Mest lækkun (%)</option><option value="rises" ${frozenSort === "rises" ? "selected" : ""}>Flestar hækkanir</option><option value="falls" ${frozenSort === "falls" ? "selected" : ""}>Flestar lækkanir</option></select>
-          <label style="font-size:12px; cursor:pointer;"><input type="checkbox" id="frozenHideUnchanged" ${frozenHideUnchanged ? "checked" : ""} /> Fela vörur á sama verði og 23. sept.</label>
-          ${frozenCache.ended ? `<label style="font-size:12px; cursor:pointer;"><input type="checkbox" id="frozenOnlyRisen" ${frozenOnlyRisen ? "checked" : ""} /> Aðeins vörur sem hafa hækkað eftir frystingu</label>` : ""}
-          <span id="frozenCount" style="font-size:11px; color:var(--ink-faint);"></span>
+          <select id="frozenSortSelect" class="extremes-category-select" aria-label="Raða">${frozenCache.ended ? `<option value="endUp" ${frozenSort === "endUp" ? "selected" : ""}>Mest hækkun eftir frystingu (%)</option>` : ""}<option value="name" ${frozenSort === "name" ? "selected" : ""}>Nafn</option><option value="pctUp" ${frozenSort === "pctUp" ? "selected" : ""}>Mest hækkun (%)</option><option value="pctDown" ${frozenSort === "pctDown" ? "selected" : ""}>Mest lækkun (%)</option><option value="rises" ${frozenSort === "rises" ? "selected" : ""}>Flestar hækkanir</option><option value="falls" ${frozenSort === "falls" ? "selected" : ""}>Flestar lækkanir</option></select>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="frozenHideUnchanged" ${frozenHideUnchanged ? "checked" : ""} /> Fela vörur á sama verði og 23. sept.</label>
+          ${frozenCache.ended ? `<label><input type="checkbox" id="frozenOnlyRisen" ${frozenOnlyRisen ? "checked" : ""} /> Aðeins vörur sem hafa hækkað eftir frystingu</label>` : ""}
+          <span id="frozenCount"></span>
         </div>
         <div id="frozenList"></div>
       `;
@@ -2342,10 +1311,9 @@
           return `
             <div class="line frozen-line" data-sku="${p.sku}" data-name="${p.name.replace(/"/g,'&quot;')}" data-brand="${(p.brand||"").replace(/"/g,'&quot;')}" data-category="${category.replace(/"/g,'&quot;')}">
               <div class="line-icon">${categoryIconSvg(category)}</div>
-              <div class="name">${p.name}</div>
-              <div class="percent">${fmtISKUnit(price, unit)}</div>
-              <div class="meta">${metaLine({ category, brand: p.brand })}</div>
+              <div><div class="name">${p.name}</div><div class="meta">${metaLine({ category, brand: p.brand })}</div></div>
               <div class="frozen-change">${frozenMain(p)}</div>
+              ${tagHtml(price, unit)}
               <details><summary>Nánar</summary>${frozenLines(p)}</details>
             </div>`;
         }).join("") + (items.length > frozenLimit ? `<button type="button" class="see-more-btn" id="frozenMore">Sýna fleiri (${items.length - frozenLimit} eftir)</button>` : "");
@@ -2378,19 +1346,19 @@
     contentEl.innerHTML = `
       <select id="extremesCategorySelect" class="extremes-category-select">
         <option value="">Allir flokkar</option>
-        ${categories.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === currentExtremesCategory ? "selected" : ""}>${c}</option>`).join("")}
+        ${categories.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === currentExtremesCategory ? "selected" : ""}>${catName(c)}</option>`).join("")}
       </select>
       <div class="two-col-grid">
         <section>
-          <div class="section-label">5 ódýrustu vörur</div>
+          <div class="section-label">Ódýrast</div>
           ${renderExtremeList(data.cheapest)}
         </section>
         <section>
-          <div class="section-label">5 dýrustu vörur</div>
+          <div class="section-label">Dýrast</div>
           ${renderExtremeList(data.mostExpensive)}
         </section>
       </div>
-      <div class="section-label">★ Óstöðugustu vörurnar</div>
+      <div class="section-label">Óstöðugustu verðin</div>
       ${renderVolatile(movers.mostVolatile)}
     `;
     document.getElementById("extremesCategorySelect").addEventListener("change", (e) => {
@@ -2422,12 +1390,13 @@
       ${!rangeChosen && currentRange === "weekly" ? `<p class="range-note">Engar verðbreytingar síðasta sólarhringinn — hér er síðasta vika.</p>` : ""}
       <div class="two-col-grid">
         <section class="col-up">
-          <div class="section-label up">Mestu hækkanir (${rd.increasedCount ?? 0})</div>
-          ${rd.returnedCount ? `<div class="range-note">þar af ${rd.returnedCount} aftur í fyrra verð</div>` : ""}
+          <h2 class="section-label up">Mestu hækkanir</h2>
+          <p class="sub">${rd.increasedCount ?? 0} vörur hækkuðu${rd.returnedCount ? `, þar af fóru ${rd.returnedCount} aftur í fyrra verð` : ""}</p>
           ${renderMoversSection(upList, "up", currentSort)}
         </section>
         <section class="col-down">
-          <div class="section-label down">Mestu lækkanir (${rd.decreasedCount ?? 0})</div>
+          <h2 class="section-label down">Mestu lækkanir</h2>
+          <p class="sub">${rd.decreasedCount ?? 0} vörur lækkuðu</p>
           ${renderMoversSection(downList, "down", currentSort)}
         </section>
       </div>
@@ -2611,46 +1580,100 @@
   }
 
   function renderHeaderMetrics() {
-    const item = (label, month, yearPct, monthPct, note, emphasizeMonth) => {
-      const primary = emphasizeMonth ? monthPct : yearPct;
-      const primaryCls = emphasizeMonth ? cpiDirClass(monthPct) : cpiDirClass(yearPct);
-      const primarySuffix = emphasizeMonth ? "í mán." : "á ári";
-      const secondary = emphasizeMonth ? yearPct : monthPct;
-      const secondarySuffix = emphasizeMonth ? "á ári" : "í mán.";
-      return `
-        <span class="header-cpi-item" title="${fmtCpiMonth(month)}${note ? " — " + note : ""}">
-          <span class="header-cpi-label">${label}</span>
-          <span class="header-cpi-val ${primaryCls}">${fmtCpiPercent(primary)}</span> ${primarySuffix}
-          ${secondary != null ? `<span style="opacity:0.6;">(${fmtCpiPercent(secondary)} ${secondarySuffix})</span>` : ""}
-        </span>
-      `;
-    };
-
+    const fig = (val, label, title) => `<div class="fig" title="${title}"><b>${fmtCpiPercent(val)}</b>${label}</div>`;
     const parts = [];
+    const m = currentMovers?.monthly;
+    const pct = m?.isPartialPeriod ? m.avgPercentChangeProjected : m?.avgPercentChange;
+    if (pct != null) {
+      parts.push(fig(pct, `Meðalbreyting hjá Krónunni á mánuði${m.isPartialPeriod ? " (áætlað)" : ""}`,
+        "Meðaltal % breytingu yfir öll samanburðarhæf vörunúmer síðasta mánuð (óbreyttar vörur teljast sem 0%) — ekki opinber tala"));
+    }
+    const food = cachedCpiData?.food;
+    if (food) parts.push(fig(food.monthChangePercent, `Matvælavísitala Hagstofunnar á mánuði, ${fmtCpiPercent(food.yearChangePercent)} á ári`, fmtCpiMonth(food.month)));
+    headerCpi.innerHTML = parts.join("");
+  }
 
-    const monthlyData = currentMovers?.monthly;
-    const isPartial = monthlyData?.isPartialPeriod;
-    const kronanPct = isPartial ? monthlyData?.avgPercentChangeProjected : monthlyData?.avgPercentChange;
-    if (kronanPct != null) {
-      const cls = kronanPct > 0 ? "up" : kronanPct < 0 ? "down" : "";
-      const partialNote = isPartial
-        ? ` — áætlað út frá ${monthlyData.actualDays} daga sögu, verður nákvæmara eftir því sem lengri saga safnast (miðast við 30 daga)`
-        : "";
-      parts.push(`
-        <span class="header-cpi-item" title="Meðaltal % breytingu vegið yfir öll samanburðarhæf vörunúmer hjá Krónunni síðasta mánuð (óbreyttar vörur teljast sem 0%)${partialNote} — ekki opinber tala">
-          <span class="header-cpi-label"><img src="assets/kronan-logo.png" alt="Krónan" class="header-cpi-emblem"> sl. mánuð${isPartial ? "*" : ""}</span>
-          <span class="header-cpi-val ${cls}">${fmtCpiPercent(kronanPct)}</span>
-        </span>
-      `);
+  const RANGE_WORDS = { daily: "síðasta sólarhring", weekly: "síðustu viku", monthly: "síðasta mánuð" };
+  function renderHeroCounts() {
+    const rd = rangeData(currentMovers, currentRange);
+    document.getElementById("heroCounts").innerHTML = [["increasedCount", "hækkuðu"], ["decreasedCount", "lækkuðu"]]
+      .map(([k, w]) => `<div class="fig"><b>${fmtNum(rd[k] ?? 0)}</b>vörur ${w} ${RANGE_WORDS[currentRange]}</div>`).join("");
+  }
+
+  // ---------- forsíðufréttin: verðþróun flokka ----------
+  async function renderHero() {
+    const all = await ensureCategoryTrendsLoaded();
+    const date = currentMovers?.date;
+    const rows = Object.entries(all)
+      .filter(([n]) => n !== "Óskilgreint")
+      .map(([name, pts]) => ({ name, pts: pts.filter((p) => p[0] <= date) }))
+      .filter((r) => r.pts.length > 1)
+      .map((r) => ({ ...r, pct: Math.round((r.pts.at(-1)[1] / r.pts[0][1] - 1) * 1000) / 10 }))
+      .sort((a, b) => b.pct - a.pct);
+    const box = document.getElementById("heroChart");
+    if (rows.length < 3) { box.innerHTML = ""; return; }
+    const top = rows[0], second = rows[1], last = rows.at(-1);
+    const start = rows.map((r) => r.pts[0][0]).sort()[0];
+    const p = (n) => fmtNum(Math.abs(n), 1) + "%";
+    if (top.pct > 0) {
+      document.getElementById("heroTitle").textContent = `${catName(top.name)} upp um ${p(top.pct)} frá ${fmtDateShort(start)}`;
+      document.getElementById("heroText").textContent =
+        `${second.pct > 0 ? `Næst kemur ${catName(second.name)} með ${p(second.pct)}. ` : ""}${last.pct < 0 ? `Mest hefur verðið lækkað í flokknum ${catName(last.name)}, um ${p(last.pct)}. ` : ""}Línurnar sýna meðalverðbreytingu í hverjum vöruflokki.`;
     }
 
-    if (cachedCpiData && cachedCpiData.food) {
-      parts.push(item("Matvælavísitala", cachedCpiData.food.month, cachedCpiData.food.yearChangePercent, cachedCpiData.food.monthChangePercent, "sjálfstæð vísitala, ekki hluti af VNV", true));
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W) return;
+    const named = [...new Set([...rows.slice(0, 3), last])];
+    const small = W < 520, label = (r) => `${catName(r.name)} ${fmtPercent(r.pct)}`;
+    const R = Math.min(W * 0.46, Math.max(...named.map((r) => label(r).length)) * (small ? 7 : 8.2) + 14);
+    const L = 34, T = 14, B = 26;
+    const t = (d) => Date.parse(d), t0 = t(start), t1 = t(date);
+    const vals = rows.flatMap((r) => r.pts.map((q) => (q[1] / r.pts[0][1] - 1) * 100));
+    const lo = Math.min(-1, ...vals), hi = Math.max(1, ...vals);
+    const x = (d) => L + ((t(d) - t0) / (t1 - t0)) * (W - L - R);
+    const y = (v) => T + ((hi - v) / (hi - lo)) * (H - T - B);
+    const step = [1, 2, 5, 10, 20, 50].find((s) => (hi - lo) / s <= 6) || 100;
+    let grid = "";
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink)" stroke-width="${v === 0 ? 1.5 : 1}" opacity="${v === 0 ? 1 : 0.16}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? "+" : ""}${fmtNum(v)}%</text>`;
     }
+    let months = "";
+    for (const d = new Date(start.slice(0, 7) + "-01T00:00:00Z"); d.getTime() <= t1; d.setUTCMonth(d.getUTCMonth() + 1)) {
+      const iso = d.toISOString().slice(0, 10);
+      if (iso >= start && x(iso) < W - R - 20) months += `<text x="${x(iso)}" y="${H - 4}">${MONTH_NAMES[d.getUTCMonth()].slice(0, 3)}</text>`;
+    }
+    const path = (r) => "M" + r.pts.map((q) => `${x(q[0]).toFixed(1)} ${y((q[1] / r.pts[0][1] - 1) * 100).toFixed(1)}`).join("L");
+    const line = (r, a) => `<path d="${path(r)}" fill="none" stroke-linejoin="round" stroke-linecap="round" ${a}/>`;
+    // merkimiðar færðir í sundur svo þeir skarist ekki
+    const labels = named.map((r) => ({ r, y: y(r.pct) })).sort((a, b) => a.y - b.y);
+    const gap = small ? 18 : 21;
+    labels.forEach((l, i) => { if (i) l.y = Math.max(l.y, labels[i - 1].y + gap); });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Verðþróun vöruflokka frá ${fmtDateShort(start)}">${grid}${months}
+      ${rows.filter((r) => !named.includes(r)).map((r) => line(r, 'stroke="var(--ink)" stroke-width="1" opacity=".5"')).join("")}
+      ${named.slice(1).map((r) => line(r, 'stroke="var(--ink)" stroke-width="2.5"')).join("")}
+      ${line(top, 'stroke="var(--up)" stroke-width="5"')}
+      ${labels.map(({ r, y: ly }) => `<circle cx="${W - R}" cy="${y(r.pct)}" r="${r === top ? 6 : 4}" fill="${r === top ? "var(--up)" : "var(--ink)"}"/><text class="lbl" data-category="${esc(r.name)}" x="${W - R + 11}" y="${ly + 5}" ${r === top ? 'style="fill:var(--up)"' : ""}>${label(r)}</text>`).join("")}</svg>`;
+    box.querySelectorAll(".lbl").forEach((el) => el.addEventListener("click", () => openCategory(el.dataset.category)));
+  }
+  let heroWidth = 0;
+  new ResizeObserver(([e]) => {
+    const w = Math.round(e.contentRect.width);
+    if (w && w !== heroWidth) { heroWidth = w; if (currentMovers) renderHero(); }
+  }).observe(document.getElementById("heroChart"));
 
-    if (parts.length === 0) { headerCpi.style.display = "none"; return; }
-    headerCpi.innerHTML = parts.join('<span class="header-cpi-divider" aria-hidden="true"></span>');
-    headerCpi.style.display = "";
+  const VIEW_HEADS = {
+    frozen: ["Fryst verð", "Vörurnar sem Krónan segir að haldi sama verði til og með 31. desember 2026, bornar saman við raunverulegt verð."],
+    extremes: ["Ódýrast, dýrast og óstöðugast", "Vörurnar á endum verðbilsins og þær sem skipta oftast um verð."],
+    stats: ["Hvaða vikudaga breytast verðin?", "Allar skráðar hækkanir og lækkanir, flokkaðar eftir vikudegi."],
+  };
+  function renderViewHead() {
+    document.body.dataset.view = currentView;
+    const h = VIEW_HEADS[currentView];
+    if (h && currentView === "frozen" && frozenCache?.ended) {
+      h[0] = "Hvað gerðist eftir verðfrystinguna?";
+      h[1] = "Vörurnar sem Krónan sagði að héldu sama verði til og með 31. desember 2026, og hvað þær kosta núna.";
+    }
+    if (h) { document.getElementById("viewTitle").textContent = h[0]; document.getElementById("viewText").textContent = h[1]; }
   }
 
   const categoriesCard = document.getElementById("categoriesCard");
@@ -2716,7 +1739,7 @@
       return `<div class="anova-box">Ekki nóg gögn ennþá til að reikna fylgni.</div>`;
     }
     return `
-      <p style="font-size:11px; color:var(--ink-faint); margin:0 0 10px;">
+      <p class="fine">
         x = röð vikudags (mánudagur=1…sunnudagur=7), y = breytingahlutfall þann vikudag — prófar hvort það sé stígandi eða lækkandi tilhneiging eftir því sem líður á vikuna.
       </p>
       ${weekdayTrendCorrelationHtml(data, "hækkunarhlutfall eftir vikudegi", data.up)}
@@ -2737,8 +1760,8 @@
       const v = Math.round((maxVal * i) / yTicks);
       const y = padT + plotH - (v / maxVal) * plotH;
       return `
-        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--paper-edge)" stroke-width="1" />
-        <text x="${padL - 6}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="10" fill="var(--ink-faint)">${v}</text>
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--rule)" stroke-width="1" />
+        <text x="${padL - 6}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="13" fill="var(--ink-faint)">${v}</text>
       `;
     }).join("");
 
@@ -2753,12 +1776,12 @@
       return `
         <rect x="${upX.toFixed(1)}" y="${upY.toFixed(1)}" width="${barW.toFixed(1)}" height="${upH.toFixed(1)}" fill="var(--up)" rx="2" />
         <rect x="${downX.toFixed(1)}" y="${downY.toFixed(1)}" width="${barW.toFixed(1)}" height="${downH.toFixed(1)}" fill="var(--down)" rx="2" />
-        <text x="${cx.toFixed(1)}" y="${h - padB + 16}" text-anchor="middle" font-size="10" fill="var(--ink-faint)">${name.slice(0, 3)}</text>
+        <text x="${cx.toFixed(1)}" y="${h - padB + 16}" text-anchor="middle" font-size="13" fill="var(--ink-faint)">${dayName(name).slice(0, 3)}</text>
       `;
     }).join("");
 
     return `
-      <div style="display:flex; gap:16px; align-items:center; font-size:11px; color:var(--ink-faint); margin-bottom:6px;">
+      <div style="display:flex; gap:16px; align-items:center; font-size:15px; margin-bottom:6px;">
         <span><span style="display:inline-block; width:9px; height:9px; background:var(--up); border-radius:2px; margin-right:4px;"></span>Hækkanir</span>
         <span><span style="display:inline-block; width:9px; height:9px; background:var(--down); border-radius:2px; margin-right:4px;"></span>Lækkanir</span>
       </div>
@@ -2796,7 +1819,7 @@
 
     const weekdayRows = days.map(([name, d]) => `
       <tr>
-        <td>${name}</td>
+        <td>${dayName(name)}</td>
         <td>${d.days}</td>
         <td>${d.up}</td>
         <td>${d.down}</td>
@@ -2810,17 +1833,13 @@
 
     contentEl.innerHTML = `
       <div class="stats-view">
-      <div class="section-label">Samantekt</div>
-      <table class="anova-table" style="margin-bottom:18px;">
-        <tbody>
-          <tr><td>Dagar í gagnasafninu</td><td>${totalDays}</td></tr>
-          <tr><td>Heildarfjöldi hækkana skráðar</td><td>${totalUp}</td></tr>
-          <tr><td>Heildarfjöldi lækkana skráðar</td><td>${totalDown}</td></tr>
-        </tbody>
-      </table>
-
+      <div class="totals">
+        <div class="fig"><b>${fmtNum(totalDays)}</b>dagar í gagnasafninu</div>
+        <div class="fig"><b>${fmtNum(totalUp)}</b>hækkanir skráðar</div>
+        <div class="fig"><b>${fmtNum(totalDown)}</b>lækkanir skráðar</div>
+      </div>
       <div class="section-label">Hækkanir og lækkanir eftir vikudegi</div>
-      <p style="font-size:11px; color:var(--ink-faint); margin:-4px 0 10px;">
+      <p class="fine">
         p-gildin bera hvern dag saman við alla hina dagana til samans (Welch t-próf) — rautt/feitletrað þýðir að sá dagur sker sig marktækt úr (p &lt; 0,05). "p (samtals)" prófar heildarumfang breytinga þann dag (hækkanir og lækkanir saman), óháð stefnu. Athugið: þetta er ekki leiðrétt fyrir margfeldissamanburð, svo taktu þetta sem vísbendingu frekar en endanlegan úrskurð.
       </p>
       <div class="chart-range-tabs" id="weekdayViewTabs" style="margin:0 0 10px;">
@@ -2829,7 +1848,7 @@
       </div>
       <div id="weekdayTableWrap">
         <div class="table-scroll">
-          <table class="anova-table" style="margin-bottom:8px; min-width:560px;">
+          <table class="anova-table" style="min-width:600px;">
             <thead><tr><th>Vikudagur</th><th>Dagar</th><th>▲ fjöldi</th><th>▼ fjöldi</th><th>p (▲)</th><th>p (▼)</th><th>p (samtals)</th></tr></thead>
             <tbody>${weekdayRows}</tbody>
           </table>
@@ -2837,7 +1856,7 @@
       </div>
       <div id="weekdayChartWrap" hidden>${weekdayChartHtml}</div>
 
-      <div class="section-label" style="margin-top:18px;">ANOVA-próf</div>
+      <div class="section-label">ANOVA-próf</div>
       ${anovaHtml(stats.anovaUp, "hækkunarhlutfalli")}
       ${anovaHtml(stats.anovaDown, "lækkunarhlutfalli")}
       </div>
@@ -2864,7 +1883,7 @@
 
   function anovaDetailTable(anova) {
     const rows = (anova.groupStats || []).map((g) =>
-      `<tr><td>${g.weekday}</td><td>${g.n}</td><td>${g.mean}%</td></tr>`
+      `<tr><td>${dayName(g.weekday)}</td><td>${g.n}</td><td>${g.mean}%</td></tr>`
     ).join("");
     return `
       <button type="button" class="anova-more-btn">Sjá ítarlegri tölur ▼</button>
@@ -2933,11 +1952,12 @@
 
     const rows = [...counts.entries()].sort((a, b) => (b[1].up + b[1].down) - (a[1].up + a[1].down));
     categoriesCard.style.display = "";
+    const most = Math.max(...rows.map(([, c]) => Math.max(c.up, c.down)));
     categoriesContent.innerHTML = rows.map(([name, { up, down }]) => `
       <div class="category-row">
-        <span class="category-name category-link" data-category="${name.replace(/"/g,'&quot;')}">${name}</span>
-        <span class="category-count up">${up > 0 ? `▲${up}` : ""}</span>
-        <span class="category-count down">${down > 0 ? `▼${down}` : ""}</span>
+        <span class="category-name category-link" data-category="${name.replace(/"/g,'&quot;')}">${catName(name)}</span>
+        <span class="cbar down">${down ? `${down}<i style="width:${(down / most) * 75}%"></i>` : ""}</span>
+        <span class="cbar up">${up ? `<i style="width:${(up / most) * 75}%"></i>${up}` : ""}</span>
       </div>
     `).join("");
     categoriesContent.querySelectorAll(".category-link").forEach((el) => {
@@ -2964,8 +1984,6 @@
   }
 
   const aboutLink = document.getElementById("aboutLink");
-  const aboutMobileTeaser = document.getElementById("aboutMobileTeaser");
-  const aboutSideTab = document.getElementById("aboutSideTab");
   const aboutOverlay = document.getElementById("aboutOverlay");
   const aboutClose = document.getElementById("aboutClose");
 
@@ -2980,8 +1998,6 @@
     aboutOverlay.setAttribute("aria-hidden", "true");
   }
   aboutLink.addEventListener("click", (e) => { e.preventDefault(); openAbout(); });
-  if (aboutMobileTeaser) aboutMobileTeaser.addEventListener("click", () => openAbout());
-  aboutSideTab.addEventListener("click", () => openAbout());
   aboutClose.addEventListener("click", closeAbout);
   aboutOverlay.addEventListener("click", (e) => { if (e.target === aboutOverlay) closeAbout(); });
   document.addEventListener("keydown", (e) => { if (e.key !== "Escape") return;

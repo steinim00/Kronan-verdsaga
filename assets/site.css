@@ -1,4 +1,4 @@
-/* Verðþróun — nýtt útlit. Einkennið er guli hillumiðinn (.tag). */
+/* Verðþróun — útlit síðunnar (index.html og index-en.html). Einkennið er guli hillumiðinn (.tag). */
 :root {
   color-scheme: light;
   --brand: #ffe800; --ink: #1c1a14; --ink-faint: #64625a; --paper: #fff; --paper-edge: #f5f4ef;
