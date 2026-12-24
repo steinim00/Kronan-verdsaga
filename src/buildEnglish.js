@@ -92,11 +92,11 @@ const T = [
   ["Frá lokum frystingar (", "Since the freeze ended ("], ["Verð á miða frá ${base}", "Label price since ${base}"], ["Kílóverð frá ${base}", "Price per kg since ${base}"], ["Verð við frystingu hjá Krónunni (", "Krónan's price at the freeze ("],
   ["2 dögum fyrr, miði (", "2 days before, label ("], ["2 dögum fyrr, kílóverð", "2 days before, price per kg"], ["Hækkanir: ${", "Increases: ${"], ["Lækkanir: ${", "Decreases: ${"],
   ["Engin vörunúmer með frystu verði fundust ennþá.", "No products with frozen prices found yet."],
-  ["Vörur sem Krónan sagði að væru með", "Products that Krónan said had"], ["Vörur sem Krónan segir að séu með", "Products that Krónan says have"], ["} frystu verði til og með 31. desember 2026 (", "} frozen prices until 31 December 2026 ("], ["Verðin uppfærast daglega.", "Prices are updated daily."], ["Listinn sækist daglega.", "The list is fetched daily."], ["${all.length} vörunúmer)", "${all.length} products)"],
+  ["Heimild: <a", "Source: <a"], ["Smelltu á vöru til að sjá verðsöguna.", "Click a product to see its price history."], ["Mesta breyting", "Biggest change"], ["Verðfrystingin<", "The price freeze<"], ["Verðin uppfærast daglega.", "Prices are updated daily."], ["Listinn sækist daglega.", "The list is fetched daily."],
   ["Sía eftir nafni eða vörunúmeri…", "Filter by name or product number…"], ["Allir flokkar", "All categories"], ['aria-label="Flokkur"', 'aria-label="Category"'], ['aria-label="Raða"', 'aria-label="Sort"'],
   ["Mest hækkun eftir frystingu (%)", "Biggest increase after the freeze (%)"], [">Nafn<", ">Name<"], ["Mest hækkun (%)", "Biggest increase (%)"], ["Mest lækkun (%)", "Biggest decrease (%)"], ["Flestar hækkanir", "Most increases"], ["Flestar lækkanir", "Most decreases"],
   ["Fela vörur á sama verði og 23 Sept", "Hide products at the same price as on 23 Sept"], ["Aðeins vörur sem hafa hækkað eftir frystingu", "Only products that went up after the freeze"], ["vörur sýndar", "products shown"], ["Engar vörur passa við síuna.", "No products match the filter."],
-  ["<summary>Nánar<", "<summary>Details<"], ["Sýna fleiri (${items.length - frozenLimit} eftir)", "Show more (${items.length - frozenLimit} left)"],
+  ["Sýna fleiri (${items.length - frozenLimit} eftir)", "Show more (${items.length - frozenLimit} left)"],
   [">Ódýrast<", ">Cheapest<"], [">Dýrast<", ">Most expensive<"], ["Óstöðugustu verðin", "Most volatile prices"],
   // forsíðutölur og fyrirsagnir
   ["Meðalbreyting á mánuði", "Average change in a month"], ['" (áætlað)"', '" (estimated)"'], ["Meðaltal % breytingu yfir öll samanburðarhæf vörunúmer síðasta mánuð (óbreyttar vörur teljast sem 0%) — ekki opinber tala", "Average % change across all comparable products in the last month (unchanged products count as 0%). Not an official figure"],
@@ -109,10 +109,13 @@ const T = [
   ['["Hvaða vikudaga breytast verðin?", "Allar skráðar hækkanir og lækkanir, flokkaðar eftir vikudegi."]', '["Which weekdays do prices change?", "All recorded increases and decreases, by day of the week."]'],
   ["Hvað gerðist eftir verðfrystinguna?", "What happened after the price freeze?"], ["Vörurnar sem Krónan sagði að héldu sama verði til og með 31. desember 2026, og hvað þær kosta núna.", "The products Krónan said would keep the same price until 31 December 2026, and what they cost now."],
   // tölfræði
-  ["</span>Hækkanir</span>", "</span>Increases</span>"], ["</span>Lækkanir</span>", "</span>Decreases</span>"], ["Engin tölfræði til ennþá.", "No statistics yet."],
-  ["dagar í gagnasafninu", "days in the dataset"], ["hækkanir skráðar", "increases recorded"], ["lækkanir skráðar", "decreases recorded"], ["Hækkanir og lækkanir eftir vikudegi", "Increases and decreases by weekday"],
+  [">Hækkanir</span>", ">Increases</span>"], [">Lækkanir</span>", ">Decreases</span>"],
+  ['name.toLowerCase().replace(/dagur$/, "dögum")', 'dayName(name) + "s"'], ['"Nær engar" : "Fæstar"} hækkanir mælast á ${', '"Almost no" : "The fewest"} increases are recorded on ${'],
+  ["Þá hafa mælst ${fmtNum(q.up)} hækkanir af ${fmtNum(totalUp)}.", "Only ${fmtNum(q.up)} of ${fmtNum(totalUp)} increases were recorded then."], ["Bæði hækkanir (${fmtNum(u.up)}) og lækkanir (${fmtNum(d.down)}) mælast oftast á ${", "Both increases (${fmtNum(u.up)}) and decreases (${fmtNum(d.down)}) are most often recorded on ${"], ["Hækkanir mælast oftast á ${", "Most increases are recorded on ${"], [" og lækkanir á ${", " and most decreases on ${"],
+  ["Verðin eru sótt einu sinni á dag, oftast að morgni. Breyting sem mælist á sunnudegi getur því hafa orðið á laugardegi.", "Prices are collected once a day, usually in the morning, so a change recorded on a Sunday may have happened on the Saturday."], ["Fyrir tölfræðinörda", "For statistics nerds"], ["Engin tölfræði til ennþá.", "No statistics yet."],
+  ["dagar í gagnasafninu", "days in the dataset"], ["hækkanir skráðar", "increases recorded"], ["lækkanir skráðar", "decreases recorded"], 
   [/p-gildin bera hvern dag saman[^<]*?úrskurð\./, 'The p-values compare each day with all the other days combined (Welch t-test). Red and bold means that day differs significantly (p &lt; 0.05). "p (total)" tests the overall number of changes that day, regardless of direction. This is not corrected for multiple comparisons, so treat it as a hint, not a verdict.'],
-  [">Tafla<", ">Table<"], [">Línurit<", ">Chart<"], ["<th>Vikudagur</th><th>Dagar</th><th>▲ fjöldi</th><th>▼ fjöldi</th>", "<th>Weekday</th><th>Days</th><th>▲ count</th><th>▼ count</th>"], ["p (samtals)", "p (total)"],
+  ["<th>Vikudagur</th><th>Dagar</th><th>▲ fjöldi</th><th>▼ fjöldi</th>", "<th>Weekday</th><th>Days</th><th>▲ count</th><th>▼ count</th>"], ["p (samtals)", "p (total)"],
   ["ANOVA-próf", "ANOVA test"], ['"hækkunarhlutfalli"', '"share of increases"'], ['"lækkunarhlutfalli"', '"share of decreases"'], ["Fela ítarlegri tölur", "Hide detailed figures"], ["Sjá ítarlegri tölur", "Show detailed figures"],
   ["<th>Vikudagur</th><th>n</th><th>Meðaltal</th>", "<th>Weekday</th><th>n</th><th>Mean</th>"], ["Frelsisgráður (milli/innan)", "Degrees of freedom (between/within)"], ["Kvaðratsumma milli hópa", "Sum of squares between groups"], ["Kvaðratsumma innan hópa", "Sum of squares within groups"], ["Meðalkvaðratsumma milli", "Mean square between"], ["Meðalkvaðratsumma innan", "Mean square within"], ["Fjöldi mælinga", "Observations"], ["Fjöldi hópa", "Groups"],
   [/ekki nóg gögn ennþá — vantar a\.m\.k\.[^<]*/, "not enough data yet.\n      "], ["engin dreifni innan hópa", "no variance within groups"],
@@ -137,7 +140,7 @@ const left = html
   .replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, "")
   .split("\n")
   .map((l) => l.replace(/(^|\s)\/\/\s.*$/, ""))
-  .filter((l) => !/CATEGORY_LABELS = \{"|<path d=".*',$|\.replace\(\/[áóö]\/g|"Óskilgreint"|"Óflokkað"/.test(l))
+  .filter((l) => !/CATEGORY_LABELS = \{"|<path d=".*',$|\.replace\(\/[áóö]\/g|const fold = |"Óskilgreint"|"Óflokkað"/.test(l))
   .filter((l) => /[áéíóúýþæöðÁÉÍÓÚÝÞÆÖÐ]/.test(l.replace(/Krónan('s)?|Þorsteinn( Magnússon)?|Íslenska/g, "")));
 
 if (missing.length || left.length) {
