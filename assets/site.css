@@ -18,8 +18,9 @@ a { color: inherit; text-underline-offset: 3px; }
 .band { padding-inline: max(var(--side), calc((100vw - var(--wide)) / 2)); }
 h1, h2, h3, .section-label, .tag, .fig b, .percent, .modal-price { font-stretch: 75%; font-weight: 800; }
 
-/* ---- gula bandið ---- */
-.top { background: var(--brand); }
+/* ---- haus: aðeins efsta röndin er gul, forsíðuflöturinn er ljós ---- */
+.top { background: var(--paper-edge); }
+.bar, .bar + .band { background: var(--brand); }
 .bar { display: grid; grid-template-columns: auto minmax(200px, 440px) auto; justify-content: space-between; align-items: center; gap: 12px 32px; padding-block: 18px; }
 .wordmark { display: flex; align-items: center; gap: 12px; font-stretch: 75%; font-weight: 900; font-size: 30px; line-height: 1; letter-spacing: -0.01em; text-decoration: none; }
 .wordmark small { display: block; font-stretch: 100%; font-weight: 500; font-size: 13px; letter-spacing: 0; margin-top: 3px; }
@@ -46,11 +47,16 @@ h1, h2, h3, .section-label, .tag, .fig b, .percent, .modal-price { font-stretch:
 .date-picker-nav button:disabled { opacity: .25; cursor: default; }
 .date-picker-weekdays, .date-picker-grid { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; }
 .date-picker-weekdays span { font-size: 13px; color: var(--ink-faint); padding: 4px 0; }
-.date-picker-grid button { height: 40px; border: 0; border-radius: 4px; background: none; padding: 0; }
+.date-picker-grid button { position: relative; z-index: 0; height: 44px; border: 0; border-radius: 4px; background: none; padding: 3px 0 0; }
+/* lögun Krónumerkisins bak við daginn */
+.date-picker-grid button.has-data::before { content: ""; position: absolute; inset: 0; z-index: -1; transition: background-color .15s;
+  --m: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M 49.49,6.91 c -1.79,2.69 -3.3,4.91 -3.34,4.91 c -0.04,0 -0.42,-0.51 -0.85,-1.15 c -0.42,-0.62 -0.84,-1.18 -0.91,-1.26 c -0.08,-0.06 -1.51,-0.1 -3.57,-0.08 l -3.43,0.04 l 2.84,2.5 c 1.94,1.71 2.78,2.52 2.67,2.58 c -0.1,0.05 -0.75,0.18 -1.48,0.3 c -23.22,3.68 -38.32,27.22 -32.9,51.28 c 6.65,29.59 42.22,41.92 65.93,22.86 c 0.72,-0.57 1.6,-1.26 1.96,-1.52 c 28.69,-20.57 17.1,-67.36 -18.01,-72.67 c -0.92,-0.14 -1.88,-0.3 -2.13,-0.35 c -0.45,-0.08 -0.45,-0.08 5.86,-5.96 c 3.47,-3.24 6.42,-5.99 6.54,-6.14 c 0.23,-0.25 0.23,-0.25 -7.85,-0.25 l -8.08,0 l -3.27,4.91 z"/></svg>') center / contain no-repeat;
+  -webkit-mask: var(--m); mask: var(--m); }
 .date-picker-grid button:disabled { color: #b4b2a8; cursor: default; }
 .date-picker-grid button.has-data { font-weight: 600; }
-.date-picker-grid button.has-data:hover { background: var(--paper-edge); }
-.date-picker-grid button.selected { background: var(--brand); font-weight: 800; }
+.date-picker-grid button.has-data:is(:hover, :focus-visible)::before { background-color: var(--brand); }
+.date-picker-grid button.selected { color: var(--brand); font-weight: 800; }
+.date-picker-grid button.has-data.selected::before { background-color: var(--ink); }
 .date-picker-grid .empty-cell { visibility: hidden; }
 
 .view-tabs { display: flex; gap: 28px; overflow-x: auto; scrollbar-width: none; border-top: 2px solid var(--ink); }
@@ -171,7 +177,7 @@ main { padding-block: 32px 72px; }
 .shelf-item .cat-icon { position: relative; width: 122px; height: 122px; transition: transform .16s ease-out; }
 .shelf-item:hover .cat-icon, .shelf-item:focus-visible .cat-icon { transform: translateY(-8px) rotate(-3deg); }
 .shelf-item:focus-visible { outline: 0; } .shelf-item:focus-visible .shelf-tag { outline: 3px solid var(--ink); outline-offset: 2px; }
-.shelf-tag { position: relative; flex: 1; width: 100%; max-width: 184px; margin-top: 1px; padding: 9px 10px 10px; background: var(--brand); border-radius: 3px; box-shadow: 0 3px 0 rgba(28,26,20,.16); display: flex; flex-direction: column; align-items: center; text-align: center; }
+.shelf-tag { position: relative; flex: 1; width: 100%; max-width: 184px; margin-top: 1px; padding: 9px 10px 10px; background: #fff; border-top: 7px solid var(--brand); border-radius: 3px; box-shadow: 0 3px 0 rgba(28,26,20,.16); display: flex; flex-direction: column; align-items: center; text-align: center; }
 .shelf-name { font-weight: 600; font-size: 15px; line-height: 1.2; min-height: 2.4em; display: grid; place-items: center; text-wrap: balance; }
 .shelf-tag b { font-stretch: 75%; font-weight: 900; font-size: 34px; line-height: 1.1; margin-top: auto; } .shelf-tag b.up { color: var(--up); } .shelf-tag b.down { color: var(--down); }
 .shelf-tag small { font-size: 14px; font-weight: 600; }
@@ -185,7 +191,7 @@ main { padding-block: 32px 72px; }
 .me h2 { font-size: 44px; line-height: 1; margin: 0 0 14px; }
 .me p { font-size: 18px; max-width: 48ch; margin: 0 0 22px; }
 .me .links { display: flex; flex-wrap: wrap; gap: 12px; }
-.site-footer { background: var(--brand); padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 15px; }
+.site-footer { border-top: 1px solid var(--rule); padding-block: 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 32px; font-size: 15px; }
 
 /* ---- vörugluggi: spjald frá hægri ---- */
 .modal-backdrop { display: none; position: fixed; inset: 0; z-index: 50; background: rgba(28,26,20,.55); }
