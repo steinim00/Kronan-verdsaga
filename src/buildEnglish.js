@@ -42,7 +42,7 @@ const T = [
   ["return `${d}. ${MONTH_NAMES[m - 1]}`;", "return `${d} ${MONTH_NAMES[m - 1]}`;"],
   ['["janúar","febrúar","mars","apríl","maí","júní","júlí","ágúst","september","október","nóvember","desember"]', '["January","February","March","April","May","June","July","August","September","October","November","December"]'],
   // rammi síðunnar
-  ['href="./">Verðþróun<small>hjá Krónunni, dag frá degi</small>', 'href="index-en.html">Price changes<small>at Krónan, day by day</small>'],
+  ['class="wordmark" href="./"', 'class="wordmark" href="index-en.html"'], ["Verðþróun<small>hjá Krónunni<i>, dag frá degi</i></small>", "Price changes<small>at Krónan<i>, day by day</i></small>"],
   ["Leita að vöru…", "Search products…"], ["Leita að vöru", "Search products"], ["Velja dag", "Choose a day"], [">Dagatal<", ">Calendar<"],
   ["Fyrri mánuður", "Previous month"], ["Næsti mánuður", "Next month"],
   ["<span>M</span><span>Þ</span><span>M</span><span>F</span><span>F</span><span>L</span><span>S</span>", "<span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>"],
@@ -100,7 +100,7 @@ const T = [
   ["<summary>Nánar<", "<summary>Details<"], ["Sýna fleiri (${items.length - frozenLimit} eftir)", "Show more (${items.length - frozenLimit} left)"],
   [">Ódýrast<", ">Cheapest<"], [">Dýrast<", ">Most expensive<"], ["Óstöðugustu verðin", "Most volatile prices"],
   // forsíðutölur og fyrirsagnir
-  ["Meðalbreyting hjá Krónunni á mánuði", "Average change at Krónan in a month"], ['" (áætlað)"', '" (estimated)"'], ["Meðaltal % breytingu yfir öll samanburðarhæf vörunúmer síðasta mánuð (óbreyttar vörur teljast sem 0%) — ekki opinber tala", "Average % change across all comparable products in the last month (unchanged products count as 0%). Not an official figure"],
+  ["Meðalbreyting á mánuði", "Average change in a month"], ['" (áætlað)"', '" (estimated)"'], ["Meðaltal % breytingu yfir öll samanburðarhæf vörunúmer síðasta mánuð (óbreyttar vörur teljast sem 0%) — ekki opinber tala", "Average % change across all comparable products in the last month (unchanged products count as 0%). Not an official figure"],
   ["Matvælavísitala Hagstofunnar á mánuði, ${fmtCpiPercent(food.yearChangePercent)} per year", "Official food price index in a month, ${fmtCpiPercent(food.yearChangePercent)} in a year"],
   ['"síðasta sólarhring"', '"in the last 24 hours"'], ['"síðustu viku"', '"in the last week"'], ['"síðasta mánuð"', '"in the last month"'], ['["increasedCount", "hækkuðu"]', '["increasedCount", "went up"]'], ['["decreasedCount", "lækkuðu"]', '["decreasedCount", "went down"]'], ["</b>vörur ${w}", "</b>products ${w}"],
   ["} upp um ${p(top.pct)} frá ${", "} up ${p(top.pct)} since ${"], ["`Næst kemur ${", "`Next is ${"], ["} með ${p(second.pct)}. `", "}, up ${p(second.pct)}. `"], ["`Mest hefur verðið lækkað í flokknum ${", "`Prices have fallen most in ${"], ["}, um ${p(last.pct)}. `", "}, by ${p(last.pct)}. `"], ["Línurnar sýna meðalverðbreytingu í hverjum vöruflokki.", "The lines show the average price change in each category."],
