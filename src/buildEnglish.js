@@ -50,8 +50,7 @@ const T = [
   ["Verðin í Krónunni, dag frá degi", "Prices at Krónan, day by day"],
   ['"Tímabil"', '"Period"'], [">Sólarhringur<", ">Day<"], [">Vika<", ">Week<"], [">Mánuður<", ">Month<"], ['"Röðun"', '"Sorting"'], [">Eftir %<", ">By %<"], [">Eftir kr.<", ">By kr<"],
   ["Sæki verðþróun flokks…", "Fetching category trend…"], ["Sæki verðsögu…", "Fetching price history…"], ["Sæki vöru…", "Fetching product…"], ["Sæki verð…", "Fetching prices…"],
-  ["Mínar vörur", "My products"], ["Hvar breytast verðin?", "Where are prices changing?"],
-  ["Fjöldi vara sem <b", "Number of products that went <b"], [">lækkuðu</b> og <b", ">down</b> and <b"], [">hækkuðu</b>, af þeim sem breyttust mest. Smelltu á flokk til að sjá þróunina.", ">up</b>, among those that changed most. Click a category to see its trend."],
+  ["Mínar vörur", "My products"], ["Vöruflokkarnir", "Categories"], ["`Meðalverðbreyting${base ? ` frá ${", "`Average price change${base ? ` since ${"], [", og fjöldi vara sem hækkuðu og lækkuðu ${", ", and the number of products that went up and down ${"], ["(af þeim 50 sem breyttust mest í hvora átt)", "(of the 50 that changed most in each direction)"], ['"engin vara breyttist"', '"no products changed"'], ["Sjá alla flokka", "Show all categories"],
   ["Þorsteinn heiti ég, viðskiptafræðingur og lærður ljósmyndari á bak við þessa síðu. Get mætt í viðtal með skömmum fyrirvara.", "I'm Þorsteinn, a business graduate and trained photographer, and I made this site. Available for an interview at short notice."],
   ["Ferilskráin", "My CV"], ["Nánar um mig", "More about me"], ["S: 772-8818", "Tel: +354 772-8818"], ['<a href="index-en.html">English</a>', '<a href="./">Íslenska</a>'],
   [/Hæ! Þorsteinn heiti ég[^<]*?API-kerfi Krónunnar\./, "Hi! I'm Þorsteinn, the mind behind this site. It shows how prices at Krónan change, both up and down, based directly on Krónan's API."],
@@ -138,7 +137,7 @@ const left = html
   .replace(/<!--[\s\S]*?-->|\/\*[\s\S]*?\*\//g, "")
   .split("\n")
   .map((l) => l.replace(/(^|\s)\/\/\s.*$/, ""))
-  .filter((l) => !/CATEGORY_LABELS = \{"|#2a2822|\.replace\(\/[áóö]\/g|"Óskilgreint"|"Óflokkað"/.test(l))
+  .filter((l) => !/CATEGORY_LABELS = \{"|<path d=".*',$|\.replace\(\/[áóö]\/g|"Óskilgreint"|"Óflokkað"/.test(l))
   .filter((l) => /[áéíóúýþæöðÁÉÍÓÚÝÞÆÖÐ]/.test(l.replace(/Krónan('s)?|Þorsteinn( Magnússon)?|Íslenska/g, "")));
 
 if (missing.length || left.length) {
