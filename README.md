@@ -38,7 +38,9 @@ Síðan er mælaborðið aðgengilegt á `https://<notandi>.github.io/<repo>/`.
 ### 4. Fyrsta keyrslan
 
 Workflow-ið (`.github/workflows/daily.yml`) keyrir sjálfkrafa á hverjum
-degi kl. 06:00. Þú getur líka keyrt hana handvirkt strax: farðu í
+degi. GitHub seinkar tímasettum keyrslum oft, svo reynt er fjórum sinnum
+yfir daginn (fyrst kl. 06:17) og klukkutíma-keyrslan ræsir hana líka ef
+verðmynd dagsins vantar. Aðeins fyrsta keyrslan sækir verð; hinar hætta strax. Þú getur líka keyrt hana handvirkt strax: farðu í
 **Actions → Daily price snapshot → Run workflow**.
 
 Fyrsta keyrslan safnar bara grunnverði — samanburður og top-listar birtast

@@ -7,12 +7,28 @@ on:
 
 permissions:
   contents: write
+  actions: write # til að ræsa daily.yml ef verðmynd dagsins vantar
 
 jobs:
   hourly:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      # Varaleið: ef daglega keyrslan er ekki komin eftir kl. 06 er hún ræst héðan.
+      - name: Ræsa daglega keyrslu ef verðmynd dagsins vantar
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%H)" -ge 6 ] && [ "$(.github/scripts/snapshot-needed.sh)" = "true" ]; then
+            echo "Verðmynd dagsins vantar, ræsi daily.yml"
+            gh workflow run daily.yml --ref main -f only_if_missing=true
+          else
+            echo "Verðmynd dagsins er komin (eða klukkan ekki orðin 6)."
+          fi
 
       - uses: actions/setup-node@v4
         with:
@@ -31,7 +47,9 @@ jobs:
           git diff --staged --quiet || git commit -m "Klukkutíma-athugun: $(date -u +'%F %H:%M')"
 
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && break
+            git pull --rebase origin main && git push && exit 0
             echo "Push mistókst, reyni aftur ($i/3)..."
             sleep 5
           done
+          echo "::error::Gögnin vistuðust ekki."
+          exit 1

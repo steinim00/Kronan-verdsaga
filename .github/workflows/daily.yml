@@ -2,29 +2,58 @@ name: Daily price snapshot
 
 on:
   schedule:
-    # 06:00 UTC = 06:00 Iceland time (no DST in Iceland)
-    - cron: "0 6 * * *"
-  workflow_dispatch: {} # allows manual "Run workflow" button too
+    # UTC = íslenskur tími. GitHub seinkar keyrslum oft um marga klukkutíma,
+    # svo reynt er nokkrum sinnum; aðeins sú fyrsta sem kemst að sækir verð.
+    - cron: "17 6 * * *"
+    - cron: "17 9 * * *"
+    - cron: "17 12 * * *"
+    - cron: "17 16 * * *"
+  workflow_dispatch: # "Run workflow" takkinn sækir alltaf ný verð
+    inputs:
+      only_if_missing:
+        description: "Aðeins ef verðmynd dagsins vantar"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
+
+# Aldrei tvær í einu; sú seinni bíður og sér þá að verðmyndin er komin.
+concurrency:
+  group: daily-snapshot
+  cancel-in-progress: false
 
 jobs:
   snapshot:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # nýjasta staða, líka ef keyrslan beið í röð
+
+      - name: Vantar verðmynd dagsins?
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ github.event_name == 'workflow_dispatch' && !inputs.only_if_missing }}
+        run: |
+          if [ "$FORCE" = "true" ]; then needed=true; else needed=$(.github/scripts/snapshot-needed.sh); fi
+          echo "Vantar verðmynd: $needed"
+          echo "needed=$needed" >> "$GITHUB_OUTPUT"
 
       - uses: actions/setup-node@v4
+        if: steps.check.outputs.needed == 'true'
         with:
           node-version: 20
 
       - name: Sækja verð og reikna breytingar
+        if: steps.check.outputs.needed == 'true'
         env:
           KRONAN_ACCESS_TOKEN: ${{ secrets.KRONAN_ACCESS_TOKEN }}
         run: node src/index.js
 
       - name: Commit ný gögn
+        if: steps.check.outputs.needed == 'true'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
@@ -35,7 +64,9 @@ jobs:
           # gangi (t.d. handvirk breyting), reynum við að endurstilla ofan á
           # nýjustu útgáfu og reyna aftur í stað þess að klikka strax.
           for i in 1 2 3; do
-            git pull --rebase origin main && git push && break
+            git pull --rebase origin main && git push && exit 0
             echo "Push mistókst, reyni aftur ($i/3)..."
             sleep 5
           done
+          echo "::error::Gögnin vistuðust ekki."
+          exit 1
