@@ -180,8 +180,6 @@ ekkert build-skref, engin bakenda-þjónusta þarf að keyra.
   (~9.500 skjöl) sem breytist í hverri keyrslu. Ekkert að hafa áhyggjur
   af strax, en vert að vita af til lengri tíma litið.
 - **Mobile:** grunnskipulagið stiflast í einn dálk undir 860px og virkar,
-  en er ekki sérstaklega fínstillt fyrir síma ennþá — leitin situr neðst
-  á síðunni (því hún er hluti af hliðarstikunni sem kemur á eftir
-  aðalefninu), og breiðari töflur (t.d. vikudagatöflan í Tölfræði) geta
+  með leitina efst. Breiðari töflur (t.d. vikudagatöflan í Tölfræði) geta
   verið þröngar á mjóum skjá.
 

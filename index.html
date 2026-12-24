@@ -74,6 +74,14 @@
   .search-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
   .search-input::placeholder { color: rgba(42,40,34,0.6); }
 
+  /* 16px: annars þysjar Safari á iPhone inn þegar smellt er í reitinn. */
+  @media (max-width: 859px) {
+    .search-input { font-size: 16px; }
+    .search-result { font-size: 14px; padding: 11px 12px; }
+    .search-result .sr-meta { font-size: 12px; }
+    .search-results { max-height: 50vh; }
+  }
+
   .search-results {
     position: absolute;
     top: calc(100% + 4px);
@@ -412,6 +420,17 @@
     margin-bottom: 16px;
   }
   .returned-tag { display: inline-block; font-size: 10px; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 1px 6px; white-space: nowrap; }
+  /* Fryst verð: ein aðaltala í línu, hitt undir "Nánar" */
+  .line.frozen-line { grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 10px; padding: 10px 0; }
+  .frozen-line .line-icon { grid-row: 1 / 3; }
+  .frozen-line .name { grid-column: 2; grid-row: 1; }
+  .frozen-line .meta { grid-column: 2; grid-row: 2; font-size: 12px; }
+  .frozen-line .percent { grid-column: 3; grid-row: 1; white-space: nowrap; }
+  .frozen-line .frozen-change { grid-column: 3; grid-row: 2; text-align: right; font-size: 12px; color: #6b6b67; }
+  .frozen-line .frozen-change .up { color: var(--up); font-weight: 700; }
+  .frozen-line .frozen-change .down { color: #2e7d32; font-weight: 700; }
+  .frozen-line details { grid-column: 2 / 4; font-size: 12px; line-height: 1.6; color: #6b6b67; cursor: default; }
+  .frozen-line summary { cursor: pointer; width: fit-content; padding: 4px 0; text-decoration: underline; }
   .range-note { font-size: 12px; margin: 0 0 12px; }
 
   .view-tab {
@@ -1022,6 +1041,11 @@
       </div>
     </div>
 
+    <div class="toolbar">
+      <input class="search-input" id="searchInput" placeholder="Leita að vöru…" autocomplete="off" />
+      <div class="search-results" id="searchResults"></div>
+    </div>
+
     <div class="page-main">
       <div class="receipt">
         <div class="shrink-alert" id="shrinkAlert" hidden></div>
@@ -1082,11 +1106,6 @@
 
         
       </div>
-    </div>
-
-    <div class="toolbar">
-      <input class="search-input" id="searchInput" placeholder="Leita að vöru…" autocomplete="off" />
-      <div class="search-results" id="searchResults"></div>
     </div>
 
     <div class="page-sidebar">
@@ -2099,12 +2118,29 @@
   }
 
   function frozenSummary(all) {
-    if (!frozenCache.ended) return `Frystingunni lýkur 31. desember. Frá 1. janúar sýnir þessi flipi hvaða vörur hækka eftir það.`;
+    if (!frozenCache.ended) {
+      const has = all.filter((p) => p.shelfSince);
+      const up = has.filter((p) => p.shelfSince.amount > 0);
+      const down = has.filter((p) => p.shelfSince.amount < 0).length;
+      const same = has.length - up.length - down;
+      const kgSame = up.filter((p) => p.chargedByWeight && p.kgSince && p.kgSince.amount === 0).length;
+      return `Frá ${fmtDateShort(frozenCache.baseDate || "2026-09-23")} hafa <strong>${up.length}</strong> vörur hækkað á miða, <strong>${down}</strong> lækkað og <strong>${same}</strong> staðið í stað.${kgSame ? ` Kílóverðið er óbreytt hjá ${kgSame} þeirra sem hækkuðu.` : ""}<br>Frystingunni lýkur 31. desember. Frá 1. janúar sýnir þessi flipi hvaða vörur hækka eftir það.`;
+    }
     const known = all.filter((p) => p.sinceEnd);
     const cmp = known.length;
     const up = known.filter((p) => p.sinceEnd.amount > 0).length;
     const down = known.filter((p) => p.sinceEnd.amount < 0).length;
     return `Frystingunni lauk 31. desember 2026. Síðan þá hafa <strong>${up} af ${cmp}</strong> vörum hækkað og ${down} lækkað.`;
+  }
+
+  // Aðaltala línunnar: breyting frá lokum frystingar eftir áramót, annars verð á miða frá viðmiðsdegi.
+  function frozenMain(p) {
+    const c = frozenCache.ended ? p.sinceEnd : p.shelfSince;
+    if (!c) return "engin gögn";
+    if (c.amount === 0) return "óbreytt";
+    const label = !frozenCache.ended && p.chargedByWeight ? " á miða" : "";
+    const kgNote = label && p.kgSince && p.kgSince.amount === 0 ? "<br>kílóverð óbreytt" : "";
+    return `<span class="${c.amount > 0 ? "up" : "down"}">${fmtAmount(c.amount)} (${fmtPercent(c.percent ?? 0)})</span>${label}${kgNote}`;
   }
 
   function frozenLines(p) {
@@ -2128,6 +2164,8 @@
   let frozenSort = "name";
   let frozenHideUnchanged = false;
   let frozenOnlyRisen = false;
+  const FROZEN_PAGE = 50;
+  let frozenLimit = FROZEN_PAGE;
 
   async function renderFrozenView() {
     contentEl.innerHTML = skeletonHtml();
@@ -2164,7 +2202,8 @@
         <div id="frozenList"></div>
       `;
       const listEl = document.getElementById("frozenList");
-      function draw() {
+      function draw(keepLimit = false) {
+        if (!keepLimit) frozenLimit = FROZEN_PAGE;
         const q = frozenFilter.trim().toLowerCase();
         const items = all.filter((p) => {
           const cat = (p.categoryPath || "").split("/")[0].trim();
@@ -2192,19 +2231,23 @@
         else if (frozenSort === "falls") items.sort(byNum((p) => p.falls || 0, 1));
         document.getElementById("frozenCount").textContent = `${items.length} / ${all.length} vörur sýndar`;
         if (items.length === 0) { listEl.innerHTML = '<div class="empty">Engar vörur passa við síuna.</div>'; return; }
-        listEl.innerHTML = items.map((p) => {
+        listEl.innerHTML = items.slice(0, frozenLimit).map((p) => {
           const category = (p.categoryPath || "").split("/")[0].trim();
           const unit = p.chargedByWeight ? p.baseComparisonUnit : null;
           const price = p.chargedByWeight && p.pricePerKilo != null ? p.pricePerKilo : p.price;
           return `
-            <div class="line" data-sku="${p.sku}" data-name="${p.name.replace(/"/g,'&quot;')}" data-brand="${(p.brand||"").replace(/"/g,'&quot;')}" data-category="${category.replace(/"/g,'&quot;')}">
+            <div class="line frozen-line" data-sku="${p.sku}" data-name="${p.name.replace(/"/g,'&quot;')}" data-brand="${(p.brand||"").replace(/"/g,'&quot;')}" data-category="${category.replace(/"/g,'&quot;')}">
               <div class="line-icon">${categoryIconSvg(category)}</div>
               <div class="name">${p.name}</div>
               <div class="percent">${fmtISKUnit(price, unit)}</div>
               <div class="meta">${metaLine({ category, brand: p.brand })}</div>
-              <div class="prices">${frozenLines(p)}</div>
+              <div class="frozen-change">${frozenMain(p)}</div>
+              <details><summary>Nánar</summary>${frozenLines(p)}</details>
             </div>`;
-        }).join("");
+        }).join("") + (items.length > frozenLimit ? `<button type="button" class="see-more-btn" id="frozenMore">Sýna fleiri (${items.length - frozenLimit} eftir)</button>` : "");
+        document.getElementById("frozenMore")?.addEventListener("click", () => { frozenLimit += FROZEN_PAGE; draw(true); });
+        // "Nánar" á ekki að opna verðsögugluggann.
+        listEl.querySelectorAll("details").forEach((d) => d.addEventListener("click", (e) => e.stopPropagation()));
         attachLineClicks(listEl);
       }
       document.getElementById("frozenCategorySelect").addEventListener("change", (e) => { frozenCategory = e.target.value; draw(); });
