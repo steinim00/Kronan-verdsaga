@@ -144,6 +144,9 @@ ekkert build-skref, engin bakenda-þjónusta þarf að keyra.
   þar sem hún er til
 - **Shrinkflation-viðvörun** — fyrir vigtarvörur: ef stykkjaverð er
   óbreytt en kg-verð hækkar, birtist rautt viðvörunarborði efst á síðunni
+- **Tvö tungumál** — `index-en.html` er búin til sjálfkrafa úr `index.html`.
+  Breyttu aðeins `index.html` og keyrðu svo `node src/buildEnglish.js`.
+  Útlit beggja síðna er í `assets/site.css`
 - **Hlekkir** — hver vara, flokkur og flipi á sinn hlekk, t.d.
   `#vara-100191286`, `#flokkur-Kjöt` og `#fryst` (enska síðan: `#product-…`,
   `#category-…`, `#frozen`)

@@ -21,957 +21,126 @@
 <link rel="icon" type="image/png" href="assets/kronan-emblem.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --paper: #ffffff;
-    --paper-edge: #f0f0f0;
-    --ink: #2a2822;
-    --ink-faint: #8a8a86;
-    --up: #e53935;
-    --down: #43a047;
-    --rule: #e2e2e2;
-    --star: #b8912f;
-    --brand: #FFE800;
-    --backdrop: #ececea;
-  }
-
-  * { box-sizing: border-box; }
-
-  body {
-    margin: 0;
-    min-height: 100vh;
-    background: var(--backdrop);
-    background-image:
-      radial-gradient(circle at 20% 20%, rgba(0,0,0,0.03), transparent 60%),
-      radial-gradient(circle at 80% 80%, rgba(0,0,0,0.03), transparent 60%);
-    font-family: "Gill Sans", "Gill Sans MT", "Trebuchet MS", sans-serif;
-    color: var(--ink);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    padding: 48px 16px 96px;
-    gap: 20px;
-  }
-
-  .toolbar {
-    width: 100%;
-    max-width: 460px;
-    position: relative;
-  }
-
-  .page {
-    width: 100%;
-    max-width: 460px;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-  .page-main, .page-sidebar {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-  }
-
-  .search-input {
-    width: 100%;
-    font-family: inherit;
-    font-size: 13px;
-    padding: 10px 12px;
-    border: 1.5px solid var(--brand);
-    border-radius: 8px;
-    background: var(--brand);
-    color: var(--ink);
-  }
-  .search-input:focus { outline: none; border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
-  .search-input::placeholder { color: rgba(42,40,34,0.6); }
-
-  /* 16px: annars þysjar Safari á iPhone inn þegar smellt er í reitinn. */
-  @media (max-width: 859px) {
-    .search-input { font-size: 16px; }
-    .search-result { font-size: 14px; padding: 11px 12px; }
-    .search-result .sr-meta { font-size: 12px; }
-    .search-results { max-height: 50vh; }
-  }
-
-  .search-results {
-    position: absolute;
-    top: calc(100% + 4px);
-    left: 0;
-    right: 0;
-    background: var(--paper);
-    border: 1px solid var(--rule);
-    max-height: 280px;
-    overflow-y: auto;
-    z-index: 20;
-    box-shadow: 0 12px 24px -12px rgba(0,0,0,0.35);
-  }
-  .search-results:empty { display: none; }
-
-  .search-result {
-    padding: 8px 12px;
-    font-size: 12px;
-    border-bottom: 1px dotted var(--rule);
-    cursor: pointer;
-  }
-  .search-result:hover { background: var(--paper-edge); }
-  .search-result .sr-name { font-weight: 500; }
-  .search-result .sr-meta { color: var(--ink-faint); font-size: 10px; }
-
-  .shrink-alert {
-    background: #fdecea;
-    border: 1px solid #e53935;
-    border-left: 5px solid #e53935;
-    color: #8b1a15;
-    padding: 12px 14px;
-    margin-bottom: 16px;
-    font-size: 12px;
-    line-height: 1.6;
-    border-radius: 8px;
-  }
-  .shrink-alert strong { display: block; font-size: 13px; margin-bottom: 4px; color: #b71c1c; }
-  .shrink-alert ul { margin: 4px 0 0; padding-left: 18px; }
-  .shrink-alert li { margin-bottom: 2px; }
-
-  .receipt {
-    width: 100%;
-    max-width: 460px;
-    background: var(--paper);
-    box-shadow: 0 20px 40px -20px rgba(0,0,0,0.35);
-    padding: 32px 28px 40px;
-    border-top: 4px solid var(--brand);
-    border-radius: 14px;
-    position: relative;
-  }
-
-  @media (max-width: 420px) {
-    .receipt { padding: 22px 16px 26px; border-radius: 10px; }
-    .store-logo { height: 46px; }
-    .subtitle { font-size: 12px; }
-    .header-top { gap: 12px; }
-    .header-cpi { font-size: 13px; gap: 16px; padding-top: 12px; margin-top: 14px; }
-    .lang-switch { width: 28px; height: 28px; }
-    .date-picker-toggle { padding: 7px 12px; }
-  }
-
-  header { margin-bottom: 27px; }
-  .header-top {
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .header-cpi {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 27px;
-    margin-top: 19px;
-    padding-top: 16px;
-    border-top: 1px dashed var(--rule);
-    font-size: 16px;
-    color: var(--ink-faint);
-    font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-  }
-  .header-cpi-item { display: flex; align-items: baseline; gap: 5px; white-space: nowrap; }
-  .header-cpi-divider { width: 1px; align-self: stretch; background: var(--rule); }
-  .header-cpi-label { text-transform: uppercase; font-size: 13px; letter-spacing: 0.04em; }
-  .header-cpi-val { font-weight: 700; }
-  .header-cpi-val.up { color: var(--up); }
-  .header-cpi-val.down { color: var(--down); }
-  .lang-switch {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    width: 26px;
-    height: 26px;
-    overflow: hidden;
-    filter: grayscale(40%);
-    opacity: 0.85;
-  }
-  .lang-switch:hover { filter: none; opacity: 1; }
-  .lang-switch svg { width: 100%; height: 100%; display: block; }
-
-  .header-date {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: flex-end;
-    text-align: right;
-    font-size: 11px;
-    color: var(--ink-faint);
-  }
-
-  .store-badge { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; }
-  .store-logo { height: 62px; width: auto; display: block; }
-
-  .subtitle {
-    margin-top: 5px;
-    font-size: 16px;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-  }
-
-  .date-picker { position: relative; }
-
-  .date-picker-toggle {
-    font-family: inherit;
-    font-size: 11px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: var(--brand);
-    border: 1.5px solid var(--brand);
-    border-radius: 999px;
-    color: var(--ink);
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    padding: 6px 14px;
-    font-weight: 600;
-  }
-  .date-picker-toggle:hover { opacity: 0.85; }
-  .date-picker-toggle .caret { font-size: 9px; }
-
-  .date-picker-panel {
-    position: absolute;
-    top: calc(100% + 10px);
-    right: 0;
-    z-index: 20;
-    width: min(420px, 90vw);
-    background: var(--brand);
-    border: 1px solid var(--rule);
-    border-radius: 8px;
-    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
-    padding: 22px;
-  }
-  .date-picker-panel .date-picker-weekdays span { color: var(--ink); opacity: 0.65; }
-  .date-picker-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 14px;
-    font-size: 18px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-  }
-  .date-picker-nav button {
-    background: none;
-    border: none;
-    font-family: inherit;
-    font-size: 26px;
-    color: var(--ink);
-    cursor: pointer;
-    padding: 2px 14px;
-    line-height: 1;
-  }
-  .date-picker-nav button:disabled { color: var(--ink-faint); opacity: 0.3; cursor: default; }
-  .date-picker-weekdays, .date-picker-grid {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    gap: 4px;
-  }
-  .date-picker-weekdays span {
-    font-size: 14px;
-    text-align: center;
-    color: var(--ink-faint);
-    padding-bottom: 8px;
-  }
-  .date-picker-grid button {
-    position: relative;
-    font-family: inherit;
-    font-size: 16px;
-    background: none;
-    border: none;
-    border-radius: 999px;
-    aspect-ratio: 1;
-    cursor: pointer;
-    color: var(--ink-faint);
-    z-index: 0;
-  }
-  .date-picker-grid button.has-data { color: var(--ink); cursor: pointer; }
-  .date-picker-grid button:disabled { opacity: 0.3; cursor: default; }
-  .date-picker-grid button.has-data::before {
-    content: "";
-    position: absolute;
-    inset: 3px;
-    z-index: -1;
-    background-color: transparent;
-    -webkit-mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="white" d="M 49.4901125696,6.90508785529 c -1.7945443373,2.69181650595 -3.30196158063,4.90508785529 -3.33785246738,4.90508785529 c -0.035890886746,0 -0.418727012037,-0.514436043359 -0.849417652989,-1.14850837587 c -0.418727012037,-0.622108703598 -0.837454024074,-1.18439926262 -0.909235797566,-1.25618103611 c -0.0837454024074,-0.0598181445767 -1.50741724333,-0.0957090313227 -3.56516141677,-0.0837454024074 l -3.4335614987,0.035890886746 l 2.83538005293,2.50039844331 c 1.93810788428,1.71079893489 2.77556190836,2.52432570114 2.66788924812,2.58414384571 c -0.0957090313227,0.0478545156614 -0.753708621666,0.17945443373 -1.4834899855,0.299090722883 c -23.2214037247,3.68479770592 -38.3195034158,27.2172557824 -32.8999795172,51.2761135311 c 6.65177767693,29.5860543076 42.2196464422,41.9205557193 65.9315589524,22.8624948572 c 0.71781773492,-0.574254187936 1.60312627466,-1.25618103611 1.96203514212,-1.51938087225 c 28.688782139,-20.5654781055 17.09602572,-67.3552307933 -18.0052615176,-72.6670820318 c -0.921199426481,-0.143563546984 -1.87828973971,-0.299090722883 -2.12952594693,-0.346945238545 c -0.454617898783,-0.0837454024073 -0.454617898783,-0.0837454024073 5.86217816851,-5.95788719984 c 3.46945238545,-3.24214343606 6.42446872754,-5.99377808658 6.54410501669,-6.13734163357 c 0.227308949391,-0.251236207222 0.227308949391,-0.251236207222 -7.84814056846,-0.251236207222 l -8.07544951785,0 l -3.26607069389,4.90508785529 z"/></svg>');
-    mask-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path fill="white" d="M 49.4901125696,6.90508785529 c -1.7945443373,2.69181650595 -3.30196158063,4.90508785529 -3.33785246738,4.90508785529 c -0.035890886746,0 -0.418727012037,-0.514436043359 -0.849417652989,-1.14850837587 c -0.418727012037,-0.622108703598 -0.837454024074,-1.18439926262 -0.909235797566,-1.25618103611 c -0.0837454024074,-0.0598181445767 -1.50741724333,-0.0957090313227 -3.56516141677,-0.0837454024074 l -3.4335614987,0.035890886746 l 2.83538005293,2.50039844331 c 1.93810788428,1.71079893489 2.77556190836,2.52432570114 2.66788924812,2.58414384571 c -0.0957090313227,0.0478545156614 -0.753708621666,0.17945443373 -1.4834899855,0.299090722883 c -23.2214037247,3.68479770592 -38.3195034158,27.2172557824 -32.8999795172,51.2761135311 c 6.65177767693,29.5860543076 42.2196464422,41.9205557193 65.9315589524,22.8624948572 c 0.71781773492,-0.574254187936 1.60312627466,-1.25618103611 1.96203514212,-1.51938087225 c 28.688782139,-20.5654781055 17.09602572,-67.3552307933 -18.0052615176,-72.6670820318 c -0.921199426481,-0.143563546984 -1.87828973971,-0.299090722883 -2.12952594693,-0.346945238545 c -0.454617898783,-0.0837454024073 -0.454617898783,-0.0837454024073 5.86217816851,-5.95788719984 c 3.46945238545,-3.24214343606 6.42446872754,-5.99377808658 6.54410501669,-6.13734163357 c 0.227308949391,-0.251236207222 0.227308949391,-0.251236207222 -7.84814056846,-0.251236207222 l -8.07544951785,0 l -3.26607069389,4.90508785529 z"/></svg>');
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-    pointer-events: none;
-    transition: background-color 0.15s ease;
-  }
-  .date-picker-grid button.selected { color: var(--ink); font-weight: 700; }
-  .date-picker-grid button.selected::before { background-color: #ffffff; }
-  .date-picker-grid button.has-data:hover::before { background-color: var(--paper-edge); }
-  .date-picker-grid .empty-cell { visibility: hidden; }
-
-  .section-label {
-    margin: 22px 0 10px;
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .section-label.up { color: var(--up); }
-  .section-label.down { color: var(--down); }
-  .section-label::after { content: ""; flex: 1; border-top: 1px dashed var(--rule); }
-
-  @keyframes skeleton-shimmer {
-    0% { background-position: -220% 0; }
-    100% { background-position: 220% 0; }
-  }
-  .skeleton-row {
-    display: grid;
-    grid-template-columns: 20px 1fr auto;
-    gap: 2px 10px;
-    align-items: center;
-    padding: 8px 0;
-    border-bottom: 1px dotted var(--rule);
-  }
-  .skeleton-bar {
-    height: 12px;
-    border-radius: 4px;
-    background: linear-gradient(90deg, var(--paper-edge) 25%, #f2f2f2 50%, var(--paper-edge) 75%);
-    background-size: 220% 100%;
-    animation: skeleton-shimmer 1.3s ease-in-out infinite;
-  }
-  .skeleton-icon { width: 20px; height: 20px; border-radius: 999px; }
-
-  .line {
-    display: grid;
-    grid-template-columns: 20px 1fr auto;
-    gap: 2px 10px;
-    padding: 8px 0;
-    border-bottom: 1px dotted var(--rule);
-    font-size: 13px;
-    cursor: pointer;
-  }
-  .line-icon { grid-row: span 2; align-self: center; }
-  .line-icon svg { display: block; }
-  .line-icon:empty { width: 20px; }
-  .line:last-child { border-bottom: none; }
-  .line:hover .name { text-decoration: underline; }
-
-  .line .name { font-weight: 500; line-height: 1.3; }
-  .line .badge {
-    font-size: 9px;
-    color: var(--star);
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    margin-left: 6px;
-  }
-  .line .meta { grid-column: 1; font-size: 10px; color: var(--ink-faint); }
-  .line .prices { grid-column: 2; text-align: right; font-size: 10px; color: var(--ink-faint); }
-  .line .percent { grid-column: 2; text-align: right; font-weight: 700; font-size: 15px; }
-  .line.up .percent::before { content: "▲ "; }
-  .line.down .percent::before { content: "▼ "; }
-  .line.up .percent { color: var(--up); }
-  .line.down .percent { color: var(--down); }
-
-  .empty { font-size: 12px; color: var(--ink-faint); padding: 8px 0; font-style: italic; }
-
-  .view-tabs {
-    display: flex;
-    gap: 8px;
-    margin-bottom: 16px;
-  }
-  .returned-tag { display: inline-block; font-size: 10px; color: var(--ink); background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 1px 6px; white-space: nowrap; }
-  /* Fryst verð: ein aðaltala í línu, hitt undir "Nánar" */
-  .line.frozen-line { grid-template-columns: 20px minmax(0, 1fr) auto; column-gap: 10px; padding: 10px 0; }
-  .frozen-line .line-icon { grid-row: 1 / 3; }
-  .frozen-line .name { grid-column: 2; grid-row: 1; }
-  .frozen-line .meta { grid-column: 2; grid-row: 2; font-size: 12px; }
-  .frozen-line .percent { grid-column: 3; grid-row: 1; white-space: nowrap; }
-  .frozen-line .frozen-change { grid-column: 3; grid-row: 2; text-align: right; font-size: 12px; color: #6b6b67; }
-  .frozen-line .frozen-change .up { color: var(--up); font-weight: 700; }
-  .frozen-line .frozen-change .down { color: #2e7d32; font-weight: 700; }
-  .frozen-line details { grid-column: 2 / 4; font-size: 12px; line-height: 1.6; color: #6b6b67; cursor: default; }
-  .frozen-line summary { cursor: pointer; width: fit-content; padding: 4px 0; text-decoration: underline; }
-  .range-note { font-size: 12px; margin: 0 0 12px; }
-
-  .view-tab {
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: none;
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 4px 2px 8px;
-    color: var(--ink-faint);
-    cursor: pointer;
-  }
-  .view-tab:hover { color: var(--ink); }
-  .view-tab.active { color: var(--ink); border-bottom-color: var(--brand); }
-
-  .range-tabs {
-    display: flex;
-    gap: 6px;
-    margin-top: 16px;
-    margin-bottom: 16px;
-  }
-  .range-tab {
-    font-family: inherit;
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: none;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    padding: 6px 14px;
-    color: var(--ink-faint);
-    cursor: pointer;
-  }
-  .range-tab:hover { color: var(--ink); }
-  .range-tab.active { background: var(--brand); color: var(--ink); border-color: var(--brand); }
-
-  .sort-tabs { display: flex; gap: 10px; margin-bottom: 14px; }
-  .sort-tab {
-    font-family: inherit;
-    font-size: 10px;
-    background: none;
-    border: none;
-    padding: 0;
-    color: var(--ink-faint);
-    text-decoration: underline;
-    cursor: pointer;
-  }
-  .sort-tab.active { color: var(--ink); font-weight: 700; text-decoration: none; }
-
-  .see-more-btn {
-    display: block;
-    width: 100%;
-    font-family: inherit;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    background: none;
-    border: none;
-    border-top: 1px dashed var(--rule);
-    border-bottom: 1px dashed var(--rule);
-    color: var(--ink-faint);
-    padding: 10px 0;
-    margin: 4px 0 20px;
-    cursor: pointer;
-    text-align: center;
-  }
-  .see-more-btn:hover { color: var(--ink); }
-
-  .col-up, .col-down {
-    padding: 6px 10px;
-    margin: 0 -10px;
-    border-radius: 6px;
-  }
-  .extremes-category-select {
-    display: block;
-    appearance: none;
-    -webkit-appearance: none;
-    font-family: inherit;
-    font-size: 13px;
-    font-weight: 600;
-    padding: 10px 36px 10px 14px;
-    border: 1px solid var(--rule);
-    border-radius: 999px;
-    background: var(--paper) url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" stroke="%232a2822" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat right 12px center;
-    background-size: 12px;
-    color: var(--ink);
-    margin-bottom: 16px;
-    cursor: pointer;
-    max-width: 100%;
-  }
-  .extremes-category-select:hover { border-color: var(--ink-faint); }
-  .extremes-category-select:focus { outline: none; border-color: var(--brand); box-shadow: 0 0 0 2px var(--brand); }
-
-  .col-up { background: rgba(229, 57, 53, 0.11); }
-  .col-down { background: rgba(67, 160, 71, 0.11); }
-  .col-up .line { border-bottom-color: rgba(229, 57, 53, 0.15); }
-  .col-down .line { border-bottom-color: rgba(67, 160, 71, 0.15); }
-  .col-up .name, .col-up .meta, .col-up .prices { color: var(--up); }
-  .col-down .name, .col-down .meta, .col-down .prices { color: var(--down); }
-  .col-up .meta, .col-up .prices { opacity: 0.75; }
-  .col-down .meta, .col-down .prices { opacity: 0.75; }
-  .col-up .cat-link:hover, .col-down .cat-link:hover { opacity: 1; text-decoration-style: solid; }
-
-  .cpi-index {
-    font-size: 32px;
-    font-weight: 700;
-    line-height: 1.1;
-    margin-top: 4px;
-  }
-  .cpi-index-unit {
-    font-size: 12px;
-    font-weight: 400;
-    color: var(--ink-faint);
-    margin-left: 6px;
-  }
-  .cpi-month { font-size: 11px; color: var(--ink-faint); margin-top: 2px; }
-  .cpi-rows { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
-  .cpi-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 12px;
-    padding-top: 6px;
-    border-top: 1px dotted var(--rule);
-  }
-  .cpi-row span:first-child { color: var(--ink-faint); }
-  .cpi-row span:last-child.up { color: var(--up); font-weight: 700; }
-  .cpi-row span:last-child.down { color: var(--down); font-weight: 700; }
-
-  .anova-box {
-    margin-top: 10px;
-    padding-top: 10px;
-    border-top: 1px dashed var(--rule);
-    font-size: 11px;
-    line-height: 1.5;
-    color: var(--ink-faint);
-  }
-  .anova-box strong { color: var(--ink); }
-  .anova-more-btn {
-    display: block;
-    margin-top: 6px;
-    font-family: inherit;
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
-    background: none;
-    border: none;
-    color: var(--ink-faint);
-    text-decoration: underline;
-    cursor: pointer;
-    padding: 0;
-  }
-  .anova-more-btn:hover { color: var(--ink); }
-  .anova-detail { margin-top: 8px; }
-  .stats-view, .stats-view .anova-table, .stats-view .anova-box, .stats-view .anova-more-btn {
-    font-family: "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-  }
-
-  .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-
-  .anova-table {
-    width: 100%;
-    border-collapse: collapse;
-    font-size: 10px;
-    font-family: "JetBrains Mono", monospace;
-  }
-  .anova-table th, .anova-table td {
-    text-align: left;
-    padding: 3px 6px 3px 0;
-    border-bottom: 1px dotted var(--rule);
-  }
-  .anova-table th { color: var(--ink-faint); font-weight: 600; text-transform: uppercase; font-size: 9px; }
-  .anova-table td:last-child, .anova-table th:last-child { text-align: right; }
-
-  .category-row {
-    display: grid;
-    grid-template-columns: 1fr 32px 32px;
-    align-items: baseline;
-    gap: 4px;
-    font-size: 12px;
-    padding: 7px 0;
-    border-bottom: 1px dotted var(--rule);
-  }
-  .category-row:last-child { border-bottom: none; }
-  .category-row .category-name { color: var(--ink); }
-  .category-row .category-count { white-space: nowrap; font-size: 11px; font-weight: 700; text-align: right; }
-  .category-row .category-count.up { color: var(--up); }
-  .category-row .category-count.down { color: var(--down); }
-
-  .category-link, .cat-link {
-    cursor: pointer;
-    text-decoration: underline dotted;
-    text-underline-offset: 2px;
-  }
-  .category-link:hover, .cat-link:hover { color: var(--ink); text-decoration-style: solid; }
-
-  footer {
-    margin-top: 26px;
-    padding-top: 14px;
-    border-top: 1px dashed var(--rule);
-    text-align: center;
-    font-size: 10px;
-    color: var(--ink-faint);
-    letter-spacing: 0.08em;
-  }
-
-  footer.site-footer {
-    max-width: 900px;
-    margin: 32px auto 0;
-    padding: 20px 16px 28px;
-    border-top: none;
-    text-align: center;
-    font-size: 15px;
-    font-weight: 500;
-    letter-spacing: normal;
-    color: var(--ink);
-  }
-  footer.site-footer a { color: var(--ink); text-decoration: underline; }
-  footer.site-footer a:hover { color: var(--up); }
-
-  /* ---------- About overlay: smooth blurred backdrop transition ---------- */
-  .page, footer.site-footer {
-    transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-  }
-  body.about-open > .page,
-  body.about-open > footer.site-footer {
-    filter: blur(10px) saturate(1.1);
-    transform: scale(1.015);
-    pointer-events: none;
-    user-select: none;
-  }
-
-  .about-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 60;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
-    background: rgba(20, 18, 10, 0);
-    opacity: 0;
-    pointer-events: none;
-    transition: opacity 0.5s ease, background-color 0.5s ease;
-  }
-  .about-overlay.open {
-    opacity: 1;
-    background: rgba(20, 18, 10, 0.28);
-    pointer-events: auto;
-  }
-
-  .about-card {
-    background: #ffffff;
-    border-top: 5px solid var(--brand);
-    border-radius: 16px;
-    box-shadow: 0 30px 70px -20px rgba(0,0,0,0.55);
-    max-width: 440px;
-    width: 100%;
-    padding: 40px 32px 36px;
-    text-align: center;
-    position: relative;
-    transform: translateY(28px) scale(0.95);
-    opacity: 0;
-    transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.4s ease;
-  }
-  .about-overlay.open .about-card {
-    transform: translateY(0) scale(1);
-    opacity: 1;
-  }
-
-  .about-close {
-    position: absolute; top: 14px; right: 16px;
-    background: none; border: none; font-size: 16px; cursor: pointer; color: var(--ink-faint);
-  }
-  .about-close:hover { color: var(--ink); }
-
-  .about-overlay .avatar {
-    width: 96px; height: 96px; margin: 0 auto 20px;
-    border-radius: 999px; background: var(--brand); border: 2px solid var(--ink);
-    display: flex; align-items: center; justify-content: center;
-  }
-  .about-overlay .avatar svg { width: 52px; height: 52px; }
-
-  .about-overlay h2 {
-    font-family: "Fraunces", serif; font-weight: 700; font-size: 28px;
-    margin: 0 0 4px; color: var(--ink);
-  }
-  .about-subtitle {
-    font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase;
-    color: var(--ink-faint); margin: 0 0 22px;
-  }
-  .about-body {
-    font-size: 13px; line-height: 1.7; color: var(--ink); text-align: left; margin: 0 0 16px;
-  }
-
-  .status { text-align: center; padding: 40px 0; font-size: 13px; color: var(--ink-faint); }
-  .status.status-error { color: var(--down); }
-  .retry-btn {
-    display: block;
-    margin: 14px auto 0;
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 600;
-    background: var(--brand);
-    color: var(--ink);
-    border: 1.5px solid var(--brand);
-    border-radius: 999px;
-    padding: 8px 20px;
-    cursor: pointer;
-  }
-  .retry-btn:hover { opacity: 0.85; }
-
-  /* Favorites */
-  .fav-line { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px dotted var(--rule); font-size: 13px; }
-  .fav-line .name { cursor: pointer; }
-  .fav-line .name:hover { text-decoration: underline; }
-  .fav-star-btn { background: none; border: none; cursor: pointer; font-size: 15px; color: var(--star); }
-
-  /* Product detail modal */
-  .modal-backdrop {
-    display: none;
-    position: fixed; inset: 0;
-    background: rgba(20,18,14,0.55);
-    z-index: 50;
-    align-items: flex-start;
-    justify-content: center;
-    padding: 48px 16px;
-    overflow-y: auto;
-  }
-  .modal-backdrop.open { display: flex; }
-
-  .modal {
-    background: var(--paper);
-    max-width: 420px;
-    width: 100%;
-    padding: 24px;
-    border-radius: 14px;
-    position: relative;
-  }
-  .modal-close {
-    position: absolute; top: 10px; right: 14px;
-    background: none; border: none; font-size: 18px; cursor: pointer; color: var(--ink-faint);
-  }
-  .modal h2 { font-family: "Fraunces", serif; font-size: 20px; margin: 0 0 2px; padding-right: 20px; }
-  .modal .modal-meta { font-size: 11px; color: var(--ink-faint); margin-bottom: 14px; }
-  .modal .modal-price { font-size: 24px; font-weight: 700; margin: 10px 0; }
-  .modal .modal-price.up { color: var(--up); }
-  .modal .modal-price.down { color: var(--down); }
-  .modal .modal-badges { display: flex; gap: 8px; margin-bottom: 10px; }
-  .modal .badge-tag {
-    font-size: 9px; text-transform: uppercase; letter-spacing: 0.05em;
-    border: 1px solid var(--star); border-radius: 5px; color: var(--star); padding: 2px 6px;
-  }
-  .modal svg { width: 100%; height: 120px; margin: 12px 0; display: block; }
-
-  .spark-wrap { position: relative; }
-  .spark-dot { fill: var(--ink-faint); }
-  .spark-hit { cursor: crosshair; }
-  .spark-tooltip {
-    display: none;
-    position: absolute;
-    transform: translate(-50%, -130%);
-    background: var(--ink);
-    color: var(--paper);
-    font-family: "JetBrains Mono", monospace;
-    font-size: 11px;
-    line-height: 1.4;
-    padding: 5px 8px;
-    border-radius: 5px;
-    white-space: nowrap;
-    pointer-events: none;
-    z-index: 5;
-  }
-  .spark-tooltip::after {
-    content: "";
-    position: absolute;
-    left: 50%;
-    top: 100%;
-    transform: translateX(-50%);
-    border: 4px solid transparent;
-    border-top-color: var(--ink);
-  }
-  .fav-toggle {
-    font-family: inherit; font-size: 12px; padding: 8px 14px;
-    border: 1px solid var(--star); border-radius: 8px; background: transparent; color: var(--star);
-    cursor: pointer; margin-top: 8px;
-  }
-  .fav-toggle.active { background: var(--star); color: var(--paper); }
-
-  /* ---------- Desktop layout ---------- */
-  .two-col-grid { display: block; }
-
-  @media (min-width: 860px) {
-    .page {
-      max-width: 1040px;
-      display: grid;
-      grid-template-columns: 1fr 300px;
-      grid-template-rows: auto 1fr;
-      align-items: start;
-      gap: 32px 32px;
-    }
-    .page-main { max-width: none; grid-column: 1; grid-row: 1 / 3; }
-    .toolbar { grid-column: 2; grid-row: 1; }
-    .page-sidebar { grid-column: 2; grid-row: 2; position: sticky; top: 32px; }
-    .toolbar,
-    .page-main .receipt {
-      max-width: none;
-    }
-    .receipt { padding: 36px 44px 44px; }
-
-    .two-col-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 40px;
-    }
-    .two-col-grid > section:first-child { grid-column: 1; }
-    .two-col-grid > section:last-child { grid-column: 2; }
-  }
-
-  /* Extra-wide: two movers going the same direction can sit side by side */
-  @media (min-width: 1300px) {
-    .page { max-width: 1360px; }
-    .movers-visible, .movers-extra {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      column-gap: 20px;
-    }
-    .movers-extra[hidden] { display: none; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
 </head>
-<body>
-
-  <div class="page">
-    <div class="toolbar">
-      <input class="search-input" id="searchInput" placeholder="Search for a product…" autocomplete="off" />
-      <div class="search-results" id="searchResults"></div>
-    </div>
-
-    <div class="page-main">
-      <div class="receipt">
-        <div class="shrink-alert" id="shrinkAlert" hidden></div>
-
-        <header>
-          <div class="header-top">
-            <div>
-              <div class="store-badge">
-                <img src="assets/kronan-logo.png" alt="Krónan" class="store-logo">
-                <div class="subtitle">Price Trends</div>
-              </div>
-            </div>
-            <div class="header-date">
-              <a href="index.html" class="lang-switch" aria-label="Íslenska" title="Íslenska">
-                <svg viewBox="0 0 25 18" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-                  <clipPath id="isclip"><rect width="25" height="18" rx="2"/></clipPath>
-                  <g clip-path="url(#isclip)">
-                    <rect width="25" height="18" fill="#02529C"/>
-                    <rect x="7" width="4" height="18" fill="#fff"/>
-                    <rect y="7" width="25" height="4" fill="#fff"/>
-                    <rect x="8" width="2" height="18" fill="#DC1E35"/>
-                    <rect y="8" width="25" height="2" fill="#DC1E35"/>
-                  </g>
-                </svg>
-              </a>
-              <span id="dateLabel">—</span>
-              <div class="date-picker" id="datePicker">
-                <button type="button" class="date-picker-toggle" id="dateToggle" aria-haspopup="true" aria-expanded="false">
-                  Calendar <span class="caret">▾</span>
-                </button>
-                <div class="date-picker-panel" id="datePanel" hidden>
-                  <div class="date-picker-nav">
-                    <button type="button" id="prevMonthBtn" aria-label="Previous month">‹</button>
-                    <span id="monthLabel"></span>
-                    <button type="button" id="nextMonthBtn" aria-label="Next month">›</button>
-                  </div>
-                  <div class="date-picker-weekdays">
-                    <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span>
-                  </div>
-                  <div class="date-picker-grid" id="dateGrid"></div>
-                </div>
-              </div>
-            </div>
+<body data-view="overview">
+  <div class="top">
+    <header class="bar band">
+      <a class="wordmark" href="index-en.html">Price changes<small>at Krónan, day by day</small></a>
+      <div class="toolbar">
+        <input class="search-input" id="searchInput" type="search" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+        <div class="search-results" id="searchResults"></div>
+      </div>
+      <div class="date-picker" id="datePicker">
+        <button type="button" class="date-picker-toggle" id="dateToggle" aria-haspopup="true" aria-expanded="false" title="Choose a day"><span id="dateLabel">Calendar</span> ▾</button>
+        <div class="date-picker-panel" id="datePanel" hidden>
+          <div class="date-picker-nav">
+            <button type="button" id="prevMonthBtn" aria-label="Previous month">‹</button>
+            <span id="monthLabel"></span>
+            <button type="button" id="nextMonthBtn" aria-label="Next month">›</button>
           </div>
-          <div class="header-cpi" id="headerCpi">
-            <span class="header-cpi-item"><span class="skeleton-bar" style="width:110px;height:18px;"></span></span>
-            <span class="header-cpi-divider" aria-hidden="true"></span>
-            <span class="header-cpi-item"><span class="skeleton-bar" style="width:140px;height:18px;"></span></span>
-          </div>
-        </header>
-
-        <div class="view-tabs" id="viewTabs">
-          <button type="button" class="view-tab active" data-view="overview">Overview</button>
-          <button type="button" class="view-tab" data-view="extremes">Price extremes</button>
-          <button type="button" class="view-tab" data-view="stats">Statistics</button>
-          <button type="button" class="view-tab" data-view="frozen">Frozen prices</button>
+          <div class="date-picker-weekdays"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          <div class="date-picker-grid" id="dateGrid"></div>
         </div>
-
-        <div class="range-tabs" id="rangeTabs">
-          <button type="button" class="range-tab active" data-range="daily">Last 24 hours</button>
-          <button type="button" class="range-tab" data-range="weekly">Last week</button>
-          <button type="button" class="range-tab" data-range="monthly">Last month</button>
-          <button type="button" class="range-tab" data-range="mtd">This month</button>
-        </div>
-        <div class="sort-tabs" id="sortTabs">
-          <button type="button" class="sort-tab active" data-sort="percent">Sort by %</button>
-          <button type="button" class="sort-tab" data-sort="amount">Sort by ISK</button>
-        </div>
-
-        <div id="content"><div class="two-col-grid"><section><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:70%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:60%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:80%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:55%;"></span><span class="skeleton-bar" style="width:36px;"></span></div></section><section><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:65%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:75%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:50%;"></span><span class="skeleton-bar" style="width:36px;"></span></div><div class="skeleton-row"><span class="skeleton-bar skeleton-icon"></span><span class="skeleton-bar" style="width:85%;"></span><span class="skeleton-bar" style="width:36px;"></span></div></section></div></div>
-
-        
       </div>
-    </div>
-
-    <div class="page-sidebar">
-      <div class="receipt" id="categoriesCard" style="display:none;">
-        <div class="section-label">Price Trends by Category</div>
-        <div id="categoriesContent"></div>
-      </div>
-
-      <div class="receipt" id="favoritesCard" style="display:none;">
-        <div class="section-label">★ My products</div>
-        <div id="favoritesContent"></div>
-      </div>
-    </div>
+    </header>
+    <div class="band"><nav class="view-tabs" id="viewTabs" aria-label="Sections">
+      <button type="button" class="view-tab active" data-view="overview">Overview</button>
+      <button type="button" class="view-tab" data-view="frozen">Frozen prices</button>
+      <button type="button" class="view-tab" data-view="extremes">Extremes</button>
+      <button type="button" class="view-tab" data-view="stats">Statistics</button>
+    </nav></div>
+    <section class="hero band only-overview">
+      <div><h1 id="heroTitle">Prices at Krónan, day by day</h1><p id="heroText"></p></div>
+      <div class="hero-chart" id="heroChart"></div>
+    </section>
+    <div class="figs band only-overview"><div id="heroCounts"></div><div id="headerCpi"></div></div>
+    <div class="view-head band"><h1 id="viewTitle"></h1><p id="viewText"></p></div>
   </div>
 
-  <footer class="site-footer">
-    © Þorsteinn Magnússon 2026 · Tel: 772-8818 · Email: <a href="mailto:steinim00@gmail.com">steinim00@gmail.com</a> · <a href="#" id="aboutLink">About me</a>
+  <main class="band">
+    <div class="shrink-alert" id="shrinkAlert" hidden></div>
+    <div class="controls only-overview">
+      <div class="range-tabs" id="rangeTabs" role="group" aria-label="Period">
+        <button type="button" class="range-tab active" data-range="daily">Day</button>
+        <button type="button" class="range-tab" data-range="weekly">Week</button>
+        <button type="button" class="range-tab" data-range="monthly">Month</button>
+      </div>
+      <div class="sort-tabs" id="sortTabs" role="group" aria-label="Sorting">
+        <button type="button" class="sort-tab active" data-sort="percent">By %</button>
+        <button type="button" class="sort-tab" data-sort="amount">By kr</button>
+      </div>
+    </div>
+    <div id="content"><div class="status">Fetching prices…</div></div>
+  </main>
+
+  <section class="band" id="favoritesCard" style="display:none;">
+    <h2 class="section-label">My products</h2>
+    <div id="favoritesContent"></div>
+  </section>
+
+  <div class="only-overview"><section class="cats band" id="categoriesCard" style="display:none;">
+    <h2 class="section-label">Where are prices changing?</h2>
+    <p class="sub">Number of products that went <b style="color:var(--down)">down</b> and <b style="color:var(--up)">up</b>, among those that changed most. Click a category to see its trend.</p>
+    <div id="categoriesContent"></div>
+  </section></div>
+
+  <section class="me band">
+    <img src="assets/steini-avatar-wide.jpg" alt="Þorsteinn Magnússon" loading="lazy">
+    <div>
+      <h2>Þorsteinn Magnússon</h2>
+      <p>I'm Þorsteinn, a business graduate and trained photographer, and I made this site. Available for an interview at short notice.</p>
+      <div class="links"><a class="kronan-product-link" href="assets/ferilskra.pdf" target="_blank" rel="noopener">My CV</a><button type="button" class="fav-toggle" id="aboutLink">More about me</button></div>
+    </div>
+  </section>
+  <footer class="site-footer band">
+    <span>© Þorsteinn Magnússon 2026</span>
+    <span>Tel: +354 772-8818 · <a href="mailto:steinim00@gmail.com">steinim00@gmail.com</a> · <a href="./">Íslenska</a></span>
   </footer>
 
   <div class="about-overlay" id="aboutOverlay" aria-hidden="true">
     <div class="about-card">
       <button class="about-close" id="aboutClose" aria-label="Close">✕</button>
-      <div class="avatar" aria-hidden="true">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#2a2822" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
-          <circle cx="12" cy="8" r="4"/>
-          <path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/>
-        </svg>
+      <div class="avatar">
+        <img src="assets/steini-avatar.jpg" alt="Þorsteinn Magnússon">
       </div>
-      <h2>Þorsteinn Magnússon</h2>
-      <div class="about-subtitle">Creator of Kronan-verdsaga</div>
-      <p class="about-body">
-        Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod
-        tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim
-        veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex
-        ea commodo consequat.
-      </p>
-      <p class="about-body">
-        Duis aute irure dolor in reprehenderit in voluptate velit esse cillum
-        dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non
-        proident, sunt in culpa qui officia deserunt mollit anim id est laborum.
-      </p>
+      <div class="about-text">
+        <h2>Þorsteinn Magnússon</h2>
+        <p class="about-body" style="margin-top:14px;">
+          Hi! I'm Þorsteinn, the mind behind this site. It shows how prices at Krónan change, both up and down, based directly on Krónan's API.
+        </p>
+        <p class="about-body">
+          I have a BSc in business administration and am also a trained photographer. I'm available for an interview at short notice.
+        </p>
+        <p class="about-body">
+          I have plenty of ideas, some better than others. This site is a good example of one I built from scratch.
+        </p>
+        <p class="about-body">
+          <a href="assets/ferilskra.pdf" target="_blank" rel="noopener" class="about-link">My CV</a>
+        </p>
+      </div>
     </div>
   </div>
 
   <div class="modal-backdrop" id="modalBackdrop">
-    <div class="modal">
-      <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal" role="dialog" aria-modal="true" aria-label="Price history" tabindex="-1">
+      <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
       <div id="modalContent"></div>
     </div>
   </div>
 
 <script>
+  // Sniðgengur skyndiminni (cache) hjá GitHub Pages CDN-inu, sem hefur
+  // stundum haldið í gamlar JSON-skrár lengur en einn sólarhring þrátt
+  // fyrir að daglega keyrslan hafi þegar uppfært þær í repo-inu. Með því
+  // að bæta dagsetningunni við sem "cache-buster" er tryggt að minnsta
+  // kosti ein ný sókn í upprunagögnin eigi sér stað á dag.
+  const CACHE_BUST = new Date().toISOString().slice(0, 10);
+  function withCacheBust(url) {
+    return url + (url.includes("?") ? "&" : "?") + "v=" + CACHE_BUST;
+  }
+
   const contentEl = document.getElementById("content");
   const dateLabelEl = document.getElementById("dateLabel");
   const dateSelectEl = {
@@ -993,23 +162,35 @@
   let currentMovers = null;
   let productIndex = null; // loaded lazily on first search
 
+  // Birtingarheiti; enska síðan (src/buildEnglish.js) setur þýðingar hér inn.
+  const CATEGORY_LABELS = {"Ávextir":"Fruit","Grænmeti":"Vegetables","Kjöt":"Meat","Fiskur":"Fish","Á brauð":"Bread toppings","Mjólkurvörur og egg":"Dairy & eggs","Morgunmatur og heilsubót":"Breakfast & health","Brauð, kökur og kex":"Bread, cakes & biscuits","Bakstur":"Baking","Drykkir":"Drinks","Heitir drykkir":"Hot drinks","Dýrin":"Pets","Eldamennskan":"Cooking","Frystivara":"Frozen food","Heimilið":"Household","Hrekkjavaka":"Halloween","Jólin":"Christmas","Laugardags":"Sweets & snacks","Lífrænt vottað":"Certified organic","Snyrtivara":"Toiletries","Tilbúnir réttir":"Ready meals","Vegan":"Vegan","Á ferðinni":"On the go","Börnin":"Kids","Bolla bolla":"Bun Day","Óskilgreint":"Other","Óflokkað":"Other"}, DAY_LABELS = {"Mánudagur":"Monday","Þriðjudagur":"Tuesday","Miðvikudagur":"Wednesday","Fimmtudagur":"Thursday","Föstudagur":"Friday","Laugardagur":"Saturday","Sunnudagur":"Sunday"};
+  const catName = (n) => CATEGORY_LABELS[n] || n;
+  const dayName = (n) => DAY_LABELS[n] || n;
+
   // ---------- formatting ----------
+  // Chrome styður ekki "is-IS" í Intl og fellur aftur á enskt snið
+  // (1,179 / 0.06), svo við sníðum sjálf: punktur í þúsundum, komma í broti.
+  function fmtNum(n, maxDecimals = 0) {
+    const [int, frac] = String(Number(Math.abs(n).toFixed(maxDecimals))).split(".");
+    const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ","); // þúsundaskil
+    return (n < 0 && Number(Math.abs(n).toFixed(maxDecimals)) !== 0 ? "-" : "") + grouped + (frac ? "." + frac : "");
+  }
   function fmtISK(n) {
-    return new Intl.NumberFormat("en-US").format(n) + " kr";
+    return fmtNum(n) + " kr";
   }
   // Shows the unit next to the price when it's not a plain per-item price
   // (e.g. "1.598 kr/kg" for weight-priced goods, just "399 kr" for stk).
   function fmtISKUnit(n, unit) {
-    const base = new Intl.NumberFormat("en-US").format(n) + " kr";
+    const base = fmtNum(n) + " kr";
     if (!unit || unit.toLowerCase() === "stk") return base;
     return base + "/" + unit;
   }
   function fmtPercent(n) {
-    const formatted = new Intl.NumberFormat("en-US", { maximumFractionDigits: 2 }).format(Math.abs(n));
+    const formatted = fmtNum(Math.abs(n), 2);
     return (n > 0 ? "+" : n < 0 ? "-" : "") + formatted + "%";
   }
   function fmtAmount(n, unit) {
-    const formatted = new Intl.NumberFormat("en-US").format(Math.abs(Math.round(n)));
+    const formatted = fmtNum(Math.abs(Math.round(n)));
     const sign = n > 0 ? "+" : n < 0 ? "-" : "";
     const suffix = unit && unit.toLowerCase() !== "stk" ? "/" + unit : "";
     return `${sign}${formatted} kr${suffix}`;
@@ -1068,9 +249,20 @@
   // ---------- data fetching ----------
   async function fetchHistory(sku) {
     try {
-      const res = await fetch(`data/history/${sku}.json`);
-      if (!res.ok) return { h: [] };
-      return res.json();
+      const res = await fetch(withCacheBust(`data/history/${sku}.json`));
+      const data = res.ok ? await res.json() : { h: [] };
+      // Sparse encoding: history only has rows where the price actually
+      // CHANGED. Extend the last known price forward to the latest date
+      // we have data for, so the chart doesn't look like it stopped
+      // updating just because nothing changed recently.
+      const latestKnownDate = currentMovers?.date;
+      if (data.h.length > 0 && latestKnownDate) {
+        const last = data.h[data.h.length - 1];
+        if (last[0] !== latestKnownDate) {
+          data.h = [...data.h, [latestKnownDate, last[1], last[2]]];
+        }
+      }
+      return data;
     } catch {
       return { h: [] };
     }
@@ -1078,7 +270,7 @@
 
   async function ensureIndexLoaded() {
     if (productIndex) return productIndex;
-    const res = await fetch("data/products-index.json");
+    const res = await fetch(withCacheBust("data/products-index.json"));
     productIndex = res.ok ? await res.json() : [];
     return productIndex;
   }
@@ -1107,7 +299,7 @@
     searchResultsEl.innerHTML = matches.map((p) => `
       <div class="search-result" data-sku="${p.sku}" data-name="${p.name.replace(/"/g, '&quot;')}" data-brand="${(p.brand||"").replace(/"/g, '&quot;')}" data-category="${(p.categoryPath ? p.categoryPath.split("/")[0].trim() : "").replace(/"/g, '&quot;')}">
         <div class="sr-name">${p.name}</div>
-        <div class="sr-meta">${[p.categoryPath ? p.categoryPath.split("/")[0].trim() : null, p.brand].filter(Boolean).join(" · ")}</div>
+        <div class="sr-meta">${[p.categoryPath ? catName(p.categoryPath.split("/")[0].trim()) : null, p.brand].filter(Boolean).join(" · ")}</div>
       </div>
     `).join("");
     searchResultsEl.querySelectorAll(".search-result[data-sku]").forEach((el) => {
@@ -1205,82 +397,329 @@
   }
 
   // ---------- product detail modal ----------
-  function fmtDateLong(dateStr) {
-    const DAY_NAMES = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
-    const [y, m, d] = dateStr.split("-").map(Number);
-    const date = new Date(y, m - 1, d);
-    const dayName = DAY_NAMES[date.getDay()];
-    const monthName = MONTH_NAMES[m - 1];
-    return `${dayName}, ${monthName} ${d}`;
-  }
 
   function fmtDateShort(dateStr) {
     const [y, m, d] = dateStr.split("-").map(Number);
-    return `${MONTH_NAMES[m - 1]} ${d}`;
+    return `${d} ${MONTH_NAMES[m - 1]}`;
   }
 
-  function sparklineSvg(points) {
-    if (points.length < 2) {
-      return '<div class="empty">Not enough data for a chart yet</div>';
-    }
-    const w = 380, h = 110, pad = 6;
-    const prices = points.map((p) => p[1]);
-    const min = Math.min(...prices), max = Math.max(...prices);
-    const range = max - min || 1;
-    const step = (w - pad * 2) / (points.length - 1);
+  const CHART_RANGE_OPTIONS = [
+    { key: "all", label: "All", months: null },
+    { key: "1m", label: "1 mo", months: 1 },
+  ];
 
-    const coords = points.map((p, i) => {
-      const x = pad + i * step;
-      const y = h - pad - ((p[1] - min) / range) * (h - pad * 2);
-      return [x, y];
-    });
-    const path = coords.map(([x, y], i) => (i === 0 ? `M${x},${y}` : `L${x},${y}`)).join(" ");
+  function niceNum(range, round) {
+    if (!(range > 0)) return 1;
+    const exponent = Math.floor(Math.log10(range));
+    const fraction = range / Math.pow(10, exponent);
+    let niceFraction;
+    if (round) {
+      if (fraction < 1.5) niceFraction = 1;
+      else if (fraction < 3) niceFraction = 2;
+      else if (fraction < 7) niceFraction = 5;
+      else niceFraction = 10;
+    } else {
+      if (fraction <= 1) niceFraction = 1;
+      else if (fraction <= 2) niceFraction = 2;
+      else if (fraction <= 5) niceFraction = 5;
+      else niceFraction = 10;
+    }
+    return niceFraction * Math.pow(10, exponent);
+  }
+
+  function computeYAxis(values, anchorZero) {
+    const dataMin = Math.min(...values);
+    const dataMax = Math.max(...values);
+    let yMin = anchorZero ? Math.min(0, dataMin) : dataMin;
+    let yMax = anchorZero ? Math.max(0, dataMax) : dataMax;
+    if (yMin === yMax) yMax = yMin + 1;
+    // Smá "andrými" fyrir ofan/neðan gögnin þegar ekki er fest við núll,
+    // svo línan snerti ekki jaðra grafsins.
+    if (!anchorZero) {
+      const pad = (yMax - yMin) * 0.12 || 1;
+      yMin -= pad;
+      yMax += pad;
+    }
+    const step = niceNum((yMax - yMin) / 4, true);
+    yMin = Math.floor(yMin / step) * step;
+    yMax = Math.ceil(yMax / step) * step;
+    const ticks = [];
+    for (let v = yMin; v <= yMax + step * 0.001; v += step) ticks.push(Math.round(v * 100) / 100);
+    return { yMin, yMax, ticks };
+  }
+
+  // Síar punktalistann eftir völdu tímabili (Allt/12/6/3/1 mo). Ef sagan
+  // byrjar fyrir tímabilið er nýjasta verðið FYRIR upphaf tímabilsins
+  // "flutt fram" sem punktur á sjálfum upphafsdeginum, svo línan byrji
+  // með réttu verði í stað þess að byrja í tómarúmi.
+  function filterPointsByRange(points, rangeKey) {
+    const opt = CHART_RANGE_OPTIONS.find((r) => r.key === rangeKey) || CHART_RANGE_OPTIONS[0];
+    if (!opt.months || points.length === 0) return points;
+    const lastDate = points[points.length - 1][0];
+    const [ly, lm, ld] = lastDate.split("-").map(Number);
+    const cutoff = new Date(Date.UTC(ly, lm - 1, ld));
+    cutoff.setUTCMonth(cutoff.getUTCMonth() - opt.months);
+    const cutoffStr = `${cutoff.getUTCFullYear()}-${String(cutoff.getUTCMonth() + 1).padStart(2, "0")}-${String(cutoff.getUTCDate()).padStart(2, "0")}`;
+
+    let anchor = null;
+    const within = [];
+    for (const p of points) {
+      if (p[0] < cutoffStr) anchor = p;
+      else within.push(p);
+    }
+    if (anchor && (within.length === 0 || within[0][0] !== cutoffStr)) {
+      within.unshift([cutoffStr, anchor[1], anchor[2]]);
+    }
+    return within.length ? within : points.slice(-1);
+  }
+
+  function chartSvgHtml(points, axisFormatter, anchorZero, marker) {
+    if (points.length < 2) {
+      return `
+        <div class="spark-wrap">
+          <div class="empty">Not enough data for a chart in this period</div>
+        </div>
+      `;
+    }
+    const small = innerWidth < 600;
+    const w = small ? 380 : 600, h = 250, padL = 70, padR = 14, padT = 14, padB = 30;
+    const plotW = w - padL - padR, plotH = h - padT - padB;
+
+    const prices = points.map((p) => p[1]);
+    const { yMin, yMax, ticks } = computeYAxis(prices, anchorZero);
+    const yRange = (yMax - yMin) || 1;
+
+    // X-ásinn er hlutfallslegur við raunverulegan tíma, ekki bara
+    // stökum-röð punkta — mikilvægt núna þegar sagan er "gisin" (bara
+    // punktur skráður þegar verð breytist), svo bilið milli punkta getur
+    // verið mjög misjafnt (dagur á milli, eða margar vikur).
+    const times = points.map((p) => new Date(p[0] + "T00:00:00Z").getTime());
+    const tMin = times[0], tMax = times[times.length - 1];
+    const tRange = tMax - tMin || 1;
+
+    const xFor = (t) => padL + ((t - tMin) / tRange) * plotW;
+    const yFor = (v) => padT + plotH - ((v - yMin) / yRange) * plotH;
+
+    const coords = points.map((p, i) => [xFor(times[i]), yFor(p[1])]);
+
+    // Þrepa-lína (step line) í stað beinnar skálínu milli punkta: verðið
+    // var óbreytt þangað til það stökk — ská-lína myndi gefa ranglega í
+    // skyn stigvaxandi breytingu.
+    let path = `M${coords[0][0]},${coords[0][1]}`;
+    for (let i = 1; i < coords.length; i++) {
+      const [x, y] = coords[i];
+      const [, prevY] = coords[i - 1];
+      path += ` L${x},${prevY} L${x},${y}`;
+    }
     const last = coords[coords.length - 1];
 
-    const dots = coords.map(([x, y], i) => `<circle class="spark-dot" cx="${x}" cy="${y}" r="2.5" />`).join("");
+    const yAxis = ticks.map((v) => {
+      const y = yFor(v);
+      return `
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--rule)" stroke-width="1" />
+        <text x="${padL - 8}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="13" fill="var(--ink-faint)">${axisFormatter(v)}</text>
+      `;
+    }).join("");
+
+    const monthTicks = [];
+    {
+      const seen = new Set();
+      const cursor = new Date(tMin);
+      cursor.setUTCDate(1);
+      cursor.setUTCHours(0, 0, 0, 0);
+      while (cursor.getTime() <= tMax) {
+        const key = `${cursor.getUTCFullYear()}-${cursor.getUTCMonth()}`;
+        if (!seen.has(key)) {
+          seen.add(key);
+          const t = Math.max(cursor.getTime(), tMin);
+          monthTicks.push({ t, label: `${MONTH_NAMES[cursor.getUTCMonth()].slice(0, 3)} ${cursor.getUTCFullYear()}` });
+        }
+        cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+      }
+    }
+    let thinned = monthTicks;
+    const maxLabels = small ? 4 : 6;
+    // Fyrsti mánuðurinn er oft aðeins nokkrir dagar; sleppa honum ef hann rekst á þann næsta.
+    if (thinned.length > 1 && xFor(thinned[1].t) - xFor(thinned[0].t) < 62) thinned = thinned.slice(1);
+    if (thinned.length > maxLabels) {
+      const step = Math.ceil(thinned.length / maxLabels);
+      thinned = thinned.filter((_, i) => i % step === 0);
+    }
+    const xAxis = thinned.map(({ t, label }) => {
+      const x = xFor(t).toFixed(1);
+      return `
+        <line x1="${x}" y1="${padT}" x2="${x}" y2="${h - padB}" stroke="var(--rule)" stroke-width="1" />
+        <text x="${x}" y="${h - padB + 17}" text-anchor="middle" font-size="13" fill="var(--ink-faint)">${label}</text>
+      `;
+    }).join("");
+
+    // Lóðrétt rauð lína á tiltekinni dagsetningu (t.d. 23 Sept hjá frystum vörum).
+    let markerSvg = "";
+    for (const mk of marker || []) {
+      const mt = new Date(mk.date + "T00:00:00Z").getTime();
+      if (mt >= tMin && mt <= tMax) {
+        const mx = xFor(mt).toFixed(1);
+        const anchor = Number(mx) > w - 90 ? "end" : "start";
+        const tx = anchor === "end" ? Number(mx) - 4 : Number(mx) + 4;
+        markerSvg += `
+          <line x1="${mx}" y1="${padT}" x2="${mx}" y2="${h - padB}" stroke="#d62828" stroke-width="2" />
+          <text x="${tx}" y="${padT + 11}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="#d62828">${mk.label}</text>`;
+      }
+    }
+
+    const dots = coords.map(([x, y]) => `<circle class="spark-dot" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" />`).join("");
     const hitAreas = coords.map(([x, y], i) => `
-      <circle class="spark-hit" cx="${x}" cy="${y}" r="10" fill="transparent"
-        data-date="${points[i][0]}" data-price="${points[i][1]}" data-x="${x}" data-y="${y}" />
+      <circle class="spark-hit" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="transparent"
+        data-date="${points[i][0]}" data-price="${points[i][1]}" data-time="${times[i]}" data-x="${x}" data-y="${y}" />
     `).join("");
 
     return `
       <div class="spark-wrap">
-        <svg viewBox="0 0 ${w} ${h}" style="height:${h}px;" preserveAspectRatio="none">
-          <path d="${path}" fill="none" stroke="#2a2822" stroke-width="2" />
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;" preserveAspectRatio="xMidYMid meet">
+          ${xAxis}
+          ${yAxis}
+          ${markerSvg}
+          <path d="${path}" fill="none" stroke="var(--ink)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
           ${dots}
-          <circle cx="${last[0]}" cy="${last[1]}" r="3" fill="#e53935" />
+          <circle cx="${last[0].toFixed(1)}" cy="${last[1].toFixed(1)}" r="4.5" fill="var(--brand)" stroke="var(--ink)" stroke-width="1.5" />
           ${hitAreas}
+          <rect class="spark-hitzone" x="${padL}" y="${padT}" width="${plotW}" height="${plotH}" fill="transparent" />
         </svg>
         <div class="spark-tooltip" id="sparkTooltip"></div>
-      </div>
-      <div style="display:flex; justify-content:space-between; font-size:10px; color:var(--ink-faint);">
-        <span>${fmtDateShort(points[0][0])}</span>
-        <span>${fmtDateShort(points[points.length - 1][0])}</span>
       </div>
     `;
   }
 
-  function wireSparklineHover(root, valueFormatter) {
+  function priceChartHtml() {
+    return `
+      <div class="chart-block">
+        <div class="chart-range-tabs">
+          ${CHART_RANGE_OPTIONS.map((r) => `<button type="button" class="chart-range-tab${r.key === "all" ? " active" : ""}" data-range="${r.key}">${r.label}</button>`).join("")}
+        </div>
+        <div class="chart-canvas"></div>
+      </div>
+    `;
+  }
+
+  function wirePriceChart(root, allPoints, valueFormatter, axisFormatter, anchorZero, marker) {
+    const block = root.querySelector(".chart-block");
+    if (!block) return;
+    const canvas = block.querySelector(".chart-canvas");
+    const tabs = Array.from(block.querySelectorAll(".chart-range-tab"));
+    const fmtVal = valueFormatter || fmtISK;
+    const fmtAxis = axisFormatter || fmtVal;
+
+    function render(rangeKey) {
+      const filtered = filterPointsByRange(allPoints, rangeKey);
+      canvas.innerHTML = chartSvgHtml(filtered, fmtAxis, anchorZero, marker);
+      wireChartHover(canvas, fmtVal);
+    }
+
+    tabs.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        tabs.forEach((b) => b.classList.toggle("active", b === btn));
+        render(btn.dataset.range);
+      });
+    });
+
+    render("all");
+  }
+
+  function wireChartHover(root, valueFormatter) {
     const fmt = valueFormatter || fmtISK;
     const wrap = root.querySelector(".spark-wrap");
     const tooltip = root.querySelector("#sparkTooltip");
     if (!wrap || !tooltip) return;
-    const w = 380, h = 110;
+    const svg = wrap.querySelector("svg");
+    const hitzone = wrap.querySelector(".spark-hitzone");
+    if (!svg || !hitzone) return;
+    const vb = svg.viewBox.baseVal;
+    const w = vb.width, h = vb.height;
 
-    wrap.querySelectorAll(".spark-hit").forEach((hit) => {
-      hit.addEventListener("mouseenter", () => showTip(hit));
-      hit.addEventListener("touchstart", (e) => { e.preventDefault(); showTip(hit); }, { passive: false });
-    });
-    wrap.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+    const pts = Array.from(wrap.querySelectorAll(".spark-hit")).map((el) => ({
+      x: Number(el.dataset.x),
+      y: Number(el.dataset.y),
+      date: el.dataset.date,
+      price: Number(el.dataset.price),
+      time: Number(el.dataset.time),
+    }));
+    if (!pts.length) return;
 
-    function showTip(hit) {
-      const x = Number(hit.dataset.x), y = Number(hit.dataset.y);
-      const date = hit.dataset.date, price = Number(hit.dataset.price);
-      tooltip.innerHTML = `<strong>${fmt(price)}</strong><br>${fmtDateShort(date)}`;
-      tooltip.style.left = `${(x / w) * 100}%`;
-      tooltip.style.top = `${(y / h) * 100}%`;
+    // Finnur "þrepið" (segment) sem músin er stödd í — verðið helst
+    // óbreytt frá punkti i þangað til næsti punktur tekur við, svo
+    // punktur i er rétta verðið fyrir alla daga þar á milli.
+    function pointForX(mx) {
+      if (mx <= pts[0].x) return pts[0];
+      if (mx >= pts[pts.length - 1].x) return pts[pts.length - 1];
+      let lo = 0, hi = pts.length - 1;
+      while (lo < hi) {
+        const mid = (lo + hi + 1) >> 1;
+        if (pts[mid].x <= mx) lo = mid; else hi = mid - 1;
+      }
+      return pts[lo];
+    }
+
+    // Reiknar nákvæma dagsetningu undir músinni með því að brúa (interpolate)
+    // milli tímastimpla nágrannapunktanna, svo dagurinn sem sýndur er passi
+    // við x-staðsetninguna, ekki bara næsta skráða punkt.
+    function dateForX(mx, segStart) {
+      const i = pts.indexOf(segStart);
+      const next = pts[i + 1];
+      if (!next || mx <= segStart.x) return segStart.date;
+      const frac = Math.min(1, Math.max(0, (mx - segStart.x) / (next.x - segStart.x)));
+      const t = segStart.time + frac * (next.time - segStart.time);
+      const d = new Date(t);
+      const y = d.getUTCFullYear(), m = String(d.getUTCMonth() + 1).padStart(2, "0"), day = String(d.getUTCDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function handleMove(clientX) {
+      const rect = svg.getBoundingClientRect();
+      const relX = clientX - rect.left;
+      const mx = (relX / rect.width) * w;
+      const seg = pointForX(mx);
+      const date = dateForX(mx, seg);
+      tooltip.innerHTML = `<strong>${fmt(seg.price)}</strong><br>${fmtDateShort(date)}`;
+      tooltip.style.left = `${(Math.min(Math.max(mx, 0), w) / w) * 100}%`;
+      tooltip.style.top = `${(seg.y / h) * 100}%`;
       tooltip.style.display = "block";
     }
+
+    hitzone.addEventListener("mousemove", (e) => handleMove(e.clientX));
+    hitzone.addEventListener("mouseleave", () => { tooltip.style.display = "none"; });
+    hitzone.addEventListener("touchstart", (e) => {
+      if (e.touches[0]) { e.preventDefault(); handleMove(e.touches[0].clientX); }
+    }, { passive: false });
+    hitzone.addEventListener("touchmove", (e) => {
+      if (e.touches[0]) { e.preventDefault(); handleMove(e.touches[0].clientX); }
+    }, { passive: false });
+    wrap.addEventListener("touchend", () => { tooltip.style.display = "none"; });
+  }
+
+  // Krónan byggir vörusíðuslóðir sínar svona:
+  // kronan.is/vara/{vörunúmer}-{nafn-vörunnar-í-lágstöfum-með-bandstrikum}
+  function kronanProductUrl(sku, name) {
+    const slug = (name || "")
+      .toLowerCase()
+      .replace(/á/g, "a").replace(/é/g, "e").replace(/í/g, "i")
+      .replace(/ó/g, "o").replace(/ú/g, "u").replace(/ý/g, "y")
+      .replace(/ö/g, "o").replace(/þ/g, "th").replace(/æ/g, "ae").replace(/ð/g, "d")
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "");
+    return `https://kronan.is/vara/${sku}${slug ? "-" + slug : ""}`;
+  }
+
+  // Vörunúmer sem Krónan hefur fryst verð á (úr data/frozen-prices.json).
+  const FREEZE_MARKER_DATE = "2026-09-23";
+  let frozenSkuSetPromise = null;
+  function loadFrozenSkus() {
+    if (!frozenSkuSetPromise) {
+      frozenSkuSetPromise = fetch("data/frozen-prices.json", { cache: "no-cache" })
+        .then((r) => (r.ok ? r.json() : { products: [] }))
+        .then((d) => ({ skus: new Set((d.products || []).map((p) => String(p.sku))), ended: !!d.ended, freezeEnd: d.freezeEnd }))
+        .catch(() => ({ skus: new Set(), ended: false }));
+    }
+    return frozenSkuSetPromise;
   }
 
   async function openProduct(sku, name, brand, category) {
@@ -1296,6 +735,11 @@
 
     const fav = isFavorite(sku);
     const categoryHtml = category ? await categoryIndexSummaryHtml(category) : "";
+    const frozenInfo = await loadFrozenSkus();
+    const isFrozen = frozenInfo.skus.has(String(sku));
+    const freezeMarker = isFrozen
+      ? [{ date: FREEZE_MARKER_DATE, label: "23 Sept" }, ...(frozenInfo.ended ? [{ date: frozenInfo.freezeEnd, label: "31 Dec" }] : [])]
+      : null;
 
     if (token !== modalToken) return;
     modalContent.innerHTML = `
@@ -1303,13 +747,15 @@
       <div class="modal-meta">${sku}${brand ? " · " + brand : ""}</div>
       <div class="modal-price">${currentPrice != null ? fmtISK(currentPrice) : "—"}</div>
       <div class="modal-badges">
-        ${currentPrice != null && currentPrice === low ? '<span class="badge-tag">Lowest price seen so far</span>' : ""}
-        ${currentPrice != null && currentPrice === high && low !== high ? '<span class="badge-tag">Highest price seen so far</span>' : ""}
+        ${currentPrice != null && currentPrice === low ? '<span class="badge-tag">Lowest price seen</span>' : ""}
+        ${currentPrice != null && currentPrice === high && low !== high ? '<span class="badge-tag">Highest price seen</span>' : ""}
+        ${isFrozen ? `<span class="badge-tag" style="background:var(--up);border-color:var(--up);color:#fff;">${frozenInfo.ended ? "Price was frozen until 31 Dec (red lines)" : "Price frozen by Krónan (red line: 23 Sept)"}</span>` : ""}
       </div>
-      ${sparklineSvg(points)}
+      <a href="${kronanProductUrl(sku, name)}" target="_blank" rel="noopener" class="kronan-product-link">View at Krónan ↗</a>
+      ${priceChartHtml()}
       <button type="button" class="fav-toggle" id="shareBtn">Share product</button>
       <button class="fav-toggle ${fav ? "active" : ""}" id="favToggleBtn">
-        ${fav ? "★ In favorites — remove" : "☆ Add to favorites"}
+        ${fav ? "★ In favourites — remove" : "☆ Add to favourites"}
       </button>
       ${categoryHtml}
     `;
@@ -1318,7 +764,7 @@
       toggleFavorite(sku, name, brand);
       openProduct(sku, name, brand, category); // re-render to flip button state
     });
-    wireSparklineHover(modalContent);
+    wirePriceChart(modalContent, points, fmtISK, (v) => fmtISK(Math.round(v)), false, freezeMarker);
     modalContent.querySelectorAll(".cat-link").forEach((el) => {
       el.addEventListener("click", () => openCategory(el.dataset.category));
     });
@@ -1334,13 +780,13 @@
 
     const subs = await ensureCategorySubindicesLoaded();
     const hagstofaLine = subs[category]
-      ? ` · Statistics Iceland: ${fmtCpiPercent(subs[category].yearChangePercent)} YoY`
+      ? ` · Statistics Iceland: ${fmtCpiPercent(subs[category].yearChangePercent)} per year`
       : "";
 
     return `
       <div class="anova-box" style="margin-top:16px;">
-        <strong>Category <span class="cat-link" data-category="${category.replace(/"/g,'&quot;')}">${category}</span>:</strong><br>
-        ${changeFromStart != null ? `${changeFromStart > 0 ? "+" : ""}${fmtIndex(changeFromStart)}% since start` : "no data yet"}${hagstofaLine}
+        <strong>Category <span class="cat-link" data-category="${category.replace(/"/g,'&quot;')}">${catName(category)}</span>:</strong><br>
+        ${changeFromStart != null ? `${changeFromStart > 0 ? "+" : ""}${fmtIndex(changeFromStart)}% since the start` : "no data yet"}${hagstofaLine}
       </div>
     `;
   }
@@ -1350,7 +796,7 @@
   async function ensureCategoryTrendsLoaded() {
     if (categoryTrends) return categoryTrends;
     try {
-      const res = await fetch("data/category-trends.json");
+      const res = await fetch(withCacheBust("data/category-trends.json"));
       categoryTrends = res.ok ? await res.json() : {};
     } catch {
       categoryTrends = {};
@@ -1359,12 +805,12 @@
   }
 
   function fmtIndex(n) {
-    return new Intl.NumberFormat("en-US", { maximumFractionDigits: 1 }).format(n);
+    return fmtNum(n, 1);
   }
 
   async function openCategory(name) {
-    const token = showModal(CATEGORY_PREFIX + encodeURIComponent(name), name);
-    modalContent.innerHTML = '<div class="status">Fetching category price trend…</div>';
+    const token = showModal(CATEGORY_PREFIX + encodeURIComponent(name), catName(name));
+    modalContent.innerHTML = '<div class="status">Fetching category trend…</div>';
 
     const trends = await ensureCategoryTrendsLoaded();
     const points = trends[name] || [];
@@ -1373,7 +819,7 @@
     const base = values.length ? values[0] : null;
     const changeFromStart = base ? Math.round(((current - base) / base) * 1000) / 10 : null;
 
-    // Filter products from current movers by category
+    // Síaðu vörurnar frá núverandi movers eftir flokki
     const categoryIncreases = currentMovers ? (currentRange === "weekly" ? currentMovers.weekly.topIncreasesByAmount : currentMovers.topIncreasesByAmount)
       .filter((it) => it.category === name) : [];
     const categoryDecreases = currentMovers ? (currentRange === "weekly" ? currentMovers.weekly.topDecreasesByAmount : currentMovers.topDecreasesByAmount)
@@ -1382,39 +828,39 @@
     const productsHtml = categoryIncreases.length || categoryDecreases.length
       ? `
         <div style="margin-top:20px;">
-          <div style="font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:0.04em; color:var(--ink-faint); margin-bottom:8px;">Products that changed</div>
+          <div class="section-label">Products that changed</div>
           ${categoryIncreases.length ? `
             <div style="margin-bottom:16px;">
-              <div style="font-size:11px; color:var(--up); font-weight:700; margin-bottom:6px;">▲ Increased (${categoryIncreases.length})</div>
+              <div style="color:var(--up); font-weight:700; margin-bottom:6px;">Went up (${categoryIncreases.length})</div>
               ${renderList(categoryIncreases, "up", currentSort)}
             </div>
           ` : ""}
           ${categoryDecreases.length ? `
             <div>
-              <div style="font-size:11px; color:var(--down); font-weight:700; margin-bottom:6px;">▼ Decreased (${categoryDecreases.length})</div>
+              <div style="color:var(--down); font-weight:700; margin-bottom:6px;">Went down (${categoryDecreases.length})</div>
               ${renderList(categoryDecreases, "down", currentSort)}
             </div>
           ` : ""}
         </div>
       `
-      : `<div class="empty" style="margin-top:20px;">No products in this category changed during this period.</div>`;
+      : `<div class="empty" style="margin-top:20px;">No products in this category changed in this period.</div>`;
 
     const hagstofaHtml = await hagstofaCategoryHtml(name);
 
     if (token !== modalToken) return;
     modalContent.innerHTML = `
-      <h2>${name}</h2>
-      <div class="modal-meta">Product category · average price change since ${points.length ? fmtDateShort(points[0][0]) : "start"}</div>
+      <h2>${catName(name)}</h2>
+      <div class="modal-meta">Category · average price change since ${points.length ? fmtDateShort(points[0][0]) : "the start"}</div>
       <div class="modal-price ${changeFromStart > 0 ? "up" : changeFromStart < 0 ? "down" : ""}">${changeFromStart != null ? `${changeFromStart > 0 ? "+" : ""}${fmtIndex(changeFromStart)}%` : "—"}</div>
-      ${sparklineSvg(points)}
-      <div class="modal-meta" style="margin-top:10px;">Average price change of all products in this category relative to the first snapshot — not an official index.</div>
+      ${priceChartHtml()}
+      <div class="modal-meta" style="margin-top:10px;">Average price change of all products in the category since our first snapshot. Not an official index.</div>
       ${hagstofaHtml}
       ${productsHtml}
     `;
-    wireSparklineHover(modalContent, (v) => {
+    wirePriceChart(modalContent, points, (v) => {
       const pct = base ? ((v - base) / base) * 100 : 0;
       return `${pct > 0 ? "+" : ""}${fmtIndex(Math.round(pct * 10) / 10)}%`;
-    });
+    }, undefined, true);
     attachLineClicks(modalContent);
   }
 
@@ -1422,7 +868,7 @@
   async function ensureCategorySubindicesLoaded() {
     if (categorySubindices === null) {
       try {
-        const res = await fetch("data/cpi-categories.json");
+        const res = await fetch(withCacheBust("data/cpi-categories.json"));
         categorySubindices = res.ok ? await res.json() : {};
       } catch {
         categorySubindices = {};
@@ -1437,7 +883,7 @@
     return `
       <div class="anova-box" style="margin-top:16px;">
         <strong>According to Statistics Iceland (official sub-index, ${fmtCpiMonth(c.month)}):</strong><br>
-        ${fmtIndex(c.index)} points · monthly change ${fmtCpiPercent(c.monthChangePercent)} · yearly change ${fmtCpiPercent(c.yearChangePercent)}
+        ${fmtIndex(c.index)} points · monthly change ${fmtCpiPercent(c.monthChangePercent)} · annual change ${fmtCpiPercent(c.yearChangePercent)}
       </div>
     `;
   }
@@ -1476,31 +922,38 @@
 
   function categoryIconSvg(name) {
     const inner = CATEGORY_ICONS[name];
-    if (!inner) return "";
+    if (!inner) return `<svg class="cat-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true"><path d="M1.5 8.2 8 1.7h6.3V8l-6.5 6.5z" fill="#FFE800" stroke="#2a2822" stroke-width=".8"/><circle cx="11.6" cy="4.4" r="1.1" fill="#2a2822"/></svg>`;
     return `<svg class="cat-icon" viewBox="0 0 16 16" width="20" height="20" aria-hidden="true">${inner}</svg>`;
   }
 
   function metaLine(it) {
-    const catHtml = it.category ? `<span class="cat-link" data-category="${it.category.replace(/"/g,'&quot;')}">${it.category}</span>` : "";
+    const catHtml = it.category ? `<span class="cat-link" data-category="${it.category.replace(/"/g,'&quot;')}">${catName(it.category)}</span>` : "";
     return [catHtml, it.brand].filter(Boolean).join(" · ");
+  }
+
+  const esc = (v) => String(v || "").replace(/"/g, "&quot;");
+  const lineAttrs = (it) => `data-sku="${it.sku}" data-name="${esc(it.name)}" data-brand="${esc(it.brand)}" data-category="${esc(it.category)}"`;
+  // Verðmiðinn: talan stór, einingin lítil.
+  function tagHtml(price, unit) {
+    const u = unit && unit.toLowerCase() !== "stk" ? "kr/" + unit.toLowerCase() : "kr";
+    return `<div class="tag">${fmtNum(price)}<small>${u}</small></div>`;
   }
 
   function renderList(items, direction, sortMode) {
     if (!items || items.length === 0) return '<div class="empty">No changes</div>';
     return items.map((it) => `
-      <div class="line ${direction}" data-sku="${it.sku}" data-name="${it.name.replace(/"/g,'&quot;')}" data-brand="${(it.brand||"").replace(/"/g,'&quot;')}" data-category="${(it.category||"").replace(/"/g,'&quot;')}">
+      <div class="line ${direction}" ${lineAttrs(it)}>
         <div class="line-icon">${categoryIconSvg(it.category)}</div>
-        <div class="name">${it.name}${it.returned ? ' <span class="returned-tag" title="The product was at this price or higher in the preceding 30 days, e.g. before an offer">↩ back to earlier price</span>' : ""}</div>
-        <div class="percent">${sortMode === "amount" ? fmtAmount(it.amount, it.unit) : fmtPercent(it.percent)}</div>
-        <div class="meta">${metaLine(it)}</div>
-        <div class="prices">${fmtISKUnit(it.priceBefore, it.unit)} → ${fmtISKUnit(it.priceAfter, it.unit)}</div>
+        <div><div class="name">${it.name}</div><div class="meta">${metaLine(it)}${it.returned ? ' <span class="returned-tag" title="The product was at this price or higher in the previous 30 days, e.g. before an offer">↩ back to earlier price</span>' : ""}</div></div>
+        <div class="delta"><div class="percent">${sortMode === "amount" ? fmtAmount(it.amount) : fmtPercent(it.percent)}</div><div class="prices">was ${fmtNum(it.priceBefore)} kr</div></div>
+        ${tagHtml(it.priceAfter, it.unit)}
       </div>
     `).join("");
   }
 
   // Shows the first 4 movers; the rest render hidden and are revealed by
-  // a single shared "see more" button below both columns.
-  const MOVERS_PREVIEW_COUNT = 4;
+  // a single shared "sjá fleiri" button below both columns.
+  const MOVERS_PREVIEW_COUNT = 8;
   function renderMoversSection(items, direction, sortMode) {
     if (!items || items.length === 0) return renderList(items, direction, sortMode);
     const visible = items.slice(0, MOVERS_PREVIEW_COUNT);
@@ -1524,18 +977,18 @@
         if (collapsed) extra.removeAttribute("hidden");
         else extra.setAttribute("hidden", "");
       });
-      btn.textContent = collapsed ? "Show fewer" : `See more (${totalExtra})`;
+      btn.textContent = collapsed ? "Show fewer" : `Show more (${totalExtra})`;
     });
   }
 
   function renderExtreme(item) {
     if (!item) return '<div class="empty">No data</div>';
     return `
-      <div class="line" data-sku="${item.sku}" data-name="${item.name.replace(/"/g,'&quot;')}" data-brand="${(item.brand||"").replace(/"/g,'&quot;')}" data-category="${(item.category||"").replace(/"/g,'&quot;')}">
+      <div class="line" ${lineAttrs(item)}>
         <div class="line-icon">${categoryIconSvg(item.category)}</div>
-        <div class="name">${item.name}</div>
-        <div class="percent">${fmtISK(item.price)}</div>
-        <div class="meta">${metaLine(item)}</div>
+        <div><div class="name">${item.name}</div><div class="meta">${metaLine(item)}</div></div>
+        <div></div>
+        ${tagHtml(item.price)}
       </div>
     `;
   }
@@ -1546,23 +999,23 @@
   }
 
   function renderVolatile(items) {
-    if (!items || items.length === 0) {
-      return '<div class="empty">Not enough data yet — coming in a few days</div>';
-    }
+    if (!items || items.length === 0) return '<div class="empty">Not enough data yet</div>';
     return items.map((it) => `
-      <div class="line" data-sku="${it.sku}" data-name="${it.name.replace(/"/g,'&quot;')}" data-brand="${(it.brand||"").replace(/"/g,'&quot;')}" data-category="${(it.category||"").replace(/"/g,'&quot;')}">
+      <div class="line" ${lineAttrs(it)}>
         <div class="line-icon">${categoryIconSvg(it.category)}</div>
-        <div class="name">${it.name}</div>
-        <div class="percent" style="color:var(--star);">${it.changes}×</div>
-        <div class="meta">${metaLine(it)}</div>
-        <div class="prices">over ${it.days} days</div>
+        <div><div class="name">${it.name}</div><div class="meta">${metaLine(it)}</div></div>
+        <div class="delta"><div class="percent">${it.changes} changes</div><div class="prices">in ${it.days} days</div></div>
+        ${tagHtml(it.lastPrice)}
       </div>
     `).join("");
   }
 
   function attachLineClicks(root) {
     root.querySelectorAll(".line[data-sku]").forEach((el) => {
-      el.addEventListener("click", () => openProduct(el.dataset.sku, el.dataset.name, el.dataset.brand, el.dataset.category));
+      const open = () => openProduct(el.dataset.sku, el.dataset.name, el.dataset.brand, el.dataset.category);
+      el.tabIndex = 0;
+      el.addEventListener("click", open);
+      el.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target === el) open(); });
     });
     root.querySelectorAll(".cat-link").forEach((el) => {
       el.addEventListener("click", (e) => {
@@ -1627,11 +1080,11 @@
   function renderShrinkAlert(alerts) {
     if (!alerts || alerts.length === 0) { shrinkAlertEl.hidden = true; return; }
     const items = alerts.slice(0, 8).map((a) =>
-      `<li>${a.name}${a.brand ? " · " + a.brand : ""} — per-kg price up ${fmtPercent(a.percent)} (${fmtISK(a.price)} unchanged)</li>`
+      `<li>${a.name}${a.brand ? " · " + a.brand : ""} — price per kg up ${fmtPercent(a.percent)} (${fmtISK(a.price)} unchanged)</li>`
     ).join("");
     shrinkAlertEl.innerHTML = `
       <strong>⚠ Possible shrinkflation</strong>
-      The sticker price is unchanged, but the per-kilo price rose anyway — meaning the package itself has likely gotten smaller:
+      The label price is unchanged but the price per kg went up, so the package has probably shrunk:
       <ul>${items}</ul>
       ${alerts.length > 8 ? `<div style="margin-top:4px;">...and ${alerts.length - 8} more.</div>` : ""}
     `;
@@ -1645,19 +1098,73 @@
       currentRange = !changed(movers) && changed(movers.weekly) ? "weekly" : "daily";
       rangeTabsEl.querySelectorAll(".range-tab").forEach((b) => b.classList.toggle("active", b.dataset.range === currentRange));
     }
-    dateLabelEl.textContent = fmtDateLong(movers.date);
+    dateLabelEl.textContent = fmtDateShort(movers.date);
     renderShrinkAlert(movers.shrinkflationAlerts);
     renderHeaderMetrics();
+    renderHero();
     renderRangeView();
   }
 
   function renderRangeView() {
+    renderViewHead();
     if (!currentMovers) return;
+    renderHeroCounts();
     renderCategoryBreakdown(rangeData(currentMovers, currentRange));
     if (currentView === "extremes") { renderExtremesView(); return; }
     if (currentView === "stats") { renderStatsView(); return; }
     if (currentView === "frozen") { renderFrozenView(); return; }
+    if (currentView === "hourly") { renderHourlyView(); return; }
     renderOverviewView();
+  }
+
+  let hourlyIndexCache = null;
+  let hourlyDayCache = new Map();
+
+  async function renderHourlyView() {
+    contentEl.innerHTML = skeletonHtml();
+    try {
+      if (hourlyIndexCache === null) {
+        hourlyIndexCache = await fetchJson("data/hourly/index.json");
+      }
+      if (hourlyIndexCache.length === 0) {
+        contentEl.innerHTML = '<div class="status">No hourly checks recorded yet.</div>';
+        return;
+      }
+
+      const latestDay = hourlyIndexCache[hourlyIndexCache.length - 1];
+      if (!hourlyDayCache.has(latestDay)) {
+        hourlyDayCache.set(latestDay, await fetchJson(`data/hourly/${latestDay}.json`));
+      }
+      const events = hourlyDayCache.get(latestDay);
+
+      if (events.length === 0) {
+        contentEl.innerHTML = `<div class="status">No price changes recorded on ${fmtDateShort(latestDay)} yet.</div>`;
+        return;
+      }
+
+      // Nýjustu breytingarnar efst.
+      const sorted = [...events].sort((a, b) => b.time.localeCompare(a.time));
+      const rows = sorted.map((e) => `
+        <div class="line" data-sku="${e.sku}" data-name="${e.name.replace(/"/g,'&quot;')}" data-brand="${(e.brand||"").replace(/"/g,'&quot;')}" data-category="${(e.category||"").replace(/"/g,'&quot;')}">
+          <div class="line-icon">${categoryIconSvg(e.category)}</div>
+          <div class="name">${e.name}</div>
+          <div class="percent ${e.percent > 0 ? "up" : e.percent < 0 ? "down" : ""}">${fmtPercent(e.percent)}</div>
+          <div class="meta">${metaLine(e)} · ${e.time}</div>
+          <div class="prices">${fmtISKUnit(e.priceBefore, e.unit)} → ${fmtISKUnit(e.priceAfter, e.unit)}</div>
+        </div>
+      `).join("");
+
+      contentEl.innerHTML = `
+        <div class="section-label">Price changes by hour — ${fmtDateShort(latestDay)}</div>
+        <p class="fine">
+          Checked hourly.
+        </p>
+        ${rows}
+      `;
+      attachLineClicks(contentEl);
+    } catch (e) {
+      showRetryError(contentEl, e, renderHourlyView);
+    }
   }
 
 
@@ -1666,23 +1173,24 @@
     if (!c) return `${label}: no data`;
     const cls = c.amount > 0 ? "up" : c.amount < 0 ? "down" : "";
     const sign = c.amount > 0 ? "+" : "";
-    return `${label}: <span class="${cls}">${sign}${new Intl.NumberFormat("en-US").format(c.amount)} kr (${c.percent == null ? "—" : fmtPercent(c.percent)})</span>`;
+    return `${label}: <span class="${cls}">${sign}${fmtNum(c.amount)} kr (${c.percent == null ? "—" : fmtPercent(c.percent)})</span>`;
   }
 
-  function frozenSummary(all) {
-    if (!frozenCache.ended) {
-      const has = all.filter((p) => p.shelfSince);
-      const up = has.filter((p) => p.shelfSince.amount > 0);
-      const down = has.filter((p) => p.shelfSince.amount < 0).length;
-      const same = has.length - up.length - down;
-      const kgSame = up.filter((p) => p.chargedByWeight && p.kgSince && p.kgSince.amount === 0).length;
-      return `Since ${fmtDateShort(frozenCache.baseDate || "2026-09-23")}, the label price of <strong>${up.length}</strong> products has gone up, <strong>${down}</strong> gone down and <strong>${same}</strong> stayed the same.${kgSame ? ` The price per kg is unchanged for ${kgSame} of those that went up.` : ""}<br>The freeze ends on 31 December. From 1 January this tab shows which products increase afterwards.`;
-    }
-    const known = all.filter((p) => p.sinceEnd);
-    const cmp = known.length;
-    const up = known.filter((p) => p.sinceEnd.amount > 0).length;
-    const down = known.filter((p) => p.sinceEnd.amount < 0).length;
-    return `The freeze ended on 31 December 2026. Since then <strong>${up} of ${cmp}</strong> products have increased and ${down} decreased.`;
+  function frozenFigs(all) {
+    const key = frozenCache.ended ? "sinceEnd" : "shelfSince";
+    const has = all.filter((p) => p[key]);
+    const up = has.filter((p) => p[key].amount > 0);
+    const down = has.filter((p) => p[key].amount < 0).length;
+    const kgSame = frozenCache.ended ? 0 : up.filter((p) => p.chargedByWeight && p.kgSince && p.kgSince.amount === 0).length;
+    const since = frozenCache.ended ? "31 December" : fmtDateShort(frozenCache.baseDate || "2026-09-23");
+    const fig = (n, label) => `<div class="fig"><b>${fmtNum(n)}</b>${label}</div>`;
+    const kgNote = !kgSame ? "" : `, but the price per kg is unchanged for ${kgSame === up.length ? "all of them" : kgSame + " of them"}`;
+    return `<div class="totals">
+        ${fig(up.length, `have gone up since ${since}${kgNote}`)}
+        ${fig(down, `have gone down since ${since}`)}
+        ${fig(has.length - up.length - down, "are unchanged")}
+      </div>
+      ${frozenCache.ended ? "" : '<p class="range-note">The freeze ends on 31 December. From 1 January this page shows which products go up afterwards.</p>'}`;
   }
 
   // Aðaltala línunnar: breyting frá lokum frystingar eftir áramót, annars verð á miða frá viðmiðsdegi.
@@ -1700,11 +1208,11 @@
     const before = frozenCache.beforeDate ? fmtDateShort(frozenCache.beforeDate) : "—";
     const rows = [
       frozenCache.ended ? `<strong>${frozenChange(p.sinceEnd, `Since the freeze ended (${fmtDateShort(frozenCache.endDate)})`)}</strong>` : "",
-      frozenChange(p.shelfSince, `Shelf price since ${base}`),
+      frozenChange(p.shelfSince, `Label price since ${base}`),
       p.chargedByWeight ? frozenChange(p.kgSince, `Price per kg since ${base}`) : "",
-      p.priceAtFreeze != null ? frozenChange(p.freezeCmp, `vs. Krónan's freeze price (${fmtISKUnit(p.priceAtFreeze, p.chargedByWeight ? "kg" : null)})`) : "",
-      frozenChange(p.shelfBefore, `2 days before, shelf (${before} → ${base})`),
-      p.chargedByWeight ? frozenChange(p.kgBefore, `2 days before, per kg`) : "",
+      p.priceAtFreeze != null ? frozenChange(p.freezeCmp, `Krónan's price at the freeze (${fmtISKUnit(p.priceAtFreeze, p.chargedByWeight ? "kg" : null)})`) : "",
+      frozenChange(p.shelfBefore, `2 days before, label (${before} → ${base})`),
+      p.chargedByWeight ? frozenChange(p.kgBefore, `2 days before, price per kg`) : "",
     ].filter(Boolean);
     rows.push(`Increases: ${p.rises || 0} · Decreases: ${p.falls || 0}`);
     return rows.join("<br>") + ` · ${p.sku}`;
@@ -1722,32 +1230,35 @@
   async function renderFrozenView() {
     contentEl.innerHTML = skeletonHtml();
     try {
+      // no-cache: endurstaðfestir alltaf við netþjóninn, svo gömul útgáfa úr skyndiminni vafrans
+      // (án nýrra reita) valdi ekki villum.
       if (frozenCache === null) {
         const res = await fetch("data/frozen-prices.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         frozenCache = await res.json();
-        if (frozenCache.ended) frozenSort = "endUp";
+        if (frozenCache.ended) { frozenSort = "endUp"; renderViewHead(); }
       }
       const all = frozenCache.products || [];
       if (all.length === 0) {
-        contentEl.innerHTML = `<div class="status">No SKUs with frozen prices found yet.</div>`;
+        contentEl.innerHTML = `<div class="status">No products with frozen prices found yet.</div>`;
         return;
       }
       const cats = [...new Set(all.map((p) => (p.categoryPath || "").split("/")[0].trim()).filter(Boolean))].sort();
       contentEl.innerHTML = `
-        <div class="section-label">${frozenCache.ended ? "What happened after the price freeze?" : "Products with frozen prices according to Krónan"}</div>
-        <p class="range-note">${frozenSummary(all)}</p>
-        <p style="font-size:11px; color:var(--ink-faint); margin:-4px 0 12px;">${frozenCache.ended ? "Products Krónan said had frozen prices" : "Products Krónan says have frozen prices"} through 31 December 2026 (<a href="https://kronan.is/frysting-voruverds" target="_blank" rel="noopener">kronan.is/frysting-voruverds</a>). ${frozenCache.ended ? "Prices refreshed daily." : "Refreshed daily."} (${all.length} SKUs)</p>
-        <select id="frozenCategorySelect" class="extremes-category-select">
+        ${frozenFigs(all)}
+        <p class="fine">${frozenCache.ended ? "Products that Krónan said had" : "Products that Krónan says have"} frozen prices until 31 December 2026 (<a href="https://kronan.is/frysting-voruverds" target="_blank" rel="noopener">kronan.is/frysting-voruverds</a>). ${frozenCache.ended ? "Prices are updated daily." : "The list is fetched daily."} (${all.length} products)</p>
+        <div class="filters">
+        <input id="frozenFilterInput" class="search-input" placeholder="Filter by name or product number…" value="${frozenFilter.replace(/"/g,'&quot;')}" autocomplete="off" />
+        <select id="frozenCategorySelect" aria-label="Category" class="extremes-category-select">
           <option value="">All categories</option>
-          ${cats.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === frozenCategory ? "selected" : ""}>${c}</option>`).join("")}
+          ${cats.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === frozenCategory ? "selected" : ""}>${catName(c)}</option>`).join("")}
         </select>
-        <input id="frozenFilterInput" class="search-input" style="margin:8px 0 12px;" placeholder="Filter by name or SKU…" value="${frozenFilter.replace(/"/g,'&quot;')}" autocomplete="off" />
-        <div style="display:flex; gap:12px; align-items:center; flex-wrap:wrap; margin-bottom:12px;">
-          <select id="frozenSortSelect" class="extremes-category-select" style="margin:0;" aria-label="Sort">${frozenCache.ended ? `<option value="endUp" ${frozenSort === "endUp" ? "selected" : ""}>Biggest increase after the freeze (%)</option>` : ""}<option value="name" ${frozenSort === "name" ? "selected" : ""}>Name</option><option value="pctUp" ${frozenSort === "pctUp" ? "selected" : ""}>Biggest increase (%)</option><option value="pctDown" ${frozenSort === "pctDown" ? "selected" : ""}>Biggest decrease (%)</option><option value="rises" ${frozenSort === "rises" ? "selected" : ""}>Most increases</option><option value="falls" ${frozenSort === "falls" ? "selected" : ""}>Most decreases</option></select>
-          <label style="font-size:12px; cursor:pointer;"><input type="checkbox" id="frozenHideUnchanged" ${frozenHideUnchanged ? "checked" : ""} /> Hide products at the same price as 23 Sep</label>
-          ${frozenCache.ended ? `<label style="font-size:12px; cursor:pointer;"><input type="checkbox" id="frozenOnlyRisen" ${frozenOnlyRisen ? "checked" : ""} /> Only products that increased after the freeze</label>` : ""}
-          <span id="frozenCount" style="font-size:11px; color:var(--ink-faint);"></span>
+          <select id="frozenSortSelect" class="extremes-category-select" aria-label="Sort">${frozenCache.ended ? `<option value="endUp" ${frozenSort === "endUp" ? "selected" : ""}>Biggest increase after the freeze (%)</option>` : ""}<option value="name" ${frozenSort === "name" ? "selected" : ""}>Name</option><option value="pctUp" ${frozenSort === "pctUp" ? "selected" : ""}>Biggest increase (%)</option><option value="pctDown" ${frozenSort === "pctDown" ? "selected" : ""}>Biggest decrease (%)</option><option value="rises" ${frozenSort === "rises" ? "selected" : ""}>Most increases</option><option value="falls" ${frozenSort === "falls" ? "selected" : ""}>Most decreases</option></select>
+        </div>
+        <div class="checks">
+          <label><input type="checkbox" id="frozenHideUnchanged" ${frozenHideUnchanged ? "checked" : ""} /> Hide products at the same price as on 23 Sept</label>
+          ${frozenCache.ended ? `<label><input type="checkbox" id="frozenOnlyRisen" ${frozenOnlyRisen ? "checked" : ""} /> Only products that went up after the freeze</label>` : ""}
+          <span id="frozenCount"></span>
         </div>
         <div id="frozenList"></div>
       `;
@@ -1760,7 +1271,7 @@
           if (frozenCategory && cat !== frozenCategory) return false;
           if (frozenOnlyRisen && !(p.sinceEnd && p.sinceEnd.amount > 0)) return false;
           if (frozenHideUnchanged) {
-            // Sama verð og 23. sept.: verð á miða óbreytt (og kílóverð líka fyrir vigtarvörur).
+            // Sama verð og 23 Sept: verð á miða óbreytt (og kílóverð líka fyrir vigtarvörur).
             const same = p.shelfSince && p.shelfSince.amount === 0 && (!p.chargedByWeight || (p.kgSince && p.kgSince.amount === 0));
             if (same) return false;
           }
@@ -1779,7 +1290,7 @@
         else if (frozenSort === "pctDown") items.sort(byNum(pct, -1));
         else if (frozenSort === "rises") items.sort(byNum((p) => p.rises || 0, 1));
         else if (frozenSort === "falls") items.sort(byNum((p) => p.falls || 0, 1));
-        document.getElementById("frozenCount").textContent = `${items.length} / ${all.length} shown`;
+        document.getElementById("frozenCount").textContent = `${items.length} / ${all.length} products shown`;
         if (items.length === 0) { listEl.innerHTML = '<div class="empty">No products match the filter.</div>'; return; }
         listEl.innerHTML = items.slice(0, frozenLimit).map((p) => {
           const category = (p.categoryPath || "").split("/")[0].trim();
@@ -1788,10 +1299,9 @@
           return `
             <div class="line frozen-line" data-sku="${p.sku}" data-name="${p.name.replace(/"/g,'&quot;')}" data-brand="${(p.brand||"").replace(/"/g,'&quot;')}" data-category="${category.replace(/"/g,'&quot;')}">
               <div class="line-icon">${categoryIconSvg(category)}</div>
-              <div class="name">${p.name}</div>
-              <div class="percent">${fmtISKUnit(price, unit)}</div>
-              <div class="meta">${metaLine({ category, brand: p.brand })}</div>
+              <div><div class="name">${p.name}</div><div class="meta">${metaLine({ category, brand: p.brand })}</div></div>
               <div class="frozen-change">${frozenMain(p)}</div>
+              ${tagHtml(price, unit)}
               <details><summary>Details</summary>${frozenLines(p)}</details>
             </div>`;
         }).join("") + (items.length > frozenLimit ? `<button type="button" class="see-more-btn" id="frozenMore">Show more (${items.length - frozenLimit} left)</button>` : "");
@@ -1824,19 +1334,19 @@
     contentEl.innerHTML = `
       <select id="extremesCategorySelect" class="extremes-category-select">
         <option value="">All categories</option>
-        ${categories.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === currentExtremesCategory ? "selected" : ""}>${c}</option>`).join("")}
+        ${categories.map((c) => `<option value="${c.replace(/"/g,'&quot;')}" ${c === currentExtremesCategory ? "selected" : ""}>${catName(c)}</option>`).join("")}
       </select>
       <div class="two-col-grid">
         <section>
-          <div class="section-label">5 cheapest products</div>
+          <div class="section-label">Cheapest</div>
           ${renderExtremeList(data.cheapest)}
         </section>
         <section>
-          <div class="section-label">5 most expensive products</div>
+          <div class="section-label">Most expensive</div>
           ${renderExtremeList(data.mostExpensive)}
         </section>
       </div>
-      <div class="section-label">★ Most volatile products</div>
+      <div class="section-label">Most volatile prices</div>
       ${renderVolatile(movers.mostVolatile)}
     `;
     document.getElementById("extremesCategorySelect").addEventListener("change", (e) => {
@@ -1852,9 +1362,9 @@
 
     if (currentRange !== "daily" && !rd.comparedTo) {
       const messages = {
-        weekly: "Not enough data yet to compare with last week — coming in a few days.",
-        monthly: "Not enough data yet to compare with last month — coming as the history grows.",
-        mtd: "No earlier snapshot yet this month to compare with — check back tomorrow.",
+        weekly: "Not enough data yet to compare with last week.",
+        monthly: "Not enough data yet to compare with last month.",
+        mtd: "No earlier snapshot this month to compare with yet.",
       };
       contentEl.innerHTML = `<div class="status">${messages[currentRange] || "Not enough data yet."}</div>`;
       return;
@@ -1865,19 +1375,20 @@
     const totalExtra = Math.max((upList?.length || 0) - MOVERS_PREVIEW_COUNT, 0) + Math.max((downList?.length || 0) - MOVERS_PREVIEW_COUNT, 0);
 
     contentEl.innerHTML = `
-      ${!rangeChosen && currentRange === "weekly" ? `<p class="range-note">No price changes in the last 24 hours — showing the last week.</p>` : ""}
+      ${!rangeChosen && currentRange === "weekly" ? `<p class="range-note">No price changes in the last 24 hours, so here is the last week.</p>` : ""}
       <div class="two-col-grid">
         <section class="col-up">
-          <div class="section-label up">Biggest increases (${rd.increasedCount ?? 0})</div>
-          ${rd.returnedCount ? `<div class="range-note">${rd.returnedCount} back to an earlier price</div>` : ""}
+          <h2 class="section-label up">Biggest increases</h2>
+          <p class="sub">${rd.increasedCount ?? 0} products went up${rd.returnedCount ? `, of which ${rd.returnedCount} returned to an earlier price` : ""}</p>
           ${renderMoversSection(upList, "up", currentSort)}
         </section>
         <section class="col-down">
-          <div class="section-label down">Biggest decreases (${rd.decreasedCount ?? 0})</div>
+          <h2 class="section-label down">Biggest decreases</h2>
+          <p class="sub">${rd.decreasedCount ?? 0} products went down</p>
           ${renderMoversSection(downList, "down", currentSort)}
         </section>
       </div>
-      ${totalExtra > 0 ? `<button type="button" class="see-more-btn">See more (${totalExtra})</button>` : ""}
+      ${totalExtra > 0 ? `<button type="button" class="see-more-btn">Show more (${totalExtra})</button>` : ""}
     `;
     attachLineClicks(contentEl);
     attachSeeMoreToggle(contentEl, totalExtra);
@@ -1895,14 +1406,14 @@
     return `<div class="two-col-grid"><section>${col()}</section><section>${col()}</section></div>`;
   }
 
-  // Fetch JSON with a timeout so the user isn't stuck on a skeleton
-  // forever if the network is slow or dead — throws with .status (HTTP
-  // code) or .isTimeout so callers can show the right message.
+  // Sækir JSON með tímamörkum svo notandinn hangi ekki endalaust á
+  // skeleton-hleðslu ef netið er hægt/dautt — kastar villu með .status
+  // (HTTP-kóða) eða .isTimeout svo við getum sýnt réttu skilaboðin.
   async function fetchJson(url, timeoutMs = 15000) {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-      const res = await fetch(url, { signal: controller.signal });
+      const res = await fetch(withCacheBust(url), { signal: controller.signal });
       clearTimeout(timer);
       if (!res.ok) {
         const err = new Error(`HTTP ${res.status}`);
@@ -1921,16 +1432,16 @@
     }
   }
 
-  // Shows a friendly error + retry button instead of leaving a stuck
-  // skeleton or a confusing blank page.
+  // Sýnir vinaleg villuskilaboð + "Reyna aftur" hnapp í staðinn fyrir að
+  // skeleton-hleðslan hangi endalaust eða síðan sýni tóma/ruglingslega síðu.
   function showRetryError(container, err, retryFn) {
     const message = err?.isTimeout
-      ? "This is taking longer than usual — the network might be slow or unstable."
-      : "Couldn't load the data. Check your internet connection.";
+      ? "This is taking longer than usual. Your connection may be slow or unstable."
+      : "Could not fetch the data. Check your internet connection.";
     container.innerHTML = `
       <div class="status status-error">
         ${message}
-        <button type="button" class="retry-btn">Retry</button>
+        <button type="button" class="retry-btn">Try again</button>
       </div>
     `;
     container.querySelector(".retry-btn").addEventListener("click", retryFn);
@@ -2025,7 +1536,7 @@
 
   const CPI_MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   function fmtCpiMonth(m) {
-    // "2026M05" -> "May 2026"
+    // "2026M05" -> "maí 2026"
     if (!m) return "";
     const [y, mm] = m.split("M");
     return `${CPI_MONTH_NAMES[Number(mm) - 1]} ${y}`;
@@ -2033,7 +1544,7 @@
   function fmtCpiPercent(p) {
     if (p === null || p === undefined || Number.isNaN(p)) return "—";
     const sign = p > 0 ? "+" : "";
-    return `${sign}${p.toFixed(1)}%`;
+    return `${sign}${p.toFixed(2)}%`.replace(".", ",");
   }
   function cpiDirClass(p) {
     if (p === null || p === undefined) return "";
@@ -2047,7 +1558,7 @@
 
   async function loadCpi() {
     try {
-      const res = await fetch("data/cpi.json");
+      const res = await fetch(withCacheBust("data/cpi.json"));
       cachedCpiData = res.ok ? await res.json() : null;
     } catch (e) {
       cachedCpiData = null;
@@ -2057,41 +1568,100 @@
   }
 
   function renderHeaderMetrics() {
-    const item = (label, month, yearPct, monthPct, note, emphasizeMonth) => {
-      const primary = emphasizeMonth ? monthPct : yearPct;
-      const primaryCls = emphasizeMonth ? cpiDirClass(monthPct) : cpiDirClass(yearPct);
-      const primarySuffix = emphasizeMonth ? "MoM" : "YoY";
-      const secondary = emphasizeMonth ? yearPct : monthPct;
-      const secondarySuffix = emphasizeMonth ? "YoY" : "MoM";
-      return `
-        <span class="header-cpi-item" title="${fmtCpiMonth(month)}${note ? " — " + note : ""}">
-          <span class="header-cpi-label">${label}</span>
-          <span class="header-cpi-val ${primaryCls}">${fmtCpiPercent(primary)}</span> ${primarySuffix}
-          ${secondary != null ? `<span style="opacity:0.6;">(${fmtCpiPercent(secondary)} ${secondarySuffix})</span>` : ""}
-        </span>
-      `;
-    };
-
+    const fig = (val, label, title) => `<div class="fig" title="${title}"><b>${fmtCpiPercent(val)}</b>${label}</div>`;
     const parts = [];
+    const m = currentMovers?.monthly;
+    const pct = m?.isPartialPeriod ? m.avgPercentChangeProjected : m?.avgPercentChange;
+    if (pct != null) {
+      parts.push(fig(pct, `Average change at Krónan in a month${m.isPartialPeriod ? " (estimated)" : ""}`,
+        "Average % change across all comparable products in the last month (unchanged products count as 0%). Not an official figure"));
+    }
+    const food = cachedCpiData?.food;
+    if (food) parts.push(fig(food.monthChangePercent, `Official food price index in a month, ${fmtCpiPercent(food.yearChangePercent)} in a year`, fmtCpiMonth(food.month)));
+    headerCpi.innerHTML = parts.join("");
+  }
 
-    const kronanPct = currentMovers?.monthly?.avgPercentChange;
-    if (kronanPct != null) {
-      const cls = kronanPct > 0 ? "up" : kronanPct < 0 ? "down" : "";
-      parts.push(`
-        <span class="header-cpi-item" title="Average % change across all products that changed at Kronan last month — not an official figure">
-          <span class="header-cpi-label">Kronan · last month</span>
-          <span class="header-cpi-val ${cls}">${kronanPct > 0 ? "+" : ""}${kronanPct}%</span>
-        </span>
-      `);
+  const RANGE_WORDS = { daily: "in the last 24 hours", weekly: "in the last week", monthly: "in the last month" };
+  function renderHeroCounts() {
+    const rd = rangeData(currentMovers, currentRange);
+    document.getElementById("heroCounts").innerHTML = [["increasedCount", "went up"], ["decreasedCount", "went down"]]
+      .map(([k, w]) => `<div class="fig"><b>${fmtNum(rd[k] ?? 0)}</b>products ${w} ${RANGE_WORDS[currentRange]}</div>`).join("");
+  }
+
+  // ---------- forsíðufréttin: verðþróun flokka ----------
+  async function renderHero() {
+    const all = await ensureCategoryTrendsLoaded();
+    const date = currentMovers?.date;
+    const rows = Object.entries(all)
+      .filter(([n]) => n !== "Óskilgreint")
+      .map(([name, pts]) => ({ name, pts: pts.filter((p) => p[0] <= date) }))
+      .filter((r) => r.pts.length > 1)
+      .map((r) => ({ ...r, pct: Math.round((r.pts.at(-1)[1] / r.pts[0][1] - 1) * 1000) / 10 }))
+      .sort((a, b) => b.pct - a.pct);
+    const box = document.getElementById("heroChart");
+    if (rows.length < 3) { box.innerHTML = ""; return; }
+    const top = rows[0], second = rows[1], last = rows.at(-1);
+    const start = rows.map((r) => r.pts[0][0]).sort()[0];
+    const p = (n) => fmtNum(Math.abs(n), 1) + "%";
+    if (top.pct > 0) {
+      document.getElementById("heroTitle").textContent = `${catName(top.name)} up ${p(top.pct)} since ${fmtDateShort(start)}`;
+      document.getElementById("heroText").textContent =
+        `${second.pct > 0 ? `Next is ${catName(second.name)}, up ${p(second.pct)}. ` : ""}${last.pct < 0 ? `Prices have fallen most in ${catName(last.name)}, by ${p(last.pct)}. ` : ""}The lines show the average price change in each category.`;
     }
 
-    if (cachedCpiData && cachedCpiData.food) {
-      parts.push(item("Food Price Index", cachedCpiData.food.month, cachedCpiData.food.yearChangePercent, cachedCpiData.food.monthChangePercent, "an independent index, not part of the CPI", true));
+    const W = box.clientWidth, H = box.clientHeight;
+    if (!W) return;
+    const named = [...new Set([...rows.slice(0, 3), last])];
+    const small = W < 520, label = (r) => `${catName(r.name)} ${fmtPercent(r.pct)}`;
+    const R = Math.min(W * 0.46, Math.max(...named.map((r) => label(r).length)) * (small ? 7 : 8.2) + 14);
+    const L = 34, T = 14, B = 26;
+    const t = (d) => Date.parse(d), t0 = t(start), t1 = t(date);
+    const vals = rows.flatMap((r) => r.pts.map((q) => (q[1] / r.pts[0][1] - 1) * 100));
+    const lo = Math.min(-1, ...vals), hi = Math.max(1, ...vals);
+    const x = (d) => L + ((t(d) - t0) / (t1 - t0)) * (W - L - R);
+    const y = (v) => T + ((hi - v) / (hi - lo)) * (H - T - B);
+    const step = [1, 2, 5, 10, 20, 50].find((s) => (hi - lo) / s <= 6) || 100;
+    let grid = "";
+    for (let v = Math.ceil(lo / step) * step; v <= hi; v += step) {
+      grid += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ink)" stroke-width="${v === 0 ? 1.5 : 1}" opacity="${v === 0 ? 1 : 0.16}"/><text x="${L - 8}" y="${y(v) + 4}" text-anchor="end">${v > 0 ? "+" : ""}${fmtNum(v)}%</text>`;
     }
+    let months = "";
+    for (const d = new Date(start.slice(0, 7) + "-01T00:00:00Z"); d.getTime() <= t1; d.setUTCMonth(d.getUTCMonth() + 1)) {
+      const iso = d.toISOString().slice(0, 10);
+      if (iso >= start && x(iso) < W - R - 20) months += `<text x="${x(iso)}" y="${H - 4}">${MONTH_NAMES[d.getUTCMonth()].slice(0, 3)}</text>`;
+    }
+    const path = (r) => "M" + r.pts.map((q) => `${x(q[0]).toFixed(1)} ${y((q[1] / r.pts[0][1] - 1) * 100).toFixed(1)}`).join("L");
+    const line = (r, a) => `<path d="${path(r)}" fill="none" stroke-linejoin="round" stroke-linecap="round" ${a}/>`;
+    // merkimiðar færðir í sundur svo þeir skarist ekki
+    const labels = named.map((r) => ({ r, y: y(r.pct) })).sort((a, b) => a.y - b.y);
+    const gap = small ? 18 : 21;
+    labels.forEach((l, i) => { if (i) l.y = Math.max(l.y, labels[i - 1].y + gap); });
+    box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Category price trends since ${fmtDateShort(start)}">${grid}${months}
+      ${rows.filter((r) => !named.includes(r)).map((r) => line(r, 'stroke="var(--ink)" stroke-width="1" opacity=".5"')).join("")}
+      ${named.slice(1).map((r) => line(r, 'stroke="var(--ink)" stroke-width="2.5"')).join("")}
+      ${line(top, 'stroke="var(--up)" stroke-width="5"')}
+      ${labels.map(({ r, y: ly }) => `<circle cx="${W - R}" cy="${y(r.pct)}" r="${r === top ? 6 : 4}" fill="${r === top ? "var(--up)" : "var(--ink)"}"/><text class="lbl" data-category="${esc(r.name)}" x="${W - R + 11}" y="${ly + 5}" ${r === top ? 'style="fill:var(--up)"' : ""}>${label(r)}</text>`).join("")}</svg>`;
+    box.querySelectorAll(".lbl").forEach((el) => el.addEventListener("click", () => openCategory(el.dataset.category)));
+  }
+  let heroWidth = 0;
+  new ResizeObserver(([e]) => {
+    const w = Math.round(e.contentRect.width);
+    if (w && w !== heroWidth) { heroWidth = w; if (currentMovers) renderHero(); }
+  }).observe(document.getElementById("heroChart"));
 
-    if (parts.length === 0) { headerCpi.style.display = "none"; return; }
-    headerCpi.innerHTML = parts.join('<span class="header-cpi-divider" aria-hidden="true"></span>');
-    headerCpi.style.display = "";
+  const VIEW_HEADS = {
+    frozen: ["Frozen prices", "The products Krónan says will keep the same price until 31 December 2026, compared with their actual prices."],
+    extremes: ["Cheapest, dearest and most volatile", "The products at each end of the price range, and those that change price most often."],
+    stats: ["Which weekdays do prices change?", "All recorded increases and decreases, by day of the week."],
+  };
+  function renderViewHead() {
+    document.body.dataset.view = currentView;
+    const h = VIEW_HEADS[currentView];
+    if (h && currentView === "frozen" && frozenCache?.ended) {
+      h[0] = "What happened after the price freeze?";
+      h[1] = "The products Krónan said would keep the same price until 31 December 2026, and what they cost now.";
+    }
+    if (h) { document.getElementById("viewTitle").textContent = h[0]; document.getElementById("viewText").textContent = h[1]; }
   }
 
   const categoriesCard = document.getElementById("categoriesCard");
@@ -2105,31 +1675,51 @@
     return weekdayStatsCache;
   }
 
-  function tukeyTable(pairs, label) {
-    if (!pairs) {
-      return `<div class="anova-box"><strong>Tukey HSD — ${label}:</strong> not computable (the ANOVA itself wasn't computable for this metric).</div>`;
-    }
-    const rows = pairs.map((p) => `
-      <tr>
-        <td>${WEEKDAY_NAMES_EN[p.a] || p.a} – ${WEEKDAY_NAMES_EN[p.b] || p.b}</td>
-        <td>${p.diff > 0 ? "+" : ""}${p.diff}</td>
-        <td>${p.q}</td>
-        <td>${p.p < 0.001 ? "<0.001" : p.p.toFixed(3)}</td>
-        <td>${p.p < 0.05 ? '<strong style="color:var(--up);">Yes</strong>' : "No"}</td>
-      </tr>
-    `).join("");
-    const anySig = pairs.some((p) => p.p < 0.05);
+
+
+
+  function weekdayBarChart(days) {
+    const w = 640, h = 220, padL = 36, padR = 12, padT = 14, padB = 30;
+    const plotW = w - padL - padR, plotH = h - padT - padB;
+    const maxVal = Math.max(1, ...days.map(([, d]) => Math.max(d.up, d.down)));
+    const n = days.length || 1;
+    const groupW = plotW / n;
+    const barW = Math.min(26, groupW * 0.34);
+
+    const yTicks = 4;
+    const yAxis = Array.from({ length: yTicks + 1 }, (_, i) => {
+      const v = Math.round((maxVal * i) / yTicks);
+      const y = padT + plotH - (v / maxVal) * plotH;
+      return `
+        <line x1="${padL}" y1="${y.toFixed(1)}" x2="${w - padR}" y2="${y.toFixed(1)}" stroke="var(--rule)" stroke-width="1" />
+        <text x="${padL - 6}" y="${y.toFixed(1)}" text-anchor="end" dominant-baseline="middle" font-size="13" fill="var(--ink-faint)">${v}</text>
+      `;
+    }).join("");
+
+    const bars = days.map(([name, d], i) => {
+      const cx = padL + groupW * i + groupW / 2;
+      const upH = (d.up / maxVal) * plotH;
+      const downH = (d.down / maxVal) * plotH;
+      const upX = cx - barW - 2;
+      const downX = cx + 2;
+      const upY = padT + plotH - upH;
+      const downY = padT + plotH - downH;
+      return `
+        <rect x="${upX.toFixed(1)}" y="${upY.toFixed(1)}" width="${barW.toFixed(1)}" height="${upH.toFixed(1)}" fill="var(--up)" rx="2" />
+        <rect x="${downX.toFixed(1)}" y="${downY.toFixed(1)}" width="${barW.toFixed(1)}" height="${downH.toFixed(1)}" fill="var(--down)" rx="2" />
+        <text x="${cx.toFixed(1)}" y="${h - padB + 16}" text-anchor="middle" font-size="13" fill="var(--ink-faint)">${dayName(name).slice(0, 3)}</text>
+      `;
+    }).join("");
+
     return `
-      <div class="anova-box">
-        <strong>Tukey HSD — ${label}:</strong> pairwise comparison across all weekdays, corrected for multiple comparisons (unlike the p-values in the table above).<br>
-        ${anySig ? "At least one pair is significantly different." : "No individual pair reaches significance (p ≥ 0.05 for all pairs) — even when the overall ANOVA is significant, this can happen when the sample per day is small; the pairwise test is more conservative."}
-        <div class="table-scroll">
-          <table class="anova-table" style="margin-top:8px; min-width:420px;">
-            <thead><tr><th>Pair</th><th>Diff</th><th>q</th><th>p</th><th>Significant?</th></tr></thead>
-            <tbody>${rows}</tbody>
-          </table>
-        </div>
+      <div style="display:flex; gap:16px; align-items:center; font-size:15px; margin-bottom:6px;">
+        <span><span style="display:inline-block; width:9px; height:9px; background:var(--up); border-radius:2px; margin-right:4px;"></span>Increases</span>
+        <span><span style="display:inline-block; width:9px; height:9px; background:var(--down); border-radius:2px; margin-right:4px;"></span>Decreases</span>
       </div>
+      <svg viewBox="0 0 ${w} ${h}" style="width:100%; height:auto; display:block;">
+        ${yAxis}
+        ${bars}
+      </svg>
     `;
   }
 
@@ -2160,70 +1750,74 @@
 
     const weekdayRows = days.map(([name, d]) => `
       <tr>
-        <td>${WEEKDAY_NAMES_EN[name] || name}</td>
+        <td>${dayName(name)}</td>
         <td>${d.days}</td>
         <td>${d.up}</td>
         <td>${d.down}</td>
-        <td>${d.avgUpRate != null ? d.avgUpRate + "%" : "—"}</td>
-        <td>${d.avgDownRate != null ? d.avgDownRate + "%" : "—"}</td>
         <td>${fmtP(d.pUp)}</td>
         <td>${fmtP(d.pDown)}</td>
+        <td>${fmtP(d.pCombined)}</td>
       </tr>
     `).join("");
 
+    const weekdayChartHtml = weekdayBarChart(days);
+
     contentEl.innerHTML = `
       <div class="stats-view">
-      <div class="section-label">Summary</div>
-      <table class="anova-table" style="margin-bottom:18px;">
-        <tbody>
-          <tr><td>Days in the dataset</td><td>${totalDays}</td></tr>
-          <tr><td>Total increases recorded</td><td>${totalUp}</td></tr>
-          <tr><td>Total decreases recorded</td><td>${totalDown}</td></tr>
-        </tbody>
-      </table>
-
-      <div class="section-label">Increases and decreases by weekday</div>
-      <p style="font-size:11px; color:var(--ink-faint); margin:-4px 0 10px;">
-        The p-values compare each day against all other days combined (Welch's t-test) — red/bold means that day stands out significantly (p &lt; 0.05). Note: not corrected for multiple comparisons, so treat this as a signal rather than a final verdict.
-      </p>
-      <div class="table-scroll">
-        <table class="anova-table" style="margin-bottom:8px; min-width:560px;">
-          <thead><tr><th>Weekday</th><th>Days</th><th>▲ count</th><th>▼ count</th><th>Mean ▲ rate</th><th>Mean ▼ rate</th><th>p (▲)</th><th>p (▼)</th></tr></thead>
-          <tbody>${weekdayRows}</tbody>
-        </table>
+      <div class="totals">
+        <div class="fig"><b>${fmtNum(totalDays)}</b>days in the dataset</div>
+        <div class="fig"><b>${fmtNum(totalUp)}</b>increases recorded</div>
+        <div class="fig"><b>${fmtNum(totalDown)}</b>decreases recorded</div>
       </div>
+      <div class="section-label">Increases and decreases by weekday</div>
+      <p class="fine">
+        The p-values compare each day with all the other days combined (Welch t-test). Red and bold means that day differs significantly (p &lt; 0.05). "p (total)" tests the overall number of changes that day, regardless of direction. This is not corrected for multiple comparisons, so treat it as a hint, not a verdict.
+      </p>
+      <div class="chart-range-tabs" id="weekdayViewTabs" style="margin:0 0 10px;">
+        <button type="button" class="chart-range-tab active" data-view="table">Table</button>
+        <button type="button" class="chart-range-tab" data-view="chart">Chart</button>
+      </div>
+      <div id="weekdayTableWrap">
+        <div class="table-scroll">
+          <table class="anova-table" style="min-width:600px;">
+            <thead><tr><th>Weekday</th><th>Days</th><th>▲ count</th><th>▼ count</th><th>p (▲)</th><th>p (▼)</th><th>p (total)</th></tr></thead>
+            <tbody>${weekdayRows}</tbody>
+          </table>
+        </div>
+      </div>
+      <div id="weekdayChartWrap" hidden>${weekdayChartHtml}</div>
 
-      <div class="section-label" style="margin-top:18px;">ANOVA tests</div>
-      ${anovaHtml(stats.anovaUp, "increase rate")}
-      ${anovaHtml(stats.anovaDown, "decrease rate")}
-
-      <div class="section-label" style="margin-top:18px;">Tukey HSD (which day exactly?)</div>
-      ${tukeyTable(stats.tukeyUp, "increase rate")}
-      ${tukeyTable(stats.tukeyDown, "decrease rate")}
+      <div class="section-label">ANOVA test</div>
+      ${anovaHtml(stats.anovaUp, "share of increases")}
+      ${anovaHtml(stats.anovaDown, "share of decreases")}
       </div>
     `;
+
+    contentEl.querySelectorAll("#weekdayViewTabs .chart-range-tab").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        contentEl.querySelectorAll("#weekdayViewTabs .chart-range-tab").forEach((b) => b.classList.toggle("active", b === btn));
+        const showChart = btn.dataset.view === "chart";
+        document.getElementById("weekdayTableWrap").hidden = showChart;
+        document.getElementById("weekdayChartWrap").hidden = !showChart;
+      });
+    });
 
     contentEl.querySelectorAll(".anova-more-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         const detail = btn.nextElementSibling;
         const collapsed = detail.hasAttribute("hidden");
-        if (collapsed) { detail.removeAttribute("hidden"); btn.textContent = "Hide detailed numbers ▲"; }
-        else { detail.setAttribute("hidden", ""); btn.textContent = "Show detailed numbers ▼"; }
+        if (collapsed) { detail.removeAttribute("hidden"); btn.textContent = "Hide detailed figures ▲"; }
+        else { detail.setAttribute("hidden", ""); btn.textContent = "Show detailed figures ▼"; }
       });
     });
   }
 
-  const WEEKDAY_NAMES_EN = {
-    "Mánudagur": "Monday", "Þriðjudagur": "Tuesday", "Miðvikudagur": "Wednesday",
-    "Fimmtudagur": "Thursday", "Föstudagur": "Friday", "Laugardagur": "Saturday", "Sunnudagur": "Sunday",
-  };
-
   function anovaDetailTable(anova) {
     const rows = (anova.groupStats || []).map((g) =>
-      `<tr><td>${WEEKDAY_NAMES_EN[g.weekday] || g.weekday}</td><td>${g.n}</td><td>${g.mean}%</td></tr>`
+      `<tr><td>${dayName(g.weekday)}</td><td>${g.n}</td><td>${g.mean}%</td></tr>`
     ).join("");
     return `
-      <button type="button" class="anova-more-btn">Show detailed numbers ▼</button>
+      <button type="button" class="anova-more-btn">Show detailed figures ▼</button>
       <div class="anova-detail" hidden>
         <table class="anova-table">
           <thead><tr><th>Weekday</th><th>n</th><th>Mean</th></tr></thead>
@@ -2232,12 +1826,12 @@
         <table class="anova-table" style="margin-top:6px;">
           <tbody>
             <tr><td>Degrees of freedom (between/within)</td><td>${anova.df1} / ${anova.df2}</td></tr>
-            <tr><td>Sum of squares between (SSB)</td><td>${anova.ssBetween}</td></tr>
-            <tr><td>Sum of squares within (SSW)</td><td>${anova.ssWithin}</td></tr>
+            <tr><td>Sum of squares between groups (SSB)</td><td>${anova.ssBetween}</td></tr>
+            <tr><td>Sum of squares within groups (SSW)</td><td>${anova.ssWithin}</td></tr>
             <tr><td>Mean square between (MSB)</td><td>${anova.msBetween}</td></tr>
             <tr><td>Mean square within (MSW)</td><td>${anova.msWithin}</td></tr>
-            <tr><td>Total observations (N)</td><td>${anova.n}</td></tr>
-            <tr><td>Number of groups (k)</td><td>${anova.groups}</td></tr>
+            <tr><td>Observations (N)</td><td>${anova.n}</td></tr>
+            <tr><td>Groups (k)</td><td>${anova.groups}</td></tr>
           </tbody>
         </table>
       </div>
@@ -2247,7 +1841,7 @@
   function anovaHtml(anova, label) {
     if (!anova) {
       return `<div class="anova-box">
-        <strong>ANOVA — ${label}:</strong> not enough data yet — needs at least two observations on the same weekday to compute within-group variance. This appears automatically as more weeks of data accumulate.
+        <strong>ANOVA — ${label}:</strong> not enough data yet.
       </div>`;
     }
     if (anova.f == null) {
@@ -2265,7 +1859,7 @@
       <strong>ANOVA — ${label}:</strong> F(${anova.df1}, ${anova.df2}) = ${anova.f}, p = ${anova.p < 0.001 ? "<0.001" : anova.p.toFixed(3)}<br>
       ${sig
         ? `Significant difference in ${label} by weekday (p < 0.05).`
-        : `No significant difference in ${label} by weekday (p ≥ 0.05) — the difference observed could be due to chance.`}
+        : `No significant difference in ${label} by weekday (p ≥ 0.05). What you see could be chance.`}
       ${anovaDetailTable(anova)}
     </div>`;
   }
@@ -2273,13 +1867,13 @@
   function renderCategoryBreakdown(movers) {
     const counts = new Map(); // category -> { up, down }
     for (const it of movers.topIncreases || []) {
-      const cat = it.category || "Uncategorized";
+      const cat = it.category || "Óflokkað";
       const entry = counts.get(cat) || { up: 0, down: 0 };
       entry.up += 1;
       counts.set(cat, entry);
     }
     for (const it of movers.topDecreases || []) {
-      const cat = it.category || "Uncategorized";
+      const cat = it.category || "Óflokkað";
       const entry = counts.get(cat) || { up: 0, down: 0 };
       entry.down += 1;
       counts.set(cat, entry);
@@ -2289,11 +1883,12 @@
 
     const rows = [...counts.entries()].sort((a, b) => (b[1].up + b[1].down) - (a[1].up + a[1].down));
     categoriesCard.style.display = "";
+    const most = Math.max(...rows.map(([, c]) => Math.max(c.up, c.down)));
     categoriesContent.innerHTML = rows.map(([name, { up, down }]) => `
       <div class="category-row">
-        <span class="category-name category-link" data-category="${name.replace(/"/g,'&quot;')}">${name}</span>
-        <span class="category-count up">${up > 0 ? `▲${up}` : ""}</span>
-        <span class="category-count down">${down > 0 ? `▼${down}` : ""}</span>
+        <span class="category-name category-link" data-category="${name.replace(/"/g,'&quot;')}">${catName(name)}</span>
+        <span class="cbar down">${down ? `${down}<i style="width:${(down / most) * 75}%"></i>` : ""}</span>
+        <span class="cbar up">${up ? `<i style="width:${(up / most) * 75}%"></i>${up}` : ""}</span>
       </div>
     `).join("");
     categoriesContent.querySelectorAll(".category-link").forEach((el) => {
@@ -2307,7 +1902,7 @@
       const dates = await fetchJson("data/movers/index.json");
 
       if (dates.length === 0) {
-        contentEl.innerHTML = '<div class="status">No data yet — the first run collects baseline prices; comparisons will appear the next day.</div>';
+        contentEl.innerHTML = '<div class="status">No data yet. The first run collects base prices and comparisons appear the next day.</div>';
         return;
       }
 
@@ -2345,5 +1940,6 @@
   renderFavorites();
   loadCpi();
 </script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "f73ecffe20c04aab9148398d5bdc6c89"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>
