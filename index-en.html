@@ -27,7 +27,7 @@
 <body data-view="overview">
   <div class="top">
     <header class="bar band">
-      <a class="wordmark" href="index-en.html">Price changes<small>at Krónan, day by day</small></a>
+      <a class="wordmark" href="index-en.html"><img src="assets/kronan-emblem.png" alt="Krónan"><span>Price changes<small>at Krónan<i>, day by day</i></small></span></a>
       <div class="toolbar">
         <input class="search-input" id="searchInput" type="search" placeholder="Search products…" aria-label="Search products" autocomplete="off">
         <div class="search-results" id="searchResults"></div>
@@ -945,7 +945,7 @@
     return items.map((it) => `
       <div class="line ${direction}" ${lineAttrs(it)}>
         <div class="line-icon">${categoryIconSvg(it.category)}</div>
-        <div><div class="name">${it.name}</div><div class="meta">${metaLine(it)}${it.returned ? ' <span class="returned-tag" title="The product was at this price or higher in the previous 30 days, e.g. before an offer">↩ back to earlier price</span>' : ""}</div></div>
+        <div><div class="name">${it.name.replace(/\u00a0/g, " ")}</div><div class="meta">${metaLine(it)}${it.returned ? ' <span class="returned-tag" title="The product was at this price or higher in the previous 30 days, e.g. before an offer">↩ back to earlier price</span>' : ""}</div></div>
         <div class="delta"><div class="percent">${sortMode === "amount" ? fmtAmount(it.amount) : fmtPercent(it.percent)}</div><div class="prices">was ${fmtNum(it.priceBefore)} kr</div></div>
         ${tagHtml(it.priceAfter, it.unit)}
       </div>
@@ -1004,7 +1004,7 @@
     return items.map((it) => `
       <div class="line" ${lineAttrs(it)}>
         <div class="line-icon">${categoryIconSvg(it.category)}</div>
-        <div><div class="name">${it.name}</div><div class="meta">${metaLine(it)}</div></div>
+        <div><div class="name">${it.name.replace(/\u00a0/g, " ")}</div><div class="meta">${metaLine(it)}</div></div>
         <div class="delta"><div class="percent">${it.changes} changes</div><div class="prices">in ${it.days} days</div></div>
         ${tagHtml(it.lastPrice)}
       </div>
@@ -1574,7 +1574,7 @@
     const m = currentMovers?.monthly;
     const pct = m?.isPartialPeriod ? m.avgPercentChangeProjected : m?.avgPercentChange;
     if (pct != null) {
-      parts.push(fig(pct, `Average change at Krónan in a month${m.isPartialPeriod ? " (estimated)" : ""}`,
+      parts.push(fig(pct, `<img class="fig-logo" src="assets/kronan-logo.png" alt="Krónan"> Average change in a month${m.isPartialPeriod ? " (estimated)" : ""}`,
         "Average % change across all comparable products in the last month (unchanged products count as 0%). Not an official figure"));
     }
     const food = cachedCpiData?.food;

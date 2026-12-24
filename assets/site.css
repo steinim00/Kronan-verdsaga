@@ -21,8 +21,10 @@ h1, h2, h3, .section-label, .tag, .fig b, .percent, .modal-price { font-stretch:
 /* ---- gula bandið ---- */
 .top { background: var(--brand); }
 .bar { display: grid; grid-template-columns: auto minmax(200px, 440px) auto; justify-content: space-between; align-items: center; gap: 12px 32px; padding-block: 18px; }
-.wordmark { font-stretch: 75%; font-weight: 900; font-size: 30px; line-height: 1; letter-spacing: -0.01em; text-decoration: none; }
+.wordmark { display: flex; align-items: center; gap: 12px; font-stretch: 75%; font-weight: 900; font-size: 30px; line-height: 1; letter-spacing: -0.01em; text-decoration: none; }
 .wordmark small { display: block; font-stretch: 100%; font-weight: 500; font-size: 13px; letter-spacing: 0; margin-top: 3px; }
+.wordmark i { font-style: normal; }
+.wordmark img { flex: none; display: block; height: 62px; width: auto; }
 .toolbar { position: relative; }
 .search-input { width: 100%; height: 46px; padding: 0 16px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; font-size: 16px; }
 .search-input::placeholder { color: var(--ink-faint); }
@@ -68,6 +70,7 @@ h1, h2, h3, .section-label, .tag, .fig b, .percent, .modal-price { font-stretch:
 .figs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px 32px; padding-block: 0 32px; }
 .fig { border-top: 2px solid var(--ink); padding-top: 12px; font-size: 15px; line-height: 1.35; }
 .fig b { display: block; font-size: clamp(38px, 4vw, 56px); line-height: 1; letter-spacing: -.01em; margin-bottom: 4px; }
+.fig-logo { height: 15px; width: auto; vertical-align: -1px; margin-right: 3px; }
 #headerCpi, #heroCounts { display: contents; }
 body:not([data-view=overview]) .only-overview { display: none !important; }
 body[data-view=overview] .view-head { display: none; }
@@ -82,7 +85,7 @@ main { padding-block: 32px 72px; }
 :is(.range-tab, .sort-tab, .chart-range-tab).active { background: var(--ink); color: #fff; }
 :is(.range-tab, .sort-tab, .chart-range-tab):focus-visible { outline-offset: -5px; outline-color: var(--brand); }
 .range-note { margin: 0 0 16px; font-size: 16px; max-width: 70ch; }
-.two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px 72px; }
+.two-col-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
 .section-label { font-size: 32px; line-height: 1.1; letter-spacing: -.01em; margin: 0 0 12px; }
 .section-label .n { color: var(--ink-faint); font-weight: 500; }
 .section-label.up { color: var(--up); } .section-label.down { color: var(--down); }
@@ -92,7 +95,7 @@ main { padding-block: 32px 72px; }
 
 .line { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto 104px; gap: 0 16px; align-items: center; padding: 12px 0; border-top: 1px solid var(--rule); cursor: pointer; }
 .line-icon svg { display: block; width: 28px; height: 28px; }
-.line .name { font-weight: 600; font-size: 17px; line-height: 1.25; text-wrap: pretty; }
+.line .name { overflow-wrap: break-word; font-weight: 600; font-size: 17px; line-height: 1.25; text-wrap: pretty; }
 .line:hover .name { text-decoration: underline; text-underline-offset: 3px; }
 .line .meta { font-size: 14px; color: var(--ink-faint); margin-top: 2px; }
 .line .delta { text-align: right; }
@@ -101,7 +104,13 @@ main { padding-block: 32px 72px; }
 .line .prices { font-size: 14px; color: var(--ink-faint); white-space: nowrap; }
 .tag { justify-self: stretch; background: var(--brand); border-radius: 3px; padding: 9px 10px 7px; font-size: 29px; line-height: 1; text-align: right; white-space: nowrap; letter-spacing: -.01em; }
 .tag small { font-size: 13px; font-weight: 600; font-stretch: 90%; letter-spacing: 0; margin-left: 3px; }
-.returned-tag { display: inline-block; font-size: 13px; font-weight: 500; background: var(--paper-edge); border-radius: 3px; padding: 1px 7px; white-space: nowrap; }
+/* hækkanir á rauðum grunni, lækkanir á grænum */
+.col-up, .col-down { border-radius: 6px; padding: 24px 24px 12px; }
+.col-up { background: #fdeaeb; } .col-down { background: #e6f5ec; }
+.col-up .line { border-color: #f3cdd0; } .col-down .line { border-color: #c5e4d1; }
+:is(.col-up, .col-down) :is(.sub, .meta, .prices) { color: #55534b; }
+.line.up .percent::before { content: "▲ "; font-size: .7em; vertical-align: .12em; } .line.down .percent::before { content: "▼ "; font-size: .7em; vertical-align: .12em; }
+.returned-tag { display: inline-block; font-size: 13px; font-weight: 500; background: #fff; border-radius: 3px; padding: 1px 7px; white-space: nowrap; }
 .cat-link, .category-link { cursor: pointer; }
 .cat-link:hover, .category-link:hover { text-decoration: underline; color: var(--ink); }
 .see-more-btn, .retry-btn, .fav-toggle, .kronan-product-link { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 2px solid var(--ink); border-radius: 4px; background: #fff; font-weight: 700; text-decoration: none; }
@@ -191,7 +200,7 @@ main { padding-block: 32px 72px; }
 
 @media (max-width: 1080px) {
   .hero { grid-template-columns: 1fr; padding-block: 28px 24px; } .hero-chart { height: 320px; }
-  .two-col-grid { gap: 40px; }
+  .two-col-grid { gap: 24px; }
   .line { grid-template-columns: minmax(0, 1fr) auto 96px; gap: 0 12px; } .line > .line-icon { display: none; }
   .frozen-line { grid-template-columns: minmax(0, 1fr) auto 140px; } .frozen-line details { grid-column: 1 / -1; }
   #categoriesContent { grid-template-columns: 1fr; }
@@ -205,6 +214,8 @@ main { padding-block: 32px 72px; }
   .about-card { grid-template-columns: 1fr; } .about-card .avatar img { aspect-ratio: 4 / 3; object-position: 50% 25%; } .about-text { padding: 28px 24px; }
 }
 @media (max-width: 520px) {
+  .wordmark { font-size: 26px; gap: 9px; } .wordmark img { height: 52px; } .wordmark i { display: none; }
+  .col-up, .col-down { padding: 20px 14px 8px; margin-inline: -6px; }
   .view-tabs { gap: 22px; } .hero-chart { height: 270px; } .hero-chart .lbl { font-size: 13px; }
   .hero p, .view-head p { font-size: 17px; }
   .controls > * { width: 100%; } .controls button { flex: 1; padding: 0 6px; }

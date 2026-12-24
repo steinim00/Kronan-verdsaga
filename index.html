@@ -27,7 +27,7 @@
 <body data-view="overview">
   <div class="top">
     <header class="bar band">
-      <a class="wordmark" href="./">Verðþróun<small>hjá Krónunni, dag frá degi</small></a>
+      <a class="wordmark" href="./"><img src="assets/kronan-emblem.png" alt="Krónan"><span>Verðþróun<small>hjá Krónunni<i>, dag frá degi</i></small></span></a>
       <div class="toolbar">
         <input class="search-input" id="searchInput" type="search" placeholder="Leita að vöru…" aria-label="Leita að vöru" autocomplete="off">
         <div class="search-results" id="searchResults"></div>
@@ -957,7 +957,7 @@
     return items.map((it) => `
       <div class="line ${direction}" ${lineAttrs(it)}>
         <div class="line-icon">${categoryIconSvg(it.category)}</div>
-        <div><div class="name">${it.name}</div><div class="meta">${metaLine(it)}${it.returned ? ' <span class="returned-tag" title="Varan var á þessu verði eða hærra síðustu 30 daga á undan, t.d. fyrir tilboð">↩ aftur í fyrra verð</span>' : ""}</div></div>
+        <div><div class="name">${it.name.replace(/\u00a0/g, " ")}</div><div class="meta">${metaLine(it)}${it.returned ? ' <span class="returned-tag" title="Varan var á þessu verði eða hærra síðustu 30 daga á undan, t.d. fyrir tilboð">↩ aftur í fyrra verð</span>' : ""}</div></div>
         <div class="delta"><div class="percent">${sortMode === "amount" ? fmtAmount(it.amount) : fmtPercent(it.percent)}</div><div class="prices">áður ${fmtNum(it.priceBefore)} kr</div></div>
         ${tagHtml(it.priceAfter, it.unit)}
       </div>
@@ -1016,7 +1016,7 @@
     return items.map((it) => `
       <div class="line" ${lineAttrs(it)}>
         <div class="line-icon">${categoryIconSvg(it.category)}</div>
-        <div><div class="name">${it.name}</div><div class="meta">${metaLine(it)}</div></div>
+        <div><div class="name">${it.name.replace(/\u00a0/g, " ")}</div><div class="meta">${metaLine(it)}</div></div>
         <div class="delta"><div class="percent">${it.changes} breytingar</div><div class="prices">á ${it.days} dögum</div></div>
         ${tagHtml(it.lastPrice)}
       </div>
@@ -1586,7 +1586,7 @@
     const m = currentMovers?.monthly;
     const pct = m?.isPartialPeriod ? m.avgPercentChangeProjected : m?.avgPercentChange;
     if (pct != null) {
-      parts.push(fig(pct, `Meðalbreyting hjá Krónunni á mánuði${m.isPartialPeriod ? " (áætlað)" : ""}`,
+      parts.push(fig(pct, `<img class="fig-logo" src="assets/kronan-logo.png" alt="Krónan"> Meðalbreyting á mánuði${m.isPartialPeriod ? " (áætlað)" : ""}`,
         "Meðaltal % breytingu yfir öll samanburðarhæf vörunúmer síðasta mánuð (óbreyttar vörur teljast sem 0%) — ekki opinber tala"));
     }
     const food = cachedCpiData?.food;
