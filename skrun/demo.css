@@ -533,9 +533,6 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 .f-gettu .skbiti .nu{color:#7df0c4}
 /* Niðurtalning */
 .skyfir.bid{top:26%}.skyfir.bid b{font-size:38px;-webkit-text-stroke:8px var(--blek);paint-order:stroke fill}.skteljari{display:grid;place-items:center;width:170px;height:170px;border:12px solid #fff;border-radius:50%;background:var(--blek);color:var(--gult);font-size:100px;line-height:1;animation:skpopp .3s cubic-bezier(.2,1.6,.4,1) both}
-/* Satt eða ósatt */
-.skyfir.stimpill{top:21%}.skyfir.stimpill b{padding:8px 24px 4px;border:9px solid;border-radius:20px;background:#fff;font-size:min(19cqw,84px);line-height:1;transform:rotate(-9deg);animation:skskella .28s cubic-bezier(.2,1.5,.4,1) both}.skyfir.satt b{color:#0b7a4c}.skyfir.osatt b{color:#c62b24}
-.f-satt .skbiti .nu{color:#6fd3ff}
 /* Spjall */
 .skspjall{position:absolute;inset:calc(106px + env(safe-area-inset-top)) 0 calc(84px + env(safe-area-inset-bottom));display:flex;flex-direction:column;margin:0 84px 0 12px;border-radius:24px;background:#f3f1ea;color:var(--blek);overflow:hidden}.skspjall[hidden]{display:none}
 .skspjhaus{flex:none;display:flex;align-items:center;gap:10px;padding:10px 14px;background:#fff;font-weight:800;font-size:16px;border-bottom:2px solid #e0dccf}.skspjhaus i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#7a2f9e;color:#fff;font:400 18px var(--f)}
@@ -547,3 +544,12 @@ h1,h2,.L{margin:0;font-family:var(--f);font-weight:400;line-height:1.02}
 /* Ævin í hraðspólun: aldurinn stendur uppi í horni og stekkur við hvert ár */
 .skyfir.aldur{justify-items:start;align-content:start;gap:0;padding-left:18px}.skyfir.aldur small{font:400 20px/1 var(--f);color:var(--blek);background:var(--gult);border-radius:8px;padding:5px 11px 4px}.skyfir.aldur b{font-size:min(34cqw,150px);line-height:.9;color:#fff;-webkit-text-stroke:14px var(--blek);paint-order:stroke fill}.skyfir.aldur.nytt b{animation:skskella .35s cubic-bezier(.2,1.5,.4,1) both}
 .f-aldur .skbiti .nu{color:#ffb454}
+/* Tier list: taflan efst, og stafurinn skellur á þegar dómurinn fellur */
+.skyfir.tier{padding:0 14px;justify-items:stretch}.sktafla{display:grid;gap:4px}.sktafla>span{display:flex;align-items:center;gap:4px;height:38px;border-radius:8px;background:rgb(18 16 14/.74);overflow:hidden}.sktafla b{flex:none;display:grid;place-items:center;width:44px;height:100%;color:var(--blek);font-size:25px;line-height:1}
+.sktafla>:nth-child(1) b,.tS{background:#ff6f6f}.sktafla>:nth-child(2) b,.tA{background:#ffb454}.sktafla>:nth-child(3) b,.tB{background:#ffe14d}.sktafla>:nth-child(4) b,.tC{background:#7ddc82}.sktafla>:nth-child(5) b,.tF{background:#9aa4b2}
+.sktafla img{width:46px;height:34px;object-fit:cover;object-position:50% 25%;border-radius:5px}.sktafla .nu{box-shadow:0 0 0 3px #fff}.sktafla .ny{animation:skskella .4s .3s cubic-bezier(.2,1.5,.4,1) both}
+.skdomur{position:absolute;right:26px;top:58px;display:grid;place-items:center;width:92px;height:92px;border:7px solid var(--blek);border-radius:24px;color:var(--blek);font-size:66px;line-height:1;transform:rotate(-8deg);animation:skskella .26s cubic-bezier(.2,1.5,.4,1) both}
+.f-tier .skbiti .nu{color:#6fd3ff}
+/* Klippingarnar: myndin sveiflast inn með swoosh-hljóðinu */
+.skein.v{animation:sksveiflaV .2s cubic-bezier(.1,.8,.3,1) both}.skein.h{animation:sksveiflaH .2s cubic-bezier(.1,.8,.3,1) both}@keyframes sksveiflaV{from{transform:translateX(-38%) scale(1.25);filter:blur(9px)}}@keyframes sksveiflaH{from{transform:translateX(38%) scale(1.25);filter:blur(9px)}}
+@media(prefers-reduced-motion:reduce){.skein.v,.skein.h{animation:none}}
