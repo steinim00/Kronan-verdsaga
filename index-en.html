@@ -50,6 +50,7 @@
       <button type="button" class="view-tab" data-view="frozen">Frozen prices</button>
       <button type="button" class="view-tab" data-view="extremes">Extremes</button>
       <button type="button" class="view-tab" data-view="stats">Statistics</button>
+      <a class="view-tab" href="skrun/">Skrun</a>
     </nav></div>
     <div class="figs band only-overview"><div id="heroCounts"></div><div id="headerCpi"></div></div>
     <section class="hero band only-overview">
@@ -1100,7 +1101,7 @@
     sortTabsEl.style.display = view === "overview" ? "" : "none";
     renderRangeView();
   }
-  viewTabsEl.querySelectorAll(".view-tab").forEach((btn) => {
+  viewTabsEl.querySelectorAll("button.view-tab").forEach((btn) => { // Skrun er hlekkur á eigin síðu
     btn.addEventListener("click", () => {
       if (btn.dataset.view === currentView) return;
       setView(btn.dataset.view);

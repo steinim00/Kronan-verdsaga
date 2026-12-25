@@ -49,6 +49,11 @@ saman við. Sum tölfræðin (vikusamanburður, mánaðarsamanburður, ANOVA/
 Tukey HSD) þarf lengri sögu til að verða marktæk — þau birta skýr
 skilaboð um að gögn vanti í staðinn fyrir að birta tóma/villandi lista.
 
+## Skrun-flipinn
+
+`skrun/` er búin til úr `gettu-betur` (greinin `skrun`) og er alveg sjálfstæð. Ekki breyta skránum hér, heldur þar, og keyra svo
+`python3 scripts/skrun/flytja.py ../Kronan-verdsaga/skrun`. Flipinn sjálfur er einn hlekkur í `index.html`.
+
 ## Staðbundin keyrsla (til að prófa)
 
 ```bash

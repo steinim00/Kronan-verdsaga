@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="is">
+<head>
+<meta charset="utf-8">
+<title>Skrun</title>
+<meta name="robots" content="noindex">
+<link rel="icon" type="image/svg+xml" href="merki.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#12823f">
+<meta name="apple-mobile-web-app-title" content="GB">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lilita+One&family=Nunito+Sans:wght@700;800&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="demo.css?v=e7383cf6">
+</head>
+<body>
+<script>
+document.documentElement.dataset.bid = "sida";
+const SKRUNGEYMSLA = { getItem: (k) => localStorage.getItem("skrun:" + k), setItem: (k, v) => localStorage.setItem("skrun:" + k, v), removeItem: (k) => localStorage.removeItem("skrun:" + k) };
+(() => {
+  const leyfd = () => /^#(skrun$|glaerur\/.)/.test(location.hash), i_skrun = () => { location.hash = "skrun"; }; let heim = "../"; if (!leyfd()) history.replaceState(null, "", "#skrun");
+  try { if (/index-en\.html/.test(document.referrer)) sessionStorage.setItem("skrun:heim", "../index-en.html"); heim = sessionStorage.getItem("skrun:heim") || heim; } catch { /* þá er farið á íslensku síðuna */ }
+  addEventListener("click", (e) => { if (e.target.closest?.(".skloka, #tilbaka")) { e.preventDefault(); e.stopPropagation(); location.href = heim; } else if (e.target.closest?.(".haus .merki")) { e.stopPropagation(); i_skrun(); } }, true);
+  // Spurningar opnast ofan á forsíðunni: þegar þeim lýkur, eða ef engar byrja, er farið aftur í Skrunið
+  const spurt = () => !document.getElementById("spurning").hidden; let bid = 0;
+  const vakta = () => { clearTimeout(bid); if (!leyfd() && !spurt()) bid = setTimeout(() => !leyfd() && !spurt() && i_skrun(), 1500); };
+  addEventListener("hashchange", vakta);
+  addEventListener("DOMContentLoaded", () => new MutationObserver(() => { if (!spurt() && !leyfd()) i_skrun(); }).observe(document.getElementById("spurning"), { attributes: true, attributeFilter: ["hidden"] }));
+})();
+</script>
+<style>.haus nav, .haus .valbtn { display: none !important; }
+#tilbaka { display: none; } @media (min-width: 760px) { #tilbaka { display: block; position: fixed; z-index: 20; top: 16px; right: 96px; padding: 9px 16px; border-radius: 10px; color: #fff; font: 800 17px "Nunito Sans", sans-serif; text-decoration: none; } #tilbaka:hover { background: rgb(0 0 0 / .2); } }</style>
+<a id="tilbaka" href="../">Til baka</a>
+<div id="app">
+<section id="heim">
+<svg id="geislar" viewBox="-100 -100 200 200" aria-hidden="true"></svg>
+<div class="haus"><span class="merki"><img src="merki.svg" alt="" width="40" height="40">Gettu betur</span></div>
+<div id="sembordi" hidden>Þú sérð síðuna eins og <b id="semnafn"></b><button data-hattasem="1">Aftur á stjórnborð</button></div>
+<h1 id="fyrirsogn">Veldu efni</h1>
+<p id="astaeda"></p>
+<div id="hond" role="group" aria-label="Efnið á forsíðunni þinni"><div class="beinspil" aria-hidden="true"><i></i><i></i><i></i></div></div>
+<div class="barinn">
+<div class="tolur"><div><b id="unnin">0</b> rétt svör</div><div><b id="prosent">–</b> rétt</div></div>
+<div class="val"><button class="takki" id="opna">Spurningar</button><button class="takki ljos" id="lesa">Lesefni</button></div>
+<div class="aukaval"><button class="textatakki" id="stokka">Velja fyrir mig</button><button class="textatakki" id="oll">Skoða allt</button></div>
+</div>
+</section>
+<section id="spurning" hidden>
+<svg aria-hidden="true" preserveAspectRatio="xMidYMid slice" viewBox="0 0 390 844" id="grunnur"></svg>
+<div class="uppi"><button id="aftur"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M2 2l12 12M14 2 2 14" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg>Hætta</button><button id="lesaur">Lesefni</button><span><span id="unninq" style="display:inline-block">0</span> rétt</span></div>
+<div class="stokkur"><i></i><i></i><div id="blad"><div class="efst"><span id="flokkur"></span><span id="numer"></span></div><div id="mynd"></div><h2 id="spurn" aria-live="polite"></h2><div id="stimpill" hidden></div></div></div>
+<div class="svarreitur">
+<form id="form" autocomplete="off"><label for="svar">Svarið þitt</label><input id="svar" enterkeyhint="send" autocapitalize="off"><button class="takki">Svara</button><button type="button" class="lina-takki" id="pass">Pass</button></form>
+<div id="urslit" hidden><div aria-live="polite"><span id="dom"></span><div class="L" id="rettsvar"></div></div><button class="takki" id="naesta">Næsta</button></div>
+</div>
+</section>
+<section id="sida" hidden><div class="haus"><span class="merki"><img src="merki.svg" alt="" width="40" height="40">Gettu betur</span></div></section>
+<div id="skilabod" role="status" hidden></div>
+</div>
+<script src="pakki.js?v=ffd5e634"></script>
+<script type="module" src="app.js?v=6c747419"></script>
+</body>
+</html>
