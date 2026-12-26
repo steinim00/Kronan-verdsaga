@@ -1,7 +1,7 @@
 (() => {
 const svid = document.getElementById("svid"), rodd = document.getElementById("rodd");
 const FLOKKAR = [["Allt", "allt", "#1d1a16"], ["Saga", "saga", "#c62b24"], ["Landafræði", "landafraedi", "#2350d8"], ["Menning", "menning", "#7a2f9e"], ["Raunvísindi og Náttúrufræði", "raunvisindi", "#0b7a4c"], ["Íþróttir", "ithrottir", "#c4500a"], ["Ýmislegt", "ymislegt", "#d22f6c"]];
-const HEITI = { timalina: "Tímalínan", milljon: "Milljónin" };
+const HEITI = { timalina: "Tímalínan", milljon: "Milljónin", haerra: "Hærra eða lægra" };
 const minni = { get: (k) => { try { return +localStorage.getItem("leikir:" + k) || 0; } catch { return 0; } }, set: (k, v) => { try { localStorage.setItem("leikir:" + k, v); } catch { /* metið geymist þá ekki */ } } };
 const stokka = (l) => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 const kr = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".") + " kr.";
@@ -19,7 +19,8 @@ const flokkar = (gogn, f) => (f === "Allt" ? Object.keys(gogn) : [f]);
 function forsida() {
   syna(`<h1>Veldu leik</h1>
 <button class="leikur" data-leikur="timalina" style="background:#2350d8"><svg viewBox="0 0 86 86" aria-hidden="true"><path d="M14 4v78" stroke="#ffcb1f" stroke-width="8" stroke-linecap="round"/><g fill="#fff"><rect x="28" y="4" width="56" height="20" rx="6"/><rect x="28" y="62" width="56" height="20" rx="6"/></g><rect x="24" y="32" width="58" height="22" rx="6" fill="#ffcb1f" transform="rotate(-7 53 43)"/></svg><span><h2>Tímalínan</h2>Settu atburði í rétta röð. Þú mátt klikka þrisvar.</span></button>
-<button class="leikur" data-leikur="milljon" style="background:#7a2f9e"><svg viewBox="0 0 86 86" aria-hidden="true"><g fill="#fff"><rect x="4" y="60" width="18" height="22" rx="4"/><rect x="25" y="44" width="18" height="38" rx="4"/><rect x="46" y="28" width="18" height="54" rx="4"/></g><rect x="67" y="6" width="18" height="76" rx="4" fill="#ffcb1f"/></svg><span><h2>Milljónin</h2>15 spurningar sem þyngjast og þrjár hjálparleiðir.</span></button>`);
+<button class="leikur" data-leikur="milljon" style="background:#7a2f9e"><svg viewBox="0 0 86 86" aria-hidden="true"><g fill="#fff"><rect x="4" y="60" width="18" height="22" rx="4"/><rect x="25" y="44" width="18" height="38" rx="4"/><rect x="46" y="28" width="18" height="54" rx="4"/></g><rect x="67" y="6" width="18" height="76" rx="4" fill="#ffcb1f"/></svg><span><h2>Milljónin</h2>15 spurningar sem þyngjast og þrjár hjálparleiðir.</span></button>
+<button class="leikur" data-leikur="haerra" style="background:#c4500a"><svg viewBox="0 0 86 86" aria-hidden="true"><path d="M24 80V34H8L32 4l24 30H40v46z" fill="#ffcb1f"/><path d="M54 6v46H40l22 30 22-30H70V6z" fill="#fff"/></svg><span><h2>Hærra eða lægra</h2>Fjöll, fæðingarár, frumefni og fleira. Ein villa og þú ert úr leik.</span></button>`);
 }
 function velja(leikur) {
   const m = (f) => { const v = minni.get(leikur + ":" + f); return v ? `Met: ${leikur === "milljon" ? kr(v) : v}` : ""; };
@@ -84,11 +85,36 @@ function afram() {
   const v = tryggt(); lok("Leik lokið", kr(v), `Rétt svar var ${m.rett}.`, met("milljon", m.f, v));
 }
 
+// ---- Hærra eða lægra. Fimm umferðir í hverju setti, svo er skipt um efni
+let h;
+const tala = (v, e) => (/ár$/.test(e) ? artal(v) : String(v).replace(".", ",").replace(/\B(?=(\d{3})+$)/g, "."));
+const olik = (s, a, b) => a.v !== b.v && Math.abs(a.v - b.v) >= s.g * Math.max(Math.abs(a.v), Math.abs(b.v));
+function byrjaHaerra(f) { h = { f, stig: 0, sett: [], stada: "" }; nyttSett(); teiknaHaerra(); scrollTo(0, 0); segja(`${h.s.q} ${h.a.x}: ${tala(h.a.v, h.s.e)}. ${h.b.x}?`); }
+function nyttSett() {
+  if (!h.sett.length) { h.sett = stokka(HAERRA.filter((s) => h.f === "Allt" || s.f === h.f)); if (h.sett.length > 1 && h.sett.at(-1) === h.s) h.sett.reverse(); }
+  h.s = h.sett.pop(); h.eftir = 5; h.bunki = stokka(h.s.l.split("\n").map((l) => { const [x, v] = l.split("|"); return { x, v: +v }; })); h.a = h.bunki.pop(); naestaPar();
+}
+// Næsta spil þarf að vera nógu ólíkt því sem fyrir er, svo ekki sé deilt um hvort er hærra
+function naestaPar() { const i = h.bunki.findLastIndex((b) => olik(h.s, h.a, b)); if (i < 0 || !h.eftir) return nyttSett(); h.eftir--; h.b = h.bunki.splice(i, 1)[0]; h.ny = true; }
+function teiknaHaerra() {
+  const s = h.s, lit = FLOKKAR.find((x) => x[0] === s.f)[2], gildi = (k) => `<div class="gildi">${tala(k.v, s.e)}</div><small>${s.e}</small>`;
+  syna(`<div class="stada"><span>${h.stig} í röð</span><span>${s.f}</span></div><h1 class="hvort">${s.q}</h1>
+<div class="par" style="--c:${lit}"><div class="hlid"><h2>${h.a.x}</h2>${gildi(h.a)}</div>
+<div class="hlid nedri ${h.stada}${h.ny ? " ny" : ""}"><h2>${h.b.x}</h2>${h.stada ? gildi(h.b) : `<div class="valid2"><button class="takki" data-gisk="1"><i aria-hidden="true">▲</i> ${s.m}</button><button class="takki" data-gisk="-1"><i aria-hidden="true">▼</i> ${s.n}</button></div>`}</div></div>
+${h.stada === "rangt" ? `<div class="nedst"><button class="takki" data-ljuka>Áfram</button></div>` : ""}`); h.ny = false;
+}
+function giska(d) {
+  if (h.stada) return; h.stada = Math.sign(h.b.v - h.a.v) === d ? "rett" : "rangt"; teiknaHaerra(); const g = tala(h.b.v, h.s.e);
+  if (h.stada === "rangt") { segja(`Rangt. ${h.b.x}: ${g}.`); const k = svid.querySelector("[data-ljuka]"); k.focus({ preventScroll: true }); return k.scrollIntoView({ block: "nearest" }); }
+  h.stig++; svid.querySelector(".stada span").textContent = `${h.stig} í röð`; const nu = h;
+  setTimeout(() => { if (h !== nu || leid()[0] !== "haerra" || !svid.querySelector(".hlid")) return; h.stada = ""; h.a = h.b; naestaPar(); teiknaHaerra(); segja(`Rétt, ${g}. ${h.s.q} ${h.a.x}: ${tala(h.a.v, h.s.e)}. ${h.b.x}?`); }, 1300);
+}
+
 // ---- Leiðir og smellir. Slóðin er #leikur eða #leikur/flokkur svo bakkhnappur símans virki
 const leid = () => decodeURIComponent(location.hash.slice(1)).split("/");
 function opna() {
   const [l, f] = leid(); document.title = HEITI[l] || "Leikir"; scrollTo(0, 0);
-  if (!HEITI[l]) forsida(); else if (!FLOKKAR.some((x) => x[0] === f)) velja(l); else (l === "timalina" ? byrjaTimalinu : byrjaMilljon)(f);
+  if (!HEITI[l]) forsida(); else if (!FLOKKAR.some((x) => x[0] === f)) velja(l); else ({ timalina: byrjaTimalinu, milljon: byrjaMilljon, haerra: byrjaHaerra })[l](f);
 }
 addEventListener("hashchange", opna);
 document.getElementById("merki").onclick = () => { location.hash = ""; };
@@ -101,6 +127,8 @@ svid.addEventListener("click", (e) => {
   else if (d.bil) setja(+d.bil);
   else if (d.svar) { m.valid = m.svor[+d.svar]; teiknaMilljon(); svid.querySelector("[data-laesa]").scrollIntoView({ block: "nearest" }); svid.querySelector(`[data-svar="${d.svar}"]`).focus({ preventScroll: true }); }
   else if (d.hjalp) hjalpa(d.hjalp);
+  else if (d.gisk) giska(+d.gisk);
+  else if ("ljuka" in d) lok("Leik lokið", h.stig, `í röð. ${h.b.x}: ${tala(h.b.v, h.s.e)} ${/ár$/.test(h.s.e) ? "" : h.s.e}`.trim() + ".", met("haerra", h.f, h.stig));
   else if ("laesa" in d) laesa();
   else if ("afram" in d) afram();
   else if ("haetta" in d) { const v = UPPH[m.nr - 1]; lok("Vel spilað", kr(v), `Rétt svar við síðustu spurningunni var ${m.rett}.`, met("milljon", m.f, v)); }

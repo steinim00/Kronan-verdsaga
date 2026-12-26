@@ -56,7 +56,7 @@ skilaboð um að gögn vanti í staðinn fyrir að birta tóma/villandi lista.
 
 ## Leikja-flipinn
 
-`leikir/` er sjálfstæð síða með tveimur leikjum, Tímalínunni og Milljóninni. Spilin eru í `timalina.js` (ártal|atburður) og
+`leikir/` er sjálfstæð síða með þremur leikjum, Tímalínunni, Milljóninni og Hærra eða lægra (`haerra.js`). Spilin eru í `timalina.js` (ártal|atburður) og
 spurningarnar í `milljon.js` (spurning|rétt|rangt|rangt|rangt, létt, miðlungs og þungt skilið að með auðri línu).
 
 ## Staðbundin keyrsla (til að prófa)

@@ -58,6 +58,16 @@ main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:8px 20px calc(28px 
 .hjalp button:disabled{border-style:dashed;color:rgb(255 255 255/.7);text-decoration:line-through;cursor:default}
 .lid{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--dokkt);font-size:16px}
 .nedst{display:flex;gap:12px;align-items:center;margin-top:18px;min-height:62px}.nedst .takki{flex:1}
+
+/* Hærra eða lægra */
+#svid>.hvort{font-size:27px;margin:8px 0 14px}
+.par{flex:1;display:grid;grid-template-rows:1fr 1fr;gap:14px;max-height:620px}
+.hlid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:190px;padding:18px;border:6px solid #fff;border-radius:24px;background:var(--c);text-align:center;box-shadow:0 6px 0 var(--blek)}
+.hlid h2{font-size:28px}.hlid small{font-size:15px}.gildi{font:400 48px/1 var(--f);color:var(--gult)}
+.nedri{background:#fff;color:var(--blek)}.nedri.ny{animation:inn .25s ease-out}.nedri.rett{background:var(--gult);border-color:var(--gult)}.nedri.rett .gildi{color:var(--blek)}
+.nedri.rangt{background:var(--rautt);color:#fff;animation:hrist .35s}.nedri.rangt .gildi{color:#fff}
+.valid2{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%;margin-top:12px}.valid2 .takki{padding:8px 6px;font-size:19px}.valid2 i{font:15px sans-serif}
+@media(min-width:620px){.par{grid-template:1fr/1fr 1fr;max-height:360px}}
 .lok{margin:auto 0;text-align:center;display:grid;gap:16px;justify-items:stretch;padding:20px 0}
 .lok h1{font-size:44px}.lok .tala{font:400 min(19vw,84px)/1 var(--f);color:var(--gult)}
 @media(min-width:620px){.flokkar{grid-template-columns:repeat(3,1fr)}.svor{grid-template-columns:1fr 1fr}}
