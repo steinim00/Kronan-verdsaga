@@ -8,6 +8,10 @@ const kr = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".") + " kr.";
 const artal = (a) => (a < 0 ? -a + " f.Kr." : String(a));
 const segja = (t) => { rodd.textContent = ""; requestAnimationFrame(() => (rodd.textContent = t)); };
 const syna = (h) => { svid.innerHTML = h; };
+// Spurningar sem hafa komið áður fara neðst í bunkann, þær elstu þó fyrst. Tekið er aftast af bunkanum.
+const sed = () => { try { return JSON.parse(localStorage.getItem("leikir:sed")) || []; } catch { return []; } };
+const merkja = (q) => { try { localStorage.setItem("leikir:sed", JSON.stringify([...sed().filter((x) => x !== q), q])); } catch { /* þá getur hún endurtekið sig */ } };
+const nyjarSidast = (l) => { const s = new Map(sed().map((q, i) => [q, i])), n = (x) => s.get(x.split("|")[0]) ?? -1; return stokka(l).sort((a, b) => n(b) - n(a)); };
 const met = (leikur, f, v) => { const k = leikur + ":" + f, g = minni.get(k); if (v > g) minni.set(k, v); return v > g; };
 const flokkar = (gogn, f) => (f === "Allt" ? Object.keys(gogn) : [f]);
 
@@ -50,10 +54,10 @@ function setja(i) {
 const UPPH = [1000, 2000, 3000, 5000, 10000, 20000, 30000, 50000, 75000, 100000, 150000, 250000, 400000, 600000, 1000000], ORYGGI = [5, 10];
 let m;
 function byrjaMilljon(f) {
-  const sott = [0, 1, 2].map((e) => stokka(flokkar(MILLJON, f).flatMap((k) => MILLJON[k].split("\n\n")[e].split("\n"))));
+  const sott = [0, 1, 2].map((e) => nyjarSidast(flokkar(MILLJON, f).flatMap((k) => MILLJON[k].split("\n\n")[e].split("\n"))));
   m = { f, sott, nr: 0, hjalp: { helm: 1, skipta: 1, lid: 1 } }; naestaSpurning(); scrollTo(0, 0);
 }
-function naestaSpurning() { const [q, ...s] = m.sott[Math.floor(m.nr / 5)].pop().split("|"); Object.assign(m, { q, rett: s[0], svor: stokka(s), ut: [], valid: null, stada: "", lid: "", ny: true }); teiknaMilljon(); segja(q); }
+function naestaSpurning() { const [q, ...s] = m.sott[Math.floor(m.nr / 5)].pop().split("|"); Object.assign(m, { q, rett: s[0], svor: stokka(s), ut: [], valid: null, stada: "", lid: "", ny: true }); merkja(q); teiknaMilljon(); segja(q); }
 const tryggt = () => { const o = ORYGGI.filter((x) => x <= m.nr).pop(); return o ? UPPH[o - 1] : 0; };
 function teiknaMilljon() {
   const h = (k, n) => `<button data-hjalp="${k}" ${m.hjalp[k] && !m.stada ? "" : "disabled"}>${n}</button>`;
