@@ -374,5 +374,427 @@ window.SKUGGAR = [
 10|Er þekkt fyrir súkkulaði|sukkul,tobl
 10|Er þekkt fyrir ost|ost,fond
 10|Þar eru Alparnir|alp,fjoll,skið
-10|Er í Evrópu|evrop,mið` }
+10|Er í Evrópu|evrop,mið` },
+{ n: "Júlíus Sesar", h: "https://en.wikipedia.org/wiki/Julius_Caesar", l: `100|Sagði sjóræningjum sem rændu honum að heimta hærra lausnargjald|lausnarg/ræning+lausn,meira,hærra
+100|Lét taka sjóræningjana sem rændu honum af lífi|sjoræn,piræt
+100|Er sagður hafa borið lárviðarsveig til að fela skallann|skall,skoll,larvið,harlaus
+85|Færði gíraffa til Rómar|giraf
+85|Skrifaði um sjálfan sig í þriðju persónu|þriðju pers,3 pers
+85|Skildi við konuna sína eftir að maður laumaðist dulbúinn á kvennahátíð|pompeia,kvennahat,dulbu,clodius,klodius/skild+kon
+85|Lét byggja brú yfir Rín á tíu dögum|bruna,bruar,bru yfir,rin,rinar
+60|Kom á júlíanska tímatalinu|dagatal,timatal,juliansk,hlaupar
+60|Mánuðurinn júlí heitir eftir honum|manuð
+60|Fór með her til Bretlands|bretland,britann,englands
+60|Átti soninn Caesarion með Kleópötru|caesarion,sesarion,kaisarion/son,barn+kleop
+60|Var myrtur 15. mars|mars,idus
+60|Var útnefndur einræðisherra til lífstíðar|einræð,diktator,alræð
+60|Var í þrístjóraveldi með Pompeiusi og Crassusi|þrist,þriveld,crassus,krassus,pompeius
+60|Dulmál er kennt við hann|dulmal,dulkoð
+60|Shakespeare skrifaði leikrit um hann|shakesp,sjeiksp,leikrit
+30|Sagði: teningunum er kastað|tening,alea,kastað
+30|Sagði: ég kom, ég sá, ég sigraði|eg kom,veni,vidi,vici,sigraði
+30|Fór yfir Rúbíkon|rubik
+30|Lagði Gallíu undir sig|galli,gallverj,frakkland
+30|Átti í ástarsambandi við Kleópötru|kleop
+30|Sagði: Og þú líka, Brútus|brutus,og þu
+30|Var stunginn til bana|stung,hnif,drepinn,myrt,rytin
+10|Var leiðtogi Rómar|rom,keisar,leiðtog,konsul
+10|Var hershöfðingi|hersh,herfor,herma,strið` },
+{ n: "Jóhanna af Örk", h: "https://en.wikipedia.org/wiki/Joan_of_Arc", l: `100|Barðist með Gilles de Rais, sem var síðar dæmdur fyrir að myrða börn|gilles,barnamorð,raðmorð,blaskegg/myrð+born
+100|Stökk úr háum turni til að reyna að sleppa úr haldi|stokk,turn,hoppa
+100|Var rekin aftur heim þegar hún bað fyrst um að hitta konunginn|rekin,send heim,hafnað,baudric,vaucoul
+85|Klæðnaður hennar var notaður gegn henni í réttarhöldunum|karlmannsf,karlafot,karlfot,buxur,fot,fatn,klæð
+85|Þekkti krónprinsinn þótt hann reyndi að fela sig meðal hirðmanna|þekkti,fela,faldi,kronprins
+85|Var með stutt hár og varð innblástur að tískuklippingu|stutt har,hargr,klipp,bob
+85|Er talin hafa verið ólæs|olæs,skrifandi/kunni,gat+lesa,skrifa
+60|Var dæmd fyrir villutrú|villutr,trull,norn,galdr
+60|Dómnum yfir henni var snúið við 25 árum síðar|snuið,ogilt,syknuð,saklaus,endurupp
+60|Særðist af ör við Orléans|særð,orv,af or
+60|Búrgundar náðu henni og seldu Englendingum|burgund,seld,seldu,compieg
+60|Var tekin í dýrlingatölu 1920|dyrlingat,tekin i dyr,gerð+dyrl,heilog,1920
+60|Átti sitt eigið gunnfánamerki|gunnf,fana,fani,merki
+60|Fylgdi konunginum til krýningar í Reims|reims,krynin,krynd,karl vii,karl 7,karls
+60|Mark Twain skrifaði bók um hana|twain
+30|Heyrði raddir dýrlinga|radd,vitran,synir,engil,erkieng,mikael
+30|Frelsaði borgina Orléans|orlean
+30|Barðist í hundrað ára stríðinu|hundrað,100 ara
+30|Dó 19 ára|19,nitjan,ung,tanning,unglin
+30|Var bóndadóttir|bond,sveit,domrem
+30|Barðist gegn Englendingum|englend,ensk,breta,bretum
+30|Er verndardýrlingur Frakklands|vernd
+10|Var brennd á báli|bal,brennd,brenn,rouen,ruð
+10|Var frönsk|fronsk,frakk
+10|Leiddi her|her,strið,hermað,barð` },
+{ n: "William Shakespeare", h: "https://en.wikipedia.org/wiki/William_Shakespeare", l: `100|Lét konu sína erfa næstbesta rúmið|rum
+100|Bölvun er á legsteininum handa þeim sem hreyfir beinin|bolv,bein,legstein
+100|Globe-leikhúsið brann út af fallbyssu í sýningu á verki hans|fallbys,brann,eldur,kvikna
+85|Sex undirskriftir eru til og engar þeirra eru stafsettar eins|undirskr,stafset
+85|Átti tvíbura|tvibur,hamnet,judith
+85|Er talinn hafa dáið á afmælisdaginn sinn|afmæl,23 april,sama dag
+85|Mörg tungl Úranusar heita eftir persónum hans|tungl,uranus
+60|Lék sjálfur í leikritum|lek sjalf,leikari,lek i
+60|Sumir halda að einhver annar hafi skrifað verkin|annar+skrif,sam/bacon,oxford,samsær
+60|Giftist Anne Hathaway|hathaway,anne,onnu,gift,eiginkon
+60|Konan hans var átta árum eldri en hann|eldri,8 arum,atta arum
+60|Var meðeigandi í leikhúsi|meðeig,atti leikhus,hluthaf,eigandi
+60|Er sagður hafa búið til fjölda enskra orða|orð,orðaf
+60|Orti 154 sonnettur|sonnett,sonett,154
+60|Karlar léku kvenhlutverkin á hans tíma|karlar,kvenhlut,karlmenn lek
+60|Skrifaði um 37 leikrit|37,38,39
+30|Skrifaði Macbeth|macbeth,makbeð,skoska
+30|Skrifaði Óþelló|othello,oþello
+30|Skrifaði Draum á Jónsmessunótt|jonsmess
+30|Skrifaði Lé konung|le konung,lear
+30|Fæddist í Stratford-upon-Avon|stratf
+30|Leikritin voru sýnd í Globe|globe
+30|Var uppi á dögum Elísabetar I|elisab
+30|Skrifaði Að vera eða ekki vera|að vera
+10|Skrifaði Hamlet|hamlet,hamlett
+10|Skrifaði Rómeó og Júlíu|romeo,juli
+10|Var leikskáld|leikrit,leiksk,skald,ljoð,rithof,skrif
+10|Var enskur|ensk,englend,bret,bresk` },
+{ n: "Charles Darwin", h: "https://en.wikipedia.org/wiki/Charles_Darwin", l: `100|Borðaði framandi dýr, meðal annars uglu, í sérstökum klúbbi|uglu,ugla,klubb,borð,bragð,smakk
+100|Tók saman lista yfir kosti og galla þess að gifta sig|kosti,galla,lista
+100|Lét leika á fagott fyrir ánamaðka til að prófa heyrn þeirra|fagott,anamað,maðk,orma
+85|Var næstum hafnað út af nefinu|nef
+85|Fæddist sama dag og Abraham Lincoln|lincoln
+85|Hætti í læknanámi því hann þoldi ekki blóð|bloð,lækn
+85|Safnaði bjöllum og stakk einni upp í sig|bjoll
+60|Giftist frænku sinni|frænk,emma,emmu,gift
+60|Lærði til prests|prest,guðfr
+60|Rannsakaði hrúðurkarla í átta ár|hruður
+60|Beið í tuttugu ár með að birta kenninguna|beið,tuttugu,20 ar,frest
+60|Var oft veikur|veik,heilsu,sjuk
+60|Var á peningaseðli í Bretlandi|seðl,seðil,peningas
+60|Alfred Wallace fékk sömu hugmynd|wallace,wallas
+60|Er grafinn í Westminster Abbey|westminst,grafinn
+60|Skrifaði um kjötætuplöntur|kjotæt,plont
+60|Átti tíu börn|tiu born,10 born,born
+30|Sigldi með skipinu Beagle|beagle,bigl,sigld,skip
+30|Fór til Galapagoseyja|galap
+30|Skrifaði Uppruna tegundanna|uppruna,tegund,bok
+30|Rannsakaði finkur|fink,fugl
+30|Var með mikið skegg|skegg
+30|Deildi við kirkjuna|kirkj,guð,trua,bibli
+10|Setti fram þróunarkenninguna|þroun,nattur,natturuval
+10|Sagði að menn og apar væru skyldir|apa,apar,opum,simpans
+10|Var enskur vísindamaður|ensk,englend,bret,bresk,visindam,liffræð` },
+{ n: "Ludwig van Beethoven", h: "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven", l: `100|Taldi nákvæmlega 60 kaffibaunir í hvern bolla|kaffi,baun
+100|Hellti yfir sig vatni á meðan hann samdi|vatn,hellti
+100|Var handtekinn því hann leit út eins og flækingur|handtek,flæk,loggu,logreg
+85|Tónlist hans er á gullplötum Voyager-geimfaranna|voyager,geim
+85|Hárlokkur hans sýndi mikið blý|bly,harlokk,harið
+85|Tileinkaði Napóleoni sinfóníu en strikaði nafnið út|napol,strik,eroic,hetjusinf
+85|Lengd geisladisksins er sögð miðuð við níundu sinfóníuna|geisladisk,diskur,cd
+60|Lærði hjá Haydn|haydn
+60|Bréf til ódauðlegu ástkonunnar fannst eftir dauða hans|odauð,astkon,astarbr,bref
+60|Skrifaði Heiligenstadt-erfðaskrána um heyrnarmissinn|heiligen,erfðask
+60|Giftist aldrei|gift,kvænt,einhleyp,ogift,okvænt
+60|Barðist um forræði yfir bróðursyni sínum|bræðr,broðurs,frænd,forræð
+60|Samdi aðeins eina óperu|oper,fidelio
+60|Þurfti að láta snúa sér við til að sjá klappið|klapp,snua,snuið
+60|Faðir hans var drykkfelldur og strangur|faðir,pabbi,foður,drykkf
+60|Hundurinn í kvikmyndinni Beethoven heitir eftir honum|hund
+60|Notaði heyrnarhorn|horn,heyrnart,heyrnarh
+30|Samdi Tunglskinssónötuna|tungl,sonat
+30|Samdi Für Elise|elise,elis
+30|Níunda sinfónían geymir Óðinn til gleðinnar|niund,gleði,9 sinf,evropusam
+30|Samdi fimmtu sinfóníuna|fimmtu,5 sinf,orlaga
+30|Samdi níu sinfóníur|niu,sinfon
+30|Bjó í Vín|i vin,til vin,vinarb,austurr
+30|Fæddist í Bonn|bonn
+30|Lék á píanó|piano
+10|Missti heyrnina|heyrn,heyrð,heyrna
+10|Var tónskáld|tonsk,tonlist,samdi
+10|Var þýskur|þysk,þjoðv` },
+{ n: "Pablo Picasso", h: "https://en.wikipedia.org/wiki/Pablo_Picasso", l: `100|Fullt nafn hans er yfir tuttugu orð|fullt nafn/nafn+lang,orð,tuttugu
+100|Var yfirheyrður vegna þjófnaðar á Mónu Lísu|mona,monu,lisu,þjofn,stolið,yfirheyr
+100|Fyrsta orðið hans er sagt hafa verið blýantur|fyrsta orð,blyant
+85|Bjó með greifingjahundinum Lump|hund,lump,greif
+85|Er sagður hafa brennt eigin teikningar til að halda á sér hita|brenn,hita,kveikt
+85|Skrifaði leikrit og ljóð|leikr,ljoð
+85|Ljósmóðirin hélt að hann væri andvana fæddur|andvan,ljosmoð,vindl,fæddist dain
+60|Var í Kommúnistaflokknum|kommun
+60|Gerði friðardúfuna|dufu,dufa,frið
+60|Átti fjögur börn með þremur konum|fjogur born,4 born,born
+60|Nefndi dótturina Paloma|paloma
+60|Málaði Ungfrúrnar í Avignon|avignon,ungfru
+60|Átti mörg ástarsambönd|astarsamb,astkon,kvennam,kærust,framhj
+60|Gerði stóran skúlptúr í Chicago|skulpt,chicago,styttu,hoggm
+60|Pabbi hans kenndi honum að mála|pabbi,faðir,foður
+60|Hannaði leiktjöld fyrir ballett|leiktj,ballet
+60|Lifði til 91 árs|91
+30|Átti blátt tímabil|blatt,blaa,blau
+30|Átti bleikt tímabil|bleik,rosa
+30|Bjó lengi í Frakklandi|paris,frakkl
+30|Fæddist í Málaga|malaga
+30|Málverk hans seljast á metfé|dyrar,dyrust,dyrt,metfe,milljon
+30|Vann með Georges Braque|braque,brak
+10|Málaði Guernica|guern,gernik
+10|Var kúbisti|kub
+10|Var málari|malar,malað,malv,mynd,list
+10|Var spænskur|span,spæn` },
+{ n: "Elísabet II", h: "https://en.wikipedia.org/wiki/Elizabeth_II", l: `100|Átti rétt á ómerktum álftum á opnu vatni í Englandi|alft,svan
+100|Fékk krókódíla, letidýr og fíl að gjöf|krokod,letidyr,flodhest,jaguar/fil+gjof
+100|Maður braust inn í svefnherbergið hennar 1982|braust,innbrot,svefnh
+85|Var bifvélavirki í stríðinu|bifvel,velvirk,gera við bila,viðgerð,vorubil
+85|Þurfti ekki vegabréf|vegabr
+85|Þurfti ekki ökuskírteini|okuskir,okurett,bilprof
+85|Virtist stökkva úr þyrlu með James Bond á Ólympíuleikunum 2012|bond,þyrl,fallhl
+85|Átti tvo afmælisdaga|tvo afm,tvofald,afmæl
+60|Átti fjölda corgi-hunda|corgi,hund
+60|Notaði skömmtunarmiða fyrir brúðarkjólinn|skommt,bruðark,kjol
+60|Var í Kenýa þegar hún varð drottning|kenya,kenia
+60|Kom til Íslands 1990|island,reykjav
+60|Drakk te með Paddington|padding,samlok,marmel
+60|Elskaði hesta og veðreiðar|hest,veðr
+60|Fékk 15 forsætisráðherra|forsætis,15
+60|Sendi tölvupóst árið 1976|tolvup
+60|Talaði frönsku reiprennandi|fronsk
+60|Var yfirmaður ensku kirkjunnar|kirkj
+30|Ríkti í 70 ár|70,sjotiu,lengst
+30|Var gift Filippusi|filip,philip
+30|Var mamma Karls III|karl,charles
+30|Bjó í Buckinghamhöll|bucking,windsor,balmoral,holl
+30|Var alltaf með hatt og í litríkum fötum|hatt,litrik,tosk
+30|Varð 96 ára|96
+30|Var þjóðhöfðingi margra ríkja, til dæmis Kanada|kanad,astral,samveld,nyja sja
+30|Dó 2022|2022
+10|Var drottning Bretlands|drottn,bret,englan,ensk
+10|Mynd hennar var á peningum|pening,seðl,mynt,frimerk` },
+{ n: "Nikola Tesla", h: "https://en.wikipedia.org/wiki/Nikola_Tesla", l: `100|Elskaði hvíta dúfu eins og manneskju|dufu,dufa,duf
+100|Hafði andstyggð á perlum|perl
+100|Hélt að hann hefði fengið merki frá Mars|mars,geimver
+85|Allt þurfti að vera deilanlegt með þremur|þremur,þrja,þrisv,deilanl
+85|Sagðist hafa hannað dauðageisla|dauðag,geisl
+85|Mark Twain var vinur hans og prófaði tækin á rannsóknarstofunni|twain
+85|Sagðist hafa smíðað vél sem gæti valdið jarðskjálfta|jarðskj
+60|Dó blankur á hóteli í New York|hotel,blank,fatæk,snauð
+60|Vann fyrir Edison|vann fyrir,vann hja,hætti hja
+60|Giftist aldrei|gift,kvænt,einhleyp,ogift,okvænt
+60|Fæddist í þrumuveðri að sögn|þrumuv,oveðr
+60|Lýsti upp heimssýninguna í Chicago 1893|chicago,heimssyn
+60|Vildi senda rafmagn þráðlaust um heiminn|þraðl,wardenc,turn
+60|Reif samning og missti af auðæfum|samning,westingh
+60|Var með ótrúlegt minni|minni,mundi
+60|Svaf mjög lítið|svaf,svefn
+60|Smíðaði fjarstýrðan bát|fjarst,bat
+60|SI-einingin fyrir segulstyrk heitir eftir honum|eining,segul
+30|Fann upp Tesla-spóluna|spol
+30|Rafbílar heita eftir honum|bil,rafbil,musk
+30|Átti þátt í útvarpinu|utvarp,marconi
+30|Átti í deilum við Edison|edison
+30|Fluttist til Bandaríkjanna|bandar,amer,new york
+30|Fæddist í núverandi Króatíu|kroat,serb
+10|Vann með riðstraum|riðstr,rafmagn,straum
+10|Var uppfinningamaður|uppfinn,fann upp,verkfr` },
+{ n: "Hans Christian Andersen", h: "https://en.wikipedia.org/wiki/Hans_Christian_Andersen", l: `100|Ferðaðist alltaf með reipi ef það kvikna skyldi í|reipi,kaðal,eldsv
+100|Skildi eftir miða um að hann liti bara út fyrir að vera dáinn|miða,miði,lifandi graf,virðist dain,sofandi
+100|Gisti svo lengi hjá Dickens að Dickens hætti að svara honum|dickens
+85|Reyndi að verða ballettdansari|ballet,dansari,dansa
+85|Var skotinn í söngkonunni Jenny Lind|jenny,lind,songkon
+85|Klippti út pappírsmyndir|klipp,papp
+85|Var mjög hræddur við hunda|hræddur,hunda
+60|Gekk í skóla með miklu yngri krökkum|yngri,skola
+60|Reyndi fyrir sér sem söngvari|songv,syngja
+60|Giftist aldrei|gift,kvænt,einhleyp,ogift,okvænt
+60|Var sonur skósmiðs|skosm,pabbi,faðir
+60|Mamma hans var þvottakona|þvott,moð,mamma
+60|Alþjóðlegur dagur barnabóka er á afmælisdegi hans|dag barna,barnabokadag,afmæl,2 april
+60|Var hávaxinn og fannst hann ljótur|havax,ljotur,stor nef
+60|Ferðaðist mikið um Evrópu|ferðað,ferðal,evrop
+60|Skrifaði skáldsögur og ferðabækur|skaldsog,ferðab
+30|Fæddist í Óðinsvéum|oðins
+30|Skrifaði Snædrottninguna|snæd,frozen
+30|Skrifaði um Litlu stúlkuna með eldspýturnar|eldspyt
+30|Skrifaði Nýju fötin keisarans|fotin,keisar
+30|Skrifaði Prinsessuna á bauninni|baun,prinsess
+30|Skrifaði Þumalínu|þumal
+30|Skrifaði um tindátann|tindat
+30|Stytta af honum er í Kaupmannahöfn|stytt,kaupmann
+10|Skrifaði Litlu hafmeyjuna|hafmey
+10|Skrifaði Ljóta andarungann|andar,ljota
+10|Skrifaði ævintýri|ævint,barnab,sogur,rithof
+10|Var danskur|dansk,danm,dan` },
+{ n: "Noregur", h: "https://en.wikipedia.org/wiki/Norway", l: `100|Mörgæs ber háa tign í konunglega lífverðinum|morgæs
+100|Þar kom upp sú hugmynd að gefa Finnum fjall í afmælisgjöf|fjall+finn,gef,gjof
+100|Þar er þorp sem heitir Hell og frýs á veturna|hell
+85|Þar er fræhvelfing á Svalbarða|fræhv,fræb,fræs,hvelf
+85|Sagt er að bannað sé að deyja í Longyearbyen|deyja,longy
+85|Kynnti Japönum lax í sushi|sushi
+85|Þar eru lengstu veggöng í heimi, í Lærdal|gong,veggong,bilagong,lærdal
+85|Sendir Bretum jólatré á hverju ári|jolatr,trafalg
+60|Hefur unnið flest verðlaun á Vetrarólympíuleikum|vetrarol,olymp,verðlaun
+60|Er ekki í Evrópusambandinu|esb,evropusam
+60|Á risastóran olíusjóð|oliusj,sjoð
+60|Friðarverðlaun Nóbels eru veitt þar|nobel,friðarv
+60|Ostaskerinn var fundinn upp þar|ostask
+60|Bréfaklemman er oft kennd við landið|brefakl,klemm
+60|Er með tvö ritmál, bókmál og nýnorsku|nynorsk,bokmal
+60|Roald Amundsen var þaðan|amundsen,suðurpol
+60|Flestir nýir bílar þar eru rafbílar|rafbil
+60|Tónskáldið Edvard Grieg var þaðan|grieg
+60|Miðnætursól er í norðurhlutanum|miðnæt
+30|Er frægt fyrir firði|firð,fjorð
+30|Er konungsríki|konung,harald,hakon
+30|Er frægt fyrir skíði|skið,snjo
+30|Edvard Munch var þaðan|munch,opið
+30|Erling Haaland er þaðan|haaland,erling,fotb,odegaard
+30|Á mikla olíu|oli,gas
+30|Hljómsveitin A-ha er þaðan|a ha,aha
+30|Höfuðborgin er Ósló|oslo
+30|Landnámsmenn Íslands komu margir þaðan|landnam,ingolf
+10|Er á Norðurlöndunum|norðurl,skand,evrop
+10|Víkingar komu þaðan|viking
+10|Þar er talað norska|norsk` },
+{ n: "Ítalía", h: "https://en.wikipedia.org/wiki/Italy", l: `100|Um þrjú þúsund evrum er veitt úr Trevi-brunninum á dag|trevi,brunn
+100|Þar er banki sem tekur parmesanost að veði|parmes+bank,lan,veð/ost+bank,lan,veð
+100|Þar er gosbrunnur sem gefur ókeypis rauðvín|vin,rauðvin+brunn,gosbr,okeypis
+85|Tvö sjálfstæð ríki eru inni í landinu|san marin,tvo riki,tvo sjalf,riki inn
+85|Útlaginn Ötzi fannst í jökli við landamærin|otzi,ismað,jokul,isma
+85|Elsti háskóli Evrópu er þar|haskol,bologna
+85|Turninn í Písa hallaði strax á meðan hann var byggður|hallaði/bygg+skakk,hall
+60|Er með einna flesta staði á heimsminjaskrá|heimsminj,unesco
+60|Píanóið var fundið upp þar|piano
+60|Vesúvíus og Etna eru þar|vesuv,etna,eldfj,pomp
+60|Varð eitt ríki fyrst á 19. öld|19 old,sameinað,garib
+60|Gosi er þaðan|gosi,pinocc,gosa
+60|Var með fasistann Mussolini við völd|mussol,fasis
+60|Ferrari og Lamborghini koma þaðan|ferrar,lambo,fiat
+60|Prada, Gucci og Versace koma þaðan|prad,gucci,versac,tisk,armani
+60|Vatíkanið er þar inni|vatik,paf
+60|Leonardo da Vinci var þaðan|leonard,da vinc,michel,galil
+60|Hefur unnið HM karla í fótbolta fjórum sinnum|hm,heimsmeist,fjorum
+60|Hljómsveitin Måneskin er þaðan|manesk,eurov
+30|Er eins og stígvél í laginu|stigv
+30|Skakki turninn er þar|pisa,skakk
+30|Feneyjar eru þar|fen,gondol,siki
+30|Þar er talað með höndunum|hond,hend
+30|Er frægt fyrir kaffi|kaffi,espress,cappu
+30|Er frægt fyrir ís|gelat,isinn,isnum,fyrir is,godan is
+30|Hringleikahúsið er þar|hringl,coloss,kolos,skylm
+30|Mafían varð til þar|mafi,sikil
+10|Pítsa kemur þaðan|pits,pizz
+10|Pasta kemur þaðan|past,spag,lasag
+10|Höfuðborgin er Róm|rom
+10|Er í Evrópu|evrop,miðjarð` },
+{ n: "Indland", h: "https://en.wikipedia.org/wiki/India", l: `85|Lestirnar þar flytja yfir tuttugu milljónir farþega á dag|lest,jarnbr
+100|Fljótandi pósthús er í Srinagar|posth,fljotand
+100|Fólk ræktar brýr úr lifandi trjárótum|bryr/rotum+tre,trja,lifandi
+100|Þar er settur upp kjörstaður fyrir einn einasta kjósanda|kjos,kjorst,kosning
+85|Sjampó er orð úr hindí|sjamp,shamp
+85|Kom geimfari nálægt suðurpól tunglsins fyrst allra|tungl,chandr,geim
+85|Þar er rottuhof|rott
+60|Er fjölmennasta land í heimi|fjolmenn,milljarð,folksfj
+60|Skákin á rætur þar|skak
+60|Talan núll á rætur þar|null,tolust
+60|Er allt á sama tímabelti|timabel,klukk,sama tima
+60|Var bresk nýlenda|nylend,bresk,bret
+60|Fékk sjálfstæði 1947|1947,sjalfst
+60|Er með 22 viðurkennd tungumál|22,tungum
+60|Móðir Teresa starfaði þar|teres,kalk
+60|Jóga er þaðan|yog,jog
+60|Búddismi á uppruna þar|budd
+60|Krikket er vinsælasta íþróttin|krik
+60|Framleiðir flestar kvikmyndir í heimi|bolly,kvikm,biomynd
+30|Taj Mahal er þar|taj
+30|Kýr eru heilagar þar|kyr,kua,belj
+30|Gandhi var þaðan|gand
+30|Hindúasiður er stærstu trúarbrögðin|hind,truarb
+30|Ganges er heilagt fljót|gang,fljot,heilog a
+30|Tígrisdýr lifa þar|tigr
+30|Fílar lifa þar|fil
+30|Þar er holi, litahátíðin|holi,litah,diwal,liti
+30|Höfuðborgin er Nýja-Delí|del
+10|Er frægt fyrir sterkan mat|mat,karri,krydd,naan,sterk
+10|Er í Asíu|asi` },
+{ n: "Kanada", h: "https://en.wikipedia.org/wiki/Canada", l: `100|Átti í viskístríði við Dani út af eyju|viski,whisk,hans eyj,dani,danm
+100|Þjófar stálu þúsundum tonna af hlynsírópi|þjof,stal,stol,stel
+100|Fólk í Churchill skilur bíla eftir ólæsta út af ísbjörnum|olæst,churchill
+85|Reisti lendingarpall fyrir fljúgandi furðuhluti|furðuhl,ufo,geimver
+85|Er með flest stöðuvötn í heimi|stoðuv,votn,vatn
+85|Bangsímon heitir eftir birnu þaðan|bangsim,winnie,pooh
+85|Hawaii-pítsan var fundin upp þar|hawai,ananas
+60|Lengsta strandlengja heims er þar|strandl,strond
+60|Körfubolti var fundinn upp af Kanadamanni|korfub,naismith
+60|Insúlín var uppgötvað þar|insul
+60|Konungur Bretlands er líka konungur þar|konung,karl iii,drottn
+60|Vesturfarar settust að á Gimli|gimli,vesturf,nyja island,manitob
+60|Norrænir menn komu til Nýfundnalands|nyfund,leif,vinland,viking,anse
+60|Quebec kaus næstum um sjálfstæði|sjalfst,klof
+60|Niagarafossar eru þar að hluta|niag
+60|Justin Bieber er þaðan|bieb,drake,celine,dion
+60|Ryan Reynolds er þaðan|reynold,jim carrey,carrey,gosling,keanu
+60|Poutine er þjóðarréttur|pout,franskar
+60|Er næststærsta land í heimi|næststærst,næst stærst
+30|Laufblað er í fánanum|lauf,fan,hlyn
+30|Íshokkí er vinsælast þar|hokk,ishok
+30|Þar er töluð franska|fronsk,frans,quebec,kvebek
+30|Fólk er sagt mjög kurteist|kurt,sorry,afsak
+30|Þar búa ísbirnir og elgir|isbj,elg,birn,bjorn,bifur
+30|Höfuðborgin er Ottawa|ottaw
+30|Toronto er stærsta borgin|toront,vancouv,montr
+10|Er í Norður-Ameríku|amer,bandar
+10|Þar er kalt|kalt,kuld,snjo` },
+{ n: "Kína", h: "https://en.wikipedia.org/wiki/China", l: `100|Er með eitt tímabelti þótt landið nái yfir fimm|timabel,klukk
+100|Lánar pöndur út gegn gjaldi og á alla ungana|lana,lanað,leig+pand,pond
+100|Lét drepa spörfugla og kallaði yfir sig hungursneyð|sporf,sporr,hungur
+85|Múrinn sést ekki með berum augum frá tunglinu|sest,tungl
+85|Klístruð hrísgrjón voru notuð í múrblönduna|klistr,murbl,grjon+mur
+85|Uppfinningin klósettpappír er þaðan|kloset,salern
+60|Þar fundust um átta þúsund leirhermenn við gröf fyrsta keisarans|leirh,terrak,her ur leir
+60|Púður var fundið upp þar|puð,flugeld
+60|Pappír var fundinn upp þar|papp
+60|Áttavitinn er þaðan|attav
+60|Postulín kemur þaðan|postul
+60|Silki og Silkivegurinn koma þaðan|silk
+60|Var með eins barns stefnu|eins barn,eitt barn,einbirn
+60|Á landamæri að fjórtán ríkjum|fjortan,14/landam+rik,morg
+60|Konfúsíus var þaðan|konfus
+60|Everest er á landamærunum|everest,hæsta fjall
+60|Jangtse er lengsta fljót Asíu|jangt,yangt,fljot
+60|Stafrófið er ekki til, bara tákn|takn,stafrof,letur
+60|Hélt Ólympíuleikana 2008 og 2022|olymp,2008,2022
+60|Þriggja gljúfra stíflan er þar|stifl,gljuf
+30|Kínamúrinn er þar|mur,kinamur
+30|Pöndur lifa þar|pand,pond
+30|Forboðna borgin er þar|forb,keisar
+30|Var lengi fjölmennasta land í heimi|fjolm,milljarð,folksf
+30|Er kommúnistaríki|kommun,mao,maó,xi
+30|Te er þaðan|te er,te kem,teið,um te,drekka te,tedrykk,drukkið te30|Borðað er með prjónum|prjon
+30|Hvert ár er kennt við dýr, til dæmis dreka|drek,stjornum,ar rott,nyar
+30|Mest af vörum heimsins er framleitt þar|framl,vorur,verksm,temu,made
+10|Höfuðborgin er Peking|peking,beij
+10|Er í Asíu|asi
+10|Þar er talað kínverska|kinversk,mandar` },
+{ n: "Brasilía", h: "https://en.wikipedia.org/wiki/Brazil", l: `100|Snákaeyja er lokuð almenningi út af eitruðum snákum|snak,slong,eitr
+100|Fangar geta stytt dóminn með því að lesa bækur|fang,bæk,lesa
+100|Nashyrningur fékk flest atkvæði í borgarstjórnarkosningum í São Paulo|nashyr,cacar
+85|Keisari réði þar á 19. öld|keisar,pedro
+85|Landið heitir eftir trjátegund|brasilt,tre,trja
+85|Sólmyrkvinn 1919 í Sobral hjálpaði Einstein|einst,solmyrk,sobral
+85|Þar er óperuhús í miðjum frumskógi, í Manaus|manaus,operuh
+60|Var nýlenda Portúgala|nylend,portugalar
+60|Höfuðborgin er eins og flugvél í laginu|flugv,niemey
+60|Höfuðborgin er Brasilía en ekki Ríó|ekki rio,hofuðb
+60|Á landamæri að flestum löndum Suður-Ameríku|landam
+60|Er stærsti kaffiframleiðandi heims|kaff
+60|Lauk þrælahaldi síðast í Ameríku|þræl
+60|Formúluökumaðurinn Senna var þaðan|senna,formul
+60|Tapaði 7-1 fyrir Þýskalandi 2014|7 1,sjo eitt,þysk,þjoðv
+60|Hélt Ólympíuleikana 2016|olymp,2016
+60|Capoeira er þaðan|capo,kapo,bardaga
+60|Havaianas-sandalar koma þaðan|havai,sandal
+60|Piranafiskar lifa þar|piran
+60|Fáninn sýnir stjörnuhiminn|stjornuh,fani,fana
+30|Þar er töluð portúgalska|portug
+30|Kristsstyttan er í Ríó|krist,krists,stytt,jesu
+30|Kjötkveðjuhátíðin er þar|kjotk,karniv,hatið
+30|Sambadans er þaðan|samba,dans
+30|Hefur oftast unnið HM karla|hm,heimsm,fimm
+30|Pelé var þaðan|pele,neymar,ronald,vinic
+30|Copacabana-ströndin er þar|copac,strond,ipan
+30|Amasonfrumskógurinn er þar|amas,frumsk,skog,regnsk
+10|Fótbolti er vinsæll þar|fotb
+10|Er í Suður-Ameríku|amer` }
 ].map((p) => ({ ...p, l: p.l.split("\n").map((x) => { const [s, t, k] = x.split("|"); return { s: +s, t, k: k.split("/").map((l) => l.split("+").map((o) => o.split(","))) }; }) }));
