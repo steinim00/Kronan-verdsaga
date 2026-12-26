@@ -129,3 +129,19 @@ html[data-l=uppgroftur]{--f:"Almendra",serif;--t:"Vollkorn",serif;--graent:#2c1b
 .flokkar:not(.leikjasafn) img:not(.ljosmynd){display:none}
 .flokkar:not(.leikjasafn) .flokkur:not(:has(.ljosmynd)){min-height:92px;justify-content:center}.flokkar:not(.leikjasafn) .allt{min-height:72px!important}
 [data-l=milljon] .svar.rangt,[data-l=milljon] .svar.rangt b,[data-l=milljon] .svar.rett{color:#fff!important}
+
+/* Skuggabaldur: þjóðsaga í tunglsljósi. Tunglið lýsist við hverja vísbendingu */
+.leikjasafn [data-l=skuggabaldur]{background:#1c2733;color:#e9e2c8;font:700 24px "Grenze Gotisch",serif}
+html[data-l=skuggabaldur]{--f:"Grenze Gotisch",serif;--t:"Vollkorn",serif;--graent:#1c2733;--texti:#e9e2c8;--blek:#0a0d12;--gult:#d8f23c;--dokkt:#0a0d12;--takkas:#7f9114;--bla:4px}
+[data-l=skuggabaldur] body{background:linear-gradient(#34485a,#1c2733 340px)}
+[data-l=skuggabaldur] :is(h1,h2,.takki){font-weight:700}[data-l=skuggabaldur] .takki{font-size:26px}
+.vera{display:block;width:calc(100% + 40px);margin:4px -20px 0}.tungl{fill:#e9e2c8;opacity:calc(.12 + var(--l)*.176);transition:opacity .6s}.augu{fill:#d8f23c;animation:blikk 5s infinite}
+@keyframes blikk{0%,94%,100%{opacity:1}96%{opacity:0}}
+[data-l=skuggabaldur] #svid{padding-top:0}
+.visur{list-style:none;margin:0 -20px;padding:16px 20px 4px;background:#0a0d12;display:grid;gap:12px}
+.visur li{display:flex;gap:14px;align-items:baseline;color:#b9b6a6;font-size:16px}.visur b{flex:none;width:46px;font:700 26px/1 var(--f);color:#d8f23c}
+.visur .nu{color:#fff;font-size:21px;line-height:1.3;animation:inn .35s ease-out}.visur .nu b{font-size:34px}
+[data-l=skuggabaldur] body{background-color:#0a0d12}[data-l=skuggabaldur] #svid>.svarid{margin:0 -20px;padding:14px 20px 0;background:#0a0d12;font-size:44px}
+[data-l=skuggabaldur] main{background:linear-gradient(#0000 180px,#0a0d12 180px)}
+.heimild{color:inherit;padding:10px 0}[data-l=skuggabaldur] .lina{width:100%;border-radius:4px}
+.svarid small{display:block;margin-top:6px;font:700 19px var(--t);color:#d8f23c}

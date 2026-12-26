@@ -3,6 +3,7 @@
 let s, ramma = 0; const MEST = 30;
 const einfalda = (t) => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9þðæ]/g, "");
 const einnarVilla = (a, b) => { if (Math.abs(a.length - b.length) > 1) return false; let i = 0; while (i < a.length && a[i] === b[i]) i++; return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i); };
+Object.assign(GB, { einfalda, einnarVilla });
 let sidast = "";
 function byrja(f) {
   let l = SPRENGJA.filter((x) => f === "Allt" || x[0] === f); if (l.length > 1) l = l.filter((x) => x[1] !== sidast);
