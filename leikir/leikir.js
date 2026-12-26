@@ -25,7 +25,7 @@ const IKON = {
 };
 function forsida() {
   const allir = [...Object.keys(IKON).map((k) => [k, ...IKON[k]]), ...Object.entries(LEIKIR).map(([k, l]) => [k, l.litur, l.mynd])];
-  syna(`<h1>Veldu leik</h1><div class="flokkar">${allir.map(([k, c, i]) => `<button class="flokkur" style="--c:${c}" data-leikur="${k}"><svg viewBox="0 0 88 88" width="78" height="78" aria-hidden="true">${i}</svg><span>${HEITI[k]}</span></button>`).join("")}</div>`);
+  syna(`<h1>Veldu leik</h1><div class="flokkar leikjasafn">${allir.map(([k, c, i]) => `<button class="flokkur" style="--c:${c}" data-leikur="${k}" data-l="${k}"><svg viewBox="0 0 88 88" width="78" height="78" aria-hidden="true">${i}</svg><span>${HEITI[k]}</span></button>`).join("")}</div>`);
 }
 function velja(leikur) {
   const sersnid = LEIKIR[leikur]?.flokkar, listi = sersnid ? sersnid.map((f) => [f, null, f === "Allt" ? "#1d1a16" : LEIKIR[leikur].litur]) : FLOKKAR;
@@ -70,11 +70,12 @@ function teiknaMilljon() {
   const h = (k, n) => `<button data-hjalp="${k}" ${m.hjalp[k] && !m.stada ? "" : "disabled"}>${n}</button>`;
   syna(`<div class="stada"><span>Spurning ${m.nr + 1} af 15</span><span class="upphaed">${kr(UPPH[m.nr])}</span></div>
 <div class="threp" aria-hidden="true">${UPPH.map((_, i) => `<i class="${i < m.nr ? "b" : i === m.nr ? "n" : ""}${ORYGGI.includes(i + 1) ? " o" : ""}"></i>`).join("")}</div>
+<div class="salur" aria-hidden="true"></div>
 <div class="spurn${m.ny ? " ny" : ""}"><h2>${m.q}</h2></div>
-<div class="svor">${m.svor.map((s, i) => `<button class="svar${m.ut.includes(s) ? " ut" : ""}${m.stada && s === m.rett ? " rett" : m.stada && s === m.valid ? " rangt" : ""}" data-svar="${i}" aria-pressed="${s === m.valid}" ${m.stada ? "disabled" : ""}><b>${"ABCD"[i]}</b>${s}</button>`).join("")}</div>
+<div class="svor">${m.svor.map((s, i) => `<button class="svar${m.ut.includes(s) ? " ut" : ""}${m.stada === "laest" ? (s === m.valid ? " laest" : "") : m.stada && s === m.rett ? " rett" : m.stada && s === m.valid ? " rangt" : ""}" data-svar="${i}" aria-pressed="${s === m.valid}" ${m.stada ? "disabled" : ""}><b>${"ABCD"[i]}</b>${s}</button>`).join("")}</div>
 ${m.lid ? `<div class="lid">${m.lid}</div>` : ""}
 <div class="hjalp">${h("helm", "50:50")}${h("lid", "Spyrja liðið")}${h("skipta", "Ný spurning")}</div>
-<div class="nedst">${m.stada ? `<button class="takki" data-afram>${m.stada === "rett" && m.nr < 14 ? "Næsta spurning" : "Áfram"}</button>` : m.valid ? `<button class="takki" data-laesa>Læsa svari</button>` : m.nr ? `<button class="lina" data-haetta>Hætta með ${kr(UPPH[m.nr - 1])}</button>` : ""}</div>`); m.ny = false;
+<div class="nedst">${m.stada === "laest" ? "" : m.stada ? `<button class="takki" data-afram>Áfram</button>` : m.valid ? `<button class="takki" data-laesa>Læsa svari</button>` : m.nr ? `<button class="lina" data-haetta>Hætta með ${kr(UPPH[m.nr - 1])}</button>` : ""}</div>`); m.ny = false;
 }
 function hjalpa(k) {
   if (!m.hjalp[k] || m.stada) return; m.hjalp[k] = 0;
@@ -85,9 +86,17 @@ function hjalpa(k) {
   if (k === "lid") { const p = [0.9, 0.7, 0.5][Math.floor(m.nr / 5)], rong = eftir().filter((s) => s !== m.rett); m.lid = ["Fyrsti", "Annar", "Þriðji"].map((n) => `${n} liðsmaður segir <b>${Math.random() < p ? m.rett : stokka(rong)[0]}</b>.`).join("<br>"); segja(m.lid.replace(/<[^>]+>/g, " ")); }
   teiknaMilljon();
 }
-function laesa() { m.stada = m.valid === m.rett ? "rett" : "rangt"; teiknaMilljon(); segja(m.stada === "rett" ? "Rétt!" : `Rangt. Rétt svar er ${m.rett}.`); svid.querySelector("[data-afram]").focus({ preventScroll: true }); }
+// Eins og í sjónvarpssal: svarið læsist, spennan bíður í augnablik og svo kemur rétta svarið í ljós
+function laesa() {
+  m.stada = "laest"; teiknaMilljon(); segja("Svarið er læst."); const nu = m, q = m.q;
+  setTimeout(() => { if (m !== nu || m.q !== q || !svid.querySelector(".svor")) return; m.stada = m.valid === m.rett ? "rett" : "rangt"; teiknaMilljon(); segja(m.stada === "rett" ? "Rétt!" : `Rangt. Rétt svar er ${m.rett}.`); svid.querySelector("[data-afram]").focus({ preventScroll: true }); }, 1600);
+}
+function stigi() {
+  syna(`<h1 class="stigaheiti">${kr(UPPH[m.nr])}</h1><ol class="stigi">${UPPH.map((u, i) => `<li class="${i === m.nr ? "her" : i < m.nr ? "buid" : ""}${ORYGGI.includes(i + 1) ? " oruggt" : ""}"><span>${i + 1}</span>${kr(u)}</li>`).reverse().join("")}</ol><div class="nedst"><button class="takki" data-naesta>Næsta spurning</button></div>`);
+  segja(`Þú ert með ${kr(UPPH[m.nr])}`); scrollTo(0, 0); svid.querySelector("[data-naesta]").focus({ preventScroll: true });
+}
 function afram() {
-  if (m.stada === "rett") { if (m.nr < 14) { m.nr++; naestaSpurning(); return scrollTo(0, 0); } return lok("Milljónin er þín!", kr(1000000), "Þú svaraðir öllum 15 spurningunum rétt.", met("milljon", m.f, 1000000)); }
+  if (m.stada === "rett") { if (m.nr < 14) return stigi(); return lok("Milljónin er þín!", kr(1000000), "Þú svaraðir öllum 15 spurningunum rétt.", met("milljon", m.f, 1000000)); }
   const v = tryggt(); lok("Leik lokið", kr(v), `Rétt svar var ${m.rett}.`, met("milljon", m.f, v));
 }
 
@@ -120,6 +129,7 @@ function giska(d) {
 const leid = () => decodeURIComponent(location.hash.slice(1)).split("/");
 function opna() {
   const [l, f] = leid(), n = LEIKIR[l]; document.title = HEITI[l] || "Leikir"; scrollTo(0, 0); Object.values(LEIKIR).forEach((x) => x.haetta?.());
+  document.documentElement.dataset.l = HEITI[l] ? l : ""; document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.documentElement).backgroundColor;
   if (!HEITI[l]) return forsida(); if (n?.flokkar === false) return n.byrja();
   if (!(n?.flokkar || FLOKKAR.map((x) => x[0])).includes(f)) return velja(l);
   (n ? n.byrja : { timalina: byrjaTimalinu, milljon: byrjaMilljon, haerra: byrjaHaerra }[l])(f);
@@ -139,6 +149,7 @@ svid.addEventListener("click", (e) => {
   else if (d.gisk) giska(+d.gisk);
   else if ("ljuka" in d) lok("Leik lokið", h.stig, `í röð. ${h.b.x}: ${tala(h.b.v, h.s.e)} ${/ár$/.test(h.s.e) ? "" : h.s.e}`.trim() + ".", met("haerra", h.f, h.stig));
   else if ("laesa" in d) laesa();
+  else if ("naesta" in d) { m.nr++; naestaSpurning(); scrollTo(0, 0); }
   else if ("afram" in d) afram();
   else if ("haetta" in d) { const v = UPPH[m.nr - 1]; lok("Vel spilað", kr(v), `Rétt svar við síðustu spurningunni var ${m.rett}.`, met("milljon", m.f, v)); }
 });

@@ -56,7 +56,7 @@ skilaboð um að gögn vanti í staðinn fyrir að birta tóma/villandi lista.
 
 ## Leikja-flipinn
 
-`leikir/` er sjálfstæð síða með átta leikjum. `leikir.js` er kjarninn; nýrri leikirnir eru hver í sinni skrá og skrá sig með `GB.skra`. Spilin eru í `timalina.js` (ártal|atburður) og
+`leikir/` er sjálfstæð síða með átta leikjum. `leikir.js` er kjarninn og útlit hvers leiks er í `thema.css`; nýrri leikirnir eru hver í sinni skrá og skrá sig með `GB.skra`. Spilin eru í `timalina.js` (ártal|atburður) og
 spurningarnar í `milljon.js` (spurning|rétt|rangt|rangt|rangt, létt, miðlungs og þungt skilið að með auðri línu).
 
 ## Staðbundin keyrsla (til að prófa)

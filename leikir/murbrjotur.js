@@ -1,6 +1,6 @@
 // Múrbrjóturinn: undir múrsteinunum er mynd. Því færri steina sem þú brýtur áður en þú þekkir hana, því fleiri stig.
 (() => {
-let m, ramma = 0; const D = 7, R = 9, W = 360, H = 500, MH = 290, BW = W / D, BH = MH / R, LITIR = ["#c62b24", "#c4500a", "#ffcb1f", "#0b7a4c", "#2350d8", "#7a2f9e", "#d22f6c", "#0a7280", "#c62b24"];
+let m, ramma = 0; const D = 7, R = 9, W = 360, H = 500, MH = 290, BW = W / D, BH = MH / R, LITIR = ["#ff2e63", "#ff7a1a", "#ffe600", "#38f26b", "#19e3ff", "#4d7bff", "#c04dff", "#ff4dd2", "#ff2e63"];
 function byrja(f) { m = { f, myndir: GB.myndir(f), stig: 0, lif: 3, bord: 0 }; naesta(); }
 function naesta() {
   if (!m.myndir.length) m.myndir = GB.myndir(m.f);
@@ -37,10 +37,10 @@ function skref(dt) {
 }
 function mynd(c) { const { width: w, height: h } = m.i; if (!w) return; const k = Math.max(W / w, MH / h), sw = W / k, sh = MH / k; c.drawImage(m.i, (w - sw) / 2, (h - sh) / 2, sw, sh, 0, 0, W, MH); }
 function teikna() {
-  const c = m.c; c.fillStyle = "#0a3f1f"; c.fillRect(0, 0, W, H); mynd(c);
-  m.steinar.forEach((s, i) => { if (!s) return; const x = i % D * BW, y = Math.floor(i / D) * BH; c.fillStyle = "#1d1a16"; c.fillRect(x, y, BW + 0.5, BH + 0.5); c.fillStyle = LITIR[Math.floor(i / D)]; c.beginPath(); c.roundRect(x + 1.5, y + 1.5, BW - 3, BH - 3, 5); c.fill(); });
-  c.fillStyle = "#fff"; c.beginPath(); c.roundRect(m.sp - 44, H - 50, 88, 14, 7); c.fill(); c.fillStyle = "#ffcb1f"; c.beginPath(); c.arc(m.b.x, m.b.y, 8, 0, 7); c.fill();
-  if (m.ham === "bida") { c.fillStyle = "#fff"; c.font = '800 18px "Nunito Sans",sans-serif'; c.textAlign = "center"; c.fillText("Ýttu til að skjóta", W / 2, H - 110); }
+  const c = m.c; c.fillStyle = "#05050d"; c.fillRect(0, 0, W, H); mynd(c);
+  m.steinar.forEach((s, i) => { if (!s) return; const x = i % D * BW, y = Math.floor(i / D) * BH; c.fillStyle = "#05050d"; c.fillRect(x, y, BW + 0.5, BH + 0.5); c.fillStyle = LITIR[Math.floor(i / D)]; c.fillRect(x + 2, y + 2, BW - 4, BH - 4); c.fillStyle = "rgb(255 255 255/.55)"; c.fillRect(x + 2, y + 2, BW - 4, 4); c.fillStyle = "rgb(0 0 0/.35)"; c.fillRect(x + 2, y + BH - 6, BW - 4, 4); });
+  c.fillStyle = "#19e3ff"; c.fillRect(m.sp - 44, H - 50, 88, 14); c.fillStyle = "#fff"; c.fillRect(m.sp - 44, H - 50, 88, 4); c.fillRect(m.b.x - 7, m.b.y - 7, 14, 14);
+  if (m.ham === "bida") { c.fillStyle = "#fff"; c.font = '600 24px "Pixelify Sans",monospace'; c.textAlign = "center"; c.fillText("Ýttu til að skjóta", W / 2, H - 110); }
 }
 function spyrja() { m.adur = m.ham; m.ham = "spurt"; m.kostir ??= GB.kostir(m.x); document.getElementById("mnedri").innerHTML = `<div class="tveir">${m.kostir.map((k) => `<button class="svar" data-kostur="${k}">${k}</button>`).join("")}</div>`; document.getElementById("mnedri").scrollIntoView({ block: "nearest" }); }
 function svara(k) {

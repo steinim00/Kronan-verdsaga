@@ -1,0 +1,124 @@
+/* Útlit hvers leiks. data-l er á <html> í leiknum sjálfum og á spjaldinu í leikjasafninu. */
+
+/* Leikjasafnið */
+:root{--f:"Bricolage Grotesque",sans-serif;--t:"Bricolage Grotesque",sans-serif;--graent:#f4f4f1;--texti:#141414;--blek:#141414}
+h1,h2,.takki{font-weight:800}
+#merki,#heim{font:600 17px "Bricolage Grotesque",sans-serif}
+[data-l=""] #merki{font-size:22px;font-weight:800}
+.leikjasafn{gap:12px}.leikjasafn .flokkur{min-height:156px;border:0;border-radius:22px;box-shadow:none;padding:14px 8px 12px;overflow:hidden;font-size:23px}
+.leikjasafn [data-l=timalina]{background:#e6d3a7;color:#3a2314;font:800 25px "Vollkorn",serif}
+.leikjasafn [data-l=milljon]{background:radial-gradient(circle at 50% 0,#3458d8,#0a1250 60%,#050828);color:#ffd76a;font:800 28px "Saira Condensed",sans-serif}
+.leikjasafn [data-l=haerra]{background:linear-gradient(#1737ff 50%,#ff3b2f 50%);color:#fff;font:400 23px "Anton",sans-serif}
+.leikjasafn [data-l=sprengja]{background:#ffd400;color:#111;font:400 30px "Bangers",sans-serif}
+.leikjasafn [data-l=tengingar]{background:#fff;color:#111;box-shadow:inset 0 0 0 2px #111;font:700 26px "Newsreader",serif}
+.leikjasafn [data-l=murbrjotur]{background:#05050d;color:#19e3ff;font:600 20px "Pixelify Sans",monospace}
+.leikjasafn [data-l=tengingar] rect[fill="#fff"]{fill:#111}.leikjasafn [data-l=timalina] :is(path[stroke],rect[fill="#ffcb1f"]){stroke:#a3271b}.leikjasafn [data-l=timalina] rect[fill="#ffcb1f"]{fill:#a3271b;stroke:none}
+.leikjasafn [data-l=hlauparinn]{background:linear-gradient(#7fd3ff 62%,#5fae3e 62%);color:#0d2b45;font:800 25px "Baloo 2",sans-serif}
+.leikjasafn [data-l=hlauparinn] span{color:#fff}
+.leikjasafn [data-l=uppgroftur]{background:#5b3a20;color:#f6e3bd;font:700 25px "Almendra",serif}
+
+/* Tímalínan: gömul spjaldskrá á safni */
+html[data-l=timalina]{--f:"Vollkorn",serif;--t:"Vollkorn",serif;--graent:#e6d3a7;--texti:#3a2314;--blek:#3a2314;--gult:#a3271b;--rautt:#a3271b;--dokkt:#d6bd86;--takki:#a3271b;--takkat:#fff6e0;--takkas:#6d150d;--bla:6px}
+[data-l=timalina] :is(.nyja,.spilid){border-radius:4px;background:#fffaf0;box-shadow:0 2px 0 #b99a5c;border:1px solid #c9ad72}
+[data-l=timalina] .nyja{background:#fffaf0 repeating-linear-gradient(#0000 0 27px,#b9cbd6 27px 28px);border-top:9px solid #a3271b}
+[data-l=timalina] .nyja h2{font-size:25px}
+[data-l=timalina] .spilid b{color:#a3271b;font-weight:800}
+[data-l=timalina] .rod{border-left:4px double #3a2314}
+[data-l=timalina] .bil{border-radius:4px;background:none;color:#6b4526;border-color:#a98a55}
+[data-l=timalina] .spilid.rett{background:#2f6b45;color:#fff}[data-l=timalina] .spilid.rett b{color:#fff}[data-l=timalina] .spilid.rangt{background:#a3271b;color:#fff}[data-l=timalina] .spilid.rangt b{color:#fff}
+[data-l=timalina] .flokkur:not([data-l]){border:1px solid #c9ad72;border-top:9px solid var(--c);border-radius:4px;background:#fffaf0;box-shadow:0 2px 0 #b99a5c;font-weight:800}
+
+/* Milljónin: dimmur sjónvarpssalur með ljósgeislum */
+html[data-l=milljon]{--texti:#fff;--f:"Saira Condensed",sans-serif;--t:"Saira Condensed",sans-serif;--graent:#050828;--blek:#050828;--gult:#ffc53d;--dokkt:#0e1a66;--rautt:#d3202f;--takki:#ffc53d;--takkas:#a8720a;--bla:4px}
+[data-l=milljon] body{font-size:20px;font-weight:600;background:conic-gradient(from 180deg at 8% -4%,#0000 318deg,rgb(96 138 255/.42) 329deg,#0000 340deg),conic-gradient(from 180deg at 92% -4%,#0000 20deg,rgb(96 138 255/.42) 31deg,#0000 42deg),conic-gradient(from 180deg at 50% -6%,#0000 0 348deg,rgb(150 120 255/.3) 360deg),conic-gradient(from 180deg at 50% -6%,rgb(150 120 255/.3),#0000 12deg),radial-gradient(ellipse 90% 40% at 50% 100%,#2b46c9,#0000),#050828;background-attachment:fixed}
+[data-l=milljon] .salur{height:clamp(24px,13vh,130px)}
+[data-l=milljon] .upphaed{font-size:34px;font-weight:800}
+[data-l=milljon] .threp{display:none}
+[data-l=milljon] :is(.spurn,.svar,.lid){border:0;border-radius:0;color:#fff;background:linear-gradient(#1c2f9e,#0a1250);clip-path:polygon(16px 0,calc(100% - 16px) 0,100% 50%,calc(100% - 16px) 100%,16px 100%,0 50%);clip-path:polygon(14px 0,100% 0,100% calc(100% - 14px),calc(100% - 14px) 100%,0 100%,0 14px)}
+[data-l=milljon] .spurn{margin:0 0 16px;min-height:120px;padding:18px 20px;text-align:center;border-top:3px solid #ffc53d}
+[data-l=milljon] .spurn h2{font-size:28px;font-weight:700;line-height:1.12}
+[data-l=milljon] .svar{min-height:58px;font-size:22px;font-weight:700;border-left:5px solid #ffc53d}
+[data-l=milljon] .svar b{font-weight:800;font-size:24px}
+[data-l=milljon] .svar[aria-pressed=true]{background:#fff;color:#050828}
+[data-l=milljon] .svar.laest{background:#ff8a00!important;color:#050828;animation:laest .4s infinite alternate}
+[data-l=milljon] .svar.rett{background:#1fae54!important;color:#fff;animation:laest .25s 5 alternate}[data-l=milljon] .svar.rett b{color:#fff}
+[data-l=milljon] .svar:focus-visible{outline-offset:-5px}
+@keyframes laest{to{filter:brightness(1.35)}}
+[data-l=milljon] .hjalp button{border:2px solid #7f98ff;border-radius:99px;background:#0a1250;font-size:18px}
+[data-l=milljon] .stigaheiti{margin:4px 0 10px!important;text-align:center;font-size:56px!important;color:#ffc53d}
+.stigi{list-style:none;margin:0;padding:0;font:700 21px/1 var(--f)}
+.stigi li{display:flex;gap:18px;padding:7px 18px;color:#ffc53d}.stigi span{width:28px;text-align:right;color:#9fb0ff}
+.stigi .oruggt{color:#fff}.stigi .buid{color:#7f8fd8}.stigi .her{background:#ff8a00;color:#050828;animation:laest .4s 6 alternate}.stigi .her span{color:#050828}
+[data-l=milljon] .flokkur:not([data-l]){border:0;border-left:5px solid #ffc53d;border-radius:0;box-shadow:none;background:linear-gradient(#1c2f9e,#0a1250);font-weight:700;font-size:23px}
+
+/* Hærra eða lægra: skjárinn klofinn í tvennt */
+html[data-l=haerra]{--texti:#fff;--f:"Anton",sans-serif;--t:"Barlow Condensed",sans-serif;--graent:#1737ff;--blek:#0b0b0b;--gult:#fff;--takki:#fff;--takkat:#0b0b0b;--takkas:#0000;--bla:0}
+[data-l=haerra] body{font-size:20px}[data-l=haerra] :is(h1,h2,.takki){font-weight:400}
+[data-l=haerra] main:has(.par){max-width:none;padding-bottom:0}
+[data-l=haerra] .hvort{font-size:25px!important;text-align:center}
+[data-l=haerra] .par{position:relative;gap:0;margin:0 -20px;max-height:none}
+[data-l=haerra] .hlid{border:0;border-radius:0;box-shadow:none;background:#1737ff;padding:30px 20px}
+[data-l=haerra] .hlid h2{font-size:clamp(30px,9vw,46px)}[data-l=haerra] .gildi{font-size:clamp(56px,17vw,92px);color:#fff}[data-l=haerra] .hlid small{font-size:20px}
+[data-l=haerra] .nedri{background:#ff3b2f;color:#fff}[data-l=haerra] .nedri.rett{background:#00994a}[data-l=haerra] .nedri.rett .gildi{color:#fff}[data-l=haerra] .nedri.rangt{background:#0b0b0b}
+[data-l=haerra] .par::after{content:"eða";position:absolute;top:50%;left:50%;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:#fff;color:#0b0b0b;font:400 22px var(--f);transform:translate(-50%,-50%)}
+[data-l=haerra] .valid2{max-width:460px}[data-l=haerra] .valid2 .takki{min-height:68px;font-size:22px}
+[data-l=haerra] .nedst{margin:0 -20px;padding:14px 20px;background:#0b0b0b}
+[data-l=haerra] .flokkur:not([data-l]){border:0;border-radius:0;box-shadow:none;background:#ff3b2f;font-size:24px}[data-l=haerra] .allt:not([data-l]){background:#0b0b0b}
+@media(min-width:620px){[data-l=haerra] .par{min-height:70vh}}
+
+/* Sprengjan: myndasaga og hættuborði */
+html[data-l=sprengja]{--f:"Bangers",sans-serif;--t:"Barlow Condensed",sans-serif;--graent:#ffd400;--texti:#111;--blek:#111;--gult:#e3170a;--rautt:#e3170a;--dokkt:#fff;--takki:#e3170a;--takkat:#fff;--takkas:#111;--bla:0}
+[data-l=sprengja] body{font-size:20px;border-top:16px solid;border-image:repeating-linear-gradient(135deg,#111 0 16px,#ffd400 16px 32px) 16}
+[data-l=sprengja] :is(h1,h2,.takki){font-weight:400;letter-spacing:.02em}
+[data-l=sprengja] .hvort{font-size:36px!important}
+[data-l=sprengja] #sek{font-size:38px;color:#111}[data-l=sprengja] #sek.naumt{color:#fff;border-radius:0;animation:hrist .3s infinite}
+[data-l=sprengja] #kveikur{stroke:#8a5a1c}[data-l=sprengja] #neisti{fill:#e3170a}
+[data-l=sprengja] .sform input{border:4px solid #111;border-radius:0;font-size:22px}
+[data-l=sprengja] .komin span{border:3px solid #111;border-radius:0}
+[data-l=sprengja] .takki{border:4px solid #111;font-size:27px}
+[data-l=sprengja] .lok h1{font-size:72px;color:#e3170a;transform:rotate(-4deg)}[data-l=sprengja] .lok .tala{color:#111}
+[data-l=sprengja] .lina{border:4px solid #111;border-radius:0}
+[data-l=sprengja] .flokkur:not([data-l]){border:4px solid #111;border-radius:0;background:#fff;box-shadow:6px 6px 0 #111;font-size:27px}[data-l=sprengja] .allt:not([data-l]){background:#e3170a;color:#fff}
+
+/* Tengingar: þrautasíða í dagblaði */
+html[data-l=tengingar]{--f:"Newsreader",serif;--t:"Newsreader",serif;--graent:#fff;--texti:#111;--blek:#111;--gult:#111;--takki:#111;--takkat:#fff;--takkas:#0000;--bla:99px}
+[data-l=tengingar] :is(h1,h2,.takki,.hopur b){font-weight:700}
+[data-l=tengingar] .stada{border-block:1px solid #111;border-top-width:4px;padding:9px 0}
+[data-l=tengingar] .ordin button{background:#ecebe4;border-radius:6px;min-height:80px;font-weight:700}[data-l=tengingar] .ordin button[aria-pressed=true]{background:#111}
+[data-l=tengingar] .hopur{border-radius:6px;font-weight:500}[data-l=tengingar] .lina{border:1.5px solid #111;border-radius:99px;min-height:56px}
+[data-l=tengingar] .lif i{width:14px;height:14px}[data-l=tengingar] .lif .farid{border-width:1.5px;opacity:.5}
+
+/* Múrbrjóturinn: spilakassi */
+html[data-l=murbrjotur]{--texti:#fff;--f:"Pixelify Sans",monospace;--t:"Pixelify Sans",monospace;--graent:#05050d;--blek:#05050d;--gult:#ffe600;--dokkt:#17173a;--rautt:#ff2e63;--takki:#ff2e63;--takkat:#fff;--takkas:#8d0f31;--bla:0}
+[data-l=murbrjotur] body{font-weight:500;font-size:19px}[data-l=murbrjotur] :is(h1,h2,.takki){font-weight:600}
+[data-l=murbrjotur] #svid>h1{color:#19e3ff;font-size:min(10vw,44px)}
+[data-l=murbrjotur] .leikflotur{border-radius:0;box-shadow:0 0 0 4px #19e3ff}
+[data-l=murbrjotur] :is(.svar,.lina,.lokamynd){border-radius:0;border-color:#19e3ff;font-weight:500}
+[data-l=murbrjotur] .lif i{border-radius:0;background:#ff2e63}[data-l=murbrjotur] .lif .farid{background:none;border-color:#55557a}
+[data-l=murbrjotur] .flokkur:not([data-l]){border:4px solid #19e3ff;border-radius:0;background:#17173a;box-shadow:none;font-weight:500}[data-l=murbrjotur] .ljosmynd{border-radius:0}
+
+/* Hlauparinn: teiknimynd */
+html[data-l=hlauparinn]{--f:"Baloo 2",sans-serif;--t:"Baloo 2",sans-serif;--graent:#7fd3ff;--texti:#0d2b45;--blek:#0d2b45;--gult:#ff7a1a;--rautt:#e0342b;--takki:#ff7a1a;--takkat:#0d2b45;--takkas:#b34d05;--bla:99px}
+[data-l=hlauparinn] #svid:has(#hlaup){padding-bottom:0}
+[data-l=hlauparinn] #hlaup{width:calc(100% + 40px);max-width:none;max-height:none;margin:10px -20px 0;border-radius:0;flex:1}
+[data-l=hlauparinn] .hspurn{min-height:120px;padding:10px 12px;border-radius:22px;background:#fff}
+[data-l=hlauparinn] .hspurn span{border-radius:14px;color:#fff}[data-l=hlauparinn] .hspurn .gott{color:#1c7a34}
+[data-l=hlauparinn] #hold{font-weight:800;font-size:22px}[data-l=hlauparinn] .lif i{background:#e0342b}[data-l=hlauparinn] .lif .farid{background:none}
+[data-l=hlauparinn] .flokkur:not([data-l]){border:0;border-radius:26px;background:#fff;box-shadow:0 5px 0 #4ba6d6;font-weight:800}
+[data-l=hlauparinn] .lok .tala{color:#0d2b45}
+
+/* Uppgröfturinn: mold og leirbrot */
+html[data-l=uppgroftur]{--f:"Almendra",serif;--t:"Vollkorn",serif;--graent:#2c1b0f;--texti:#f6e3bd;--blek:#2c1b0f;--gult:#e0a43c;--dokkt:#4a2f1a;--rautt:#b23a1e;--takki:#e0a43c;--takkas:#94620f;--bla:10px}
+[data-l=uppgroftur] body{background:radial-gradient(circle at 20% 30%,#3d2716 0 3px,#0000 4px) 0 0/54px 47px,radial-gradient(circle at 70% 60%,#3d2716 0 5px,#0000 6px) 0 0/83px 71px,linear-gradient(#2c1b0f 0 46%,#24150b 46%)}
+[data-l=uppgroftur] :is(h1,h2,.takki){font-weight:700}[data-l=uppgroftur] .takki{font-size:27px}
+[data-l=uppgroftur] .graf{box-shadow:0 0 0 6px #14100b,0 0 0 9px #8a6334}
+.graf i{background:radial-gradient(circle at 26% 34%,#c9a878 0 6%,#0000 7%),radial-gradient(circle at 70% 66%,#5b3a20 0 9%,#0000 10%),#8a5a30;box-shadow:inset 0 -5px 0 #633c1c,inset 0 3px 0 #a87342}
+.graf .m1{background:radial-gradient(circle at 66% 28%,#6b4425 0 11%,#0000 12%),radial-gradient(circle at 30% 72%,#b99468 0 5%,#0000 6%),#7c4f29}
+.graf .m2{background:radial-gradient(ellipse at 44% 52%,#b5aa9a 0 17%,#0000 18%),#93622f}
+.graf .m3{background:radial-gradient(circle at 78% 76%,#c9a878 0 5%,#0000 6%),radial-gradient(circle at 24% 26%,#5b3a20 0 7%,#0000 8%),#835328}
+[data-l=uppgroftur] :is(.svar,.lina){border:2px solid #c9a878;border-radius:10px;font-weight:600}
+[data-l=uppgroftur] .flokkur:not([data-l]){border:3px solid #8a6334;border-radius:12px;background:#4a2f1a;box-shadow:none;font-weight:700;font-size:23px}
+
+/* Flokkaval: teikningarnar úr Gettu betur víkja, textinn ber flokkana */
+.flokkar:not(.leikjasafn) img:not(.ljosmynd){display:none}
+.flokkar:not(.leikjasafn) .flokkur:not(:has(.ljosmynd)){min-height:92px;justify-content:center}.flokkar:not(.leikjasafn) .allt{min-height:72px!important}
