@@ -20,7 +20,7 @@ main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:8px 20px calc(28px 
 .leikur{display:flex;align-items:center;gap:18px;width:100%;margin-bottom:16px;padding:18px;border:6px solid #fff;border-radius:24px;text-align:left;box-shadow:0 6px 0 var(--blek)}
 .leikur h2{font-size:31px;margin-bottom:5px}.leikur svg{flex:none;width:86px;height:86px}
 .leikur:active{transform:translateY(4px);box-shadow:0 2px 0 var(--blek)}
-.flokkar{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.flokkar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 .flokkur{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;min-height:158px;padding:12px 8px;border:5px solid #fff;border-radius:20px;background:var(--c);font:400 20px/1.05 var(--f);box-shadow:0 5px 0 var(--blek)}
 .flokkur:active{transform:translateY(3px);box-shadow:0 2px 0 var(--blek)}
 .flokkur img{height:92px;width:auto}.flokkur small{font:700 14px "Nunito Sans",sans-serif}
@@ -70,7 +70,36 @@ main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:8px 20px calc(28px 
 @media(min-width:620px){.par{grid-template:1fr/1fr 1fr;max-height:360px}}
 .lok{margin:auto 0;text-align:center;display:grid;gap:16px;justify-items:stretch;padding:20px 0}
 .lok h1{font-size:44px}.lok .tala{font:400 min(19vw,84px)/1 var(--f);color:var(--gult)}
-@media(min-width:620px){.flokkar{grid-template-columns:repeat(3,1fr)}.svor{grid-template-columns:1fr 1fr}}
+@media(min-width:620px){.flokkar{grid-template-columns:repeat(3,minmax(0,1fr))}.svor{grid-template-columns:1fr 1fr}}
 @keyframes inn{from{transform:translateY(-12px) scale(.96)}}
 @keyframes hrist{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
+
+/* Sameiginlegt í nýju leikjunum */
+.flokkur svg{height:78px;width:78px}.flokkur:not(.allt){min-height:140px}.flokkur .ljosmynd{width:100%;height:96px!important;object-fit:cover;object-position:50% 22%;border-radius:10px}
+.leikflotur{display:block;width:100%;height:auto;max-height:68vh;object-fit:contain;margin-top:10px;border-radius:18px;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.sbod{min-height:24px;margin:10px 0}.nedst .sbod{flex:1;margin:0}
+.tveir{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}.tveir .svar{min-height:52px;padding:6px 10px;font-size:16px;line-height:1.15;justify-content:center;text-align:center}
+.lokamynd{justify-self:center;max-width:100%;max-height:240px;border:6px solid #fff;border-radius:18px}
+
+/* Sprengjan */
+.sprengja svg{display:block;width:100%;max-height:150px}#sek{font:400 22px var(--f);color:var(--gult)}#sek.naumt{padding:2px 10px;border-radius:8px;background:var(--rautt);color:#fff}
+.sform{display:flex;gap:10px}.sform input{flex:1;min-width:0;min-height:56px;padding:0 16px;border:0;border-radius:16px;background:#fff;color:var(--blek);font:800 19px "Nunito Sans",sans-serif}.sform input::placeholder{color:#6b665e;font-weight:700}
+.komin{display:flex;flex-wrap:wrap;gap:8px}.komin span{padding:6px 12px;border-radius:10px;background:var(--dokkt)}.vantar{display:grid;gap:12px;margin-top:12px;text-align:left}.vantar h2{font-size:24px}
+
+/* Tengingar */
+.hopar{display:grid;gap:8px}.hopur{padding:12px;border-radius:14px;color:var(--blek);text-align:center;font-size:16px;animation:inn .3s ease-out}.hopur b{display:block;font:400 20px/1.1 var(--f);margin-bottom:3px}
+.ordin{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:8px}.ordin button{min-height:74px;padding:2px;border:0;border-radius:12px;background:#fff;color:var(--blek);font-weight:800;line-height:1.1;hyphens:manual}
+.ordin button[aria-pressed=true]{background:var(--blek);color:#fff}.hrista{animation:hrist .35s}
+
+/* Hlauparinn */
+.hspurn{min-height:112px;display:grid;align-content:center;gap:8px;margin-top:6px}.hspurn p{font-size:18px;font-weight:800;text-align:center;line-height:1.2}.hspurn span{display:grid;place-items:center;min-height:46px;padding:4px 8px;border-radius:12px;background:#2350d8;text-align:center;line-height:1.1}.hspurn span+span{background:#d22f6c}.hspurn .gott{color:var(--gult)}
+#hold{font:400 19px var(--f)}#hlaup{max-height:62vh}
+
+/* Uppgröfturinn */
+.uppgroftur{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;margin-top:10px;max-width:440px;width:100%;align-self:center;touch-action:manipulation}
+.uppgroftur>*{aspect-ratio:1;padding:0;border:0;border-radius:7px;display:grid;place-items:center;font:400 21px var(--f)}
+.uppgroftur button{background:#a8713a;box-shadow:inset 0 -4px 0 #7d5226}.uppgroftur button:hover{background:#ba8148}
+.uppgroftur span{position:relative;overflow:hidden;background:#3d2a16;color:#cdbda6}.uppgroftur .n1{background:var(--rautt);color:#fff}.uppgroftur .n2{background:#c4500a;color:#fff}.uppgroftur .n3{color:var(--gult)}
+.hluti{border-radius:0!important;outline:3px solid var(--gult);outline-offset:-1px;z-index:1}.hluti img{position:absolute;max-width:none}
+.gripur{align-self:center;margin-top:12px;max-width:100%;max-height:56vh;border:6px solid #fff;border-radius:20px;animation:inn .3s ease-out}
