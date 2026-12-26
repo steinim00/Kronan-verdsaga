@@ -145,3 +145,5 @@ html[data-l=skuggabaldur]{--f:"Grenze Gotisch",serif;--t:"Vollkorn",serif;--grae
 [data-l=skuggabaldur] main{background:linear-gradient(#0000 180px,#0a0d12 180px)}
 .heimild{color:inherit;padding:10px 0}[data-l=skuggabaldur] .lina{width:100%;border-radius:4px}
 .svarid small{display:block;margin-top:6px;font:700 19px var(--t);color:#d8f23c}
+#kform{display:grid;gap:10px;margin-top:16px}#kform textarea{width:100%;padding:14px 16px;border:0;border-radius:4px;background:#fff;color:#0a0d12;font:600 19px/1.35 var(--t);resize:none}
+.visur .nefnt{color:#fff;background:#26331a;margin:0 -8px;padding:8px;border-radius:4px}.visur:empty{display:none}
