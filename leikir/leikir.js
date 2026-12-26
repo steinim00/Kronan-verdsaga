@@ -76,7 +76,7 @@ function teiknaMilljon() {
 <div class="svor">${m.svor.map((s, i) => `<button class="svar${m.ut.includes(s) ? " ut" : ""}${m.stada === "laest" ? (s === m.valid ? " laest" : "") : m.stada && s === m.rett ? " rett" : m.stada && s === m.valid ? " rangt" : ""}" data-svar="${i}" aria-pressed="${s === m.valid}" ${m.stada ? "disabled" : ""}><b>${"ABCD"[i]}</b>${s}</button>`).join("")}</div>
 ${m.lid ? `<div class="lid">${m.lid}</div>` : ""}
 <div class="hjalp">${h("helm", "50:50")}${h("lid", "Spyrja liðið")}${h("skipta", "Ný spurning")}</div>
-<div class="nedst">${m.stada === "laest" ? "" : m.stada ? `<button class="takki" data-afram>Áfram</button>` : m.valid ? `<button class="takki" data-laesa>Læsa svari</button>` : m.nr ? `<button class="lina" data-haetta>Hætta með ${kr(UPPH[m.nr - 1])}</button>` : ""}</div>`); m.ny = false;
+<div class="nedst">${m.stada === "laest" ? "" : m.stada ? `<button class="takki" data-afram>Áfram</button>` : m.valid ? `<button class="takki" data-laesa>Læsa svari</button>` : ""}</div>`); m.ny = false;
 }
 function hjalpa(k) {
   if (!m.hjalp[k] || m.stada) return; m.hjalp[k] = 0;
@@ -166,7 +166,6 @@ svid.addEventListener("click", (e) => {
   else if ("laesa" in d) laesa();
   else if ("naesta" in d) { m.nr++; naestaSpurning(); scrollTo(0, 0); }
   else if ("afram" in d) afram();
-  else if ("haetta" in d) { const v = UPPH[m.nr - 1]; lok("Vel spilað", kr(v), `Rétt svar við síðustu spurningunni var ${m.rett}.`, met("milljon", m.f, v)); }
 });
 window.GB = { leikir: LEIKIR, tonn, hljodAf, svid, syna, segja, stokka, met, lok, minni, artal, FLOKKAR, nyjarSidast, merkja, skra: (k, l) => { LEIKIR[k] = l; HEITI[k] = l.nafn; } };
 // Fjórir kostir fyrir mynd: rétta heitið og þrjú önnur úr sama flokki
