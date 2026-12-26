@@ -54,6 +54,11 @@ skilaboð um að gögn vanti í staðinn fyrir að birta tóma/villandi lista.
 `skrun/` er búin til úr `gettu-betur` (greinin `skrun`) og er alveg sjálfstæð. Ekki breyta skránum hér, heldur þar, og keyra svo
 `python3 scripts/skrun/flytja.py ../Kronan-verdsaga/skrun`. Flipinn sjálfur er einn hlekkur í `index.html`.
 
+## Leikja-flipinn
+
+`leikir/` er sjálfstæð síða með tveimur leikjum, Tímalínunni og Milljóninni. Spilin eru í `timalina.js` (ártal|atburður) og
+spurningarnar í `milljon.js` (spurning|rétt|rangt|rangt|rangt, létt, miðlungs og þungt skilið að með auðri línu).
+
 ## Staðbundin keyrsla (til að prófa)
 
 ```bash

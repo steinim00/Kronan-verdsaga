@@ -271,7 +271,7 @@ body:not([data-view=overview]) .me { grid-template-columns: 150px minmax(0, 1fr)
   .extremes-category-select { padding: 0 34px 0 16px; background-position: right 14px center; font-size: 15px; } .modal { border-radius: 0; } .date-picker-toggle { padding: 0 16px; }
   .wordmark { font-size: 24px; gap: 9px; } .wordmark img { height: 52px; } .wordmark i { display: none; }
   .col-up, .col-down { padding: 22px 16px 8px; }
-  .view-tabs { gap: 2px; margin-inline: -8px; } .view-tab { padding: 0 clamp(5px, 1.6vw, 13px); font-size: clamp(13.5px, 3.75vw, 15px); }   .hero p, .view-head p { font-size: 17px; }
+  .view-tabs { gap: 0; margin-inline: -8px; } .view-tab { padding: 0 clamp(4px, 1.15vw, 13px); font-size: clamp(13px, 3.5vw, 15px); } .view-tab.active { padding-inline: 9px; }   .hero p, .view-head p { font-size: 17px; }
   .pick { grid-template-columns: 56px minmax(0, 1fr); gap: 14px; } .pick > .cat-icon { width: 56px; height: 56px; } .pick strong { font-size: 17px; } .pick b { font-size: 25px; } .picks { gap: 10px; }
   .r-row { grid-template-columns: 24px minmax(0, 9em) minmax(0, 1fr) 52px; gap: 10px; min-height: 40px; font-size: 15px; } .r-row b { font-size: 16px; }
   .controls > * { width: 100%; } .controls button { flex: 1; padding: 0 6px; }

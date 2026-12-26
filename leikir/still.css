@@ -1,0 +1,66 @@
+/* Sama græna útlit og á Gettu betur, svo auðvelt sé að flytja leikina þangað. */
+:root{--f:"Lilita One",sans-serif;--gult:#ffcb1f;--graent:#12823f;--dokkt:#0c5f2d;--blek:#1d1a16;--rautt:#c62b24;color-scheme:light}
+*{box-sizing:border-box}
+html{background:var(--graent);scroll-padding:190px 0 90px}
+body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:#fff;font:700 17px/1.35 "Nunito Sans",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+h1,h2,p{margin:0}h1,h2{font-family:var(--f);font-weight:400;line-height:1.05;text-wrap:balance}
+:focus-visible{outline:4px solid #fff;outline-offset:3px}main:focus{outline:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+header{display:flex;justify-content:space-between;align-items:center;height:60px;padding:0 20px;flex:none}
+#merki{display:flex;align-items:center;gap:8px;padding:6px 0;border:0;background:none;font:400 23px var(--f)}
+#heim{padding:11px 0;color:#fff;text-decoration:none;font-weight:800}
+main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:8px 20px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column}
+.takki{min-height:56px;padding:8px 24px;border:0;border-radius:16px;background:var(--gult);color:var(--blek);font:400 22px/1.1 var(--f);box-shadow:0 6px 0 #b98700}
+.takki:active{transform:translateY(5px);box-shadow:0 1px 0 #b98700}
+.lina{min-height:48px;padding:6px 18px;border:2px solid currentColor;border-radius:14px;background:none;font-weight:800}
+
+/* Valmynd */
+#svid>h1{font-size:min(11vw,48px);margin:6px 0 18px}
+.leikur{display:flex;align-items:center;gap:18px;width:100%;margin-bottom:16px;padding:18px;border:6px solid #fff;border-radius:24px;text-align:left;box-shadow:0 6px 0 var(--blek)}
+.leikur h2{font-size:31px;margin-bottom:5px}.leikur svg{flex:none;width:86px;height:86px}
+.leikur:active{transform:translateY(4px);box-shadow:0 2px 0 var(--blek)}
+.flokkar{display:grid;grid-template-columns:1fr 1fr;gap:14px 12px}
+.flokkur{display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:8px;min-height:158px;padding:12px 8px;border:5px solid #fff;border-radius:20px;background:var(--c);font:400 20px/1.05 var(--f);box-shadow:0 5px 0 var(--blek)}
+.flokkur:active{transform:translateY(3px);box-shadow:0 2px 0 var(--blek)}
+.flokkur img{height:92px;width:auto}.flokkur small{font:700 14px "Nunito Sans",sans-serif}
+.allt{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:16px;min-height:0;padding:10px 18px;font-size:28px}.allt img{height:62px}.allt small{margin-left:auto}
+
+/* Tímalínan */
+.stada{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px}
+.lif{display:flex;gap:6px}.lif i{width:20px;height:20px;border-radius:50%;background:var(--gult)}.lif .farid{background:none;border:3px solid rgb(255 255 255/.55)}
+.hendi{position:sticky;top:0;z-index:5;margin:0 -20px;padding:10px 20px 14px;background:var(--graent)}
+.nyja{margin-top:8px;padding:16px 18px;border-radius:18px;background:#fff;color:var(--blek);box-shadow:0 6px 0 var(--blek);animation:inn .25s ease-out}
+.nyja h2{font-size:23px}.nyja p{margin-top:6px;font-size:15px}
+.rod{list-style:none;margin:6px 0 0;padding:0 0 0 24px;border-left:6px solid var(--dokkt)}
+.rod li{position:relative}
+.bil{display:block;width:100%;min-height:46px;margin:5px 0;border:2px dashed rgb(255 255 255/.75);border-radius:12px;background:var(--dokkt);font-weight:800}
+.bil:hover{background:#0a4f25}
+.spilid{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:14px;background:#fff;color:var(--blek)}
+.spilid b{flex:none;min-width:74px;font:400 24px/1 var(--f)}.spilid small{display:block;font-size:13px}
+.spilid.rett{background:var(--gult);animation:inn .3s ease-out}.spilid.rangt{background:var(--rautt);color:#fff;animation:hrist .35s}
+
+/* Milljónin */
+.threp{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:12px 0 0}
+.threp i{height:12px;border-radius:4px;background:var(--dokkt)}.threp .o{outline:2px solid #fff;outline-offset:-2px}.threp .b{background:#fff}.threp .n{background:var(--gult)}
+.upphaed{font:400 26px var(--f);color:var(--gult)}
+.spurn{margin:20px 0;padding:24px 20px;border-radius:20px;background:#fff;color:var(--blek);box-shadow:0 6px 0 var(--blek);min-height:132px;display:grid;align-content:center}.spurn.ny{animation:inn .25s ease-out}
+.spurn h2{font-size:25px}
+.svor{display:grid;gap:10px}
+.svar{display:flex;align-items:center;gap:14px;min-height:56px;padding:8px 16px;border:3px solid #fff;border-radius:16px;background:var(--dokkt);text-align:left;font-size:18px;font-weight:800}
+.svar b{font:400 21px var(--f);color:var(--gult)}
+.svar[aria-pressed=true]{background:#fff;color:var(--blek)}.svar[aria-pressed=true] b{color:var(--blek)}
+.svar.rett{background:var(--gult)!important;color:var(--blek);border-color:var(--gult)}.svar.rett b{color:var(--blek)}
+.svar.rangt{background:var(--rautt)!important;color:#fff}.svar.rangt b{color:#fff}
+.svar.ut{visibility:hidden}
+.hjalp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:18px 0 0}
+.hjalp button{min-height:50px;padding:5px;border:2px solid #fff;border-radius:14px;background:none;font-size:15px;font-weight:800;line-height:1.1}
+.hjalp button:disabled{border-style:dashed;color:rgb(255 255 255/.7);text-decoration:line-through;cursor:default}
+.lid{margin-top:14px;padding:12px 16px;border-radius:14px;background:var(--dokkt);font-size:16px}
+.nedst{display:flex;gap:12px;align-items:center;margin-top:18px;min-height:62px}.nedst .takki{flex:1}
+.lok{margin:auto 0;text-align:center;display:grid;gap:16px;justify-items:stretch;padding:20px 0}
+.lok h1{font-size:44px}.lok .tala{font:400 min(19vw,84px)/1 var(--f);color:var(--gult)}
+@media(min-width:620px){.flokkar{grid-template-columns:repeat(3,1fr)}.svor{grid-template-columns:1fr 1fr}}
+@keyframes inn{from{transform:translateY(-12px) scale(.96)}}
+@keyframes hrist{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
