@@ -58,6 +58,17 @@ function setja(i) {
 }
 
 // ---- Milljónin
+// Sigurvegarinn velur verðlaun, þó ekki peninga. „Nefndin“ er grín: óskin er hvorki send né geymd
+const PENINGAR = /pening|mill?jon|mill?jar[ðd]|\bmill?(a|u|ur|jar[ðd].*)?\b|\bmilla?r?\b|\bkron(a|u|ur|um)\b|\bkr\b|\bkall(inn|ar|a)?\b|cash|money|monn?[iy]|\bevr(a|u|ur|um)\b|\beuro|dollar|\bpund\b|se[ðd]l|\baur|\bfe\b|storfe|fjarmagn|\blaun\b|bitcoin|rafmynt|million|þusund|\d{3}/;
+function verdlaun() {
+  const p = svid.querySelector(".lok p"), e = document.createElement("form"); e.className = "verdlaun"; e.noValidate = true;
+  e.innerHTML = `<label for="osk">Vel gert! Hvað viltu í verðlaun?</label><div><input id="osk" maxlength="80" autocomplete="off" enterkeyhint="send" aria-describedby="oskbod"><button class="takki">Senda</button></div><p id="oskbod" role="alert"></p>`; p.after(e);
+  e.addEventListener("submit", (a) => {
+    a.preventDefault(); const i = e.querySelector("input"), b = e.querySelector("#oskbod"), t = i.value.trim(); if (!t) return i.focus();
+    if (PENINGAR.test(t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/(\d)[. ](?=\d)/g, "$1"))) { b.textContent = "Villa! Peningar eru ekki í boði. Reyndu aftur."; e.classList.remove("villa"); void e.offsetWidth; e.classList.add("villa"); tonn(120, 0, 0.45, 0.2, "sawtooth", 80); return i.select(); }
+    const s = document.createElement("p"); s.className = "nefnd"; s.setAttribute("role", "status"); s.textContent = `Ósk þín um verðlaun, „${t}“, hefur verið send til nefndar.`; e.replaceWith(s); [523, 659, 784].forEach((x, n) => tonn(x, n * 0.12, 0.5, 0.1));
+  });
+}
 const UPPH = [1000, 2000, 3000, 5000, 10000, 20000, 30000, 50000, 75000, 100000, 150000, 250000, 400000, 600000, 1000000], ORYGGI = [5, 10];
 let m;
 function byrjaMilljon(f) {
@@ -110,7 +121,7 @@ function stigi() {
   segja(`Þú ert með ${kr(UPPH[m.nr])}`); scrollTo(0, 0); svid.querySelector("[data-naesta]").focus({ preventScroll: true });
 }
 function afram() {
-  if (m.stada === "rett") { if (m.nr < 14) return stigi(); return lok("Milljónin er þín!", kr(1000000), "Þú svaraðir öllum 15 spurningunum rétt.", met("milljon", m.f, 1000000)); }
+  if (m.stada === "rett") { if (m.nr < 14) return stigi(); lok("Milljónin er þín!", kr(1000000), "Þú svaraðir öllum 15 spurningunum rétt.", met("milljon", m.f, 1000000)); return verdlaun(); }
   const v = tryggt(); lok("Leik lokið", kr(v), `Rétt svar var ${m.rett}.`, met("milljon", m.f, v));
 }
 
