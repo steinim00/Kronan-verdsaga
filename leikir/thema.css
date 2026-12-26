@@ -30,7 +30,13 @@ html[data-l=timalina]{--f:"Vollkorn",serif;--t:"Vollkorn",serif;--graent:#e6d3a7
 
 /* Milljónin: dimmur sjónvarpssalur með ljósgeislum */
 html[data-l=milljon]{--texti:#fff;--f:"Saira Condensed",sans-serif;--t:"Saira Condensed",sans-serif;--graent:#050828;--blek:#050828;--gult:#ffc53d;--dokkt:#0e1a66;--rautt:#d3202f;--takki:#ffc53d;--takkas:#a8720a;--bla:4px}
-[data-l=milljon] body{font-size:20px;font-weight:600;background:conic-gradient(from 180deg at 8% -4%,#0000 318deg,rgb(96 138 255/.42) 329deg,#0000 340deg),conic-gradient(from 180deg at 92% -4%,#0000 20deg,rgb(96 138 255/.42) 31deg,#0000 42deg),conic-gradient(from 180deg at 50% -6%,#0000 0 348deg,rgb(150 120 255/.3) 360deg),conic-gradient(from 180deg at 50% -6%,rgb(150 120 255/.3),#0000 12deg),radial-gradient(ellipse 90% 40% at 50% 100%,#2b46c9,#0000),#050828;background-attachment:fixed}
+[data-l=milljon] body{font-size:20px;font-weight:600;background:conic-gradient(from 180deg at 8% -4%,#0000 318deg,rgb(96 138 255/.42) 329deg,#0000 340deg),conic-gradient(from 180deg at 92% -4%,#0000 20deg,rgb(96 138 255/.42) 31deg,#0000 42deg),conic-gradient(from 180deg at 50% -6%,#0000 0 348deg,rgb(150 120 255/.3) 360deg),conic-gradient(from 180deg at 50% -6%,rgb(150 120 255/.3),#0000 12deg),radial-gradient(ellipse 90% 40% at 50% 100%,#4a2bb0,#0000),#07062a;background-attachment:fixed}
+/* Salurinn myrkvast þegar svarið læsist og lýsist upp þegar það er rétt */
+[data-l=milljon] :is(header,main){position:relative;z-index:1}[data-l=milljon] body::before{content:"";position:fixed;inset:0;background:#03031a;opacity:0;transition:opacity .5s}
+[data-l=milljon][data-s=laest] body::before{opacity:.8}[data-l=milljon][data-s=rangt] body::before{opacity:.55;background:#3a0512}[data-l=milljon][data-s=rett] body::before{background:radial-gradient(circle at 50% 30%,#2f6bff,#0000 70%);animation:upplysa 1s ease-out}
+@keyframes upplysa{0%{opacity:1}100%{opacity:0}}
+[data-l=milljon][data-s=laest] :is(.hjalp,.svar:not(.laest)){opacity:.4;transition:opacity .4s}
+.hljodtakki{min-height:44px;margin-left:auto;padding:0 8px;border:0;background:none;color:#b9c4ff;font-size:17px;font-weight:600}
 [data-l=milljon] .salur{height:clamp(24px,13vh,130px)}
 [data-l=milljon] .upphaed{font-size:34px;font-weight:800}
 [data-l=milljon] .threp{display:none}
@@ -122,3 +128,4 @@ html[data-l=uppgroftur]{--f:"Almendra",serif;--t:"Vollkorn",serif;--graent:#2c1b
 /* Flokkaval: teikningarnar úr Gettu betur víkja, textinn ber flokkana */
 .flokkar:not(.leikjasafn) img:not(.ljosmynd){display:none}
 .flokkar:not(.leikjasafn) .flokkur:not(:has(.ljosmynd)){min-height:92px;justify-content:center}.flokkar:not(.leikjasafn) .allt{min-height:72px!important}
+[data-l=milljon] .svar.rangt,[data-l=milljon] .svar.rangt b,[data-l=milljon] .svar.rett{color:#fff!important}
