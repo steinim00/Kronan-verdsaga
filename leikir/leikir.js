@@ -168,7 +168,7 @@ svid.addEventListener("click", (e) => {
   else if ("afram" in d) afram();
   else if ("haetta" in d) { const v = UPPH[m.nr - 1]; lok("Vel spilað", kr(v), `Rétt svar við síðustu spurningunni var ${m.rett}.`, met("milljon", m.f, v)); }
 });
-window.GB = { leikir: LEIKIR, svid, syna, segja, stokka, met, lok, minni, artal, FLOKKAR, nyjarSidast, merkja, skra: (k, l) => { LEIKIR[k] = l; HEITI[k] = l.nafn; } };
+window.GB = { leikir: LEIKIR, tonn, hljodAf, svid, syna, segja, stokka, met, lok, minni, artal, FLOKKAR, nyjarSidast, merkja, skra: (k, l) => { LEIKIR[k] = l; HEITI[k] = l.nafn; } };
 // Fjórir kostir fyrir mynd: rétta heitið og þrjú önnur úr sama flokki
 GB.kostir = (m) => stokka([m[1], ...stokka(MYNDIR.filter((x) => x[0] === m[0] && x[1] !== m[1])).slice(0, 3).map((x) => x[1])]);
 GB.myndir = (f) => stokka(MYNDIR.filter((x) => f === "Allt" || x[0] === f));

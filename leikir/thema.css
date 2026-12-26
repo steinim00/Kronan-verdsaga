@@ -147,3 +147,28 @@ html[data-l=skuggabaldur]{--f:"Grenze Gotisch",serif;--t:"Vollkorn",serif;--grae
 .svarid small{display:block;margin-top:6px;font:700 19px var(--t);color:#d8f23c}
 #kform{display:grid;gap:10px;margin-top:16px}#kform textarea{width:100%;padding:14px 16px;border:0;border-radius:4px;background:#fff;color:#0a0d12;font:600 19px/1.35 var(--t);resize:none}
 .visur .nefnt{color:#fff;background:#26331a;margin:0 -8px;padding:8px;border-radius:4px}.visur:empty{display:none}
+
+/* Dómur skuggabaldurs: hvert stig hefur sinn himin. Tíu er grátt og syfjað, hundrað springur út */
+.domur{--b:#59616a;--t1:#fff;--h:#0a0d12;--g:#d8f23c;position:fixed;inset:0;z-index:9;display:grid;place-items:center;overflow:hidden auto;background:var(--b);color:var(--t1);transition:background .25s}
+.domur[data-stig="30"]{--b:#2a5674}.domur[data-stig="60"]{--b:#4b3596}.domur[data-stig="85"]{--b:#b3225f}.domur[data-stig="100"]{--b:#d8f23c;--t1:#0a0d12}.domur[data-stig="10"]{--g:#aab3bb}
+.dominn{position:relative;width:100%;max-width:440px;padding:16px 24px;text-align:center}.andlit{display:block;width:min(66vw,270px);margin:0 auto}.haus{fill:var(--h)}.eyra{fill:#2b3440}.glyrnur{fill:var(--g)}.ma{fill:none;stroke:var(--g);stroke-width:7;stroke-linecap:round}
+.dominn strong{display:block;font:700 min(34vw,150px)/.95 var(--f)}.dominn h2{font:700 34px/1.05 var(--f)}.dominn p{margin:12px 0 22px;font-size:20px;line-height:1.3}.dominn .takki{width:100%}
+.dominn:not(.lokid) .andlit{animation:hopp .3s ease-out}@keyframes hopp{from{transform:translateY(12px) scale(.94)}}
+[data-stig="10"] .lokid .andlit{animation:sofna 2.4s ease-in-out infinite alternate}@keyframes sofna{from{transform:rotate(-2deg)}to{transform:rotate(5deg) translateY(12px)}}
+[data-stig="10"] .lokid strong{font-size:min(20vw,84px);opacity:.75}[data-stig="10"] .lokid h2{font-size:28px}[data-stig="10"] .takki{background:#3a4148;color:#fff;box-shadow:none}
+[data-stig="85"] .lokid :is(.andlit,strong){animation:poppa .5s ease-out}
+[data-stig="100"] .andlit{width:min(82vw,340px)}[data-stig="100"] strong{font-size:min(56vw,250px);line-height:.85}[data-stig="100"] h2{font-size:42px}
+[data-stig="100"] .lokid .andlit{animation:poppa .6s ease-out,skelfa .09s .6s 14 alternate}[data-stig="100"] .lokid strong{animation:poppa .7s .1s backwards ease-out}[data-stig="100"] .takki{background:#0a0d12;color:#d8f23c;box-shadow:none}
+@keyframes poppa{0%{transform:scale(.2) rotate(-14deg)}60%{transform:scale(1.16) rotate(4deg)}}@keyframes skelfa{from{transform:translate(-5px,2px)}to{transform:translate(5px,-3px)}}
+.geislar{position:absolute;top:50%;left:50%;width:240vmax;height:240vmax;margin:-120vmax 0 0 -120vmax;background:repeating-conic-gradient(#f3ff9a 0 9deg,#0000 9deg 20deg);animation:snua 26s linear infinite}@keyframes snua{to{transform:rotate(360deg)}}
+.geislar{pointer-events:none}.domur{overflow:hidden}.andlit{width:min(66vw,34vh,270px)}[data-stig="100"] .andlit{width:min(82vw,38vh,340px)}.dominn strong{font-size:min(34vw,18vh,150px)}[data-stig="100"] strong{font-size:min(56vw,29vh,250px)}[data-stig="0"]{--b:#23272c;--g:#6b747c}[data-stig="0"] .lokid strong{font-size:min(20vw,84px);opacity:.6}[data-stig="0"] .takki{background:#3a4148;color:#fff;box-shadow:none}
+/* Lotan */
+[data-l=skuggabaldur]{--l0:#3a4148;--l10:#8a939b;--l30:#4183ab;--l60:#8469e6;--l85:#e5407f;--l100:#d8f23c}
+[data-l=skuggabaldur] .hljodtakki{color:inherit;margin:0 auto;border:0;background:none;min-height:44px}
+.punktar{display:flex;gap:5px}.punktar i{width:15px;height:15px;border-radius:50%;border:2px solid #7d8b98}.punktar .nuna{background:#fff;border-color:#fff}
+.l0{--k:var(--l0)}.l10{--k:var(--l10)}.l30{--k:var(--l30)}.l60{--k:var(--l60)}.l85{--k:var(--l85)}.l100{--k:var(--l100)}.punktar [class^=l]{background:var(--k);border-color:var(--k)}
+#sek{font:700 32px var(--f);fill:#0a0d12;stroke:#e9e2c8;stroke-width:5;paint-order:stroke}#sek.naumt{fill:#c62b24}
+.spurt{margin:0 -20px;padding:4px 20px 20px;background:#0a0d12;display:grid;gap:14px}.spurt h1{font-size:clamp(31px,9.4vw,42px)}.spurt .sform input{border-radius:4px;min-width:0}.spurt .sbod{margin:0;color:#ff9db9;font-size:19px}.hrist{animation:hrist .35s}
+.kynnt{margin:0 -20px;padding:0 20px 24px;background:#0a0d12;display:grid;gap:16px}.kynnt h1{font-size:clamp(44px,14vw,64px)}.kynnt p{font-size:19px}.stigin{list-style:none;margin:0;padding:0;display:grid;gap:8px}.stigin li{display:flex;align-items:center;gap:14px;font-size:18px}.stigin b,.yfirlit summary b{flex:none;display:grid;place-items:center;width:56px;height:38px;border-radius:4px;background:var(--k);color:#0a0d12;font:700 23px/1 var(--f)}:is(.stigin,.yfirlit) .l0{color:#fff}
+.loka{gap:10px}.loka .tala{font:700 88px/1 var(--f);color:#d8f23c}.loka .tala small{font:600 20px var(--t);color:#e9e2c8}.smatt{font-size:16px!important;color:#b9b6a6}
+.yfirlit{display:grid;gap:4px;margin-top:8px}.yfirlit summary{display:flex;gap:14px;align-items:center;min-height:56px;padding:6px 0;cursor:pointer;list-style:none}.yfirlit summary::-webkit-details-marker{display:none}.yfirlit em{display:block;font-style:normal;color:#d8f23c}.yfirlit ul{list-style:none;margin:4px 0 12px;padding:0;display:grid;gap:6px;font-size:16px;color:#b9b6a6}.yfirlit li{display:flex;gap:14px}.yfirlit li b{flex:none;width:56px;text-align:center}.yfirlit .mitt{color:#d8f23c}
