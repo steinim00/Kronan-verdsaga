@@ -1,4 +1,4 @@
-// Pixlateikningar fyrir Skuggabaldur: sviðið, áhorfendurnir, kötturinn, loppan og tunglið. Allt teiknað í kóða, engar myndir.
+// Pixlateikningar fyrir Skuggabaldur: verurnar, kötturinn á forsíðunni og tunglið, og tólin sem aldir.js teiknar með. Allt teiknað í kóða, engar myndir.
 window.PIXLAR = (() => {
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], dopp = (x, y, v) => v * 16 > BAYER[(y & 3) * 4 + (x & 3)] + 0.5;
 const slembi = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647;
@@ -21,59 +21,25 @@ function kottur(s) {
     100: [["M88 172h124q0 58-62 64-62-6-62-64z", "#c62b4a"], ["M104 172h28l-14 28zM168 172h28l-14 28z", "#fff"], ["M126 222h48", "#ff86a4", 12]] }[s]);
   return pixla("k" + s, 300, 250, 6, f);
 }
-const loppa = () => pixla("loppa", 132, 180, 4, [["M36 62h60v118h-60z", "#04060e"], [spor(66, 44, 48, 40), "#04060e"], ["M40 62h52v118h-52z", "#2c386b"], ["M40 62h12v118h-12z", "#45549a"], [spor(66, 44, 44, 36), "#2c386b"],
-  ...[26, 52, 80, 106].flatMap((x) => [[spor(x, 24, 16, 19), "#04060e"], [spor(x, 24, 12, 15), "#3b498a"], [`M${x - 4} 12h8v-10h-8z`, "#f4ecd0"]]), ["M44 84h22M60 104h24M44 126h20M62 148h22", "#1c2550", 5]]);
 
-// ---- Áhorfendur: hrafnsvartir kettir í hraunbrekkunni, r er hálf breidd höfuðsins
-function hofud(c, x, y, r, l, brun) {
-  for (let j = 0; j <= r; j++) { const b = Math.round(Math.sqrt(1 - (1 - j / r) ** 2 * 0.86) * r); dot(c, l, x - b, y + j, b * 2 + 1, 1); if (j < 3) dot(c, brun, x - b, y + j, 2, 1); }
-  for (const s of [-1, 1]) for (let j = 0; j < r * 0.75; j++) { const b = Math.ceil(j * 0.6); dot(c, l, s < 0 ? x - r : x + r - b, y - r * 0.42 + j, b + 1, 1); }
-  dot(c, l, x - r, y + r, r * 2 + 1, r); dot(c, l, x - r - 2, y + r * 1.6, r * 2 + 5, 400);
-}
-function salur(b, efst, h, radir, sl) {
-  const u = []; for (let i = 0; i < radir; i++) { const p = radir > 1 ? i / (radir - 1) : 1, r = Math.round(4 + p * 6), bil = r * 2 + 5, y = efst + (h - efst - r * 1.3) * p; for (let x = (i & 1 ? 0 : -bil / 2) + (b % bil) / 2 - bil; x < b + bil; x += bil) u.push({ x: Math.round(x + sl() * 3), y: Math.round(y + sl() * 3), r, i, p, f: sl() * 9, l: sl() < 0.8 ? "#d8f23c" : "#ffb03a" }); } return u;
-}
-const LITIR = ["#26326b", "#1f2a5c", "#18214b", "#121939", "#0c1128", "#070a19"];
-const litur = (p) => LITIR[Math.round(p * 5)], brun = (p) => LITIR[Math.max(0, Math.round(p * 5) - 2)];
-function augu(c, a, op, dy = 0) { const w = Math.max(1, Math.round(a.r / 4)), h = Math.max(1, Math.round(w * op)); for (const s of [-1, 1]) dot(c, a.l, a.x + s * Math.round(a.r * 0.45) - (w >> 1), a.y + dy + Math.round(a.r * 0.75), w, h); }
-
-// ---- Sviðið: norðurljós, fjöll og burstabær yfir brekkunni
-function landslag(b, h) {
-  const e = strigi(b, h), c = e.getContext("2d"), sl = slembi(77), sj = Math.round(h * 0.56), HIM = ["#0a0f2e", "#111a47", "#1b2862", "#2c3f80", "#4a5f9f"];
-  for (let y = 0; y < sj; y++) { const v = (y / sj) * 4, i = Math.min(3, v | 0); dot(c, HIM[i], 0, y, b, 1); for (let x = 0; x < b; x++) if (dopp(x, y, v - i)) dot(c, HIM[i + 1], x, y); }
-  for (let i = 0; i < (b * h) / 260; i++) dot(c, sl() < 0.3 ? "#fff6cf" : "#8fa0d8", sl() * b, sl() * sj * 0.7);
-  for (const [m, w, k] of [[0.2, 0.05, 0], [0.3, 0.031, 2]]) for (let x = 0; x < b; x++) { const y0 = sj * (m + 0.07 * Math.sin(x * w + k) + 0.04 * Math.sin(x * w * 2.7)), H = sj * (0.2 + 0.07 * Math.sin(x * 0.19 + k)); for (let j = 0; j < H; j++) { const v = (1 - j / H) * 0.85 * (0.7 + 0.3 * Math.sin(x * 0.11 + k)); if (dopp(x, Math.round(y0 - j + H * 0.4), v * (j < 3 ? 0.6 : 1))) dot(c, j > H * 0.55 ? "#7b61d8" : j > H * 0.25 ? "#2f9f96" : "#5be8a0", x, y0 - j + H * 0.4); } }
-  const fjall = (gr, hd, l, lj, snj, f) => { let sid = 0; for (let x = 0; x < b; x++) { const t = hd * (0.5 + 0.28 * Math.sin(x * 0.045 + f) + 0.16 * Math.sin(x * 0.12 + f * 2) + 0.05 * Math.sin(x * 0.5)), y = Math.round(gr - t); dot(c, l, x, y, 1, h - y); for (let j = 0; j < t * 0.7; j++) if (y < sid || (y === sid && x & 1) ? dopp(x, y + j, 0.75 - j / t) : false) dot(c, lj, x, y + j); if (snj && t > hd * 0.52) for (let j = 0; j < (t - hd * 0.5) * 0.8; j++) if (dopp(x, y + j, 1.1 - (j / t) * 2.2)) dot(c, y <= sid ? "#dfe6ff" : "#8d9cd3", x, y + j); sid = y; } };
-  fjall(sj, h * 0.2, "#222d63", "#36458a", 1, 1.2); fjall(sj + 2, h * 0.07, "#182150", "#222e68", 0, 4);
-  dot(c, "#1b3a3f", 0, sj - 2, b, h); for (let y = sj - 2; y < h; y++) for (let x = 0; x < b; x++) { if (dopp(x, y, Math.min(1, (y - sj) / (h * 0.12)))) dot(c, "#121939", x, y); else if (sl() < 0.06) dot(c, "#3c7a5b", x, y); }
-  // Burstabær: torfþak, þil og logandi gluggar
-  const s = Math.max(9, Math.min(17, Math.round(b / 15))), n = 4, x0 = Math.round(b / 2 - (n * s * 2) / 2);
-  for (let i = 0; i < n; i++) { const mx = x0 + i * s * 2 + s, y1 = sj + 5, vh = Math.round(s * 0.9);
-    for (let j = 0; j <= s; j++) { dot(c, "#3f7d4f", mx - j, y1 - vh - s + j, j * 2 + 1, 1); if (j > 2) dot(c, j % 3 ? "#6b4326" : "#573419", mx - j + 3, y1 - vh - s + j, Math.max(1, j * 2 - 5), 1); }
-    dot(c, "#2b5a3b", mx - s, y1 - vh, s * 2, vh); for (let x = 3; x < s * 2 - 2; x++) dot(c, x % 3 ? "#6b4326" : "#573419", mx - s + x, y1 - vh, 1, vh);
-    if (i === 1) { dot(c, "#2a170b", mx - 2, y1 - vh + 1, 5, vh - 1); dot(c, "#ffc65a", mx - 1, y1 - vh + 2, 1, 1); } else { dot(c, "#2a170b", mx - 3, y1 - vh + 1, 7, 6); dot(c, "#ffc65a", mx - 2, y1 - vh + 2, 5, 4); dot(c, "#2a170b", mx, y1 - vh + 2, 1, 4); } }
-  return e;
-}
 const kyrrt = () => matchMedia("(prefers-reduced-motion:reduce)").matches;
-let svid, timi = 0, opin = 0;
-function setjaSvid() {
-  taka(); svid = document.createElement("canvas"); svid.id = "pixsvid"; svid.setAttribute("aria-hidden", "true"); document.body.prepend(svid); let bak, u, c, breidd = 0;
-  // Á síma minnkar glugginn þegar lyklaborðið opnast: þá á sviðið að standa kyrrt
-  const maela = () => { if (!svid || (innerWidth === breidd && innerHeight <= svid.height * svid.px)) return; breidd = innerWidth; const px = innerWidth > 800 ? 4 : 3; svid.px = px; const b = Math.ceil(innerWidth / px), h = Math.ceil(innerHeight / px), sl = slembi(41); svid.width = b; svid.height = h; svid.style.cssText = `width:${b * px}px;height:${h * px}px`; c = svid.getContext("2d"); bak = landslag(b, h); const k = bak.getContext("2d"); u = salur(b, h * 0.65, h, 6, sl); u.forEach((a) => hofud(k, a.x, a.y, a.r, litur(a.p), brun(a.p))); teikna(0); };
-  const teikna = (t) => { c.drawImage(bak, 0, 0); for (const a of u) if (opin || (t + a.f) % 6 > 0.25) { if (u.some((o) => o.i === a.i + 1 && Math.abs(o.x - a.x) < o.r + a.r * 0.5 && o.y - o.r * 0.4 < a.y + a.r)) continue; augu(c, a, 1); } };
-  svid.maela = maela; addEventListener("resize", maela); maela(); if (!kyrrt()) { let n = 0; timi = setInterval(() => { if (!document.hidden) teikna((n += 0.125)); }, 125); }
-}
-function taka() { clearInterval(timi); if (svid) { removeEventListener("resize", svid.maela); svid.remove(); svid = null; } }
-
-// ---- Dómurinn: himinn stigsins og áhorfendur sem sofa við tíu en ærast við hundrað
-const HIMNAR = { 0: ["#1d2233", "#2b3247"], 10: ["#4c5563", "#626d7c"], 30: ["#1f4f78", "#2f709f"], 60: ["#432f94", "#6349c4"], 85: ["#a81d58", "#dd3f80"], 100: ["#d8f23c", "#f6ff9f"] };
-function domsvid(e, s, lokid) {
-  const px = innerWidth > 800 ? 5 : 4, b = Math.ceil(innerWidth / px), h = Math.ceil(innerHeight / px), c = Object.assign(e, { width: b, height: h }).getContext("2d"), [l1, l2] = HIMNAR[s], u = salur(b, h * 0.9, h, 2, slembi(9)), op = { 0: 0, 10: 0, 30: 0.5, 60: 1, 85: 1.3, 100: 1.6 }[s], hopp = { 60: 1, 85: 4, 100: 9 }[s] || 0; let t = 0;
-  const bak = strigi(b, h), k = bak.getContext("2d"), himinn = () => { dot(k, l1, 0, 0, b, h); k.fillStyle = l2; for (let y = 0; y < h; y++) for (let x = 0; x < b; x++) { const dx = x - b / 2, dy = y - h * 0.36; if (lokid && s === 100 ? (((Math.atan2(dy, dx) / Math.PI) * 9 + t * 0.35 + 90) % 1) < 0.5 : dopp(x, y, 0.95 - Math.hypot(dx / b, dy / h) * 1.7)) k.fillRect(x, y, 1, 1); } };
-  const teikna = () => { if (!t || (s === 100 && lokid)) himinn(); c.drawImage(bak, 0, 0); for (const a of u) { const dy = lokid && hopp ? -Math.round(Math.abs(Math.sin(t * 7 + a.f * 3)) * hopp) : 0, bl = a.i ? "#04060e" : "#141b3d"; hofud(c, a.x, a.y + dy, a.r, bl, a.i ? "#232d5c" : "#2f3b73"); if (lokid && s === 100 && a.f > 4) for (const m of [-1, 1]) dot(c, bl, a.x + m * (a.r + 1) - 1, a.y + dy - a.r, 3, a.r * 3); if (op) augu(c, a, op, dy); else for (const m of [-1, 1]) dot(c, "#8c96a8", a.x + m * Math.round(a.r * 0.45) - 1, a.y + Math.round(a.r * 0.8), 3, 1); } };
-  teikna(); if (lokid && hopp && !kyrrt()) { const id = setInterval(() => { if (!e.isConnected) return clearInterval(id); t += 0.1; teikna(); }, 100); }
+// ---- Verurnar: hvert stigaþrep á sína. Tveir rammar hlið við hlið í einni mynd, 52x36 hvor, fæturnir á línu 34 og horft til hægri
+const VERUR = {
+  0: () => [["M-16 0q-2-3 3-4h20q7-1 7-9l4 0q2 13-9 13z", "#8c96a8"], [spor(-3, -10, 10, 9), "#6a5a74"], [spor(-3, -10, 6, 5.500), "#8d7a98"], [spor(-3, -10, 2.500, 2), "#4a3d54"], ["M16-12v-5M12-12v-4", "#8c96a8", 1], ["M8-7h4", "#0a0c18", 1]],
+  10: (f) => [[f ? "M-3-6l-4 6M4-6l4 6" : "M-1-6v6M3-6v6", "#ffb03a", 2], ["M-13-14l-8-9 5 1 0-5 9 9z", "#7a4020"], ["M-13-12q-1-6 7-6q7 0 10-9l7 0q2 9-2 15q-4 7-12 7q-9 0-10-7z", "#d08a4a"], ["M-9-14q7-4 12 1q-4 6-10 4z", "#a5662e"], ["M4-26l1-5 2 2 2-3 2 3 1 4z", "#d8352a"], ["M12-24l6 2-6 3z", "#ffd23a"], ["M9-19q3 3 1 6l-2-2z", "#d8352a"], ["M8-24h2v2h-2z", "#0a0c18"]],
+  30: (f) => [[f ? "M-5-3l-3 3h4M4-3l4 3h3" : "M-2-3v3h4M3-3v3h4", "#ff7a1c", 2], ["M-9-3q-6-14 1-21q3-9 10-8q9 1 8 10q2 14-6 19z", "#2b3046"], ["M-1-3q8-1 9-11q0-7-5-8q-6 7-4 19z", "#f4f4f4"], [spor(5, -25, 5, 4.500), "#f4f4f4"], ["M9-29q9 1 9 7q-4 3-9 1z", "#ff7a1c"], ["M9-29q3 0 4 1v6q-2 1-4 1z", "#4f9fd0"], ["M14-27v5", "#ffe27a", 1], ["M4-27h3v2h-3z", "#0a0c18"], [f ? "M-7-18q-9-2-11 4q8 3 12 0z" : "M-7-18q-6 7-3 13q5-3 6-9z", "#4a5270"]],
+  60: (f) => [[f ? "M-12-12l-6 11M-8-12l4 11M4-12l-3 11M8-12l7 10" : "M-12-12v11M-8-12l2 11M4-12v11M9-12l-1 11", "#8793b5", 3], [f ? "M-20-1h4M-7-1h4M-4-1h4M12-2h4" : "M-15-1h4M-9-1h4M1-1h4M5-1h4", "#3fae8a", 2], ["M-15-20q12-4 22 0l1 9q-12 3-23 1z", "#8793b5"], ["M4-19l6-13 7 1 7 7-3 4-7-2-4 10z", "#8793b5"], ["M11-31l1-4 2 4z", "#8793b5"], ["M3-19q0-9 7-14l2 3q-5 5-4 13z", "#2f9f7a"], [f ? "M-15-20q-9 0-11 9l4-1q1-5 7-5z" : "M-15-20q-8 3-7 14l4-1q-1-7 3-9z", "#2f9f7a"], ["M15-28h3v2h-3z", "#d8f23c"], ["M-9-17h9", "#a9b3cf", 2]],
+  85: (f) => [[f ? "M-25 0q1-9 7-9q6 0 7 9h-4q0-4-3-4q-3 0-3 4z" : "M-25 0q1-13 7-13q6 0 7 13h-4q0-8-3-8q-3 0-3 8z", "#2f9f86"], [f ? "M-12 0q1-17 9-17q8 0 9 17h-5q-1-11-4-11q-4 0-4 11z" : "M-12 0q1-12 9-12q8 0 9 12h-5q-1-6-4-6q-4 0-4 6z", "#37b395"], ["M5 0q-1-26 9-30q9-2 11 5l-3 4-7 0q-5 5-4 21z", "#3fc9a5"], [f ? "M-20-9l2-4 2 4zM-5-17l2-4 2 4z" : "M-20-13l2-4 2 4zM-5-12l2-4 2 4z", "#ff5c98"], ["M8-22l-5-3 6-1zM11-28l-3-5 6 2z", "#ff5c98"], ["M17-28h3v3h-3z", "#ffe27a"], ["M18-28h1v3h-1z", "#0a0c18"], ["M23-22l4 1-2 1 2 2", "#ff5c98", 1], ["M-26 0q3-2 6 0t6 0 6 0 6 0 6 0 6 0 6 0 6 0", "#8fe9ff", 1]],
+  100: (f) => [[f ? "M-11-10l-8 9M-7-10l-2 9M7-10l3 9M11-11l9 8" : "M-11-10l3 9M-7-10l5 8M7-10l-4 9M11-11l-1 10", "#241d42", 3], ["M-14-19q13-5 27-1l1 9q-14 5-28 1z", "#2f2656"], [f ? "M-13-18q-12 1-12-8q5 4 8 1q4-3 7 5z" : "M-13-18q-13-3-9-14q3 6 7 6q5 1 5 7z", "#2f2656"], [f ? "M-25-26q4 5 6 4l-1 3q-4 0-5-7z" : "M-22-32q2 6 5 6l-2 3q-4-2-3-9z", "#d8f23c"], ["M3-13q-3-9 4-12l0-7 5 5h4l5-5 0 8q3 8-4 11q-7 3-14 0z", "#2f2656"], ["M8-22h4v3h-4zM15-22h4v3h-4z", "#d8f23c"], ["M10-22h1v3h-1zM16-22h1v3h-1z", "#0a0c18"], ["M8-16h10l-1 2h-8z", "#fff"], ["M-9-20l2-4 2 3 2-4 2 4 2-4 2 4", "#7b61d8", 1]],
+};
+const UTLINA = { 30: "#8fa6d8", 100: "#d8f23c" }, myndir = {};
+function vera(s) {
+  return (myndir[s] ??= (() => { const e = strigi(104, 36), c = e.getContext("2d"), t = strigi(1, 1).getContext("2d");
+    for (const f of [0, 1]) { const F = VERUR[s](f).map(([d, l, w]) => [new Path2D(d), l, w]), R = {}; for (let y = 0; y < 36; y++) for (let x = 1; x < 51; x++) for (const [q, l, w] of F) { t.lineWidth = w || 1; if (w ? t.isPointInStroke(q, x - 25.500, y - 34.500) : t.isPointInPath(q, x - 25.500, y - 34.500)) R[x + "," + y] = l; }
+      if (UTLINA[s]) for (const k in R) { const [x, y] = k.split(",").map(Number); for (const [a, b] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) if (!R[`${x + a},${y + b}`]) dot(c, UTLINA[s], f * 52 + x + a, y + b); } for (const k in R) { const [x, y] = k.split(",").map(Number); dot(c, R[k], f * 52 + x, y); } }
+    return e.toDataURL(); })());
 }
 // Tunglið er klukkan: skugginn sígur yfir það, hlutfall 1 er fullt tungl
 function tungl(e, hl) { const c = e.getContext("2d"), n = e.width, r = n / 2 - 0.5; c.clearRect(0, 0, n, n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const dx = x - r, dy = y - r; if (dx * dx + dy * dy > r * r + 1) continue; const lys = hl > 0 && (dx - 2 * r * hl) ** 2 + dy * dy > r * r; dot(c, lys ? (((x * 7 + y * 5) % 23 < 2 || (dx + 3) ** 2 + (dy - 2) ** 2 < 5) ? "#c9bf98" : "#f4ecd0") : "#26326b", x, y); } }
-return { kottur, loppa, setjaSvid, taka, domsvid, tungl };
+return { tol: { dot, strigi, dopp, slembi, spor, kyrrt, BAYER }, kottur, vera, tungl };
 })();

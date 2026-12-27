@@ -1,378 +1,378 @@
-// Skuggabaldur: persóna eða land birtist og leikmaðurinn nefnir staðreynd. Hver lína: stig|staðreynd|lykilorð.
+// Skuggabaldur: persóna eða land birtist og leikmaðurinn nefnir staðreynd. Hver lína: stig|staðreynd|lykilorð|nánar.
 // Lykilorðin eru orðstofnar án brodda (ð, þ og æ halda sér): komma = eða, + = og, / = önnur leið að sömu staðreynd.
 window.SKUGGAR = [
-{ n: "Isaac Newton", h: "https://www.history.com/articles/9-things-you-may-not-know-about-isaac-newton", l: `100|Stakk bitlausri nál á milli augans og augnloksins til að rannsaka sjónina|nal,prjon,tein,pinn+aug
-100|Reiknaði út að heimurinn myndi ekki farast fyrir árið 2060|heimsend,domsdag,2060/heim+fara,end,lok
-100|Leitaði að duldum skilaboðum í Biblíunni|bibli
-85|Eltist við peningafalsara og lét sækja þá til saka|fals,peningafals,myntfals
-85|Sat á breska þinginu|þingm,þingi,þing
-85|Stýrði konunglegu myntsláttunni|mynt,peningaslat
-60|Stundaði gullgerðarlist|gullger,alkem,alkym/bua,bjo,breyt+gull
-60|Tapaði stórfé í Suðurhafsbólunni|suðurhaf,hlutabref,fjarfest,verðbref/tap+pening,fe,auð,storfe
-60|Fæddist á jóladag samkvæmt gamla tímatalinu|jol
-60|Giftist aldrei|gift,kvænt,einhleyp,ogift,okvænt
-60|Deildi við Leibniz um hvor hefði fundið upp örsmæðareikning|leibni,libni,laibni
-60|Var forseti Konunglega vísindafélagsins|royal soc,visindafelag,konunglega visind
-60|Vann að uppgötvunum sínum heima í sveit á meðan plága gekk yfir|plag,svartadauð,svarta dauð,farsott,pest
-60|Er grafinn í Westminster Abbey|westminster/graf,jarð+kirkj
-30|Var aðlaður af Önnu drottningu 1705|aðla,riddar,sir,drottning
-30|Smíðaði fyrsta nothæfa spegilsjónaukann|sjonauk,spegilsjon,stjornukik
-30|Sýndi með prisma að hvítt ljós er samsett úr öllum litum|prism,litrof,regnbog/ljos+lit,hvit
-30|Skrifaði Principia|principia,prinsipia,prinkipia
-30|Þróaði örsmæðareikning|orsmæð,deildun,diffur,diffr,calculus,heildun
-30|Lærði og kenndi við Cambridge|cambridge,trinity
-10|Setti fram þyngdarlögmálið|þyngd,aðdrattar
-10|Er sagður hafa fengið hugmyndina þegar epli datt|epli
-10|Setti fram þrjú lögmál um hreyfingu|hreyfi,logmal
-10|Var enskur eðlisfræðingur og stærðfræðingur|eðlisfræð,stærðfræð,visindam,stjornufr,ensk,englend,bret,bresk` },
-{ n: "Byron lávarður", h: "https://www.mentalfloss.com/literature/authors/lord-byron-facts", l: `100|Er sagður hafa haldið taminn björn í háskóla|bjorn,birn,bangs,skogarbj
-100|Átti bikar úr hauskúpu|hauskup,hofuðkup,kup
-100|Lærði armensku hjá munkum í Feneyjum|armen,munk
-85|Synti yfir Dardanellasund|synt,synda,sund,hellespont,dardanell
-85|Átti hundinn Boatswain|hund,boatswain
-85|Endurminningar hans voru brenndar eftir dauða hans|endurminning,æviminn,minninga,brennd,brent,brennt
-85|Hélt heilt dýrasafn á heimili sínu á Ítalíu|dyrasaf,dyr,apa,pafugl
-60|Var með bæklaðan fót|fot,fæt,klumbu,halt,bækl
-60|Var gestgjafinn þegar Mary Shelley fékk hugmyndina að Frankenstein|frankenstein,shelley,diodati,vampir,vampyr,genfarvatn,genfar,draugasog
-60|Var orðaður við hálfsystur sína|halfsyst,syst,augusta
-60|Átti í ástarsambandi við Caroline Lamb|lamb,caroline,karoline,mad bad
-60|Sat í lávarðadeild breska þingsins|lavarðadeild,þing,house of lords
-30|Var faðir Ödu Lovelace|ada,odu,lovelace,forrit,tolv,dott
-30|Dó í Grikklandi þegar hann studdi sjálfstæðisbaráttu Grikkja|grikk,missolong,sjalfstæðis,frelsis,grisk
-30|Dó aðeins 36 ára|36,ungur
-30|Orti Childe Harold|childe,harold
-30|Fór í útlegð til Ítalíu|itali,feneyj,utlegð
-30|Lærði við Cambridge|cambridge,trinity
-10|Orti Don Juan|don ju
-10|Var skáld á tímum rómantíkur|skald,ljoð,orti,romant
-10|Var lávarður|lavarð,aðalsm,baron
-10|Var enskur|ensk,englend,bret,bresk` },
-{ n: "Winston Churchill", h: "https://www.history.com/news/10-things-you-may-not-know-about-winston-churchill", l: `100|Bað Ástrala um lifandi breiðnefi í miðri heimsstyrjöld|breiðnef,platypus
-100|Átti ljón sem var geymt í dýragarðinum í Lundúnum|ljon
-100|Hlóð múrsteina í frístundum og var boðið í stéttarfélag byggingarmanna|mur,hloð,hlað,stettarf
-85|Fékk vottorð frá lækni um að mega drekka á bannárunum|vottorð,lækni,bannar,lyfseð
-85|Varð fyrir bíl í New York|keyrt,ekið,bilslys,new york/fyrir+bil
-85|Skrifaði skáldsöguna Savrola|savrola,skaldsog
-85|Hélt svarta svani|svan
-85|Glímdi við talgalla|talgall,stam,smamæl,malhelt,talort
-60|Kom til Íslands í ágúst 1941|island,reykjavik,islend
-60|Strauk úr fangabúðum Búa í Suður-Afríku|fang,strauk,slapp,flyð,bua,suður afr
-60|Málaði hundruð málverka|malaði,malar,malverk,mala,fristundamal,ahugamal
-60|Varð heiðursborgari í Bandaríkjunum|heiðursb,rikisborg
-60|Átti bandaríska móður|moð,mamm+bandar,amer
-60|Skipulagði misheppnaða árás við Gallipoli|gallipol,dardanell
-60|Skipti um stjórnmálaflokk|flokk,stjornmalafl
-60|Var fjármálaráðherra|fjarmal,gullfot
-30|Fékk Nóbelsverðlaun í bókmenntum|nobel
-30|Talaði um járntjaldið|jarntjald
-30|Reykti vindla|vindl,vindil,sigar,reyk
-30|Gerði sigurmerkið frægt með tveimur fingrum|v merk,sigurmerk,v tak,fingr,fingur
-30|Tapaði kosningunum 1945|kosning
-30|Var frægur ræðumaður|ræð,svit
-30|Fæddist í Blenheim-höll|blenheim,holl
-30|Sat Jaltaráðstefnuna með Roosevelt og Stalín|jalta,yalta,teheran,stalin,roosevelt
-30|Þótti gott að drekka|afeng,drakk,drekk,viski,kampavin,drykk
-10|Var forsætisráðherra Bretlands|forsæt
-10|Leiddi Breta í seinni heimsstyrjöldinni|seinni,heimsstyrj,strið,nasist,hitler,styrj
-10|Var í Íhaldsflokknum|ihald
-10|Var breskur|bret,bresk,ensk,englend` },
-{ n: "Kleópatra", h: "https://en.wikipedia.org/wiki/Cleopatra", l: `100|Er sögð hafa látið smygla sér inn til Sesars í rúmfatapoka|tepp,poka,smygl,mottu,motta
-100|Er sögð hafa leyst upp perlu í ediki og drukkið hana|perl,edik
-100|Var uppi nær tungllendingunni en byggingu pýramídans mikla|tungl,piramid,pyramid
-85|Er sögð fyrst í sinni ætt til að læra egypsku|tungumal,talaði egypsk/lær+egypsku
-85|Giftist yngri bræðrum sínum|broð,bræð
-85|Eignaðist tvíbura með Markúsi Antoníusi|tvibur
-60|Var af grískum ættum en ekki egypskum|grisk,grikk,makedon
-60|Átti soninn Caesarion með Sesari|caesarion,sesarion,kaisarion/son,barn+sesar,caesar
-60|Var síðust Ptólemea til að ríkja|ptolem,siðast
-60|Tapaði sjóorrustunni við Actium|actium,aktium,orrust,orust
-60|Var í Róm þegar Sesar var myrtur|i rom,til rom
-60|Elizabeth Taylor lék hana í frægri kvikmynd|taylor,kvikmynd,biomynd
-60|Shakespeare skrifaði leikrit um hana|shakesp,sjeiksp,leikrit
-30|Er sögð hafa dáið af snákabiti|snak,slong,naðr,noðr,eitur,eitr,bit,sjalfsm
-30|Átti í ástarsambandi við Markús Antoníus|anton,markus
-30|Átti í ástarsambandi við Sesar|sesar,caesar
-30|Bjó í Alexandríu|alexandr
-10|Var drottning Egyptalands|drottn,farao,egypt,rikti
-10|Er fræg fyrir fegurð|fegur,fogur,falleg,sæt` },
-{ n: "Napóleon Bonaparte", h: "https://en.wikipedia.org/wiki/Napoleon", l: `100|Er sagður hafa lent í því að kanínur réðust á hann í veiðiferð|kanin
-100|Skrifaði rómantíska smásögu|clisson,smasog,skaldsog,astarsog/skrif+sog,bok
-85|Var í meðalhæð en ekki smávaxinn eins og sagt er|meðalh/ekki+litil,lagvax,smavax,stutt,lagur
-85|Seldi Bandaríkjunum Louisiana|louisian
-85|Hét upphaflega ítalska nafninu Buonaparte|buonap,itolsk,italsk,itali
-85|Talaði frönsku með sterkum hreim|hreim
-85|Menn hans fundu Rósettusteininn|rosett
-60|Fæddist á Korsíku|korsik
-60|Setti kórónuna sjálfur á höfuð sér|kryn,koron
-60|Skildi við Jósefínu því þau eignuðust ekki erfingja|skild,skiln,josef
-60|Slapp úr útlegð á Elbu|elb
-60|Sigraði við Austerlitz|austerl
-60|Fór í herför til Egyptalands|egypt,piramid,pyramid
-60|Lét semja lögbók sem hafði áhrif um alla Evrópu|logbok,code,lagasafn,login
-30|Dó á eyjunni Sankti Helenu|helen
-30|Réðst inn í Rússland 1812|russ,moskv,vetur
-30|Tapaði við Waterloo|waterl,vaterl
-30|Var sendur í útlegð|utlegð,eyju
-30|Er frægur fyrir að hafa verið sagður smávaxinn|litil,lagvax,smavax,stutt,lagur
-10|Var keisari Frakklands|keisar,frakk,fronsk,fransk
-10|Var hershöfðingi|hersh,herfor,herma,strið,styrj` },
-{ n: "Albert Einstein", h: "https://en.wikipedia.org/wiki/Albert_Einstein", l: `100|Var boðið að verða forseti Ísraels|forset,israel
-100|Heilanum úr honum var stolið við krufningu|heilin,heilan,heila
-100|Fann upp ísskáp ásamt Leó Szilard|isskap,kæliskap,szilard
-85|Gekk helst ekki í sokkum|sokk
-85|Giftist frænku sinni|frænk,elsu,elsa
-85|FBI fylgdist með honum í áratugi|fbi,alrikis,njosn
-85|Elskaði að sigla en kunni ekki að synda|sigl,synd,synt,segl
-60|Vann á einkaleyfaskrifstofu í Bern|einkaleyf,skrifstof,bern
-60|Lék á fiðlu|fiðl
-60|Fékk Nóbelinn fyrir ljósröfun en ekki afstæðiskenninguna|ljosrof,ljosraf/nobel+ekki
-60|Skrifaði undir bréf til Roosevelts um kjarnorkusprengju|roosev,bref,kjarnork,atom,sprengj
-60|Sneri ekki aftur til Þýskalands eftir að Hitler tók völdin|hitler,nasist,flyð,fluði
-60|Var gyðingur|gyðing
-60|Starfaði í Princeton|princet
-30|Fékk Nóbelsverðlaun í eðlisfræði|nobel
-30|Rak út úr sér tunguna á frægri ljósmynd|tungu,tunga
-30|Fæddist í Þýskalandi|þysk,ulm
-30|Var með úfið hár|har,ufin,ufið,skegg,yfirskegg
-10|Setti fram afstæðiskenninguna|afstæð,e mc,emc
-10|Var eðlisfræðingur|eðlisfr,visindam,snilling,klar,gafað` },
-{ n: "Leonardo da Vinci", h: "https://en.wikipedia.org/wiki/Leonardo_da_Vinci", l: `100|Er sagður hafa keypt fugla í búrum til að sleppa þeim|fugl
-100|Teiknaði brú fyrir soldáninn í Istanbúl|bru,soldan,istanb
-85|Teiknaði skriðdreka|skriðdrek
-85|Smíðaði vélrænt ljón|ljon
-85|Var líklega grænmetisæta|grænmet
-85|Bill Gates á handrit eftir hann|gates,leicester
-60|Skrifaði spegilskrift|spegil,afturabak,ofug
-60|Var örvhentur|orvhent
-60|Teiknaði flugvélar og þyrlu|flug,þyrl,fljug
-60|Krufði lík|lik,krufð,kruf
-60|Fæddist utan hjónabands|hjonab,oskilg,launson,laungetin
-60|Dó í Frakklandi|frakk,amboise
-60|Lauk ekki við mörg verk sín|klara,olokin,lauk ekki,lauk aldrei,oklar
-60|Mónu Lísu var stolið árið 1911|stol
-60|Lærði hjá Verrocchio|verroc
-60|Starfaði hjá hertoganum í Mílanó|milan,sforza,hertog
-60|Ein skjaldbakan í Turtles heitir eftir honum|turtle,skjaldb,ninja
-30|Málaði Síðustu kvöldmáltíðina|kvoldmal
-30|Teiknaði Vitrúvíusarmanninn|vitruv
-30|Var uppfinningamaður|uppfinn,fann upp,hugvit
-10|Málaði Mónu Lísu|mona,monu,lisa,lisu
-10|Var ítalskur málari á endurreisnartímanum|malar,malaði,ital,endurreis,listam` },
-{ n: "Wolfgang Amadeus Mozart", h: "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart", l: `100|Samdi kanónu með klúrum texta|rass,klur,kanon,donaleg
-100|Átti taminn stara|stari,stara,fugl
-100|Skrifaði upp leyndan kórsöng úr Sixtínsku kapellunni eftir minni|miserere,allegri,minni,sixtin,vatikan
-85|Er sagður hafa beðið Marie Antoinette þegar þau voru börn|antoin
-85|Var í frímúrarareglu|frimur
-85|Spilaði mikið billjarð|billj
-85|Var skírður Theophilus en ekki Amadeus|theoph,þeof,chrys,krysost,gottlieb,skirð
-60|Samdi fyrstu verkin sín um fimm ára aldur|fimm,5
-60|Átti systurina Nannerl sem var líka undrabarn|syst,nannerl
-60|Var jarðaður í ómerktri gröf|graf,grof,jarð
-60|Lauk aldrei við Sálumessuna|salumess,requiem,rekv
-60|Giftist Constanze Weber|constan,konstan,weber,gift
-60|Faðir hans Leopold var líka tónskáld|leopold,pabb,faðir,foður
-60|Verk hans eru númeruð eftir Köchel|kochel
-60|Kvikmyndin Amadeus fjallar um hann og Salieri|salieri,kvikmynd,biomynd,forman
-30|Var undrabarn|undrab,barn
-30|Fæddist í Salzburg|salzb
-30|Dó aðeins 35 ára|35,ungur
-30|Bjó í Vínarborg|i vin,til vin,vinarb
-30|Samdi Töfraflautuna|tofrafl
-30|Samdi Brúðkaup Fígarós|figar,bruðk
-30|Samdi Don Giovanni|giovan
-30|Samdi Litla næturljóðið|kleine,næturl
-10|Var tónskáld|tonskald,tonlist,samdi,piano,klassisk
-10|Var austurrískur|austurr` },
-{ n: "Marie Curie", h: "https://en.wikipedia.org/wiki/Marie_Curie", l: `100|Minnisbækurnar hennar eru enn geislavirkar|minnisb,glosub,stilab/bæk,bok+geisl
-100|Er grafin í blýkistu|bly,kist
-85|Ók um með röntgentæki í fyrri heimsstyrjöld|rontgen,bil,fyrri heim,strið,styrj,sjukrab
-85|Lærði í leynilegum háskóla í Varsjá|fljugandi,leynileg,ologl,leyni
-85|Notaði brúðarkjólinn sinn á rannsóknarstofunni|kjol,bruðark
-85|Franska vísindaakademían hafnaði henni|akadem,hafn
-60|Nefndi frumefnið pólon eftir heimalandinu|polon
-60|Dóttir hennar fékk líka Nóbelsverðlaun|dott,irene
-60|Maðurinn hennar dó undir hestvagni|vagn,hestv,hest
-60|Dó úr sjúkdómi sem er rakinn til geislunar|do,lest+geisl/bloð
-60|Hét Maria Skłodowska|sklod,skl,odowska
-60|Var fyrsti kvenprófessorinn við Sorbonne|sorbon,profess,kennari
-60|Hvílir í Panthéon í París|panth
-30|Fékk Nóbelsverðlaun tvisvar|tvenn,tveim,tvisvar,tvo,efnafr
-30|Fékk Nóbelsverðlaun fyrst kvenna|fyrst
-30|Uppgötvaði radín|radin,radium
-30|Var frá Póllandi|polsk,polland,pollandi,varsja
-30|Var gift Pierre Curie|pierre,gift,eiginm
-10|Rannsakaði geislavirkni|geisl
-10|Fékk Nóbelsverðlaun|nobel
-10|Var vísindakona|visind,eðlisfr` },
-{ n: "Ísland", h: "https://is.wikipedia.org/wiki/%C3%8Dsland", l: `100|Geimfarar Apollo æfðu sig þar fyrir tunglferðir|geimf,apollo,tungl
-100|Hundahald var lengi bannað í höfuðborginni|hund
-85|Þar var ekkert sjónvarp á fimmtudögum|sjonvarp,fimmtud
-85|Var lengi eitt fárra landa án moskítóflugna|moski,flugna,myflug
-85|Þar er reðasafn|reða,reður,typp
-85|Vegaframkvæmdum hefur verið breytt vegna álfa|alf,huldu
-85|Þar eru engar járnbrautarlestir|lest,jarnbr
-60|Bjór var bannaður til 1989|bjor
-60|Þar er enginn her|herlaus,enginn her,engan her,ekki her,hers,ekki með her
-60|Hafði betur í þorskastríðunum við Breta|þorsk,bret
-60|Nefnd ákveður hvaða mannanöfn má nota|mannan,nofn,nafn,foðurn
-60|Þar koma út óvenju margar bækur miðað við höfðatölu|bæk,bok,rithof
-60|Kaus fyrst landa konu forseta í lýðræðislegum kosningum|vigdis,forset
-60|Liggur á mótum tveggja jarðskorpufleka|flek,jarðskorp
-60|Hefur tvisvar orðið í öðru sæti í Eurovision|eurov,juro,selm
-60|Vann England á EM í fótbolta 2016|fotbolt,england
-30|Alþingi var stofnað þar árið 930|alþing,930
-30|Eldgos þar stöðvaði flug í Evrópu 2010|eyjafj,gos,eldfj,eldgos
-30|Þar er stærsti jökull Evrópu að rúmmáli|jokul,jokl
-30|Húsin eru hituð með jarðhita|jarðh,hverir,hverum,hveri,geysir,heitt,sund,laug
-30|Varð lýðveldi 1944|1944,sjalfst,lyðv
-30|Þar er fleira sauðfé en fólk|kind,rollu,rollur,sauð
-10|Höfuðborgin heitir Reykjavík|reykjav
-10|Þar sjást norðurljós|norðurlj
-10|Er eyja í Atlantshafi|eyja,eyland,atlant
-10|Víkingar settust þar að|viking,landnam` },
-{ n: "Japan", h: "https://en.wikipedia.org/wiki/Japan", l: `100|Þar eru eyjar þar sem fleiri kettir búa en fólk|katta,kott,kett,kisu
-100|Þar eru ræktaðar ferkantaðar vatnsmelónur|melon,vatnsmel
-100|Þar er eitt elsta hótel heims, frá árinu 705|hotel
-85|Margir borða KFC á jólunum|kfc,kentuck,kjukling
-85|Þar eru milljónir sjálfsala|sjalfsal
-85|Lokaði sig af frá umheiminum í rúm 200 ár|lokað,einangr
-85|Kanínur ganga lausar á eyjunni Okunoshima|kanin
-60|Þar ríkir elsta samfellda konungsætt heims|ætt,elst
-60|Klósettin eru með tökkum og upphitaðri setu|klosett,salern
-60|Þar varð kjarnorkuslys í Fukushima 2011|fukush,tsunam,floðb
-60|Þar er pappírsbrotið origami upprunnið|origam,pappir
-60|Þar eru ortar hækur|hæku,haiku
-60|Þar starfa geisjur|geis
-60|Þar er vinstri umferð|vinstr
-60|Þar er mikið um karókí|karok
-30|Er gert úr þúsundum eyja|eyja,eyjar,eyju
-30|Er heimaland Nintendo og Sony|ninten,mario,pokem,sony,playst,toyota
-30|Þar er keisari|keisar
-30|Kjarnorkusprengjum var varpað á Hiroshima og Nagasaki|hiros,nagas,kjarnork,atom
-30|Fuji er hæsta fjallið|fuji
-30|Er heimaland manga og anime|manga,anime,teikni
-30|Þar voru samúræjar|samur,ninja
-30|Er frægt fyrir kirsuberjatré|kirsub
-30|Þar eru hraðlestir|hraðl,lest,shink
-30|Réðst á Pearl Harbor 1941|pearl
-30|Þar er keppt í súmóglímu|sumo,glim
-30|Þar eru tíðir jarðskjálftar|skjalft,jarðskj
-10|Höfuðborgin er Tókýó|toky
-10|Þar er borðað sushi|sush,hrisgr,fisk
-10|Er í Asíu|asi
-10|Fáninn er hvítur með rauðum hring|fan,rauð` },
-{ n: "Ástralía", h: "https://en.wikipedia.org/wiki/Australia", l: `100|Laut í lægra haldi í stríði við emúa 1932|emu/strið+fugl
-100|Forsætisráðherra landsins hvarf þegar hann fór að synda 1967|holt,hvarf,tynd,forsætis
-100|Vombatar þar kúka teningum|vombat,tening
-85|Flytur út úlfalda til Miðausturlanda|ulfald,kamel
-85|Þar er yfir 5.000 kílómetra girðing gegn dingóhundum|girð,ding
-85|Þar er bleikt stöðuvatn|bleik
-60|Kanínum var sleppt þar og þær urðu að plágu|kanin
-60|Höfuðborgin er Canberra en ekki Sydney|canb,kanb
-60|Breiðnefurinn lifir þar|breiðn,mjon
-60|Keppir í Eurovision|eurov,juro
-60|Það er skylda að kjósa í kosningum|kjos,kosn,skyld
-60|Tasmaníudjöfullinn lifir þar|tasman
-60|Þar er kletturinn Uluru|ulur,ayers
-60|James Cook lýsti austurströndina eign Breta|cook
-30|Var fanganýlenda Breta|fang,nylend
-30|Frumbyggjar hafa búið þar í tugþúsundir ára|frumb
-30|Þar er Kóralrifið mikla|koral,rif
-30|Þar er frægt óperuhús|oper
-30|Kóalabirnir búa þar|koal
-30|Þar er mikið af eitruðum og hættulegum dýrum|eitr,snak,slong,kongul,krokod,hakarl,hættul
-30|Ólympíuleikarnir 2000 voru í Sydney|olymp
-30|Þar eru jól um hásumar|jol,sumar
-10|Þar eru kengúrur|keng
-10|Sydney er stærsta borgin|sydn
-10|Er í Eyjaálfu|heimsalf,eyjaalf,eyja,suðurhv
-10|Þar er töluð enska|ensk` },
-{ n: "Egyptaland", h: "https://en.wikipedia.org/wiki/Egypt", l: `100|Þar varð fyrsta verkfall sem sögur fara af|verkf
-100|Færri pýramídar eru þar en í Súdan|sudan
-100|Milljónir dýra voru gerðar að múmíum|mumi+dyr,kott,katt,kett,fugl,krokod
-85|Heilinn var dreginn út um nefið á líkum|heilin,heila ,heilan,heili,um nef,krukk,liffær
-85|Heilt hof var flutt vegna stíflu|abu simb,stifl,aswan,asvan
-85|Verkamenn við pýramídana fengu bjór í laun|bjor,brauð
-85|Hatshepsut var faraó og bar gerviskegg|hatsh,skegg
-85|Var um tíma eitt ríki með Sýrlandi|syrl
-60|Kettir voru þar í hávegum hafðir|kott,katt,kett
-60|Súesskurðurinn er þar|sues,suez,skurð
-60|Rósettusteinninn fannst þar|rosett,champ
-60|Akhenaten reyndi að koma á eingyðistrú|akhen,aton,aten,eingyð
-60|Mótmæli felldu forsetann þar 2011|nasser,mubar,arabiska vor,tahrir,motmæl
-60|Þar var frægt bókasafn og viti í Alexandríu|boka,alexandr,viti
-60|Þar var skrifað á papýrus|papyr
-60|Hluti landsins er í Asíu|asi,sinai
-30|Níl rennur þar um|nil
-30|Þar var skrifað með myndletri|hier,myndl,letur
-30|Gröf Tútankhamons fannst þar 1922|tut,carter
-30|Þar er Sfinxinn mikli|sfinx
-30|Þar voru gerðar múmíur|mumi
-30|Er að mestu eyðimörk|eyðim,sahar,sand
-30|Kleópatra ríkti þar|kleop
-30|Þar er töluð arabíska|islam,musl,arab
-30|Fótboltamaðurinn Mo Salah er þaðan|salah
-10|Þar eru pýramídar|piram,pyram
-10|Höfuðborgin er Kaíró|kair
-10|Er í Afríku|afrik
-10|Faraóar ríktu þar|farao` },
-{ n: "Finnland", h: "https://en.wikipedia.org/wiki/Finland", l: `100|Þar er keppt um heimsmeistaratitil í að bera eiginkonur|eiginkon,konub/bera,halda+kon
-100|Þar er keppt í farsímakasti|farsimak,simak/kast+sim,farsim
-100|Þar er keppt um heimsmeistaratitil í luftgítar|luftg
-100|Hraðasektir fara eftir tekjum|sekt,tekj
-85|Þar er heimabær jólasveinsins, Rovaniemi|jolasv,rovan
-85|Íbúarnir drekka einna mest kaffi í heiminum|kaffi
-60|Varðist Sovétmönnum í vetrarstríðinu|vetrarst,simo,leynisk,hayh,sovet
-60|Var undir rússneskri stjórn til 1917|russ,1917
-60|Vann Eurovision með skrímslasveitinni Lordi|lordi,eurov,juro
-60|Þjóðkvæðið heitir Kalevala|kalev
-60|Tónskáldið Sibelius var þaðan|sibel
-60|Tölvuleikurinn Angry Birds er þaðan|angry,superc,clash,tolvul
-60|Tungumálið er skylt eistnesku og ungversku|ungv,eist,urolsk,tungum
-60|Gekk í NATO 2023|nato
-60|Þar er borðaður salmíaklakkrís|salm,lakkr
-60|Hefur átt heimsmeistara í Formúlu 1|raikk,hakk,formul
-60|Höfundur Linux er þaðan|linux,torv
-60|Sænska er líka opinbert mál þar|sænsk
-30|Nokia er þaðan|nokia
-30|Múmínálfarnir eru þaðan|mumin
-30|Er þekkt fyrir gott skólakerfi|skol,mennt,pisa,namsar
-30|Hefur ítrekað mælst hamingjusamasta land heims|haming
-30|Þar elska allir gufubað|gufub,saun,san
-30|Er kallað þúsund vatna landið|votn,vatn,vatna
-30|Þar eru hreindýr og Samar|hreind,lapp,sama,samar
-10|Höfuðborgin er Helsinki|helsi
-10|Er eitt Norðurlandanna|norðurl,skand
-10|Fáninn er hvítur með bláum krossi|fan,blar,bla,kross
-10|Þar er mikill skógur|skog
-10|Þar er kalt og dimmt á veturna|kalt,kuld,snjo,myrk,dimm` },
-{ n: "Sviss", h: "https://en.wikipedia.org/wiki/Switzerland", l: `100|Það er bannað að eiga bara einn naggrís|naggr,marsv
-100|Svissneskir hermenn réðust óvart inn í Liechtenstein|liecht,licht,ovart
-100|Þar er pláss í byrgjum fyrir nær alla íbúana|byrgi,byrgj,sprengjus
-85|Konur fengu ekki kosningarétt fyrr en 1971|konur,kven,1971,kosn
-85|Skammstöfunin CH er komin úr latínu|helvet,confoed,latin,skammst
-85|LSD var fundið upp þar|lsd,hofmann
-85|Franskur rennilás var fundinn upp þar|rennil,riflas,velcro
-60|Fáninn er ferningur|fern,ferk,fan
-60|Höfuðstöðvar FIFA eru þar|fifa
-60|CERN er þar að hluta|cern,hraðal,oreind
-60|Rauði krossinn var stofnaður þar|rauði kr,rauða kr,dunant
-60|Lífverðir páfans koma þaðan|pafa,lifv
-60|Er ekki í Evrópusambandinu|esb,evropusam
-60|Vilhjálmur Tell er þjóðhetja þar|tell
-60|Veraldarvefurinn varð til þar|vefur,internet,netið,vefinn,veraldarv
-60|Höfuðborgin er Bern en ekki Zürich|bern
-60|Tennisleikarinn Roger Federer er þaðan|feder,tennis
-60|Þar eru oft haldnar þjóðaratkvæðagreiðslur|þjoðarat,atkvæð
-30|Þar eru fjögur opinber tungumál|tungum,fjogur,retor
-30|Er þekkt fyrir vasahnífa|hnif,vasah
-30|Er þekkt fyrir hlutleysi|hlutl,strið
-30|Er þekkt fyrir banka|bank
-30|Er þekkt fyrir úr|ur,klukk,rolex,armb
-30|Þar er fjallið Matterhorn|matterh
-30|Gjaldmiðillinn er franki|frank
-10|Er þekkt fyrir súkkulaði|sukkul,tobl
-10|Er þekkt fyrir ost|ost,fond
-10|Þar eru Alparnir|alp,fjoll,skið
-10|Er í Evrópu|evrop,mið` }
-].map((p) => ({ ...p, l: p.l.split("\n").map((x) => { const [s, t, k] = x.split("|"); return { s: +s, t, k: k.split("/").map((l) => l.split("+").map((o) => o.split(","))) }; }) }));
+{ n: "Isaac Newton", h: "https://www.history.com/articles/9-things-you-may-not-know-about-isaac-newton", l: `100|Stakk bitlausri nál á milli augans og augnloksins til að rannsaka sjónina|nal,prjon,tein,pinn+aug|Newton notaði bitlausa nál, svokallaða bodkin, og ýtti henni undir augað eins nærri botninum og hann komst. Hann sá þá litaða hringi og teiknaði tilraunina í minnisbók sína. Hann vildi vita hvort litir yrðu til í ljósinu eða í auganu sjálfu.
+100|Reiknaði út að heimurinn myndi ekki farast fyrir árið 2060|heimsend,domsdag,2060/heim+fara,end,lok|Útreikningurinn er á bréfmiða frá því snemma á 18. öld og byggir á Daníelsbók. Newton vildi reyndar þagga niður í þeim sem voru sífellt að spá heimsendi, því hann taldi slíka spádóma koma óorði á Biblíuna þegar þeir brygðust.
+100|Leitaði að duldum skilaboðum í Biblíunni|bibli|Hann skrifaði meira um guðfræði en eðlisfræði og lærði hebresku til að komast nær frumtextanum. Hann reyndi meðal annars að lesa mál musteris Salómons úr Biblíunni og taldi þau geyma vitneskju um sköpunarverkið.
+85|Eltist við peningafalsara og lét sækja þá til saka|fals,peningafals,myntfals|Hann fór dulbúinn á krár til að safna sönnunum gegn fölsurum. Frægastur þeirra var William Chaloner, sem var hengdur árið 1699 eftir rannsókn Newtons.
+85|Sat á breska þinginu|þingm,þingi,þing|Hann sat þar fyrir Cambridge-háskóla 1689–1690 og aftur 1701–1702. Sagan segir að hann hafi aðeins tekið einu sinni til máls, til að biðja um að glugga yrði lokað, en hún er líklega tilbúningur.
+85|Stýrði konunglegu myntsláttunni|mynt,peningaslat|Hann varð umsjónarmaður sláttunnar 1696 og forstöðumaður hennar 1699. Þetta átti að vera þægilegt embætti en Newton tók það alvarlega og stýrði mikilli endurnýjun á enskri mynt.
+60|Stundaði gullgerðarlist|gullger,alkem,alkym/bua,bjo,breyt+gull|Hann skrifaði um milljón orð um gullgerðarlist og leitaði að viskusteininum. Hann hélt þessu leyndu og umfangið varð ekki ljóst fyrr en handritin voru seld á uppboði árið 1936.
+60|Tapaði stórfé í Suðurhafsbólunni|suðurhaf,hlutabref,fjarfest,verðbref/tap+pening,fe,auð,storfe|Hann hagnaðist fyrst á hlutabréfum í Suðurhafsfélaginu en keypti aftur nálægt toppnum árið 1720, rétt áður en bólan sprakk. Tapið er oft sagt hafa verið um 20.000 pund.
+60|Fæddist á jóladag samkvæmt gamla tímatalinu|jol|Hann fæddist 25. desember 1642 eftir júlíanska tímatalinu sem Englendingar notuðu þá. Eftir okkar tímatali er það 4. janúar 1643.
+60|Giftist aldrei|gift,kvænt,einhleyp,ogift,okvænt|Hann eignaðist heldur ekki börn og var þekktur fyrir að gleyma bæði mat og svefni við vinnuna. Systurdóttir hans, Catherine Barton, hélt heimili með honum í Lundúnum.
+60|Deildi við Leibniz um hvor hefði fundið upp örsmæðareikning|leibni,libni,laibni|Newton var líklega á undan en Leibniz birti sínar niðurstöður fyrst. Konunglega vísindafélagið dæmdi Newton í vil 1712, en hann var sjálfur forseti þess og samdi skýrsluna að mestu.
+60|Var forseti Konunglega vísindafélagsins|royal soc,visindafelag,konunglega visind|Hann gegndi embættinu frá 1703 til dauðadags 1727. Hann stýrði félaginu með harðri hendi og átti í langvinnum deilum við bæði Robert Hooke og John Flamsteed.
+60|Vann að uppgötvunum sínum heima í sveit á meðan plága gekk yfir|plag,svartadauð,svarta dauð,farsott,pest|Cambridge var lokað vegna plágunnar 1665 og Newton fór heim til Woolsthorpe. Þar lagði hann grunninn að örsmæðareikningi, ljósfræði og þyngdarlögmálinu, aðeins rúmlega tvítugur.
+60|Er grafinn í Westminster Abbey|westminster/graf,jarð+kirkj|Hann var jarðsettur þar 1727 með mikilli viðhöfn. Voltaire var þá í Englandi og undraðist að stærðfræðingur skyldi kvaddur eins og konungur.
+30|Var aðlaður af Önnu drottningu 1705|aðla,riddar,sir,drottning|Athöfnin fór fram í Trinity-garði í Cambridge. Líklega réðu komandi þingkosningar meiru um tímasetninguna en vísindaafrek hans.
+30|Smíðaði fyrsta nothæfa spegilsjónaukann|sjonauk,spegilsjon,stjornukik|Hann smíðaði sjónaukann um 1668 og notaði spegil í stað linsu til að losna við litabrengl. Hann var aðeins um 15 sentimetra langur en stækkaði um það bil fjörutíufalt.
+30|Sýndi með prisma að hvítt ljós er samsett úr öllum litum|prism,litrof,regnbog/ljos+lit,hvit|Hann lét sólargeisla falla á prisma í myrkvuðu herbergi og safnaði litunum svo aftur saman í hvítt ljós með öðru prisma. Áður héldu margir að glerið sjálft litaði ljósið.
+30|Skrifaði Principia|principia,prinsipia,prinkipia|Bókin kom út 1687 og inniheldur bæði hreyfilögmálin og þyngdarlögmálið. Edmond Halley, sem halastjarnan er kennd við, hvatti Newton áfram og borgaði prentunina.
+30|Þróaði örsmæðareikning|orsmæð,deildun,diffur,diffr,calculus,heildun|Hann kallaði aðferðina flæðireikning og notaði hana til að lýsa stærðum sem breytast stöðugt. Rithátturinn sem við notum í dag kemur þó að mestu frá Leibniz.
+30|Lærði og kenndi við Cambridge|cambridge,trinity|Hann hóf nám við Trinity 1661 og varð prófessor aðeins 26 ára. Stephen Hawking gegndi síðar sama embætti, sem er kennt við Henry Lucas.
+10|Setti fram þyngdarlögmálið|þyngd,aðdrattar|Lögmálið segir að allir hlutir dragi hver annan að sér. Sami kraftur lætur þá epli falla og heldur tunglinu á braut um jörðina.
+10|Er sagður hafa fengið hugmyndina þegar epli datt|epli|Newton sagði söguna sjálfur á gamals aldri, meðal annars vini sínum William Stukeley. Ekkert bendir þó til þess að eplið hafi lent á höfðinu á honum.
+10|Setti fram þrjú lögmál um hreyfingu|hreyfi,logmal|Þau fjalla um tregðu, um samband krafts og hröðunar, og um átak og gagntak. Þau duga enn til að reikna leið geimfara til tunglsins.
+10|Var enskur eðlisfræðingur og stærðfræðingur|eðlisfræð,stærðfræð,visindam,stjornufr,ensk,englend,bret,bresk|Hann fæddist í Lincolnshire og er oft talinn einn áhrifamesti vísindamaður sögunnar. Á hans dögum kölluðust slíkir menn náttúruheimspekingar.` },
+{ n: "Byron lávarður", h: "https://www.mentalfloss.com/literature/authors/lord-byron-facts", l: `100|Er sagður hafa haldið taminn björn í háskóla|bjorn,birn,bangs,skogarbj|Hundar voru bannaðir á Trinity-garði í Cambridge en ekkert stóð í reglunum um birni. Byron fékk sér því björn, fór með hann í gönguferðir í bandi og grínaðist með að hann ætti að sækja um skólastyrk.
+100|Átti bikar úr hauskúpu|hauskup,hofuðkup,kup|Garðyrkjumaður fann hauskúpuna við Newstead Abbey, ættarsetur Byrons, og var hún talin vera af munki. Byron lét slípa hana og setja á hana silfurbrún, og svo gekk hún á milli gesta full af víni.
+100|Lærði armensku hjá munkum í Feneyjum|armen,munk|Hann réri nokkrum sinnum í viku út í eyjuna San Lazzaro veturinn 1816–1817, þar sem armenskir munkar búa enn. Hann sagðist þurfa eitthvað torvelt til að brjóta hugann um og hjálpaði til við enska og armenska málfræðibók.
+85|Synti yfir Dardanellasund|synt,synda,sund,hellespont,dardanell|Hann synti milli Evrópu og Asíu 3. maí 1810 og var rúma klukkustund á leiðinni. Fyrirmyndin var Leander í grísku goðsögunni, sem synti þar yfir til ástkonu sinnar á hverri nóttu.
+85|Átti hundinn Boatswain|hund,boatswain|Boatswain var af Nýfundnalandskyni og dó úr hundaæði 1808. Byron annaðist hann sjálfur og reisti honum minnisvarða við Newstead Abbey sem er stærri en hans eigin gröf.
+85|Endurminningar hans voru brenndar eftir dauða hans|endurminning,æviminn,minninga,brennd,brent,brennt|Vinir hans og útgefandi brenndu handritið í arni útgáfunnar í Lundúnum í maí 1824. Þeir óttuðust hneyksli og enginn veit með vissu hvað stóð í því.
+85|Hélt heilt dýrasafn á heimili sínu á Ítalíu|dyrasaf,dyr,apa,pafugl|Skáldið Shelley heimsótti hann í Ravenna 1821 og taldi tíu hesta, átta hunda, þrjá apa, fimm ketti, örn, kráku og fálka. Seinna mætti hann líka fimm páfuglum í stiganum.
+60|Var með bæklaðan fót|fot,fæt,klumbu,halt,bækl|Hann var haltur á hægri fæti frá fæðingu og skammaðist sín mjög fyrir það. Það átti þátt í því að hann lagði svo mikla áherslu á sund og hnefaleika.
+60|Var gestgjafinn þegar Mary Shelley fékk hugmyndina að Frankenstein|frankenstein,shelley,diodati,vampir,vampyr,genfarvatn,genfar,draugasog|Sumarið 1816 leigði Byron Villa Diodati við Genfarvatn. Það rigndi stöðugt, svo hann stakk upp á að allir semdu draugasögu. Læknirinn hans, Polidori, skrifaði þá eina fyrstu vampírusöguna á ensku.
+60|Var orðaður við hálfsystur sína|halfsyst,syst,augusta|Orðrómur um samband hans við Augustu Leigh átti stóran þátt í að hjónaband hans sprakk. Hneykslið var ein ástæða þess að hann yfirgaf England 1816.
+60|Átti í ástarsambandi við Caroline Lamb|lamb,caroline,karoline,mad bad|Hún er sögð hafa lýst honum sem brjáluðum, vondum og hættulegum að þekkja. Eftir sambandsslitin elti hún hann og skrifaði skáldsögu þar sem hann var auðþekkt fyrirmynd.
+60|Sat í lávarðadeild breska þingsins|lavarðadeild,þing,house of lords|Fyrsta ræða hans þar, árið 1812, var til varnar vefurum sem höfðu eyðilagt vélar. Stjórnin vildi gera slík skemmdarverk að dauðasök.
+30|Var faðir Ödu Lovelace|ada,odu,lovelace,forrit,tolv,dott|Ada fæddist í desember 1815 og foreldrar hennar skildu að skiptum mánuði síðar. Byron sá hana aldrei aftur. Hún er oft kölluð fyrsti forritarinn.
+30|Dó í Grikklandi þegar hann studdi sjálfstæðisbaráttu Grikkja|grikk,missolong,sjalfstæðis,frelsis,grisk|Hann lagði eigið fé í gríska flotann og fór sjálfur á vettvang. Hann veiktist af hitasótt í Missolonghi og dó 19. apríl 1824 án þess að hafa barist. Grikkir líta á hann sem þjóðhetju.
+30|Dó aðeins 36 ára|36,ungur|Læknar hans tóku honum ítrekað blóð þótt hann mótmælti, og það veikti hann líklega enn frekar. Westminster Abbey neitaði að taka við líkinu vegna orðsporsins.
+30|Orti Childe Harold|childe,harold|Fyrstu tveir hlutarnir komu út 1812 og seldust upp á fáeinum dögum. Byron sagðist hafa vaknað einn morguninn og uppgötvað að hann væri frægur.
+30|Fór í útlegð til Ítalíu|itali,feneyj,utlegð|Hann fór frá Englandi 1816 og sneri aldrei aftur. Hann bjó meðal annars í Feneyjum, Ravenna, Pisa og Genúa og studdi ítalska byltingarmenn.
+30|Lærði við Cambridge|cambridge,trinity|Hann var í Trinity-garði, sama garði og Newton, en eyddi meiri tíma í veislur, veðmál og skuldir en í bækurnar.
+10|Orti Don Juan|don ju|Kvæðið er háðsádeila þar sem kvennabósinn er saklaus og konurnar tæla hann. Byron lauk sextán kviðum en náði ekki að klára verkið áður en hann dó.
+10|Var skáld á tímum rómantíkur|skald,ljoð,orti,romant|Hann er oft nefndur með Shelley og Keats. Byronska hetjan, myrk og uppreisnargjörn með leyndarmál úr fortíðinni, er kennd við hann.
+10|Var lávarður|lavarð,aðalsm,baron|Hann erfði titilinn tíu ára gamall eftir afabróður sinn, sem var kallaður vondi lávarðurinn. Með fylgdi ættarsetrið Newstead Abbey, í mikilli niðurníðslu.
+10|Var enskur|ensk,englend,bret,bresk|Hann fæddist í Lundúnum 1788 en ólst upp fyrstu árin hjá skoskri móður sinni í Aberdeen.` },
+{ n: "Winston Churchill", h: "https://www.history.com/news/10-things-you-may-not-know-about-winston-churchill", l: `100|Bað Ástrala um lifandi breiðnefi í miðri heimsstyrjöld|breiðnef,platypus|Ástralar sendu ungt breiðnefi af stað með skipi árið 1943 og höfðu orma um borð í nesti. Það drapst þegar aðeins fáeinir dagar voru eftir af siglingunni, að sögn vegna djúpsprengja sem skipið varpaði á kafbát.
+100|Átti ljón sem var geymt í dýragarðinum í Lundúnum|ljon|Ljónið hét Rota og Churchill fékk það að gjöf árið 1943. Dýragarðurinn sá um uppeldið en Churchill heimsótti það og fékk fréttir af hvolpunum.
+100|Hlóð múrsteina í frístundum og var boðið í stéttarfélag byggingarmanna|mur,hloð,hlað,stettarf|Hann hlóð veggi við heimili sitt, Chartwell, og sagðist geta lagt um einn stein á mínútu. Hann fékk félagsskírteini 1928, en margir félagsmenn voru ósáttir og sögðu hann óvin verkalýðsins.
+85|Fékk vottorð frá lækni um að mega drekka á bannárunum|vottorð,lækni,bannar,lyfseð|Þetta var veturinn 1931–1932, eftir að hann varð fyrir bíl í New York. Læknirinn Otto Pickhardt skrifaði að batinn krefðist áfengis, sérstaklega með mat, og að magnið væri ótakmarkað.
+85|Varð fyrir bíl í New York|keyrt,ekið,bilslys,new york/fyrir+bil|Þetta gerðist á Fimmtu breiðgötu í desember 1931. Churchill leit í ranga átt, enda vanur vinstri umferð, og lá á spítala í rúma viku. Hann seldi svo blaðagrein um slysið.
+85|Skrifaði skáldsöguna Savrola|savrola,skaldsog|Sagan gerist í ímynduðu landi þar sem hetjan leiðir uppreisn gegn einræðisherra. Hún kom út í bók árið 1900 og Churchill sagðist síðar hafa hvatt vini sína til að lesa hana ekki.
+85|Hélt svarta svani|svan|Svanirnir voru gjöf frá Ástralíu og syntu á tjörnunum við Chartwell. Churchill hafði miklar áhyggjur af refum og lét reisa ýmsar varnir gegn þeim. Þar eru enn svartir svanir.
+85|Glímdi við talgalla|talgall,stam,smamæl,malhelt,talort|Hann átti erfitt með s-hljóð og leitaði ungur til sérfræðings vegna þess. Hann æfði ræður sínar í þaula og gerði sérstakan framburðinn að einkenni sínu.
+60|Kom til Íslands í ágúst 1941|island,reykjavik,islend|Hann kom 16. ágúst, á leið heim af fundi með Roosevelt við Nýfundnaland. Hann horfði á hersýningu í Reykjavík, skoðaði sig um og ávarpaði mannfjöldann af svölum Alþingishússins.
+60|Strauk úr fangabúðum Búa í Suður-Afríku|fang,strauk,slapp,flyð,bua,suður afr|Hann var stríðsfréttaritari þegar hann var handtekinn 1899. Hann klifraði yfir vegg í Pretoríu, faldi sig í kolanámu og laumaðist úr landi í lest. Flóttinn gerði hann frægan.
+60|Málaði hundruð málverka|malaði,malar,malverk,mala,fristundamal,ahugamal|Hann byrjaði að mála um fertugt, eftir ófarirnar við Gallipoli, og málaði yfir 500 myndir. Hann sendi stundum verk á sýningar undir dulnefni.
+60|Varð heiðursborgari í Bandaríkjunum|heiðursb,rikisborg|Kennedy forseti veitti honum heiðurinn árið 1963. Churchill var þá orðinn 88 ára og treysti sér ekki í ferðina, svo sonur hans Randolph tók við skjalinu.
+60|Átti bandaríska móður|moð,mamm+bandar,amer|Jennie Jerome fæddist í Brooklyn og var dóttir auðugs fjármálamanns. Churchill grínaðist í bandaríska þinginu með að hefði þessu verið öfugt farið hefði hann kannski komist þangað af eigin rammleik.
+60|Skipulagði misheppnaða árás við Gallipoli|gallipol,dardanell|Hann var flotamálaráðherra 1915 og vildi opna leið um Dardanellasund. Herförin kostaði tugi þúsunda lífið. Hann missti embættið og fór um tíma í skotgrafirnar í Frakklandi.
+60|Skipti um stjórnmálaflokk|flokk,stjornmalafl|Hann fór úr Íhaldsflokknum í Frjálslynda flokkinn 1904 og sneri svo aftur um tuttugu árum síðar. Hann á að hafa sagt að hver sem er geti svikið lit en það þurfi hugvit til að gera það tvisvar.
+60|Var fjármálaráðherra|fjarmal,gullfot|Hann gegndi embættinu 1924–1929 og setti pundið aftur á gullfót 1925. Það gerði breskan útflutning dýrari og hann taldi það síðar ein sín verstu mistök.
+30|Fékk Nóbelsverðlaun í bókmenntum|nobel|Verðlaunin fékk hann 1953, bæði fyrir söguritun og ræðusnilld. Hann er sagður hafa orðið fyrir vonbrigðum með að það voru ekki friðarverðlaunin.
+30|Talaði um járntjaldið|jarntjald|Ræðuna hélt hann í smábænum Fulton í Missouri í mars 1946. Hann sagði járntjald hafa fallið þvert yfir Evrópu og ræðan er oft talin marka upphaf kalda stríðsins.
+30|Reykti vindla|vindl,vindil,sigar,reyk|Hann vandist kúbverskum vindlum þegar hann var á Kúbu 1895. Hann tuggði þá þó oft meira en hann reykti, og ein stærð vindla heitir nú Churchill.
+30|Gerði sigurmerkið frægt með tveimur fingrum|v merk,sigurmerk,v tak,fingr,fingur|Merkið breiddist út um hernumdu löndin 1941 sem tákn um sigur, victory. Churchill sneri lófanum stundum öfugt, sem er dónaskapur í Bretlandi, þar til honum var bent á það.
+30|Tapaði kosningunum 1945|kosning|Úrslitin komu í júlí, rétt eftir sigurinn í Evrópu og á meðan Potsdam-ráðstefnan stóð yfir. Verkamannaflokkur Attlees vann stórsigur, en Churchill komst aftur til valda 1951.
+30|Var frægur ræðumaður|ræð,svit|Frægustu ræðurnar eru frá 1940, um blóð, strit, tár og svita og um að berjast á ströndunum. Hann samdi þær sjálfur og æfði þær oft upphátt, jafnvel í baði.
+30|Fæddist í Blenheim-höll|blenheim,holl|Hann fæddist þar 30. nóvember 1874, nokkrum vikum fyrir tímann. Höllin er ættarsetur hertoganna af Marlborough og afi hans átti hana.
+30|Sat Jaltaráðstefnuna með Roosevelt og Stalín|jalta,yalta,teheran,stalin,roosevelt|Leiðtogarnir hittust á Krímskaga í febrúar 1945 og ræddu skiptingu Þýskalands og framtíð Póllands. Roosevelt var orðinn mjög veikur og dó tveimur mánuðum síðar.
+30|Þótti gott að drekka|afeng,drakk,drekk,viski,kampavin,drykk|Hann byrjaði daginn oft á útþynntu viskíi og hélt mest upp á Pol Roger-kampavín. Framleiðandinn nefndi síðar sitt dýrasta vín eftir honum.
+10|Var forsætisráðherra Bretlands|forsæt|Hann gegndi embættinu tvisvar, 1940–1945 og 1951–1955. Þegar hann hætti var hann orðinn áttræður.
+10|Leiddi Breta í seinni heimsstyrjöldinni|seinni,heimsstyrj,strið,nasist,hitler,styrj|Hann tók við 10. maí 1940, sama dag og Þjóðverjar réðust inn í Frakkland og Niðurlönd. Sama dag hernámu Bretar Ísland.
+10|Var í Íhaldsflokknum|ihald|Hann var kosinn á þing fyrir flokkinn árið 1900, aðeins 25 ára. Hann var þar þó ekki alla tíð, því hann var í Frjálslynda flokknum í um tvo áratugi.
+10|Var breskur|bret,bresk,ensk,englend|Hann var af gamalli aðalsætt en átti bandaríska móður. Í stórri könnun BBC árið 2002 var hann valinn merkasti Breti sögunnar.` },
+{ n: "Kleópatra", h: "https://en.wikipedia.org/wiki/Cleopatra", l: `100|Er sögð hafa látið smygla sér inn til Sesars í rúmfatapoka|tepp,poka,smygl,mottu,motta|Plútarkos segir að þjónninn Apollódóros hafi borið hana inn í höllina í sekk fyrir rúmföt árið 48 f.Kr. Bróðir hennar hafði hrakið hana frá völdum. Teppið frægar er seinni tíma viðbót.
+100|Er sögð hafa leyst upp perlu í ediki og drukkið hana|perl,edik|Plinius eldri segir að hún hafi veðjað við Markús Antoníus um að hún gæti haldið dýrustu veislu sögunnar. Edik leysir perlur vissulega upp, en það gengur hægt nema þær séu muldar.
+100|Var uppi nær tungllendingunni en byggingu pýramídans mikla|tungl,piramid,pyramid|Pýramídinn mikli var reistur um 2560 f.Kr., um 2.500 árum fyrir fæðingu Kleópötru. Frá henni til tungllendingarinnar 1969 liðu aðeins um 2.000 ár. Pýramídarnir voru því fornminjar í hennar augum.
+85|Er sögð fyrst í sinni ætt til að læra egypsku|tungumal,talaði egypsk/lær+egypsku|Ætt hennar hafði þá ríkt í Egyptalandi í nær þrjú hundruð ár en talaði grísku. Plútarkos segir að hún hafi talað mörg tungumál og sjaldan þurft túlk.
+85|Giftist yngri bræðrum sínum|broð,bræð|Hún giftist fyrst Ptólemeusi XIII. og svo Ptólemeusi XIV. Systkinahjónabönd voru hefð hjá ættinni og tryggðu völdin, en hún barðist líka við þann fyrri um krúnuna.
+85|Eignaðist tvíbura með Markúsi Antoníusi|tvibur|Tvíburarnir fæddust árið 40 f.Kr. og hétu Alexander Helíos og Kleópatra Selene, eða sól og tungl. Selene varð síðar drottning í Máretaníu í Norður-Afríku.
+60|Var af grískum ættum en ekki egypskum|grisk,grikk,makedon|Forfaðir hennar, Ptólemeus I., var hershöfðingi Alexanders mikla og frá Makedóníu. Hann fékk Egyptaland í sinn hlut þegar ríki Alexanders skiptist upp.
+60|Átti soninn Caesarion með Sesari|caesarion,sesarion,kaisarion/son,barn+sesar,caesar|Drengurinn fæddist 47 f.Kr. og nafnið þýðir litli Sesar. Oktavíanus lét drepa hann eftir dauða Kleópötru, enda gat hann ógnað stöðu hans sem erfingja Sesars.
+60|Var síðust Ptólemea til að ríkja|ptolem,siðast|Þegar hún dó árið 30 f.Kr. varð Egyptaland rómverskt skattland. Þar með lauk tæplega þrjú hundruð ára valdatíma ættarinnar.
+60|Tapaði sjóorrustunni við Actium|actium,aktium,orrust,orust|Orrustan var við vesturströnd Grikklands 31 f.Kr. gegn flota Oktavíanusar. Kleópatra sigldi burt með skipin sín í miðjum bardaga og Antoníus fór á eftir henni.
+60|Var í Róm þegar Sesar var myrtur|i rom,til rom|Hún dvaldi í glæsihýsi Sesars handan við Tíberfljót þegar hann var myrtur í mars 44 f.Kr. Hún sneri heim til Egyptalands skömmu síðar.
+60|Elizabeth Taylor lék hana í frægri kvikmynd|taylor,kvikmynd,biomynd|Myndin kom út 1963 og var ein sú dýrasta sem hafði verið gerð. Hún setti kvikmyndaverið næstum á hausinn. Taylor og Richard Burton, sem lék Antoníus, urðu ástfangin við tökurnar.
+60|Shakespeare skrifaði leikrit um hana|shakesp,sjeiksp,leikrit|Antoníus og Kleópatra var líklega samið um 1607 og byggir á frásögn Plútarkosar. Hlutverk hennar þykir eitt það flóknasta sem Shakespeare skrifaði fyrir konu.
+30|Er sögð hafa dáið af snákabiti|snak,slong,naðr,noðr,eitur,eitr,bit,sjalfsm|Sagan segir að snákurinn hafi verið falinn í fíkjukörfu. Fornir höfundar voru sjálfir ekki vissir og margir fræðimenn telja eitur líklegra.
+30|Átti í ástarsambandi við Markús Antoníus|anton,markus|Þau hittust í Tarsos 41 f.Kr., þangað sem hún sigldi á íburðarmiklu skipi klædd sem ástargyðja. Þau eignuðust þrjú börn og dóu með fárra daga millibili.
+30|Átti í ástarsambandi við Sesar|sesar,caesar|Sambandið hófst 48 f.Kr., þegar hún var um 21 árs en hann 52 ára. Hann hjálpaði henni aftur í hásætið og þau sigldu saman um Níl.
+30|Bjó í Alexandríu|alexandr|Borgin var ein sú stærsta og lærðasta í heimi, með bókasafninu mikla og vitanum. Hallarhverfið sökk síðar í sæ og kafarar hafa fundið þar styttur og súlur.
+10|Var drottning Egyptalands|drottn,farao,egypt,rikti|Hún komst til valda 51 f.Kr., aðeins 18 ára, og ríkti í um tuttugu ár. Hún var sú sjöunda í ættinni sem bar nafnið.
+10|Er fræg fyrir fegurð|fegur,fogur,falleg,sæt|Plútarkos segir að útlitið hafi ekki verið einstakt en að röddin, gáfurnar og nærveran hafi heillað alla. Myntir með mynd hennar sýna stórt nef og sterka höku.` },
+{ n: "Napóleon Bonaparte", h: "https://en.wikipedia.org/wiki/Napoleon", l: `100|Er sagður hafa lent í því að kanínur réðust á hann í veiðiferð|kanin|Sagan segir að veiðin hafi verið haldin 1807 til að fagna friði í Tilsit. Hershöfðinginn Berthier keypti tamdar kanínur í stað villtra, svo þær hlupu að mönnunum í leit að mat og keisarinn hörfaði í vagninn.
+100|Skrifaði rómantíska smásögu|clisson,smasog,skaldsog,astarsog/skrif+sog,bok|Sagan heitir Clisson og Eugénie og hann skrifaði hana 1795, þá 26 ára. Hún fjallar um hermann og ást sem fer illa. Kveikjan var líklega samband hans við Désirée Clary, sem varð síðar drottning Svíþjóðar.
+85|Var í meðalhæð en ekki smávaxinn eins og sagt er|meðalh/ekki+litil,lagvax,smavax,stutt,lagur|Hann var líklega um 168–170 sentimetrar. Misskilningurinn kemur meðal annars af því að franskar tommur voru lengri en enskar. Breskir skopteiknarar sýndu hann líka sem reiðan dverg.
+85|Seldi Bandaríkjunum Louisiana|louisian|Salan fór fram 1803 fyrir 15 milljónir dollara og tvöfaldaði nærri stærð Bandaríkjanna. Napóleon vantaði fé í stríð og hafði misst trú á nýlendum í Ameríku eftir uppreisnina á Haítí.
+85|Hét upphaflega ítalska nafninu Buonaparte|buonap,itolsk,italsk,itali|Fjölskyldan var af ítölskum ættum og Korsíka hafði lengi tilheyrt Genúa. Hann tók upp franska ritháttinn 1796, um það leyti sem hann tók við hernum á Ítalíu.
+85|Talaði frönsku með sterkum hreim|hreim|Móðurmál hans var korsíska, sem er skyld ítölsku, og hann byrjaði ekki að læra frönsku fyrr en um níu ára aldur. Honum var strítt á hreimnum í skóla og stafsetningin var slæm alla tíð.
+85|Menn hans fundu Rósettusteininn|rosett|Franskir hermenn fundu hann í júlí 1799 við vinnu í virki við bæinn Rosetta. Bretar tóku steininn af Frökkum tveimur árum síðar og hann er enn í British Museum.
+60|Fæddist á Korsíku|korsik|Hann fæddist í Ajaccio 15. ágúst 1769, rétt rúmu ári eftir að Frakkar eignuðust eyjuna. Ungur hataði hann Frakka og dreymdi um sjálfstæða Korsíku.
+60|Setti kórónuna sjálfur á höfuð sér|kryn,koron|Krýningin var í Notre-Dame 2. desember 1804 og Píus VII. páfi var viðstaddur. Þetta sýndi að Napóleon þáði völdin ekki frá neinum. Hann krýndi svo Jósefínu líka.
+60|Skildi við Jósefínu því þau eignuðust ekki erfingja|skild,skiln,josef|Þau slitu hjónabandinu um áramótin 1809–1810. Hann giftist Marie Louise af Austurríki og eignaðist með henni son. Jósefína hélt þó keisaraynjutitlinum.
+60|Slapp úr útlegð á Elbu|elb|Hann laumaðist burt í febrúar 1815 með um þúsund manna lið. Hermenn sem voru sendir til að stöðva hann gengu í lið með honum og hann ríkti í svokallaða hundrað daga.
+60|Sigraði við Austerlitz|austerl|Orrustan var 2. desember 1805, nákvæmlega ári eftir krýninguna. Hann sigraði þar heri Rússa og Austurríkismanna og hún er oft talin hans mesta afrek.
+60|Fór í herför til Egyptalands|egypt,piramid,pyramid|Hann hélt þangað 1798 með her og yfir 150 fræðimenn. Nelson sökkti flotanum og herförin mistókst, en rannsóknirnar lögðu grunninn að Egyptalandsfræði.
+60|Lét semja lögbók sem hafði áhrif um alla Evrópu|logbok,code,lagasafn,login|Lögin tóku gildi 1804 og tryggðu jafnrétti karla fyrir lögum og trúfrelsi, en skertu réttindi kvenna. Lög margra landa byggja enn á þeim.
+30|Dó á eyjunni Sankti Helenu|helen|Hann dó þar 5. maí 1821, 51 árs, líklega úr magakrabbameini. Eyjan er í miðju Suður-Atlantshafi, tæpa 2.000 kílómetra frá Afríku.
+30|Réðst inn í Rússland 1812|russ,moskv,vetur|Hann fór af stað með um 600.000 manna her en aðeins lítið brot sneri aftur. Rússar hörfuðu, Moskva brann og svo tóku kuldi, hungur og sjúkdómar við.
+30|Tapaði við Waterloo|waterl,vaterl|Orrustan var 18. júní 1815 í Belgíu. Hann tapaði fyrir Wellington og Prússanum Blücher, sem kom á síðustu stundu. Orðið er enn notað um endanlegan ósigur.
+30|Var sendur í útlegð|utlegð,eyju|Hann var tvisvar gerður útlægur, fyrst til Elbu 1814 og svo til Sankti Helenu 1815. Á Elbu fékk hann að stjórna eyjunni og halda keisaratitlinum.
+30|Er frægur fyrir að hafa verið sagður smávaxinn|litil,lagvax,smavax,stutt,lagur|Hann var í raun í meðalhæð síns tíma. Sálfræðihugtakið Napóleonsflækja, um lágvaxna menn sem bæta sér upp hæðina með yfirgangi, er kennt við hann.
+10|Var keisari Frakklands|keisar,frakk,fronsk,fransk|Hann ríkti 1804–1814 og svo aftur í hundrað daga 1815. Áður hafði hann stjórnað landinu sem fyrsti konsúll eftir valdarán 1799.
+10|Var hershöfðingi|hersh,herfor,herma,strið,styrj|Hann varð hershöfðingi aðeins 24 ára eftir umsátrið um Toulon 1793. Hann stýrði um 60 orrustum og tapaði fáum þeirra.` },
+{ n: "Albert Einstein", h: "https://en.wikipedia.org/wiki/Albert_Einstein", l: `100|Var boðið að verða forseti Ísraels|forset,israel|Tilboðið kom 1952, eftir dauða Chaims Weizmann, fyrsta forseta landsins. Einstein sagðist hrærður en afþakkaði, þar sem hann hefði hvorki hæfileika né reynslu til að umgangast fólk í slíku starfi.
+100|Heilanum úr honum var stolið við krufningu|heilin,heilan,heila|Meinafræðingurinn Thomas Harvey tók heilann 1955 án leyfis. Hann skar hann í um 240 búta og geymdi í krukkum í áratugi, um tíma í kassa undir bjórkæli.
+100|Fann upp ísskáp ásamt Leó Szilard|isskap,kæliskap,szilard|Þeir fengu einkaleyfi 1930 á ísskáp án hreyfanlegra hluta. Kveikjan var frétt um fjölskyldu sem lést þegar eitraður kælivökvi lak. Ísskápurinn fór aldrei í almenna framleiðslu.
+85|Gekk helst ekki í sokkum|sokk|Hann sagði að stóra táin gerði alltaf gat á sokkana og hætti því að nota þá. Hann stærði sig af því í bréfi að hafa komist upp með þetta við hátíðleg tækifæri.
+85|Giftist frænku sinni|frænk,elsu,elsa|Elsa var bæði systkinabarn hans í móðurætt og þremenningur í föðurætt. Þau giftust 1919, sama ár og hann skildi við Milevu Marić.
+85|FBI fylgdist með honum í áratugi|fbi,alrikis,njosn|Alríkislögreglan tortryggði hann vegna friðarbaráttu og stuðnings við réttindi svartra. Skýrslan var orðin yfir 1.400 síður þegar hann dó.
+85|Elskaði að sigla en kunni ekki að synda|sigl,synd,synt,segl|Hann þótti slæmur siglingamaður, strandaði oft og neitaði að vera í björgunarvesti. Einn báturinn hans hét Tinef, sem merkir eitthvað í átt við drasl á jiddísku.
+60|Vann á einkaleyfaskrifstofu í Bern|einkaleyf,skrifstof,bern|Hann byrjaði þar 1902 og fór yfir umsóknir um einkaleyfi. Árið 1905 birti hann fjórar tímamótagreinar meðfram vinnunni, þar á meðal um takmörkuðu afstæðiskenninguna.
+60|Lék á fiðlu|fiðl|Hann byrjaði að læra sex ára og kallaði fiðluna Línu. Hann sagðist oft hugsa í tónlist og hélt mest upp á Mozart og Bach.
+60|Fékk Nóbelinn fyrir ljósröfun en ekki afstæðiskenninguna|ljosrof,ljosraf/nobel+ekki|Verðlaunin fyrir 1921 voru afhent ári of seint. Afstæðiskenningin þótti enn umdeild, svo nefndin nefndi skýringu hans á því hvernig ljós losar rafeindir úr málmi.
+60|Skrifaði undir bréf til Roosevelts um kjarnorkusprengju|roosev,bref,kjarnork,atom,sprengj|Leó Szilard samdi bréfið 1939 og fékk Einstein til að skrifa undir. Þar var varað við að Þjóðverjar gætu smíðað slíka sprengju. Einstein kallaði þetta síðar mikil mistök.
+60|Sneri ekki aftur til Þýskalands eftir að Hitler tók völdin|hitler,nasist,flyð,fluði|Hann var í Bandaríkjunum þegar Hitler tók við 1933. Nasistar gerðu eigur hans upptækar og bækur hans voru brenndar. Hann sagði sig úr prússnesku vísindaakademíunni.
+60|Var gyðingur|gyðing|Fjölskyldan var ekki trúrækin en hann fann sterkt til uppruna síns, ekki síst vegna gyðingahaturs. Hann tók þátt í stofnun Hebreska háskólans í Jerúsalem.
+60|Starfaði í Princeton|princet|Hann vann þar við Institute for Advanced Study frá 1933 til dauðadags 1955. Þar reyndi hann að finna eina kenningu sem sameinaði þyngdarafl og rafsegulfræði.
+30|Fékk Nóbelsverðlaun í eðlisfræði|nobel|Verðlaunin voru fyrir árið 1921 en afhent 1922. Hann hafði þegar lofað fyrri konu sinni, Milevu, verðlaunafénu í skilnaðarsamningi þeirra.
+30|Rak út úr sér tunguna á frægri ljósmynd|tungu,tunga|Myndin var tekin á 72 ára afmælinu hans 1951. Hann var orðinn þreyttur á að brosa fyrir ljósmyndara. Honum þótti hún svo skemmtileg að hann sendi vinum sínum eintök.
+30|Fæddist í Þýskalandi|þysk,ulm|Hann fæddist í Ulm 14. mars 1879 en ólst upp í München. Hann afsalaði sér þýskum ríkisborgararétti 16 ára og var ríkisfangslaus í nokkur ár.
+30|Var með úfið hár|har,ufin,ufið,skegg,yfirskegg|Hárið varð að einkenni hins utangátta snillings. Hann vildi eyða sem minnstum tíma í útlitið og átti marga eins jakka.
+10|Setti fram afstæðiskenninguna|afstæð,e mc,emc|Takmarkaða kenningin er frá 1905 og sú almenna frá 1915. Sú seinni lýsir þyngdarafli sem sveigju í tímarúmi og GPS-tæki þurfa að taka tillit til þeirra beggja.
+10|Var eðlisfræðingur|eðlisfr,visindam,snilling,klar,gafað|Hann er frægastur fyrir jöfnuna E = mc², sem segir að massi og orka séu tvær hliðar á því sama. Nafnið er orðið samheiti yfir snilling.` },
+{ n: "Leonardo da Vinci", h: "https://en.wikipedia.org/wiki/Leonardo_da_Vinci", l: `100|Er sagður hafa keypt fugla í búrum til að sleppa þeim|fugl|Listfræðingurinn Vasari segir að hann hafi borgað uppsett verð á markaðnum, tekið fuglana úr búrunum og gefið þeim frelsi. Leonardo rannsakaði líka flug fugla í þaula vegna flugvélanna sinna.
+100|Teiknaði brú fyrir soldáninn í Istanbúl|bru,soldan,istanb|Hann sendi Bayezid II. tillöguna um 1502. Brúin átti að ná yfir Gullna hornið í einum boga, um 240 metra. Hún var aldrei reist, en tilraun við MIT 2019 sýndi að hún hefði staðið.
+85|Teiknaði skriðdreka|skriðdrek|Farartækið er frá því um 1487 og minnir á skjaldböku með fallbyssum allan hringinn. Gírarnir á teikningunni snúast hvor gegn öðrum, svo það hefði ekki hreyfst. Sumir telja villuna viljandi.
+85|Smíðaði vélrænt ljón|ljon|Ljónið var gert fyrir Frans I. Frakkakonung um 1515. Það gekk nokkur skref, opnaði svo brjóstið og sýndi liljur, tákn frönsku krúnunnar.
+85|Var líklega grænmetisæta|grænmet|Samtímamaður hans skrifaði í bréfi að Leonardo borðaði ekkert sem hefði blóð í sér. Í minnisbókum hans er líka gagnrýni á illa meðferð á dýrum.
+85|Bill Gates á handrit eftir hann|gates,leicester|Gates keypti Codex Leicester á uppboði 1994 fyrir um 30,8 milljónir dollara. Handritið er 72 síður og fjallar mest um vatn, ljós og tunglið.
+60|Skrifaði spegilskrift|spegil,afturabak,ofug|Hann skrifaði frá hægri til vinstri, svo textinn les sig best í spegli. Líklegasta skýringin er að hann var örvhentur og vildi ekki smyrja blekið.
+60|Var örvhentur|orvhent|Skyggingin í teikningum hans hallar í þá átt sem er eðlileg fyrir örvhenta. Fræðimenn nota það til að greina verk hans frá verkum nemenda hans.
+60|Teiknaði flugvélar og þyrlu|flug,þyrl,fljug|Þyrlan er skrúfa úr líni sem átti að skrúfa sig upp í loftið. Vængjavélarnar byggðu á leðurblökum og fuglum, en vöðvaafl manns hefði aldrei dugað til.
+60|Krufði lík|lik,krufð,kruf|Hann sagðist hafa krufið um þrjátíu lík og teiknaði vöðva, æðar og fóstur í móðurkviði af mikilli nákvæmni. Teikningarnar voru ekki birtar fyrr en löngu eftir dauða hans.
+60|Fæddist utan hjónabands|hjonab,oskilg,launson,laungetin|Faðir hans, Ser Piero, var lögbókandi en móðirin, Caterina, af lágum stigum. Þess vegna gat hann ekki fetað í fótspor föður síns og fór í listnám í staðinn.
+60|Dó í Frakklandi|frakk,amboise|Hann dó 2. maí 1519 í Clos Lucé við Amboise, þar sem hann bjó í boði konungs. Sagan um að hann hafi dáið í örmum konungs er líklega ekki sönn.
+60|Lauk ekki við mörg verk sín|klara,olokin,lauk ekki,lauk aldrei,oklar|Innan við tuttugu málverk eru almennt eignuð honum. Hann missti gjarnan áhugann þegar hann hafði leyst vandann í huganum og hélt á vit næsta verkefnis.
+60|Mónu Lísu var stolið árið 1911|stol|Vincenzo Peruggia vann í Louvre og gekk út með hana undir sloppnum. Hún fannst tveimur árum síðar í Flórens. Þjófnaðurinn gerði hana að frægasta málverki heims.
+60|Lærði hjá Verrocchio|verroc|Verrocchio rak eitt besta verkstæði Flórens. Vasari segir að hann hafi hætt að mála þegar hann sá hve miklu betri engill unga Leonardos var en hans eigin.
+60|Starfaði hjá hertoganum í Mílanó|milan,sforza,hertog|Hann bjó þar í um 17 ár hjá Ludovico Sforza, málaði, hannaði vopn og setti upp veislur. Hann vann lengi að risavöxnum bronshesti en málmurinn fór í fallbyssur.
+60|Ein skjaldbakan í Turtles heitir eftir honum|turtle,skjaldb,ninja|Leonardo er sá með bláa grímu og tvö sverð. Hinir heita Raphael, Donatello og Michelangelo, líka eftir listamönnum endurreisnarinnar.
+30|Málaði Síðustu kvöldmáltíðina|kvoldmal|Veggmyndin er í matsal klausturs í Mílanó og er frá um 1495–1498. Hann málaði á þurran vegg í stað blauts, svo hún byrjaði að flagna á meðan hann lifði.
+30|Teiknaði Vitrúvíusarmanninn|vitruv|Teikningin er frá um 1490 og sýnir mann í bæði hring og ferningi. Hún byggir á hugmyndum rómverska arkitektsins Vitrúvíusar um hlutföll líkamans og er á ítölsku evrumyntinni.
+30|Var uppfinningamaður|uppfinn,fann upp,hugvit|Hann teiknaði meðal annars fallhlíf, kafarabúning og vélrænan riddara. Fæst var smíðað á hans dögum og minnisbækurnar höfðu því lítil áhrif á tækniþróun.
+10|Málaði Mónu Lísu|mona,monu,lisa,lisu|Hann byrjaði á henni um 1503 og hún sýnir líklega Lisu Gherardini, eiginkonu silkikaupmanns í Flórens. Hann afhenti hana aldrei heldur tók hana með sér til Frakklands.
+10|Var ítalskur málari á endurreisnartímanum|malar,malaði,ital,endurreis,listam|Hann fæddist við bæinn Vinci í Toskana 1452, svo da Vinci merkir einfaldlega frá Vinci. Hann er oft nefndur með Michelangelo og Rafael.` },
+{ n: "Wolfgang Amadeus Mozart", h: "https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart", l: `100|Samdi kanónu með klúrum texta|rass,klur,kanon,donaleg|Verkið er sex radda keðjusöngur frá 1782 og heitir Leck mich im Arsch, eða kysstu á mér rassinn. Það var líklega samið til gamans fyrir vini. Bréf hans eru líka full af klósetthúmor.
+100|Átti taminn stara|stari,stara,fugl|Hann keypti starann 1784 og skrifaði hjá sér að fuglinn kynni nær rétt stef úr píanókonserti hans. Þegar starinn drapst þremur árum síðar hélt Mozart jarðarför og orti um hann ljóð.
+100|Skrifaði upp leyndan kórsöng úr Sixtínsku kapellunni eftir minni|miserere,allegri,minni,sixtin,vatikan|Þetta var Miserere eftir Allegri, sem páfagarður vildi ekki láta dreifa. Mozart var 14 ára, heyrði verkið í Róm 1770 og skrifaði það niður eftir minni. Páfinn refsaði honum ekki heldur sæmdi hann orðu.
+85|Er sagður hafa beðið Marie Antoinette þegar þau voru börn|antoin|Hann spilaði fyrir Maríu Teresíu í Vín 1762, þá sex ára. Sagan segir að hann hafi dottið á gólfinu, Marie Antoinette reist hann við og hann lofað að giftast henni.
+85|Var í frímúrarareglu|frimur|Hann gekk í stúku í Vín í desember 1784 og samdi tónlist fyrir athafnir hennar. Töfraflautan er full af táknum sem eru oft tengd reglunni, til dæmis tölunni þremur.
+85|Spilaði mikið billjarð|billj|Hann átti billjarðborð heima hjá sér, sem var munaður. Vinur hans sagði að hann hefði gjarnan samið á milli skota.
+85|Var skírður Theophilus en ekki Amadeus|theoph,þeof,chrys,krysost,gottlieb,skirð|Fullt nafn hans í kirkjubókinni var Joannes Chrysostomus Wolfgangus Theophilus. Theophilus er gríska og merkir sá sem elskar guð. Amadeus er latneska útgáfan, en sjálfur skrifaði hann oftast Amadè.
+60|Samdi fyrstu verkin sín um fimm ára aldur|fimm,5|Fyrstu verkin eru lítil lög fyrir sembal sem faðir hans skrifaði niður í nótnabók systurinnar. Fyrstu sinfóníuna samdi hann átta ára í Lundúnum.
+60|Átti systurina Nannerl sem var líka undrabarn|syst,nannerl|Hún hét Maria Anna og var fimm árum eldri. Þau ferðuðust saman um Evrópu, en þegar hún komst á giftingaraldur þurfti hún að hætta. Tónverk hennar eru glötuð.
+60|Var jarðaður í ómerktri gröf|graf,grof,jarð|Þetta var venjuleg gröf almennra borgara í Vín, ekki fjöldagröf fátæklinga eins og oft er sagt. Slíkar grafir voru ekki merktar og enginn veit nákvæmlega hvar hann liggur.
+60|Lauk aldrei við Sálumessuna|salumess,requiem,rekv|Dularfullur sendiboði pantaði verkið 1791 fyrir greifa sem ætlaði að eigna sér það. Mozart dó frá því hálfkláruðu og nemandi hans, Süssmayr, lauk við það.
+60|Giftist Constanze Weber|constan,konstan,weber,gift|Þau giftust 1782 gegn vilja föður hans. Mozart hafði áður verið ástfanginn af systur hennar, Aloysiu. Constanze sá vel um arfleifð hans eftir dauða hans.
+60|Faðir hans Leopold var líka tónskáld|leopold,pabb,faðir,foður|Leopold starfaði við hirðina í Salzburg og skrifaði þekkta kennslubók í fiðluleik, sem kom út fæðingarár Mozarts. Hann setti eigin feril til hliðar til að sinna börnunum.
+60|Verk hans eru númeruð eftir Köchel|kochel|Ludwig von Köchel gaf út skrá yfir verkin í tímaröð 1862. Sálumessan er númer 626 og K stendur fyrir Köchel.
+60|Kvikmyndin Amadeus fjallar um hann og Salieri|salieri,kvikmynd,biomynd,forman|Myndin er frá 1984 og fékk átta Óskarsverðlaun. Hatrið milli þeirra er að mestu skáldskapur. Salieri var virtur kennari og kenndi meðal annars syni Mozarts.
+30|Var undrabarn|undrab,barn|Hann ferðaðist um Evrópu frá sex ára aldri og spilaði fyrir konunga. Stundum var breitt yfir hljómborðið svo hann sæi ekki nóturnar.
+30|Fæddist í Salzburg|salzb|Hann fæddist 27. janúar 1756. Húsið er nú safn og borgin lifir að hluta á frægðinni, en sjálfur þoldi hann illa að búa þar.
+30|Dó aðeins 35 ára|35,ungur|Hann dó 5. desember 1791 eftir stutt veikindi. Orsökin er ekki þekkt, en sagan um að Salieri hafi eitrað fyrir honum stenst ekki.
+30|Bjó í Vínarborg|i vin,til vin,vinarb|Hann flutti þangað 1781 eftir harðar deilur við erkibiskupinn í Salzburg. Aðstoðarmaður biskups á bókstaflega að hafa sparkað honum út.
+30|Samdi Töfraflautuna|tofrafl|Óperan var frumsýnd í Vín haustið 1791, rúmum tveimur mánuðum áður en hann dó. Aría næturdrottningarinnar er ein sú erfiðasta í óperuheiminum.
+30|Samdi Brúðkaup Fígarós|figar,bruðk|Óperan er frá 1786 og byggir á leikriti sem hafði verið bannað í Vín, því þar leika þjónar á aðalsmann. Lorenzo Da Ponte samdi textann.
+30|Samdi Don Giovanni|giovan|Óperan var frumsýnd í Prag 1787, þar sem Mozart var dáður. Hann er sagður hafa skrifað forleikinn kvöldið fyrir frumsýninguna.
+30|Samdi Litla næturljóðið|kleine,næturl|Verkið er frá 1787 og heitir Eine kleine Nachtmusik á þýsku. Það er nú eitt þekktasta verk hans en var ekki gefið út fyrr en löngu eftir dauða hans.
+10|Var tónskáld|tonskald,tonlist,samdi,piano,klassisk|Hann samdi yfir 600 verk á 35 árum, þar á meðal um 40 sinfóníur og á þriðja tug píanókonserta.
+10|Var austurrískur|austurr|Salzburg var reyndar sjálfstætt erkibiskupsdæmi innan Heilaga rómverska ríkisins þegar hann fæddist. Borgin varð hluti af Austurríki eftir hans dag.` },
+{ n: "Marie Curie", h: "https://en.wikipedia.org/wiki/Marie_Curie", l: `100|Minnisbækurnar hennar eru enn geislavirkar|minnisb,glosub,stilab/bæk,bok+geisl|Bækurnar eru geymdar í blýkössum í þjóðarbókasafni Frakka og gestir þurfa að sýna sérstaka varkárni. Radín-226 hefur um 1.600 ára helmingunartíma, svo þær verða geislavirkar í margar aldir enn.
+100|Er grafin í blýkistu|bly,kist|Þegar gröfin var opnuð 1995 kom í ljós að kistan var fóðruð með blýi. Mælingar sýndu þó minni geislun en búist var við, sem bendir til þess að röntgengeislar í stríðinu hafi skaðað hana meira en radín.
+85|Ók um með röntgentæki í fyrri heimsstyrjöld|rontgen,bil,fyrri heim,strið,styrj,sjukrab|Hún útbjó bíla með röntgentækjum, lærði sjálf að keyra og fór að víglínunni með dóttur sinni Irène. Bílarnir voru kallaðir litlu Curie-bílarnir og hjálpuðu skurðlæknum að finna sprengjubrot.
+85|Lærði í leynilegum háskóla í Varsjá|fljugandi,leynileg,ologl,leyni|Rússar réðu þá Varsjá og konur fengu ekki inngöngu í háskóla. Skólinn var kallaður Fljúgandi háskólinn, því kennslan fluttist milli heimila svo lögreglan fyndi hana ekki.
+85|Notaði brúðarkjólinn sinn á rannsóknarstofunni|kjol,bruðark|Hún giftist 1895 og bað um dökkbláan kjól sem hægt væri að nota áfram. Hún var svo í honum við tilraunir í mörg ár.
+85|Franska vísindaakademían hafnaði henni|akadem,hafn|Hana vantaði aðeins örfá atkvæði 1911, eftir harða umræðu um hvort konur ættu þar heima. Sama ár fékk hún seinni Nóbelsverðlaunin. Akademían kaus ekki konu sem fullgildan félaga fyrr en 1979.
+60|Nefndi frumefnið pólon eftir heimalandinu|polon|Hjónin fundu það 1898. Pólland var þá ekki til sem sjálfstætt ríki heldur skipt milli Rússlands, Prússlands og Austurríkis, svo nafnið var líka pólitísk yfirlýsing.
+60|Dóttir hennar fékk líka Nóbelsverðlaun|dott,irene|Irène Joliot-Curie fékk efnafræðiverðlaunin 1935 með manni sínum, Frédéric. Þau bjuggu til ný geislavirk efni. Fjölskyldan á fleiri Nóbelsverðlaun en nokkur önnur.
+60|Maðurinn hennar dó undir hestvagni|vagn,hestv,hest|Pierre rann til á blautri götu í París í apríl 1906 og varð undir þungum vagni. Marie tók við kennslunni hans og byrjaði fyrirlesturinn þar sem hann hafði hætt.
+60|Dó úr sjúkdómi sem er rakinn til geislunar|do,lest+geisl/bloð|Hún dó 1934 úr vanmyndunarblóðleysi, þar sem mergurinn hættir að framleiða blóðfrumur. Hún bar geislavirk efni í vösunum og dáðist að því hvernig þau lýstu í myrkri.
+60|Hét Maria Skłodowska|sklod,skl,odowska|Hún fæddist í Varsjá 1867 og var yngst fimm systkina. Hún notaði bæði eftirnöfnin alla ævi og skrifaði sig Skłodowska-Curie.
+60|Var fyrsti kvenprófessorinn við Sorbonne|sorbon,profess,kennari|Hún tók við stöðu eiginmanns síns 1906, eftir að hann dó. Fyrsti fyrirlesturinn var svo vel sóttur að fólk stóð meðfram veggjum.
+60|Hvílir í Panthéon í París|panth|Hún var flutt þangað 1995 og var fyrsta konan sem fékk þar hvílustað vegna eigin afreka. Pierre hvílir hjá henni.
+30|Fékk Nóbelsverðlaun tvisvar|tvenn,tveim,tvisvar,tvo,efnafr|Fyrst í eðlisfræði 1903 og svo í efnafræði 1911. Hún er enn sú eina sem hefur fengið verðlaunin í tveimur ólíkum vísindagreinum.
+30|Fékk Nóbelsverðlaun fyrst kvenna|fyrst|Hún fékk þau 1903 með Pierre og Henri Becquerel. Nefndin ætlaði fyrst að sleppa henni, en Pierre var varaður við og krafðist þess að hún yrði með.
+30|Uppgötvaði radín|radin,radium|Þau unnu það úr mörgum tonnum af úrgangsgrýti í lekum skúr. Þau tóku ekki einkaleyfi á aðferðinni, því þau vildu að vísindin nytu góðs af henni.
+30|Var frá Póllandi|polsk,polland,pollandi,varsja|Hún ólst upp í Varsjá, sem Rússar réðu, og vann sem heimiliskennari til að kosta systur sína til náms. Hún flutti til Parísar 1891.
+30|Var gift Pierre Curie|pierre,gift,eiginm|Þau kynntust 1894 þegar hana vantaði aðstöðu fyrir rannsóknir. Þau fóru í hjólaferð um Frakkland í brúðkaupsferð.
+10|Rannsakaði geislavirkni|geisl|Hún bjó sjálf til orðið geislavirkni. Hún sýndi að geislunin kæmi frá frumeindunum sjálfum, sem breytti hugmyndum manna um efnið.
+10|Fékk Nóbelsverðlaun|nobel|Hún fékk þau tvisvar, 1903 og 1911. Seinna skiptið féll í skuggann af fréttum um ástarsamband hennar við eðlisfræðinginn Paul Langevin.
+10|Var vísindakona|visind,eðlisfr|Hún var bæði eðlisfræðingur og efnafræðingur og lauk námi við Sorbonne. Frumefnið kúrín er nefnt eftir þeim hjónum.` },
+{ n: "Ísland", h: "https://is.wikipedia.org/wiki/%C3%8Dsland", l: `100|Geimfarar Apollo æfðu sig þar fyrir tunglferðir|geimf,apollo,tungl|Þeir komu 1965 og 1967 og æfðu jarðfræði meðal annars við Öskju, því landslagið þótti líkjast tunglinu. Flestir þeirra sem stigu síðar á tunglið höfðu verið í hópnum, þar á meðal Neil Armstrong. Könnunarsafnið á Húsavík segir söguna.
+100|Hundahald var lengi bannað í höfuðborginni|hund|Bannið tók gildi 1924, meðal annars vegna bandorma sem gátu borist í fólk. Slakað var á því 1984 með undanþágum. Þá hafði fjármálaráðherra vakið athygli með því að halda hund í trássi við reglurnar.
+85|Þar var ekkert sjónvarp á fimmtudögum|sjonvarp,fimmtud|Ríkissjónvarpið sendi ekki út á fimmtudögum til 1987 og fór líka í sumarfrí í júlí til 1983. Starfsfólkið þurfti frí og fólk átti að gera eitthvað annað. Fyrsta fimmtudagsútsendingin var 1. október 1987.
+85|Var lengi eitt fárra landa án moskítóflugna|moski,flugna,myflug|Það breyttist í október 2025, þegar moskítóflugur fundust í Kjós í fyrsta sinn í íslenskri náttúru. Þær fundust á rauðvínsböndum sem voru ætluð fiðrildum. Áður var Suðurskautslandið eini annar staðurinn án þeirra.
+85|Þar er reðasafn|reða,reður,typp|Hið íslenzka reðasafn er í Reykjavík en var um tíma á Húsavík. Sigurður Hjartarson byrjaði að safna eftir að hann fékk nautstyppi að gjöf sem átti að vera svipa.
+85|Vegaframkvæmdum hefur verið breytt vegna álfa|alf,huldu|Þekktasta nýlega dæmið er Álftanesvegur, þar sem stór steinn, Ófeigskirkja, var fluttur 2015 áður en vegurinn var lagður. Vegagerðin hefur líka sveigt vegi fram hjá álfahólum.
+85|Þar eru engar járnbrautarlestir|lest,jarnbr|Tvær eimreiðar fluttu þó grjót þegar Reykjavíkurhöfn var byggð 1913–1917. Þær eru varðveittar og oft hefur verið rætt um lest til Keflavíkurflugvallar.
+60|Bjór var bannaður til 1989|bjor|Áfengisbannið tók gildi 1915. Vín var leyft aftur 1922 og sterkt áfengi 1935, en bjórinn sat eftir í meira en hálfa öld. Bjórdagurinn er haldinn 1. mars.
+60|Þar er enginn her|herlaus,enginn her,engan her,ekki her,hers,ekki með her|Landið er samt stofnaðili að NATO frá 1949. Landhelgisgæslan sér um eftirlit á hafinu og Bandaríkjamenn ráku herstöð í Keflavík til 2006.
+60|Hafði betur í þorskastríðunum við Breta|þorsk,bret|Átökin stóðu með hléum frá 1958 til 1976 og snerust um stækkun landhelginnar, loks í 200 mílur. Varðskipin beittu klippum sem skáru veiðarfærin aftan úr breskum togurum.
+60|Nefnd ákveður hvaða mannanöfn má nota|mannan,nofn,nafn,foðurn|Mannanafnanefnd var stofnuð 1991 og metur meðal annars hvort nafn geti tekið eignarfallsendingu. Úrskurðir hennar rata oft í fréttir.
+60|Þar koma út óvenju margar bækur miðað við höfðatölu|bæk,bok,rithof|Flestar koma þær út fyrir jól, í svokölluðu jólabókaflóði. Bókatíðindi hafa lengi verið borin í hús svo fólk geti valið gjafir.
+60|Kaus fyrst landa konu forseta í lýðræðislegum kosningum|vigdis,forset|Vigdís Finnbogadóttir var kosin 1980 og sat í sextán ár. Hún var einstæð móðir og hafði verið leikhússtjóri. Sigurinn vakti athygli um allan heim.
+60|Liggur á mótum tveggja jarðskorpufleka|flek,jarðskorp|Norður-Ameríkuflekann og Evrasíuflekann rekur í sundur um það bil tvo sentimetra á ári. Skilin sjást vel á Þingvöllum og valda bæði eldgosum og jarðskjálftum.
+60|Hefur tvisvar orðið í öðru sæti í Eurovision|eurov,juro,selm|Selma Björnsdóttir náði því 1999 með All Out of Luck og Jóhanna Guðrún 2009 með Is It True?. Landið tók fyrst þátt 1986 með Gleðibankanum.
+60|Vann England á EM í fótbolta 2016|fotbolt,england|Leikurinn fór 2–1 í Nice og kom Íslandi í átta liða úrslit. Ragnar Sigurðsson og Kolbeinn Sigþórsson skoruðu. Víkingaklappið varð frægt um allan heim.
+30|Alþingi var stofnað þar árið 930|alþing,930|Það kom saman á Þingvöllum og er oft kallað elsta starfandi þing heims. Það lá þó niðri 1800–1845. Lögsögumaðurinn fór með lögin eftir minni.
+30|Eldgos þar stöðvaði flug í Evrópu 2010|eyjafj,gos,eldfj,eldgos|Askan úr Eyjafjallajökli stöðvaði um 100.000 flugferðir í apríl 2010. Erlendir fréttamenn glímdu mikið við framburðinn á nafninu.
+30|Þar er stærsti jökull Evrópu að rúmmáli|jokul,jokl|Vatnajökull þekur um átta prósent landsins og er víða mörg hundruð metra þykkur. Undir honum eru virk eldfjöll, meðal annars Grímsvötn.
+30|Húsin eru hituð með jarðhita|jarðh,hverir,hverum,hveri,geysir,heitt,sund,laug|Um níu af hverjum tíu húsum fá heita vatnið beint úr jörðinni. Afgangsvatn er notað í sundlaugar og til að bræða snjó af gangstéttum.
+30|Varð lýðveldi 1944|1944,sjalfst,lyðv|Lýðveldið var stofnað á Þingvöllum 17. júní, á afmælisdegi Jóns Sigurðssonar. Danmörk var þá hernumin af Þjóðverjum og kveðja barst frá konungi.
+30|Þar er fleira sauðfé en fólk|kind,rollu,rollur,sauð|Þetta á helst við á sumrin, þegar lömbin bætast við og féð gengur frjálst á afréttum. Á haustin er því smalað og dregið í dilka í réttum.
+10|Höfuðborgin heitir Reykjavík|reykjav|Ingólfur Arnarson er sagður hafa sest þar að um 874. Gufan úr hverunum gaf staðnum nafn. Borgin er nyrsta höfuðborg sjálfstæðs ríkis.
+10|Þar sjást norðurljós|norðurlj|Þau sjást helst frá september fram í apríl þegar er dimmt og heiðskírt. Þau verða til þegar agnir frá sólinni rekast á lofthjúp jarðar.
+10|Er eyja í Atlantshafi|eyja,eyland,atlant|Hún varð til við eldvirkni á Atlantshafshryggnum og er jarðfræðilega mjög ung. Hún er rúmlega 100.000 ferkílómetrar.
+10|Víkingar settust þar að|viking,landnam|Landnámið hófst á seinni hluta 9. aldar og fólkið kom mest frá Noregi. Erfðarannsóknir sýna að margar kvennanna voru frá Bretlandseyjum.` },
+{ n: "Japan", h: "https://en.wikipedia.org/wiki/Japan", l: `100|Þar eru eyjar þar sem fleiri kettir búa en fólk|katta,kott,kett,kisu|Frægust er Aoshima, þar sem aðeins þrír íbúar voru eftir í árslok 2026 en um fimmtíu kettir. Sjómenn fluttu kettina þangað til að veiða mýs. Þeir voru allir geldir 2018, svo þeim fer fækkandi.
+100|Þar eru ræktaðar ferkantaðar vatnsmelónur|melon,vatnsmel|Bændur í Zentsuji láta þær vaxa í ferköntuðum mótum. Hugmyndin var að þær pössuðu betur í ísskáp, en þær eru oftast tíndar óþroskaðar og notaðar sem rándýrt skraut.
+100|Þar er eitt elsta hótel heims, frá árinu 705|hotel|Nishiyama Onsen Keiunkan er við heitar laugar í Yamanashi og er í heimsmetabók Guinness. Sama ættin rak það í um fimmtíu kynslóðir.
+85|Margir borða KFC á jólunum|kfc,kentuck,kjukling|Þetta byrjaði með auglýsingaherferð 1974. Kristnir eru fáir í landinu og engin jólahefð var fyrir. Nú pantar fólk fötuna með margra vikna fyrirvara.
+85|Þar eru milljónir sjálfsala|sjalfsal|Þeir eru um fjórar milljónir ef allar gerðir eru taldar. Flestir selja drykki, bæði heita og kalda, en líka er hægt að fá núðlur, regnhlífar og fleira.
+85|Lokaði sig af frá umheiminum í rúm 200 ár|lokað,einangr|Lokunin stóð frá fyrri hluta 17. aldar til 1853, þegar bandarísk herskip þvinguðu landið til að opnast. Hollendingar fengu einir Evrópumanna að versla, á lítilli manngerðri eyju við Nagasaki.
+85|Kanínur ganga lausar á eyjunni Okunoshima|kanin|Þær eru mörg hundruð og eltast við ferðamenn með mat. Á eyjunni var leynileg eiturgasverksmiðja í seinni heimsstyrjöld og hún var þá tekin út af kortum.
+60|Þar ríkir elsta samfellda konungsætt heims|ætt,elst|Ættin rekur sig aftur til Jimmu keisara árið 660 f.Kr., en hann er goðsagnapersóna. Öruggar heimildir ná aftur til um 6. aldar.
+60|Klósettin eru með tökkum og upphitaðri setu|klosett,salern|Þau skola, þurrka og spila stundum hljóð til að fela önnur. Fyrirtækið TOTO kynnti Washlet-setuna 1980 og hún er nú á flestum heimilum.
+60|Þar varð kjarnorkuslys í Fukushima 2011|fukush,tsunam,floðb|Flóðbylgja eftir jarðskjálfta að stærð 9 lamaði kælingu kjarnorkuversins 11. mars. Þrír kjarnaofnar bráðnuðu og yfir 100.000 manns þurftu að flytja.
+60|Þar er pappírsbrotið origami upprunnið|origam,pappir|Nafnið er úr orðunum að brjóta og pappír. Sagt er að sá sem brýtur þúsund trönur fái ósk uppfyllta.
+60|Þar eru ortar hækur|hæku,haiku|Hefðbundin hæka er þrjár línur með fimm, sjö og fimm atkvæðum og vísar oft í árstíð. Matsuo Bashō á 17. öld er frægasta hækuskáldið.
+60|Þar starfa geisjur|geis|Þær eru þjálfaðar í dansi, tónlist og samræðulist og námið tekur mörg ár. Flestar starfa nú í Kyoto, þar sem nemarnir kallast maiko.
+60|Þar er vinstri umferð|vinstr|Ein skýringin er að samúræjar báru sverðið á vinstri hlið og vildu mætast hægra megin. Breskir verkfræðingar höfðu líka áhrif þegar fyrstu lestirnar komu.
+60|Þar er mikið um karókí|karok|Trommarinn Daisuke Inoue smíðaði eina fyrstu vélina 1971 en tók ekki einkaleyfi. Orðið merkir tóm hljómsveit.
+30|Er gert úr þúsundum eyja|eyja,eyjar,eyju|Ný talning 2023 sýndi rúmlega 14.000 eyjar, tvöfalt fleiri en áður var talið. Flestir búa á fjórum þeim stærstu, og er Honshu fjölmennust.
+30|Er heimaland Nintendo og Sony|ninten,mario,pokem,sony,playst,toyota|Nintendo byrjaði 1889 á því að framleiða spil. Sony var stofnað eftir stríð og sló í gegn með Walkman og síðar PlayStation.
+30|Þar er keisari|keisar|Naruhito tók við 2019 þegar faðir hans sagði af sér. Hann hefur engin pólitísk völd. Embættið er það eina í heiminum sem ber enn keisaratitil.
+30|Kjarnorkusprengjum var varpað á Hiroshima og Nagasaki|hiros,nagas,kjarnork,atom|Það gerðist 6. og 9. ágúst 1945 og kostaði líklega um 200.000 manns lífið á því ári. Þetta er í eina skiptið sem slíkum vopnum hefur verið beitt í stríði.
+30|Fuji er hæsta fjallið|fuji|Það er 3.776 metra hátt eldfjall sem gaus síðast 1707. Í björtu veðri sést það frá Tókýó.
+30|Er heimaland manga og anime|manga,anime,teikni|Manga er myndasögur sem eru lesnar frá hægri til vinstri og anime er teiknimyndir. Bækur eins og One Piece hafa selst í hundruðum milljóna eintaka.
+30|Þar voru samúræjar|samur,ninja|Þeir voru stríðsmannastétt sem réði landinu um aldir. Stéttin var lögð niður á 19. öld og þeim bannað að bera sverð á almannafæri.
+30|Er frægt fyrir kirsuberjatré|kirsub|Fólk safnast saman undir trjánum á vorin og kallar það hanami. Veðurstofur spá fyrir um blómgunina, sem stendur aðeins í eina til tvær vikur.
+30|Þar eru hraðlestir|hraðl,lest,shink|Shinkansen byrjaði 1964, rétt fyrir Ólympíuleikana í Tókýó. Lestirnar fara á um 300 kílómetra hraða og meðalseinkun er innan við ein mínúta.
+30|Réðst á Pearl Harbor 1941|pearl|Árásin á bandaríska flotann á Hawaii var gerð að morgni 7. desember. Um 2.400 manns létust og Bandaríkin fóru í stríðið daginn eftir.
+30|Þar er keppt í súmóglímu|sumo,glim|Kapparnir reyna að ýta andstæðingnum út úr hringnum eða fella hann. Þeir strá salti fyrir glímuna til að hreinsa hann. Þyngdarflokkar eru engir í atvinnumennsku.
+30|Þar eru tíðir jarðskjálftar|skjalft,jarðskj|Landið er á mótum fjögurra jarðskorpufleka og þar verður stór hluti af sterkustu skjálftum heims. Börn æfa viðbrögð reglulega í skólum.
+10|Höfuðborgin er Tókýó|toky|Hún hét áður Edo og fékk núverandi nafn 1868. Stórborgarsvæðið er eitt það fjölmennasta í heimi, með yfir 35 milljónir íbúa.
+10|Þar er borðað sushi|sush,hrisgr,fisk|Sushi þróaðist úr aðferð til að geyma fisk í gerjuðum hrísgrjónum. Orðið vísar í súr hrísgrjónin en ekki fiskinn. Hrár fiskur án þeirra heitir sashimi.
+10|Er í Asíu|asi|Það er austast í álfunni, úti fyrir Kóreu, Kína og Rússlandi. Heiti landsins á japönsku, Nihon, merkir uppruni sólar.
+10|Fáninn er hvítur með rauðum hring|fan,rauð|Hringurinn táknar sólina og fáninn er kallaður Hinomaru. Hann hafði lengi verið notaður en varð ekki formlega þjóðfáni fyrr en 1999.` },
+{ n: "Ástralía", h: "https://en.wikipedia.org/wiki/Australia", l: `100|Laut í lægra haldi í stríði við emúa 1932|emu/strið+fugl|Um 20.000 emúar eyðilögðu hveitiakra í Vestur-Ástralíu. Herinn mætti með tvær vélbyssur, en fuglarnir dreifðu sér og hlupu hraðar en bílarnir. Eftir rúman mánuð gafst herinn upp.
+100|Forsætisráðherra landsins hvarf þegar hann fór að synda 1967|holt,hvarf,tynd,forsætis|Harold Holt fór í sjóinn við Cheviot-strönd 17. desember 1967 og sást aldrei aftur. Líkið fannst ekki og samsæriskenningar spruttu upp, meðal annars um kínverskan kafbát. Sundlaug í Melbourne er nefnd eftir honum.
+100|Vombatar þar kúka teningum|vombat,tening|Þarmarnir eru misteygjanlegir og móta hægðirnar í teninga. Teningarnir rúlla ekki af steinum og trjábolum, þar sem vombatar merkja sér svæði. Rannsókn á þessu fékk Ig Nóbelsverðlaun 2019.
+85|Flytur út úlfalda til Miðausturlanda|ulfald,kamel|Úlfaldar voru fluttir inn á 19. öld til að bera vörur um eyðimörkina og svo sleppt þegar bílar tóku við. Þar er nú stærsti villti úlfaldastofn heims.
+85|Þar er yfir 5.000 kílómetra girðing gegn dingóhundum|girð,ding|Hún var reist á 9. áratug 19. aldar og er um 5.600 kílómetrar, ein lengsta girðing heims. Hún ver sauðfé í suðausturhluta landsins.
+85|Þar er bleikt stöðuvatn|bleik|Hillier-vatn er á eyju við suðurströndina. Liturinn kemur af örverum og þörungum sem þrífast í mjög söltu vatni, og vatnið helst bleikt þótt það sé sett í flösku.
+60|Kanínum var sleppt þar og þær urðu að plágu|kanin|Thomas Austin sleppti um tveimur tugum 1859 til að geta stundað veiðar. Á nokkrum áratugum urðu þær að hundruðum milljóna. Bæði girðingar og veirur hafa verið notaðar gegn þeim.
+60|Höfuðborgin er Canberra en ekki Sydney|canb,kanb|Sydney og Melbourne vildu báðar titilinn, svo ný borg var byggð á milli þeirra. Hún var stofnuð 1913 og þingið flutti þangað 1927.
+60|Breiðnefurinn lifir þar|breiðn,mjon|Það er spendýr sem verpir eggjum og karldýrið er með eitraðan spora á afturfótum. Þegar fyrsti hamurinn barst til Englands héldu menn að hann væri falsaður.
+60|Keppir í Eurovision|eurov,juro|Landinu var boðið 2015 í tilefni af sextíu ára afmæli keppninnar og fékk svo að halda áfram. Dami Im lenti í öðru sæti 2016. Þar er keppnin sýnd snemma morguns.
+60|Það er skylda að kjósa í kosningum|kjos,kosn,skyld|Reglan er frá 1924 og þeir sem mæta ekki án gildrar ástæðu fá litla sekt. Kjörsókn er því oftast um 90 prósent. Hefð er fyrir því að selja pylsur á kjörstöðum.
+60|Tasmaníudjöfullinn lifir þar|tasman|Hann er pokadýr á stærð við lítinn hund og gefur frá sér skelfileg öskur. Smitandi krabbamein í andliti hefur fækkað honum mikið frá því á 10. áratugnum.
+60|Þar er kletturinn Uluru|ulur,ayers|Hann er 348 metra hár og heilagur í augum Anangu-fólksins. Bannað hefur verið að klífa hann frá 2019. Hann hét áður Ayers Rock á kortum.
+60|James Cook lýsti austurströndina eign Breta|cook|Hann gerði það 1770 á skipinu Endeavour þótt fólk hefði búið þar í tugþúsundir ára. Hann nefndi svæðið Nýju Suður-Wales.
+30|Var fanganýlenda Breta|fang,nylend|Fyrstu skipin komu í janúar 1788 og alls voru um 162.000 fangar sendir þangað til 1868. Margir höfðu aðeins framið smáglæpi, til dæmis stolið mat.
+30|Frumbyggjar hafa búið þar í tugþúsundir ára|frumb|Menning þeirra er oft talin sú elsta samfellda í heimi, að minnsta kosti 50.000 ára gömul. Áður en Evrópumenn komu voru töluð þar yfir 250 tungumál.
+30|Þar er Kóralrifið mikla|koral,rif|Það er um 2.300 kílómetra langt og er stærsta mannvirki lífvera á jörðinni. Hlýnun sjávar hefur valdið mikilli fölnun kóralla undanfarna áratugi.
+30|Þar er frægt óperuhús|oper|Daninn Jørn Utzon teiknaði húsið í Sydney en hætti í deilum og sá það aldrei fullbúið. Það var opnað 1973, tíu árum á eftir áætlun og margfalt dýrara en til stóð.
+30|Kóalabirnir búa þar|koal|Þeir eru pokadýr en ekki birnir og sofa allt að tuttugu tíma á dag. Þeir éta nær eingöngu lauf tröllatrjáa, sem eru eitruð flestum öðrum dýrum.
+30|Þar er mikið af eitruðum og hættulegum dýrum|eitr,snak,slong,kongul,krokod,hakarl,hættul|Þar er meðal annars taipansnákurinn, sem er með eitt öflugasta snákaeitur í heimi. Dauðsföll eru þó fá, því móteitur er til við flestu.
+30|Ólympíuleikarnir 2000 voru í Sydney|olymp|Cathy Freeman tendraði eldinn og vann svo 400 metra hlaup. Vala Flosadóttir fékk þar brons í stangarstökki.
+30|Þar eru jól um hásumar|jol,sumar|Þá er oft yfir 30 stiga hiti og margir halda upp á daginn með grilli eða strandferð. Snjór er samt algengur á jólakortunum.
+10|Þar eru kengúrur|keng|Þær eru fleiri en íbúarnir samkvæmt flestum talningum. Unginn fæðist á stærð við baun og vex í poka móðurinnar. Kengúran og emúinn eru í skjaldarmerki landsins.
+10|Sydney er stærsta borgin|sydn|Þar búa yfir fimm milljónir manna, þótt Melbourne sé álíka stór og deilt sé um hvor hafi vinninginn. Borgin byrjaði sem fanganýlenda 1788.
+10|Er í Eyjaálfu|heimsalf,eyjaalf,eyja,suðurhv|Það er langstærsta land álfunnar og það sjötta stærsta í heimi. Flestir búa við ströndina, því miðjan er að mestu eyðimörk.
+10|Þar er töluð enska|ensk|Hreimurinn er auðþekktur og mikið er um styttingar. Arvo er síðdegi, barbie er grill og thongs eru sandalar. Enska er þó hvergi skráð í lög sem opinbert mál.` },
+{ n: "Egyptaland", h: "https://en.wikipedia.org/wiki/Egypt", l: `100|Þar varð fyrsta verkfall sem sögur fara af|verkf|Handverksmenn sem gerðu grafir faraóa í Deir el-Medina lögðu niður vinnu á dögum Ramsesar III., um 1155 f.Kr. Þeir höfðu ekki fengið kornið sitt og settust niður við hof. Papýrus í Tórínó segir frá þessu.
+100|Færri pýramídar eru þar en í Súdan|sudan|Í Súdan eru yfir 200 pýramídar frá konungsríkinu Kús en í Egyptalandi rúmlega 100. Þeir súdönsku eru minni og brattari. Konungar Kús réðu um tíma yfir Egyptalandi.
+100|Milljónir dýra voru gerðar að múmíum|mumi+dyr,kott,katt,kett,fugl,krokod|Kettir, hundar, íbisfuglar og krókódílar voru seldir pílagrímum sem fórnir til guðanna. Rannsóknir sýna að sumir pakkarnir voru nær tómir. Á 19. öld voru kattamúmíur fluttar út og malaðar í áburð.
+85|Heilinn var dreginn út um nefið á líkum|heilin,heila ,heilan,heili,um nef,krukk,liffær|Notaður var krókur úr málmi eða viði og heilanum svo hent, því hann þótti ekki skipta máli. Hjartað var hins vegar skilið eftir, enda talið miðstöð hugsunar.
+85|Heilt hof var flutt vegna stíflu|abu simb,stifl,aswan,asvan|Abu Simbel var sagað í yfir þúsund blokkir og flutt um 65 metrum hærra á árunum 1964–1968. Annars hefði það horfið undir vatnið við Aswan-stífluna. Fleiri hof voru líka flutt.
+85|Verkamenn við pýramídana fengu bjór í laun|bjor,brauð|Skammturinn var fjórir til fimm lítrar á dag. Bjórinn var þykkur, næringarríkur og frekar veikur. Verkamennirnir voru launaðir en ekki þrælar, eins og áður var talið.
+85|Hatshepsut var faraó og bar gerviskegg|hatsh,skegg|Hún ríkti í rúm tuttugu ár á 15. öld f.Kr. og var sýnd með skegg, sem var tákn konungsvalds. Eftirmaður hennar lét höggva nafn hennar af mörgum minnismerkjum.
+85|Var um tíma eitt ríki með Sýrlandi|syrl|Sameinaða arabíska lýðveldið var stofnað 1958 undir forystu Nassers. Sýrland sagði sig úr því eftir valdarán 1961, en Egyptaland hélt nafninu í tíu ár til viðbótar.
+60|Kettir voru þar í hávegum hafðir|kott,katt,kett|Þeir veiddu mýs og snáka og tengdust gyðjunni Bastet. Heródótos segir að heimilisfólk hafi rakað af sér augabrúnirnar af sorg þegar köttur dó.
+60|Súesskurðurinn er þar|sues,suez,skurð|Hann var opnaður 1869 og tengir Miðjarðarhaf og Rauðahaf, svo skip sleppa við að sigla suður fyrir Afríku. Gámaskipið Ever Given festist þar 2021 og stöðvaði umferð í sex daga.
+60|Rósettusteinninn fannst þar|rosett,champ|Hann fannst 1799 og er með sama texta á þremur leturgerðum. Champollion notaði hann til að ráða myndletrið 1822. Steinninn er nú í Lundúnum.
+60|Akhenaten reyndi að koma á eingyðistrú|akhen,aton,aten,eingyð|Hann lét aðeins dýrka sólskífuna Aten og byggði nýja höfuðborg um 1350 f.Kr. Nefertítí var kona hans. Eftir dauða hans var öllu snúið til baka, líklega á dögum Tútankhamons.
+60|Mótmæli felldu forsetann þar 2011|nasser,mubar,arabiska vor,tahrir,motmæl|Hosni Mubarak hafði ríkt í tæp þrjátíu ár þegar hann sagði af sér eftir 18 daga mótmæli á Tahrir-torgi. Þetta var hluti af arabíska vorinu.
+60|Þar var frægt bókasafn og viti í Alexandríu|boka,alexandr,viti|Safnið átti að geyma alla þekkingu heims og er talið hafa hnignað smám saman frekar en horfið í einum bruna. Vitinn var yfir 100 metrar og eitt af sjö undrum fornaldar.
+60|Þar var skrifað á papýrus|papyr|Hann er gerður úr stönglum sefplöntu sem óx við Níl. Orðið pappír er dregið af heitinu, þótt pappírinn sjálfur sé kínversk uppfinning.
+60|Hluti landsins er í Asíu|asi,sinai|Sínaískagi er austan við Súesskurðinn og telst til Asíu. Ísrael hernam hann 1967 en skilaði honum eftir friðarsamninga.
+30|Níl rennur þar um|nil|Hún er um 6.650 kílómetrar og oft talin lengsta á heims. Um 95 prósent íbúanna búa nálægt henni, á litlum hluta landsins. Hún rennur til norðurs.
+30|Þar var skrifað með myndletri|hier,myndl,letur|Táknin gátu staðið bæði fyrir hljóð og heil orð og voru mörg hundruð. Kunnáttan týndist í um 1.400 ár, þar til Champollion réð letrið 1822.
+30|Gröf Tútankhamons fannst þar 1922|tut,carter|Howard Carter fann hana í Konungadalnum nær óspillta. Gullgríman vegur um tíu kíló. Dauði fjárhagslegs bakhjarls hans nokkrum mánuðum síðar kveikti söguna um bölvun.
+30|Þar er Sfinxinn mikli|sfinx|Hann er með ljónsskrokk og mannshöfuð og er um 73 metra langur. Nefið er horfið, en það var farið löngu áður en Napóleon kom þangað.
+30|Þar voru gerðar múmíur|mumi|Ferlið tók um 70 daga og fólst aðallega í þurrkun með salti. Líkaminn varð að varðveitast svo sálin gæti ratað aftur í hann.
+30|Er að mestu eyðimörk|eyðim,sahar,sand|Yfir 90 prósent landsins eru eyðimörk. Líbýueyðimörkin er vestan við Níl, þar sem fundist hafa steingerðir hvalir.
+30|Kleópatra ríkti þar|kleop|Hún ríkti 51–30 f.Kr. og var af grískri ætt. Eftir dauða hennar varð landið rómverskt.
+30|Þar er töluð arabíska|islam,musl,arab|Hún breiddist út eftir landvinninga múslima á 7. öld. Egypska mállýskan skilst víða, því bíómyndir og tónlist þaðan eru vinsælar.
+30|Fótboltamaðurinn Mo Salah er þaðan|salah|Hann varð goðsögn hjá Liverpool og hefur ítrekað orðið markakóngur ensku deildarinnar. Heimaþorpið hans heitir Nagrig og hann hefur gefið þangað mikið fé.
+10|Þar eru pýramídar|piram,pyram|Þeir frægustu eru í Gísa og eru um 4.500 ára. Sá stærsti er úr rúmlega tveimur milljónum steina og var hæsta mannvirki heims í tæp 4.000 ár.
+10|Höfuðborgin er Kaíró|kair|Borgin er ein sú stærsta í Afríku og á svæðinu búa yfir 20 milljónir manna. Pýramídarnir í Gísa eru í útjaðri hennar.
+10|Er í Afríku|afrik|Það er í norðausturhorni álfunnar, með landamæri að Líbýu og Súdan. Sínaískagi er þó í Asíu.
+10|Faraóar ríktu þar|farao|Þeir ríktu í um 3.000 ár og voru taldir guðlegir. Orðið merkti upphaflega stóra húsið og átti við höllina.` },
+{ n: "Finnland", h: "https://en.wikipedia.org/wiki/Finland", l: `100|Þar er keppt um heimsmeistaratitil í að bera eiginkonur|eiginkon,konub/bera,halda+kon|Keppnin er haldin í Sonkajärvi og brautin er 253,5 metrar með hindrunum. Sigurvegarinn fær þyngd konunnar í bjór. Vinsælasta takið er að láta hana hanga á hvolfi á bakinu.
+100|Þar er keppt í farsímakasti|farsimak,simak/kast+sim,farsim|Fyrsta mótið var haldið í Savonlinna árið 2000. Keppt er í lengd og í frjálsum stíl, þar sem dómarar meta tilþrifin. Bestu köstin fara yfir 100 metra.
+100|Þar er keppt um heimsmeistaratitil í luftgítar|luftg|Keppnin hefur verið haldin í Oulu frá 1996. Keppendur spila í eina mínútu og fá stig fyrir tækni, sviðsframkomu og svokallaða loftkennd. Boðskapurinn er að stríð hætti ef allir spila á luftgítar.
+100|Hraðasektir fara eftir tekjum|sekt,tekj|Sektirnar eru reiknaðar út frá dagslaunum. Milljónamæringurinn Anders Wiklöf fékk 121.000 evra sekt árið 2023 fyrir að aka 30 kílómetrum of hratt á Álandseyjum.
+85|Þar er heimabær jólasveinsins, Rovaniemi|jolasv,rovan|Bærinn er við heimskautsbauginn og þar tekur jólasveinninn á móti gestum allt árið. Þangað berast hundruð þúsunda bréfa á ári. Bærinn var endurbyggður eftir að Þjóðverjar brenndu hann 1944.
+85|Íbúarnir drekka einna mest kaffi í heiminum|kaffi|Hver íbúi notar um tíu kíló á ári og kaffið er yfirleitt ljósbrennt. Kaffihlé eru bundin í marga kjarasamninga.
+60|Varðist Sovétmönnum í vetrarstríðinu|vetrarst,simo,leynisk,hayh,sovet|Sovétmenn réðust inn í lok nóvember 1939 með miklu stærri her. Finnar vörðust á skíðum í yfir 30 stiga frosti í rúma þrjá mánuði en misstu að lokum um tíunda hluta landsins.
+60|Var undir rússneskri stjórn til 1917|russ,1917|Rússar tóku landið af Svíum 1809 og gerðu það að stórhertogadæmi með eigið þing. Finnar lýstu yfir sjálfstæði 6. desember 1917, í kjölfar rússnesku byltingarinnar.
+60|Vann Eurovision með skrímslasveitinni Lordi|lordi,eurov,juro|Lagið Hard Rock Hallelujah vann 2006 með metstigafjölda á þeim tíma. Þetta er enn eini sigur Finna. Söngvarinn, Mr. Lordi, er frá Rovaniemi.
+60|Þjóðkvæðið heitir Kalevala|kalev|Elias Lönnrot safnaði gömlum kvæðum og gaf þau út 1835. Verkið styrkti þjóðarvitund Finna og hafði mikil áhrif á Tolkien.
+60|Tónskáldið Sibelius var þaðan|sibel|Frægasta verk hans er Finlandia frá 1899, sem var dulbúin mótmæli gegn Rússum. Hann samdi nær ekkert síðustu þrjátíu ár ævinnar.
+60|Tölvuleikurinn Angry Birds er þaðan|angry,superc,clash,tolvul|Fyrirtækið Rovio hafði gert 51 leik áður en þessi sló í gegn 2009. Hann var sóttur milljarða sinnum og varð að bíómyndum og leikföngum.
+60|Tungumálið er skylt eistnesku og ungversku|ungv,eist,urolsk,tungum|Finnska er úralskt mál, svo hún er ekki skyld sænsku, rússnesku eða íslensku. Hún hefur fimmtán föll en hvorki kyn né greini.
+60|Gekk í NATO 2023|nato|Landið varð 31. aðildarríkið í apríl, eftir innrás Rússa í Úkraínu. Þar með tvöfölduðust landamæri bandalagsins við Rússland, sem eru um 1.340 kílómetrar.
+60|Þar er borðaður salmíaklakkrís|salm,lakkr|Bragðið kemur af ammóníumklóríði og er bæði salt og beiskt. Hann er líka notaður í ís og áfengi. Útlendingum bregður oft við fyrsta bita.
+60|Hefur átt heimsmeistara í Formúlu 1|raikk,hakk,formul|Þeir eru Keke Rosberg 1982, Mika Häkkinen 1998 og 1999 og Kimi Räikkönen 2007. Það er óvenju mikið fyrir land með um 5,6 milljónir íbúa.
+60|Höfundur Linux er þaðan|linux,torv|Linus Torvalds byrjaði á stýrikerfinu 1991, þegar hann var nemi í Helsinki. Það keyrir nú flesta vefþjóna og er grunnurinn að Android.
+60|Sænska er líka opinbert mál þar|sænsk|Um fimm prósent landsmanna eiga sænsku að móðurmáli, flestir við ströndina. Landið var hluti af Svíþjóð í um 600 ár og öll börn læra sænsku í skóla.
+30|Nokia er þaðan|nokia|Fyrirtækið byrjaði 1865 sem pappírsmylla og framleiddi líka stígvél og dekk. Það var stærsti farsímaframleiðandi heims í meira en áratug, fram að snjallsímunum.
+30|Múmínálfarnir eru þaðan|mumin|Tove Jansson skrifaði og teiknaði sögurnar og kom sú fyrsta út 1945. Hún skrifaði á sænsku. Múmínsafn er í Tampere.
+30|Er þekkt fyrir gott skólakerfi|skol,mennt,pisa,namsar|Landið vakti athygli þegar það varð efst í PISA-könnun um aldamótin. Nemendur byrja sjö ára og taka fá samræmd próf. Árangurinn hefur þó dalað síðustu ár.
+30|Hefur ítrekað mælst hamingjusamasta land heims|haming|Það var í efsta sæti 2026, níunda árið í röð. Könnunin mælir hversu ánægt fólk er með líf sitt en ekki hve oft það brosir.
+30|Þar elska allir gufubað|gufub,saun,san|Um þrjár milljónir gufubaða eru í landinu, meira en eitt á hver tvö. Orðið sauna er finnskt og hefðin er á menningarminjaskrá UNESCO.
+30|Er kallað þúsund vatna landið|votn,vatn,vatna|Þau eru reyndar um 188.000 ef þau minnstu eru talin með. Saimaa er stærst og þar lifir sjaldgæfur selur í fersku vatni.
+30|Þar eru hreindýr og Samar|hreind,lapp,sama,samar|Hreindýrin eru um 200.000 og öll í eigu einhvers. Samar eru frumbyggjar nyrstu héraðanna, með eigið þing og þrjú tungumál innan Finnlands.
+10|Höfuðborgin er Helsinki|helsi|Hún tók við af Turku 1812, þegar Rússar vildu hafa höfuðborgina nær sér. Þar er virkið Suomenlinna, sem er á heimsminjaskrá.
+10|Er eitt Norðurlandanna|norðurl,skand|Það telst þó oftast ekki til Skandinavíu í þröngum skilningi. Norðurlöndin eru fimm, auk Færeyja, Grænlands og Álandseyja.
+10|Fáninn er hvítur með bláum krossi|fan,blar,bla,kross|Blái liturinn er sagður tákna vötnin og sá hvíti snjóinn. Fáninn var tekinn upp 1918, skömmu eftir sjálfstæði.
+10|Þar er mikill skógur|skog|Skógur þekur um þrjá fjórðu hluta landsins, meira en í nokkru öðru landi Evrópu. Allir mega ganga þar um og tína ber og sveppi.
+10|Þar er kalt og dimmt á veturna|kalt,kuld,snjo,myrk,dimm|Nyrst kemur sólin ekki upp í um fimmtíu daga og heitir tímabilið kaamos. Á sumrin sest hún hins vegar ekki í rúma tvo mánuði á sömu slóðum.` },
+{ n: "Sviss", h: "https://en.wikipedia.org/wiki/Switzerland", l: `100|Það er bannað að eiga bara einn naggrís|naggr,marsv|Lögin eru frá 2008 og ná til félagslyndra dýra sem líður illa einum. Hægt hefur verið að leigja naggrís tímabundið þegar annar af tveimur deyr. Reglurnar eiga líka við um páfagauka og gullfiska.
+100|Svissneskir hermenn réðust óvart inn í Liechtenstein|liecht,licht,ovart|Um 170 hermenn villtust á næturæfingu í rigningu í mars 2007 og gengu á annan kílómetra inn í landið. Þar er enginn her og enginn tók eftir neinu fyrr en Svisslendingar hringdu og báðust afsökunar.
+100|Þar er pláss í byrgjum fyrir nær alla íbúana|byrgi,byrgj,sprengjus|Lög frá sjöunda áratugnum kváðu á um að allir skyldu eiga öruggt rými ef til kjarnorkustríðs kæmi. Mörg byrgi eru undir íbúðarhúsum og nýtast sem geymslur, vínkjallarar og æfingarými.
+85|Konur fengu ekki kosningarétt fyrr en 1971|konur,kven,1971,kosn|Karlar felldu tillöguna í atkvæðagreiðslu 1959 en samþykktu hana 1971. Í hálfkantónunni Appenzell Innerrhoden fengu konur ekki að kjósa í heimabyggð fyrr en dómstóll greip inn í 1990.
+85|Skammstöfunin CH er komin úr latínu|helvet,confoed,latin,skammst|Hún stendur fyrir Confoederatio Helvetica, svissneska sambandið. Helvetar voru keltneskur þjóðflokkur á svæðinu. Latínan var valin svo ekkert af tungumálunum fjórum fengi forgang.
+85|LSD var fundið upp þar|lsd,hofmann|Albert Hofmann bjó það til í Basel 1938 og uppgötvaði áhrifin fyrir slysni 1943. Þremur dögum síðar tók hann stærri skammt og hjólaði heim í vímu. Sá dagur er kallaður hjóladagurinn.
+85|Franskur rennilás var fundinn upp þar|rennil,riflas,velcro|George de Mestral skoðaði krókaldin sem festust í hundinum hans eftir göngutúr 1941 og sá örsmáa króka. Það tók hann um áratug að herma eftir þeim. Velcro er úr frönsku orðunum fyrir flauel og krók.
+60|Fáninn er ferningur|fern,ferk,fan|Aðeins tveir þjóðfánar eru ferningar, þessi og fáni Vatíkansins. Á Ólympíuleikum er þó notuð ílöng útgáfa.
+60|Höfuðstöðvar FIFA eru þar|fifa|Alþjóðaknattspyrnusambandið hefur verið í Zürich frá 1932. Lögreglan handtók þar háttsetta menn á hóteli 2015 vegna spillingarmáls.
+60|CERN er þar að hluta|cern,hraðal,oreind|Rannsóknarstöðin liggur á landamærunum við Frakkland, nálægt Genf. Þar er 27 kílómetra langur hringur neðanjarðar og þar fannst Higgs-bóseindin 2012.
+60|Rauði krossinn var stofnaður þar|rauði kr,rauða kr,dunant|Henry Dunant sá særða hermenn liggja hjálparlausa eftir orrustuna við Solferino 1859. Samtökin urðu til í Genf 1863 og merkið er svissneski fáninn með öfugum litum.
+60|Lífverðir páfans koma þaðan|pafa,lifv|Svissneska varðliðið hefur gætt páfans frá 1506. Þeir þurfa að vera kaþólskir, ókvæntir karlar og hafa lokið svissneskri herþjónustu. Skrautlegir búningarnir eru saumaðir í Vatíkaninu.
+60|Er ekki í Evrópusambandinu|esb,evropusam|Kjósendur höfnuðu EES-samningnum naumlega 1992. Landið er samt í Schengen og er með fjölda tvíhliða samninga við sambandið.
+60|Vilhjálmur Tell er þjóðhetja þar|tell|Hann á að hafa skotið epli af höfði sonar síns með lásboga, eftir að hafa neitað að hneigja sig fyrir hatti landstjórans. Líklega var hann aldrei til.
+60|Veraldarvefurinn varð til þar|vefur,internet,netið,vefinn,veraldarv|Bretinn Tim Berners-Lee lagði hann til 1989 þegar hann vann hjá CERN. Hann vildi auðvelda vísindamönnum að deila gögnum. CERN gaf tæknina frjálsa 1993.
+60|Höfuðborgin er Bern en ekki Zürich|bern|Lögin tala reyndar um sambandsborg en ekki höfuðborg. Zürich er stærsta borgin. Björn er í merki Bernar og þar er bjarnargarður við ána.
+60|Tennisleikarinn Roger Federer er þaðan|feder,tennis|Hann er frá Basel og vann tuttugu risatitla, þar af átta á Wimbledon. Hann var boltastrákur á móti í heimabænum áður en hann vann það sjálfur.
+60|Þar eru oft haldnar þjóðaratkvæðagreiðslur|þjoðarat,atkvæð|Kosið er um málefni allt að fjórum sinnum á ári. Safnist 100.000 undirskriftir þarf að kjósa um breytingu á stjórnarskrá. Tillögu um borgaralaun var hafnað 2016.
+30|Þar eru fjögur opinber tungumál|tungum,fjogur,retor|Þau eru þýska, franska, ítalska og retórómanska. Þá síðastnefndu tala aðeins um 60.000 manns. Töluð svissnesk þýska er mjög ólík ritmálinu.
+30|Er þekkt fyrir vasahnífa|hnif,vasah|Karl Elsener smíðaði þá fyrir herinn á 10. áratug 19. aldar og fyrirtækið heitir nú Victorinox. Skrúfjárnið var haft með svo hermenn gætu tekið rifflana í sundur.
+30|Er þekkt fyrir hlutleysi|hlutl,strið|Hlutleysið var viðurkennt á Vínarfundinum 1815. Landið heldur samt úti her með herskyldu og gekk ekki í Sameinuðu þjóðirnar fyrr en 2002.
+30|Er þekkt fyrir banka|bank|Bankaleyndin var fest í lög 1934 og dró að fé frá öllum heimshornum. Hún hefur verið þrengd mikið á síðustu árum. Credit Suisse féll 2023 og UBS tók bankann yfir.
+30|Er þekkt fyrir úr|ur,klukk,rolex,armb|Iðnaðurinn efldist í Genf á 16. öld, þegar Kalvín bannaði skartgripi og gullsmiðir sneru sér að úrum. Rolex, Omega og Swatch eru öll svissnesk.
+30|Þar er fjallið Matterhorn|matterh|Það er 4.478 metra hátt á landamærunum við Ítalíu. Það var fyrst klifið 1865 en fjórir af sjö létust á niðurleiðinni. Það var lengi á umbúðum Toblerone.
+30|Gjaldmiðillinn er franki|frank|Hann er líka notaður í Liechtenstein og þykir einn traustasti gjaldmiðill heims. Seðlarnir snúa lóðrétt.
+10|Er þekkt fyrir súkkulaði|sukkul,tobl|Daniel Peter bjó til mjólkursúkkulaði þar um 1875 með hjálp nágranna síns, Henris Nestlé. Íbúarnir borða sjálfir um tíu kíló á mann á ári.
+10|Er þekkt fyrir ost|ost,fond|Götin í Emmentaler myndast þegar bakteríur gefa frá sér gas. Fondue varð þjóðarréttur eftir auglýsingaherferð ostasamtaka á 20. öld.
+10|Þar eru Alparnir|alp,fjoll,skið|Þeir þekja um 60 prósent landsins og þar eru tugir tinda yfir 4.000 metrum. Gotthard-lestargöngin undir þeim eru þau lengstu í heimi, 57 kílómetrar.
+10|Er í Evrópu|evrop,mið|Það er inni í miðri álfunni og á hvergi land að sjó. Nágrannarnir eru Þýskaland, Frakkland, Ítalía, Austurríki og Liechtenstein.` }
+].map((p) => ({ ...p, l: p.l.split("\n").map((x) => { const [s, t, k, n] = x.split("|"); return { s: +s, t, n, k: k.split("/").map((l) => l.split("+").map((o) => o.split(","))) }; }) }));
