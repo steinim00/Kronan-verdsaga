@@ -1177,28 +1177,37 @@ window.SKUGGAR = [
 30|Ólst upp í Mosfellssveit|mosf,laxnes|Fjölskyldan flutti þangað þegar hann var þriggja ára. Hann fæddist á Laugavegi í Reykjavík.
 10|Fékk Nóbelsverðlaunin í bókmenntum|nobel|Það var 1955 og hann er eini Íslendingurinn sem hefur fengið þau. Hann tók við þeim úr hendi Svíakonungs.
 10|Var rithöfundur|rith,skrif,skald,bok,hofund|Hann skrifaði yfir fimmtíu bækur af öllu tagi. Þær hafa verið þýddar á meira en fjörutíu tungumál.` },
-{ n: "Vigdís Finnbogadóttir", h: "https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir", l: `100|Tafði undirskrift laga á kvennafrídegi|undirskr,flugfr,flugfreyjuv,verkfall,skrifa undir/kvennafr+undir,frest,tafð,log|Lögin bönnuðu verkfall flugfreyja og bárust henni 24. október 1985, á tíu ára afmæli kvennafrídagsins. Hún neitaði að skrifa undir strax og ráðherra hótaði að segja af sér. Þegar leið á daginn staðfesti hún þau.
-100|Gróðursetti alltaf þrjú tré í einu|þrju tre,3 tre/gróðurs,plant+þrj,3|Eitt var fyrir stúlkur, annað fyrir drengi og það þriðja fyrir ófædd börn. Þetta gerði hún þegar hún heimsótti byggðir landsins.
-100|Mótmælti bandarísku herstöðinni|herst,herinn,motmælt,keflavikurg,nato|Hún tók þátt í mótmælum áður en hún bauð sig fram. Þetta var notað gegn henni í kosningabaráttunni 1980.
+{ n: "Vigdís Finnbogadóttir", h: "https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir", l: `100|Mótmælti bandarísku herstöðinni|herst,herinn,motmælt,keflavikurg,nato|Hún tók þátt í mótmælum áður en hún bauð sig fram. Þetta var notað gegn henni í kosningabaráttunni 1980.
+100|Átti þátt í að stofna fyrsta tilraunaleikhús landsins|tilraunal,grima,grimu,leikhop/stofn+leikh,leikf|Leikhópurinn Gríma var stofnaður um 1962 og sýndi í Tjarnarbíói. Þar voru leikin ný verk eftir höfunda á borð við Sartre og Ionesco.
+100|Mamma hennar stýrði félagi hjúkrunarkvenna í 36 ár|hjukrun,sigriður eir/mamm,moðir,moður+hjukr,felag|Hún hét Sigríður Eiríksdóttir og var formaður Félags íslenskra hjúkrunarkvenna 1924–1960.
+100|Foreldrar hennar voru meðal stofnenda Krabbameinsfélagsins|krabbameinsf/foreldr+krabb,stofn|Félagið var stofnað 1949. Vigdís varð sjálf verndari þess árið 1986.
+85|Tafði undirskrift laga á kvennafrídegi|undirskr,flugfr,flugfreyjuv,verkfall,skrifa undir/kvennafr+undir,frest,tafð,log|Lögin bönnuðu verkfall flugfreyja og bárust henni 24. október 1985, á tíu ára afmæli kvennafrídagsins. Hún neitaði að skrifa undir strax og ráðherra hótaði að segja af sér. Þegar leið á daginn staðfesti hún þau.
+85|Gróðursetti alltaf þrjú tré í einu|þrju tre,3 tre/gróðurs,plant+þrj,3|Eitt var fyrir stúlkur, annað fyrir drengi og það þriðja fyrir ófædd börn. Þetta gerði hún þegar hún heimsótti byggðir landsins.
 85|Var fyrst einhleypra kvenna á Íslandi til að ættleiða barn|ættleid,ættleið,einhleyp,einstæð|Það var 1972 og dóttirin heitir Ástríður. Hún var einstæð móðir þegar hún varð forseti.
 85|Kenndi frönsku í sjónvarpinu|sjonvarp|Þættirnir voru á RÚV í byrjun áttunda áratugarins. Þjóðin þekkti því andlitið þegar hún bauð sig fram.
-85|Vann með aðeins um þriðjungi atkvæða|þriðjung,33,34,naum,atkvæð|Hún fékk 33,6% og Guðlaugur Þorvaldsson rúm 32%. Í framboði voru líka Albert Guðmundsson og Pétur Thorsteinsson.
-85|Fékk yfir 90% atkvæða þegar sitjandi forseti fékk fyrst mótframboð|90,92,motframb,sigrun|Sigrún Þorsteinsdóttir bauð sig fram gegn henni 1988. Vigdís fékk 92,7%.
+85|Var spurð hvort það háði henni að vera með eitt brjóst|brjost|Þetta var í kosningabaráttunni 1980, en hún hafði farið í brjóstnám vegna krabbameins. Svarið hennar varð fleygt og hefur verið prentað á boli.
+85|Kom á fót námskeiði fyrir leiðsögumenn|namskeið,leiðsogun/þjalf,kennd,menntað,skola+leiðsog|Námið hófst 1960. Hún skipulagði líka ferðir á sögustaði og söguslóðir Íslendingasagna.
+85|Var í sveit í Gnúpverjahreppi á sumrin|sveit,gnupv,geldingah|Hún ólst upp í Reykjavík en var á sumrin í Eystra-Geldingaholti í Árnessýslu.
+85|Var blaðafulltrúi Þjóðleikhússins|blaðaf,þjoðleikh|Hún sinnti því 1954–1957 og aftur 1961–1964, löngu áður en hún varð leikhússtjóri í Iðnó.
+85|Lærði leikhúsfræði í Kaupmannahöfn|leikhusfr,leiklistars,kaupmannah,danm|Hún hóf námið þar 1957. Áður hafði hún lært í Grenoble og París.
+85|Pabbi hennar var hafnarverkfræðingur|verkfr,finnbogi/pabb,faðir,foður+hafn,verkf,profes|Hann hét Finnbogi Rútur Þorvaldsson og varð síðar prófessor í verkfræði við Háskóla Íslands.
+60|Vann með aðeins um þriðjungi atkvæða|þriðjung,33,34,naum,atkvæð|Hún fékk 33,6% og Guðlaugur Þorvaldsson rúm 32%. Í framboði voru líka Albert Guðmundsson og Pétur Thorsteinsson.
+60|Fékk yfir 90% atkvæða þegar sitjandi forseti fékk fyrst mótframboð|90,92,motframb,sigrun|Sigrún Þorsteinsdóttir bauð sig fram gegn henni 1988. Vigdís fékk 92,7%.
 60|Var leikhússtjóri|leikh,iðno|Hún stýrði Leikfélagi Reykjavíkur í Iðnó 1972–1980. Þar voru sett upp mörg ný íslensk verk.
-60|Lærði í Frakklandi|frakkl,sorb,paris,gren|Hún var í Grenoble og við Sorbonne í París. Hún lærði líka leikhúsfræði í Kaupmannahöfn.
-60|Var í embætti þegar Reagan og Gorbatsjov hittust|reagan,regan,gorb,hofði,hofða,leiðtogaf|Fundurinn var í Höfða í október 1986. Hún tók á móti þeim báðum.
+60|Lærði í Frakklandi|frakkl,sorb,paris,gren|Hún var í Grenoble og við Sorbonne í París 1949–1953. Hún lærði franskar bókmenntir og leiklist.
 60|Er velgjörðasendiherra tungumála|unesco,tungum,sendih|UNESCO útnefndi hana 1998. Hún hefur barist fyrir því að lítil tungumál lifi.
 60|Var leiðsögumaður|leiðsog,ferðam,guide|Hún fór með erlenda ferðamenn um landið á sumrin. Hún sá líka um þjálfun annarra leiðsögumanna.
-60|Hvatti til skógræktar|skog,tre,trja,gróðurs,plant|Hún gerði landgræðslu að einu helsta máli sínu. Vigdísarlundir eru víða um land.
-60|Var forseti í 16 ár|16,sextan,lengi|Hún sat fjögur kjörtímabil, 1980–1996. Engin kona hefur verið lýðræðislega kjörinn þjóðhöfðingi svo lengi.
 60|Hús við Háskólann er kennt við hana|verold,hus vig,stofnun,haskol|Það heitir Veröld og var opnað 2017. Þar er stofnun í erlendum tungumálum sem ber nafn hennar.
 60|Gerð var sjónvarpsþáttaröð um hana|þætt,þatt,seri,nina dogg,sjonvarpsþ|Þættirnir Vigdís voru sýndir á RÚV í byrjun árs 2025. Nína Dögg Filippusdóttir og Elín Hall léku hana.
 60|Var fráskilin|skilin,fraskil,skild|Hún giftist lækninum Ragnari Arinbjarnar 1954 en þau skildu. Sumum þótti óhugsandi að forseti hefði engan maka.
 60|Kvennafrídagurinn 1975 ruddi brautina|1975,kvennab,kvennafr,rauðsok,braut|Þá lögðu um 90% íslenskra kvenna niður störf. Vigdís hefur sjálf sagt að án hans hefði hún ekki orðið forseti.
-30|Var kosin 1980|1980,kosin,kjorin|Kosið var 29. júní og hún tók við 1. ágúst. Hún veifaði til fólksins af svölunum í prjónuðum kjól.
+30|Var í embætti þegar Reagan og Gorbatsjov hittust|reagan,regan,gorb,hofði,hofða,leiðtogaf|Fundurinn var í Höfða í október 1986. Hún tók á móti þeim báðum.
+30|Hvatti til skógræktar|skog,tre,trja,gróðurs,plant|Hún gerði landgræðslu að einu helsta máli sínu. Vigdísarlundir eru víða um land.
+30|Var forseti í 16 ár|16,sextan,lengi|Hún sat fjögur kjörtímabil, 1980–1996. Engin kona hefur verið lýðræðislega kjörinn þjóðhöfðingi svo lengi.
 30|Kenndi frönsku|fronsk,kennar|Hún kenndi meðal annars í MR og MH. Hún kenndi líka franska leiklist við Háskóla Íslands.
-30|Bjó á Bessastöðum|bessa|Forsetar hafa haft þar aðsetur frá Sveini Björnssyni. Miklar viðgerðir hófust á staðnum á hennar tíma.
 30|Ólafur Ragnar tók við af henni|olaf,grimss|Það var 1. ágúst 1996. Kristján Eldjárn var forseti á undan henni.
+10|Var kosin 1980|1980,kosin,kjorin|Kosið var 29. júní og hún tók við 1. ágúst. Hún veifaði til fólksins af svölunum í prjónuðum kjól.
+10|Bjó á Bessastöðum|bessa|Forsetar hafa haft þar aðsetur frá Sveini Björnssyni. Miklar viðgerðir hófust á staðnum á hennar tíma.
 10|Var forseti Íslands|forset|Hún var fjórði forseti lýðveldisins. Hún er fædd í Reykjavík 15. apríl 1930.
 10|Var fyrst kvenna kjörin forseti í lýðræðislegum kosningum|fyrst,kona,kven,heimi|Kjörið vakti athygli um allan heim. Áður hafði kona verið forseti í Argentínu en ekki verið kosin.` },
 { n: "Jón Páll Sigmarsson", h: "https://en.wikipedia.org/wiki/J%C3%B3n_P%C3%A1ll_Sigmarsson", l: `100|Sagði að ekki tæki því að lifa ef maður gæti ekki tekið réttstöðulyftu|lifa,tæki,no reason,reason|Þetta hrópaði hann á ensku á móti í Skotlandi 1987, í miðri lyftu. Setningin er enn vinsæl í lyftingasölum.

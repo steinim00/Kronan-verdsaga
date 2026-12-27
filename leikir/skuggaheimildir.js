@@ -137,7 +137,11 @@ Reykjavík Grapevine 2011|https://timarit.is/page/5801957|níu dögum`,
 "Halldór Laxness": `gljufrasteinn.is, Kvæðakver|https://gljufrasteinn.is/is/halldor_laxness/vi_og_verk_halldors_kiljans_laxness/ritverk/kvaedakver/|út af ljóði
 en.wikipedia, Halldór Laxness|https://en.wikipedia.org/wiki/Halld%C3%B3r_Laxness|Vegabréfið;klaustri;Hollywood;hundruðum þúsunda;Stalíns;kaþólskur;Kiljan;Hemingway;Gljúfrasteini;95 ára;Atómstöðina;Nóbels
 Alþingistíðindi 1942–1943|https://www.althingi.is/altext/raeda/61/139.html|ákærður`,
-"Vigdís Finnbogadóttir": `Þorsteinn Pálsson, Í hjúskap með þjóðinni|http://afkogunarholi.is/i-hjuskap-med-thjodinni-2/|Tafði undirskrift
+"Vigdís Finnbogadóttir": `vigdis.is, starfsferill|https://vigdis.is/en/before-the-presidency/career-2/|tilraunaleikhús;námskeiði;blaðafulltrúi
+vigdis.is, fjölskylda|https://vigdis.is/en/before-the-presidency/family-2/|Mamma hennar;Foreldrar hennar;Gnúpverja;Pabbi hennar
+kvennaar.is, Vigdís|https://kvennaar.is/soguganga/vigdis-finnbogadottir/|eitt brjóst
+en.wikipedia, Vigdís Finnbogadóttir|https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir|leikhúsfræði
+Þorsteinn Pálsson, Í hjúskap með þjóðinni|http://afkogunarholi.is/i-hjuskap-med-thjodinni-2/|Tafði undirskrift
 Fréttablaðið, viðtal við Vigdísi|https://www.visir.is/paper/serblod/SD190109.pdf|þrjú tré
 en.wikipedia, Vigdís Finnbogadóttir|https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir|herstöðinni
 en.wikipedia, Vigdís Finnbogadóttir|https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir|ættleiða;í sjónvarpinu;þriðjungi;90%;leikhússtjóri;Lærði í Frakklandi;Reagan;velgjörða;leiðsögumaður;skógræktar;16 ár;fráskilin
