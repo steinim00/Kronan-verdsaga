@@ -753,31 +753,6 @@ window.SKUGGAR = [
 30|Var stunginn til bana|stung,hnif,drepinn,myrt,rytin|Um sextíu menn tóku þátt í samsærinu og hann fékk 23 stungur. Hann féll við styttu af Pompeiusi, gömlum keppinaut sínum.
 10|Var leiðtogi Rómar|rom,keisar,leiðtog,konsul|Hann varð einráður en aldrei keisari. Orðið keisari er samt dregið af nafni hans og sömuleiðis rússneska orðið tsar.
 10|Var hershöfðingi|hersh,herfor,herma,strið|Hann var annálaður fyrir hraða og fyrir að deila kjörum með hermönnunum. Hann skrifaði sjálfur bækur um stríðin sín.` },
-{ n: "Jóhanna af Örk", h: "https://en.wikipedia.org/wiki/Joan_of_Arc", l: `100|Barðist með Gilles de Rais, sem var síðar dæmdur fyrir að myrða börn|gilles,barnamorð,raðmorð,blaskegg/myrð+born|Hann var einn ríkasti maður Frakklands og barðist með henni við Orléans. Hann var tekinn af lífi 1440 og er stundum talinn ein fyrirmynd Bláskeggs.
-100|Stökk úr háum turni til að reyna að sleppa úr haldi|stokk,turn,hoppa|Hún stökk úr kastalaturni í Beaurevoir, um 20 metra að því er talið er. Hún slasaðist en lifði af og sagðist síðar hafa séð eftir þessu.
-100|Var rekin aftur heim þegar hún bað fyrst um að hitta konunginn|rekin,send heim,hafnað,baudric,vaucoul|Hún bað Robert de Baudricourt í Vaucouleurs um fylgd árið 1428. Hann sagði frænda hennar að senda hana heim með kinnhest en gaf sig næsta ár.
-85|Klæðnaður hennar var notaður gegn henni í réttarhöldunum|karlmannsf,karlafot,karlfot,buxur,fot,fatn,klæð|Það þótti brot gegn lögmáli Guðs að kona gengi í karlmannsfötum. Hún klæddist þeim aftur í fangelsinu og það varð henni að falli.
-85|Þekkti krónprinsinn þótt hann reyndi að fela sig meðal hirðmanna|þekkti,fela,faldi,kronprins|Sagan segir að Karl hafi látið annan mann þykjast vera hann þegar þau hittust í Chinon árið 1429. Hún gekk samt beint til hans.
-85|Var með stutt hár og varð innblástur að tískuklippingu|stutt har,hargr,klipp,bob|Hárgreiðslumaðurinn Antoine í París sagðist hafa sótt hugmyndina til hennar árið 1909. Klippingin var forveri drengjakollsins sem sló í gegn á þriðja áratugnum.
-85|Er talin hafa verið ólæs|olæs,skrifandi/kunni,gat+lesa,skrifa|Hún sagðist sjálf hvorki þekkja A né B. Hún lét aðra skrifa bréfin sín en til eru þrjú bréf sem hún skrifaði nafn sitt undir.
-60|Var dæmd fyrir villutrú|villutr,trull,norn,galdr|Réttarhöldin fóru fram í Rúðuborg 1431 undir stjórn Pierre Cauchon biskups. Hann var hliðhollur Englendingum.
-60|Dómnum yfir henni var snúið við 25 árum síðar|snuið,ogilt,syknuð,saklaus,endurupp|Kirkjan tók málið upp að nýju að beiðni móður hennar meðal annarra. Dómurinn var lýstur ógildur árið 1456.
-60|Særðist af ör við Orléans|særð,orv,af or|Örin fór á milli háls og axlar þegar ráðist var á virkið Les Tourelles í maí 1429. Hún sneri aftur í bardagann sama dag.
-60|Búrgundar náðu henni og seldu Englendingum|burgund,seld,seldu,compieg|Hún var tekin við Compiègne í maí 1430. Englendingar borguðu 10.000 franka fyrir hana en Karl konungur gerði lítið til að bjarga henni.
-60|Var tekin í dýrlingatölu 1920|dyrlingat,tekin i dyr,gerð+dyrl,heilog,1920|Benedikt XV páfi tók hana í dýrlingatölu nærri 500 árum eftir dauða hennar. Dagur hennar er 30. maí.
-60|Átti sitt eigið gunnfánamerki|gunnf,fana,fani,merki|Fáninn var hvítur með mynd af Kristi og liljum. Hún sagðist elska hann fjörutíu sinnum meira en sverðið sitt.
-60|Fylgdi konunginum til krýningar í Reims|reims,krynin,krynd,karl vii,karl 7,karls|Karl VII var krýndur í dómkirkjunni 17. júlí 1429. Hún stóð hjá honum með fánann sinn á meðan.
-60|Mark Twain skrifaði bók um hana|twain|Bókin kom út 1896 og er söguleg skáldsaga. Twain sagði hana vera bestu bókina sína en fáir hafa verið sammála honum.
-30|Heyrði raddir dýrlinga|radd,vitran,synir,engil,erkieng,mikael|Hún sagðist fyrst hafa heyrt þær um 13 ára aldur. Hún taldi þær vera Mikael erkiengil, heilaga Katrínu og heilaga Margréti.
-30|Frelsaði borgina Orléans|orlean|Englendingar höfðu setið um borgina í rúmt hálft ár. Umsátrinu lauk níu dögum eftir að hún kom þangað vorið 1429.
-30|Barðist í hundrað ára stríðinu|hundrað,100 ara|Stríðið stóð í raun í 116 ár, 1337–1453. Það snerist um tilkall Englandskonunga til frönsku krúnunnar.
-30|Dó 19 ára|19,nitjan,ung,tanning,unglin|Fæðingardagurinn er ekki þekktur en hún er talin fædd um 1412. Hún sagðist sjálf vera um það bil 19 ára í réttarhöldunum.
-30|Var bóndadóttir|bond,sveit,domrem|Hún ólst upp í Domrémy í austurhluta Frakklands. Þorpið heitir nú Domrémy-la-Pucelle, kennt við meyna.
-30|Barðist gegn Englendingum|englend,ensk,breta,bretum|Þeir réðu þá stórum hluta Norður-Frakklands ásamt bandamönnum sínum, Búrgundum. Sókn hennar sneri stríðsgæfunni.
-30|Er verndardýrlingur Frakklands|vernd|Hún er einn af nokkrum verndardýrlingum landsins. Þjóðhátíðardagur henni til heiðurs er annar sunnudagur í maí.
-10|Var brennd á báli|bal,brennd,brenn,rouen,ruð|Hún var brennd á torgi í Rúðuborg 30. maí 1431. Öskunni var hent í Signu svo enginn gæti safnað helgum leifum hennar.
-10|Var frönsk|fronsk,frakk|Héraðið þar sem hún fæddist var á mörkum Frakklands og Heilaga rómverska ríkisins. Frakkar kalla hana Jeanne d'Arc.
-10|Leiddi her|her,strið,hermað,barð|Hún bar fánann og hvatti hermennina áfram en reyndir herforingjar stýrðu með henni. Hún sagðist aldrei hafa drepið mann.` },
 { n: "Charles Darwin", h: "https://en.wikipedia.org/wiki/Charles_Darwin", l: `100|Borðaði framandi dýr, meðal annars uglu, í sérstökum klúbbi|uglu,ugla,klubb,borð,bragð,smakk|Klúbburinn var í Cambridge og félagarnir borðuðu fugla og dýr sem fólk lagði sér ekki venjulega til munns. Darwin sagði bragðið af brúnu uglunni ólýsanlegt.
 100|Tók saman lista yfir kosti og galla þess að gifta sig|kosti,galla,lista|Listinn er frá 1838. Með hjónabandi mælti meðal annars að kona væri betri félagsskapur en hundur en á móti kom minni tími til lestrar.
 100|Lét leika á fagott fyrir ánamaðka til að prófa heyrn þeirra|fagott,anamað,maðk,orma|Francis sonur hans blés í fagottið. Ormarnir létu sér fátt um finnast en brugðust strax við titringi þegar pottarnir stóðu á píanói.
