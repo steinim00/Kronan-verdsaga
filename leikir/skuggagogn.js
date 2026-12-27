@@ -1127,7 +1127,7 @@ window.SKUGGAR = [
 10|Var skáld|skald,ljoð,orti,kvæð|Hann er oft kallaður listaskáldið góða. Hann varð aðeins 37 ára.
 10|Var Íslendingur á 19. öld|isl,19 old|Hann var einn fremsti fulltrúi rómantísku stefnunnar. Hann vildi vekja þjóðina og hreinsa tungumálið.` },
 { n: "Jón Sigurðsson", h: "https://en.wikipedia.org/wiki/J%C3%B3n_Sigur%C3%B0sson", l: `100|Varð óvinsæll út af kláða í sauðfé|klað,sauðfe,kind|Hann vildi lækna fjárkláðann með böðum en margir bændur vildu skera féð niður. Hann var sendur til landsins 1859 til að stýra lækningum.
-100|Breskur auðmaður borgaði honum fyrir Íslandssögu sem hann skrifaði aldrei|powell,auðm,enskur,bresk,islandss,velsk|Hann hét George Powell og var mikill Íslandsvinur. Hann keypti líka bókasafn Jóns en leyfði honum að hafa það til æviloka.
+100|Breskur auðmaður borgaði honum fyrir Íslandssögu sem hann skrifaði aldrei|powell,auðm,enskur,bresk,islandss,velsk|Hann hét George Powell og var mikill Íslandsvinur. Bókasafn Jóns var sett að veði fyrir greiðslunni. Alþingi keypti safnið 1878.
 100|Er talinn hafa fengið sárasótt|sarasott,syfil,kynsj|Hann lá lengi veikur veturinn 1840. Sagnfræðinga greinir á um hversu örugg heimildin er.
 85|Lét unnustu sína bíða í tólf ár|tolf ar,12 ar,beið,biða,festar|Hann fór til Kaupmannahafnar 1833 en Ingibjörg sat eftir í Reykjavík. Þau giftust ekki fyrr en 1845.
 85|Kona hans dó níu dögum á eftir honum|niu dog,9 dog,dogum a eft|Hann dó 7. desember 1879 og hún þann 16. Þau voru flutt heim og jarðsett saman í Reykjavík vorið eftir.
@@ -1177,7 +1177,7 @@ window.SKUGGAR = [
 30|Ólst upp í Mosfellssveit|mosf,laxnes|Fjölskyldan flutti þangað þegar hann var þriggja ára. Hann fæddist á Laugavegi í Reykjavík.
 10|Fékk Nóbelsverðlaunin í bókmenntum|nobel|Það var 1955 og hann er eini Íslendingurinn sem hefur fengið þau. Hann tók við þeim úr hendi Svíakonungs.
 10|Var rithöfundur|rith,skrif,skald,bok,hofund|Hann skrifaði yfir fimmtíu bækur af öllu tagi. Þær hafa verið þýddar á meira en fjörutíu tungumál.` },
-{ n: "Vigdís Finnbogadóttir", h: "https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir", l: `100|Tafði undirskrift laga á kvennafrídegi|undirskr,flugfr,verkfall,skrifa undir/kvennafr+undir,frest,tafð,log|Lögin bönnuðu verkfall flugfreyja og áttu að taka gildi 24. október 1985, tíu árum eftir kvennafrídaginn. Hún frestaði því að skrifa undir en gerði það svo.
+{ n: "Vigdís Finnbogadóttir", h: "https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir", l: `100|Tafði undirskrift laga á kvennafrídegi|undirskr,flugfr,flugfreyjuv,verkfall,skrifa undir/kvennafr+undir,frest,tafð,log|Lögin bönnuðu verkfall flugfreyja og bárust henni 24. október 1985, á tíu ára afmæli kvennafrídagsins. Hún neitaði að skrifa undir strax og ráðherra hótaði að segja af sér. Þegar leið á daginn staðfesti hún þau.
 100|Gróðursetti alltaf þrjú tré í einu|þrju tre,3 tre/gróðurs,plant+þrj,3|Eitt var fyrir stúlkur, annað fyrir drengi og það þriðja fyrir ófædd börn. Þetta gerði hún þegar hún heimsótti byggðir landsins.
 100|Mótmælti bandarísku herstöðinni|herst,herinn,motmælt,keflavikurg,nato|Hún tók þátt í mótmælum áður en hún bauð sig fram. Þetta var notað gegn henni í kosningabaráttunni 1980.
 85|Var fyrst einhleypra kvenna á Íslandi til að ættleiða barn|ættleid,ættleið,einhleyp,einstæð|Það var 1972 og dóttirin heitir Ástríður. Hún var einstæð móðir þegar hún varð forseti.

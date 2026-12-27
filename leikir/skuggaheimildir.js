@@ -129,12 +129,16 @@ en.wikipedia, Jónas Hallgrímsson|https://en.wikipedia.org/wiki/J%C3%B3nas_Hall
 University of Wisconsin, Jónas Hallgrímsson|https://digicoll.library.wisc.edu/Jonas/Leidi/Leidi.html|að synda
 thingvellir.is|https://www.thingvellir.is/en/education/news/general-news/jonashallgrimssondanardaegurenska/|samtímamyndin
 scancan.net, Jón Karl Helgason|https://scancan.net/index.php/scancan/article/download/62/123?inline=1|Kundera`,
-"Jón Sigurðsson": `en.wikipedia, Jón Sigurðsson|https://en.wikipedia.org/wiki/J%C3%B3n_Sigur%C3%B0sson|sárasótt;frænku;er safn
+"Jón Sigurðsson": `jonsigurdsson.is, For the Good of the Nation|http://jonsigurdsson.is/images/uploads/For_the_good_of_the_nation.pdf|Breskur auðmaður
+jonsigurdsson.is, Alþingi á sal Lærða skólans|http://jonsigurdsson.is/images/uploads/althingi-a-sal-laerda-skolans.pdf|kláða
+en.wikipedia, Jón Sigurðsson|https://en.wikipedia.org/wiki/J%C3%B3n_Sigur%C3%B0sson|sárasótt;frænku;er safn
 irpa.is, ritdómur 2012|https://irpa.is/index.php/irpa/article/view/c.2012.8.1.1/pdf_242|tólf ár;háskólaprófi
 Reykjavík Grapevine 2011|https://timarit.is/page/5801957|níu dögum`,
-"Halldór Laxness": `en.wikipedia, Halldór Laxness|https://en.wikipedia.org/wiki/Halld%C3%B3r_Laxness|Vegabréfið;klaustri;Hollywood;hundruðum þúsunda;Stalíns;kaþólskur;Kiljan;Hemingway;Gljúfrasteini;95 ára;Atómstöðina;Nóbels
+"Halldór Laxness": `gljufrasteinn.is, Kvæðakver|https://gljufrasteinn.is/is/halldor_laxness/vi_og_verk_halldors_kiljans_laxness/ritverk/kvaedakver/|út af ljóði
+en.wikipedia, Halldór Laxness|https://en.wikipedia.org/wiki/Halld%C3%B3r_Laxness|Vegabréfið;klaustri;Hollywood;hundruðum þúsunda;Stalíns;kaþólskur;Kiljan;Hemingway;Gljúfrasteini;95 ára;Atómstöðina;Nóbels
 Alþingistíðindi 1942–1943|https://www.althingi.is/altext/raeda/61/139.html|ákærður`,
-"Vigdís Finnbogadóttir": `Fréttablaðið, viðtal við Vigdísi|https://www.visir.is/paper/serblod/SD190109.pdf|þrjú tré
+"Vigdís Finnbogadóttir": `Þorsteinn Pálsson, Í hjúskap með þjóðinni|http://afkogunarholi.is/i-hjuskap-med-thjodinni-2/|Tafði undirskrift
+Fréttablaðið, viðtal við Vigdísi|https://www.visir.is/paper/serblod/SD190109.pdf|þrjú tré
 en.wikipedia, Vigdís Finnbogadóttir|https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir|herstöðinni
 en.wikipedia, Vigdís Finnbogadóttir|https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir|ættleiða;í sjónvarpinu;þriðjungi;90%;leikhússtjóri;Lærði í Frakklandi;Reagan;velgjörða;leiðsögumaður;skógræktar;16 ár;fráskilin
 BBC, women on strike|https://bbc.in/38VjfCe|1975`,
