@@ -1,15 +1,18 @@
 // Heimildir að baki staðreyndum Skuggabaldurs. Hér eru aðeins staðreyndir sem hafa verið bornar saman við síðuna sem vísað er í.
 // Hver lína: heiti síðu|slóð|brot úr staðreyndunum sem hún styður, með ; á milli. Hvert brot á við nákvæmlega eina staðreynd.
 window.SKUGGAHEIMILDIR = {
-"Byron lávarður": `mentalfloss.com, Lord Byron|https://www.mentalfloss.com/literature/authors/lord-byron-facts|taminn björn;hauskúpu;Boatswain;Endurminningar;Frankenstein;hálfsystur;Caroline Lamb;Ödu Lovelace`,
+"Byron lávarður": `Dublin Review of Books, Byron|https://drb.ie/blog/cakes-ale-and-learning/|armensku
+mentalfloss.com, Lord Byron|https://www.mentalfloss.com/literature/authors/lord-byron-facts|taminn björn;hauskúpu;Boatswain;Endurminningar;Frankenstein;hálfsystur;Caroline Lamb;Ödu Lovelace`,
 "Winston Churchill": `atlasobscura.com, Rota|https://www.atlasobscura.com/places/sir-winston-churchills-lion-rota|Átti ljón
 winstonchurchill.org, bricklaying|https://winstonchurchill.org/?p=7632|múrsteina
 insiderguides.com.au|https://insiderguides.com.au/7-weirdest-moments-from-australian-history/|breiðnefi`,
-"Kleópatra": `en.wikipedia, Cleopatra|https://en.wikipedia.org/wiki/Cleopatra|rúmfatapoka;perlu;læra egypsku;yngri bræðrum;tvíbura;af grískum;Caesarion;Actium;í Róm þegar`,
+"Kleópatra": `worldatlas.com, Cleopatra|https://www.worldatlas.com/articles/so-cleopatra-lived-closer-in-time-to-the-first-lunar-landing-than-the-great-pyramids.html|tungllendingunni
+en.wikipedia, Cleopatra|https://en.wikipedia.org/wiki/Cleopatra|rúmfatapoka;perlu;læra egypsku;yngri bræðrum;tvíbura;af grískum;Caesarion;Actium;í Róm þegar`,
 "Napóleon Bonaparte": `mentalfloss.com, rabbits|https://www.mentalfloss.com/history/military/time-napoleon-was-attacked-rabbits|kanínur
 en.wikipedia, Clisson et Eugénie|https://en.wikipedia.org/wiki/Clisson_et_Eug%C3%A9nie|smásögu`,
 "Albert Einstein": `en.wikipedia, Albert Einstein|https://en.wikipedia.org/wiki/Albert_Einstein|forseti Ísraels;Heilanum;frænku;FBI;einkaleyfaskrifstofu;fiðlu;ljósröfun;Roosevelts;Sneri ekki aftur;Var gyðingur;Princeton`,
-"Leonardo da Vinci": `en.wikipedia, Leonardo da Vinci|https://en.wikipedia.org/wiki/Leonardo_da_Vinci|fugla í búrum;skriðdreka;vélrænt ljón;grænmetisæta;Bill Gates;spegilskrift;örvhentur;flugvélar;Krufði;utan hjónabands;Dó í Frakklandi;Lauk ekki;Verrocchio;hertoganum`,
+"Leonardo da Vinci": `MIT, Leonardo da Vinci|https://news.mit.edu/2019/leonardo-da-vinci-bridge-test-1010|soldáninn
+en.wikipedia, Leonardo da Vinci|https://en.wikipedia.org/wiki/Leonardo_da_Vinci|fugla í búrum;skriðdreka;vélrænt ljón;grænmetisæta;Bill Gates;spegilskrift;örvhentur;flugvélar;Krufði;utan hjónabands;Dó í Frakklandi;Lauk ekki;Verrocchio;hertoganum`,
 "Wolfgang Amadeus Mozart": `en.wikipedia, Mozart|https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart|kanónu;stara;leyndan kórsöng;frímúrara;billjarð;Theophilus;fimm ára;Nannerl;Sálumessuna;Constanze;Leopold;Köchel`,
 "Marie Curie": `en.wikipedia, Marie Curie|https://en.wikipedia.org/wiki/Marie_Curie|Minnisbækurnar;blýkistu;röntgentæki;leynilegum;brúðarkjólinn;vísindaakademían;pólon;Dóttir hennar;hestvagni;rakinn til geislunar;Skłodowska;kvenprófessorinn;Panthéon`,
 "Ísland": `encyclopaediaoftrivia.blogspot.com|https://encyclopaediaoftrivia.blogspot.com/2015/08/iceland.html|Apollo
@@ -43,14 +46,18 @@ hdm.at, Beethoven|https://www.hdm.at/en/museum/composer/ludwig-van-beethoven/|yf
 interlude.hk, Beethoven the Tramp|https://interlude.hk/beethoven-the-tramp/|flækingur`,
 "Pablo Picasso": `en.wikipedia, Pablo Picasso|https://en.wikipedia.org/wiki/Pablo_Picasso|Fullt nafn;Mónu Lísu;Fyrsta orðið;hafa brennt;leikrit og ljóð;Kommúnista;friðardúfuna;fjögur börn;Paloma;Ungfrúrnar;ástarsambönd;Chicago;kenndi honum;ballett;91 árs`,
 "Sókrates": `en.wikipedia, Socrates|https://en.wikipedia.org/wiki/Socrates|berfættur;Síðustu orð;ókeypis matur;gamanleik;innri rödd;ljósmóðir;steinsmiður;Þótti ljótur;flýja`,
-"Alexander mikli": `en.wikipedia, Alexander the Great|https://en.wikipedia.org/wiki/Alexander_the_Great|hunangi;eftir hestinum;var rænt;í ölæði;Tamdi;var kennarinn;Herinn neitaði;Filippus II;32 ára;Dó í Babýlon`,
+"Alexander mikli": `thevintagenews.com, Alexander the Great|https://www.thevintagenews.com/2018/10/06/alexander-the-great-2/|drykkjukeppni
+en.wikipedia, Alexander the Great|https://en.wikipedia.org/wiki/Alexander_the_Great|hunangi;eftir hestinum;var rænt;í ölæði;Tamdi;var kennarinn;Herinn neitaði;Filippus II;32 ára;Dó í Babýlon`,
 "Ágústus": `Svetóníus, Ágústus 90|https://lexundria.com/suet_aug/90/r|selskinn
 Svetóníus, Ágústus 73|https://facultystaff.richmond.edu/~wstevens/history331texts/suetaug3.html|þykkum sólum
 greekreporter.com, Alexander the Great|https://greekreporter.com/2025/07/27/roman-emperor-break-nose-alexander-the-great/|nefið
 en.wikipedia, Augustus|https://en.wikipedia.org/wiki/Augustus|ágúst heitir;slökkvilið;Livíu`,
-"Djengis Khan": `en.wikipedia, Genghis Khan|https://en.wikipedia.org/wiki/Genghis_Khan|skaut á hann ör;blóðköggul;hálfbróður;er grafinn;Konunni hans;byrlað eitur;Hét upphaflega;ritmál;árið 1227;ættbálka;hluta af Kína`,
-"Kristófer Kólumbus": `en.wikipedia, Christopher Columbus|https://en.wikipedia.org/wiki/Christopher_Columbus|tunglmyrkva;pera í laginu;hlekkjum;til Íslands;Bein hans;miklu minni;strandaði;þrældóm;Bahamaeyjum`,
-"Michelangelo": `atlasobscura.com, Michelangelo|https://www.atlasobscura.com/articles/how-a-forged-sculpture-boosted-michelangelos-early-career|Falsaði
+"Djengis Khan": `Nature, Genghis Khan|https://www.nature.com/articles/nature.2015.16767|hálft prósent
+en.wikipedia, Genghis Khan|https://en.wikipedia.org/wiki/Genghis_Khan|skaut á hann ör;blóðköggul;hálfbróður;er grafinn;Konunni hans;byrlað eitur;Hét upphaflega;ritmál;árið 1227;ættbálka;hluta af Kína`,
+"Kristófer Kólumbus": `history.com, Columbus|https://www.history.com/this-day-in-history/january-9/columbus-mistakes-manatees-for-mermaids|hafmeyjar
+en.wikipedia, Christopher Columbus|https://en.wikipedia.org/wiki/Christopher_Columbus|tunglmyrkva;pera í laginu;hlekkjum;til Íslands;Bein hans;miklu minni;strandaði;þrældóm;Bahamaeyjum`,
+"Michelangelo": `ancient-origins.net, Michelangelo|https://www.ancient-origins.net/weird-facts/michelangelo-0017008|stígvélunum
+atlasobscura.com, Michelangelo|https://www.atlasobscura.com/articles/how-a-forged-sculpture-boosted-michelangelos-early-career|Falsaði
 theartstory.org, Michelangelo|https://theartstory.org/artist/michelangelo/|asnaeyru
 en.wikipedia, Michelangelo|https://en.wikipedia.org/wiki/Michelangelo|Nefbrotnaði;Krufði;Föt voru;Áritaði;orti ljóð;88 ára;hvolfþak;Málaði Dómsdag;Sixtínsku kapellunni`,
 "Marteinn Lúther": `christianhistoryinstitute.org, Luther|https://christianhistoryinstitute.org/magazine/article/legends-about-luther|blekbyttu
@@ -77,10 +84,13 @@ en.wikipedia, Catherine the Great|https://en.wikipedia.org/wiki/Catherine_the_Gr
 "George Washington": `New York Society Library|https://nysoclib.org/node/5498|bókasafnsbók
 mountvernon.org, Don Quixote|https://www.mountvernon.org/library/digitalhistory/digital-encyclopedia/article/don-quixote|asna
 en.wikipedia, George Washington|https://en.wikipedia.org/wiki/George_Washington|viskí;Læknar tóku;Átti þræla;kjörmanna;landmælinga;Mörthu;fyrsti forseti`,
-"Mahatma Gandhi": `mkgandhi.org, football|https://www.mkgandhi.org/newannou/inspiring-facts-about-gandhi.html|fótboltafélögum
+"Mahatma Gandhi": `en.wikipedia, Nuclear Gandhi|https://en.wikipedia.org/wiki/Nuclear_Gandhi|kjarnorkuárásir
+mkgandhi.org, football|https://www.mkgandhi.org/newannou/inspiring-facts-about-gandhi.html|fótboltafélögum
 historyhit.com, Gandhi|https://www.historyhit.com/facts-about-mahatma-gandhi/|um 20 ár
 en.wikipedia, Mahatma Gandhi|https://en.wikipedia.org/wiki/Mahatma_Gandhi|13 ára;út úr lest;Var lögfræðingur;Var myrtur;Afmælisdagur;saltgönguna`,
-"Roald Amundsen": `en.wikipedia, Roald Amundsen|https://en.wikipedia.org/wiki/Roald_Amundsen|Ísbjörn;áhöfninni;Inúítum;gjaldþrota;Hvarf við;loftskipi;Norðvesturleiðina;læknanámi;14. desember`,
+"Roald Amundsen": `mia.no, Roald Amundsen|https://mia.no/roaldamundsen/en/the-first-flights|flugskírteini
+rmg.co.uk, Roald Amundsen|https://www.rmg.co.uk/stories/maritime-history/roald-amundsen-polar-explorer|opinn glugga
+en.wikipedia, Roald Amundsen|https://en.wikipedia.org/wiki/Roald_Amundsen|Ísbjörn;áhöfninni;Inúítum;gjaldþrota;Hvarf við;loftskipi;Norðvesturleiðina;læknanámi;14. desember`,
 "Nelson Mandela": `nbcnews.com, Mandela|https://www.nbcnews.com/news/other/us-government-considered-nelson-mandela-terrorist-until-2008-f2D11708787|hryðjuverkalista
 wral.com, Nelson Mandela|https://www.wral.com/archive/19194047/|Malcolm X
 en.wikipedia, Nelson Mandela|https://en.wikipedia.org/wiki/Nelson_Mandela|vandræðagemsi;bílstjóri;hnefaleika;Robben;frá kennara;Var lögfræðingur;Winnie;eitt kjörtímabil`,
@@ -94,22 +104,28 @@ easyjet.com, Copenhagen|https://www.easyjet.com/en/traveller/?p=5516|sorpbrennsl
 frommers.com, Rundetårn|https://www.frommers.com/destinations/copenhagen/attractions/rundetrn-round-tower|hesti upp í turn`,
 "London": `history.com, London Beer Flood|https://www.history.com/articles/london-beer-flood|bjórflóði
 maketecheasier.com, first traffic light|https://maketecheasier.com/first-traffic-light-westminster-1868/|umferðarljósin`,
-"Berlín": `listverse.com, Berlin Wall|https://listverse.com/2013/01/23/10-depressing-stories-from-the-berlin-wall|kanína
+"Berlín": `pbs.org, Gail Halvorsen|https://www.pbs.org/wgbh/americanexperience/features/airlift-gail-halvorsen|Nammi
+listverse.com, Berlin Wall|https://listverse.com/2013/01/23/10-depressing-stories-from-the-berlin-wall|kanína
 en.wikipedia, Spandau Prison|https://en.wikipedia.org/wiki/Spandau_Prison|einum fanga`,
 "Róm": `amusingplanet.com, Roman geese|https://www.amusingplanet.com/2021/09/why-romans-punished-dogs-and-honored.html|Gæsir
 amusingplanet.com, urine tax|https://www.amusingplanet.com/2025/07/pecunia-non-olet-urine-tax-of-ancient.html|skatt á þvag
 National Geographic, Cadaver Synod|https://www.nationalgeographic.com/history/history-magazine/article/vatican-dead-pope-on-trial|Dauður páfi`,
-"New York": `mentalfloss.com, New York|https://www.mentalfloss.com/geography/cities/25-things-you-should-know-about-new-york-city|Fílar
+"New York": `howstuffworks.com, New Netherland|https://history.howstuffworks.com/history-vs-myth/nutmeg-new-netherland.htm|múskateyju
+mentalfloss.com, New York|https://www.mentalfloss.com/geography/cities/25-things-you-should-know-about-new-york-city|Fílar
 interestingfacts.com, New York|https://interestingfacts.com/?p=1480|Nýja-Amsterdam
 New York Society Library|https://www.nysoclib.org/node/111|höfuðborg Bandaríkjanna
 guinnessworldrecords.com|https://www.guinnessworldrecords.com/news/2023/10/How-an-Elevator-attendant-Survived-a-1-000-Ft-Fall-Down-the-Empire-State-Building-759670|1945`,
 "Istanbúl": `atlasobscura.com, Viking Runes|https://atlasobscura.com/places/viking-runes-at-hagia-sophia|risti nafnið
 en.wikipedia, Constantinople|https://en.wikipedia.org/wiki/Constantinople|1453
 en.wikipedia, Gli|https://en.wikipedia.org/wiki/Gli|Köttur varð`,
-"Egill Skallagrímsson": `Egils saga, 71. kafli|https://www.voluspa.org/egil71.htm|Ældi
+"Egill Skallagrímsson": `Egils saga, andlát Egils|https://bookdown.org/eythorbj/Egils_saga/kafli-andlat-egils-skalla-grimssonar-.html|dreifa silfri
+Egils saga, 71. kafli|https://www.voluspa.org/egil71.htm|Ældi
 en.wikipedia, Egill Skallagrímsson|https://en.wikipedia.org/wiki/Egill_Skallagr%C3%ADmsson|á barkann;sjö ára;þriggja ára;Faldi silfrið;Hauskúpan;níðstöng;Risti rúnir;með kvæði;Sonatorrek;blindur;Englandskonung`,
-"Snorri Sturluson": `en.wikipedia, Snorri Sturluson|https://en.wikipedia.org/wiki/Snorri_Sturluson|Fór í fóstur;heitan pott;í kjallara;eigi skal;lögsögumaður;Egils sögu;í Odda;Skúla;undir Noreg;styttu`,
-"Jónas Hallgrímsson": `en.wikipedia, Jónas Hallgrímsson|https://en.wikipedia.org/wiki/J%C3%B3nas_Hallgr%C3%ADmsson|að handan;íslenskra orða;Dagur íslenskrar
+"Snorri Sturluson": `en.wikipedia, Snorri Sturluson|https://en.wikipedia.org/wiki/Snorri_Sturluson|út vil ek
+Gripla 2014|https://timarit.is/page/6472625|bragarhætti
+en.wikipedia, Snorri Sturluson|https://en.wikipedia.org/wiki/Snorri_Sturluson|Fór í fóstur;heitan pott;í kjallara;eigi skal;lögsögumaður;Egils sögu;í Odda;Skúla;undir Noreg;styttu`,
+"Jónas Hallgrímsson": `AFP, Jónas Hallgrímsson|https://www.malaymail.com/news/life/2026/09/06/in-iceland-the-mystery-of-the-poet-the-tomb-and-the-danish-grocer/234037|réttu beinin
+en.wikipedia, Jónas Hallgrímsson|https://en.wikipedia.org/wiki/J%C3%B3nas_Hallgr%C3%ADmsson|að handan;íslenskra orða;Dagur íslenskrar
 University of Wisconsin, Jónas Hallgrímsson|https://digicoll.library.wisc.edu/Jonas/Leidi/Leidi.html|að synda
 thingvellir.is|https://www.thingvellir.is/en/education/news/general-news/jonashallgrimssondanardaegurenska/|samtímamyndin
 scancan.net, Jón Karl Helgason|https://scancan.net/index.php/scancan/article/download/62/123?inline=1|Kundera`,
@@ -118,10 +134,13 @@ irpa.is, ritdómur 2012|https://irpa.is/index.php/irpa/article/view/c.2012.8.1.1
 Reykjavík Grapevine 2011|https://timarit.is/page/5801957|níu dögum`,
 "Halldór Laxness": `en.wikipedia, Halldór Laxness|https://en.wikipedia.org/wiki/Halld%C3%B3r_Laxness|Vegabréfið;klaustri;Hollywood;hundruðum þúsunda;Stalíns;kaþólskur;Kiljan;Hemingway;Gljúfrasteini;95 ára;Atómstöðina;Nóbels
 Alþingistíðindi 1942–1943|https://www.althingi.is/altext/raeda/61/139.html|ákærður`,
-"Vigdís Finnbogadóttir": `en.wikipedia, Vigdís Finnbogadóttir|https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir|ættleiða;í sjónvarpinu;þriðjungi;90%;leikhússtjóri;Lærði í Frakklandi;Reagan;velgjörða;leiðsögumaður;skógræktar;16 ár;fráskilin
+"Vigdís Finnbogadóttir": `Fréttablaðið, viðtal við Vigdísi|https://www.visir.is/paper/serblod/SD190109.pdf|þrjú tré
+en.wikipedia, Vigdís Finnbogadóttir|https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir|herstöðinni
+en.wikipedia, Vigdís Finnbogadóttir|https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir|ættleiða;í sjónvarpinu;þriðjungi;90%;leikhússtjóri;Lærði í Frakklandi;Reagan;velgjörða;leiðsögumaður;skógræktar;16 ár;fráskilin
 BBC, women on strike|https://bbc.in/38VjfCe|1975`,
 "Jón Páll Sigmarsson": `en.wikipedia, Jón Páll Sigmarsson|https://en.wikipedia.org/wiki/J%C3%B3n_P%C3%A1ll_Sigmarsson|tæki því að lifa;kastala;Dansaði;selveiðar;eskimói;fjórum sinnum;Evrópumet;minnsta mun;Dó við;íþróttamaður;Jakabóli;líkamsræktarstöð;frægðarhöll;Hafþór`,
-"Isaac Newton": `openculture.com, Newton 2060|https://www.openculture.com/2022/03/in-1704-isaac-newton-predicted-that-the-world-will-end-in-2060.html|2060
+"Isaac Newton": `thevintagenews.com, Isaac Newton|https://www.thevintagenews.com/2019/01/07/isaac-newton-occultism|duldum skilaboðum
+openculture.com, Newton 2060|https://www.openculture.com/2022/03/in-1704-isaac-newton-predicted-that-the-world-will-end-in-2060.html|2060
 iflscience.com, Isaac Newton|https://www.iflscience.com/isaac-newtons-apocalypse-calculations-predicted-a-world-changing-event-in-2060-81083|bitlausri nál`,
 };
 // Hver staðreynd fær sína heimild: f.h = [heiti, slóð]
