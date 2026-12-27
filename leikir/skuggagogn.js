@@ -1228,3 +1228,53 @@ window.SKUGGAR = [
 10|Var sterkasti maður heims|sterk|Hann vann keppnina í fyrsta sinn 1984. Þar er meðal annars dregið, borið og lyft steinum.
 10|Var kraftajötunn|krafta,aflraun,jotun,voðv,vöðv|Hann var 193 sentimetrar á hæð. Hann lagði grunninn að vinsældum aflrauna á Íslandi.` }
 ].map((p) => ({ ...p, l: p.l.split("\n").map((x) => { const [s, t, k, n] = x.split("|"); return { s: +s, t, n, k: k.split("/").map((l) => l.split("+").map((o) => o.split(","))) }; }) }));
+// Dæmið sem fylgir hverri spurningu. Það má vera sérkennilegt en gefur alltaf bara tíu stig, enda er það gefið upp
+for (const lina of `Isaac Newton|Tapaði stórfé í Suðurhafsbólunni
+Byron lávarður|Var með bæklaðan fót
+Winston Churchill|Málaði hundruð málverka
+Kleópatra|Var í Róm þegar Sesar var myrtur
+Napóleon Bonaparte|Setti kórónuna sjálfur á höfuð sér
+Albert Einstein|Lék á fiðlu
+Leonardo da Vinci|Mónu Lísu var stolið árið 1911
+Wolfgang Amadeus Mozart|Verk hans eru númeruð eftir Köchel
+Marie Curie|Maðurinn hennar dó undir hestvagni
+Ísland|Bjór var bannaður til 1989
+Japan|Þar er vinstri umferð
+Ástralía|Það er skylda að kjósa í kosningum
+Egyptaland|Hluti landsins er í Asíu
+Finnland|Höfundur Linux er þaðan
+Sviss|Veraldarvefurinn varð til þar
+Sókrates|Mamma hans var ljósmóðir
+Alexander mikli|Kveikti í höllinni í Persepólis
+Ágústus|Sendi skáldið Óvidíus í útlegð
+Djengis Khan|Kom á hraðvirku póstkerfi
+Kristófer Kólumbus|Santa María strandaði á jólum
+Michelangelo|Var skáld og orti ljóð
+Marteinn Lúther|Giftist nunnu
+Elísabet I|Talaði mörg tungumál
+Galileo Galilei|Er nefndur í Bohemian Rhapsody
+Loðvík XIV|Dó úr drepi í fæti
+Pétur mikli|Var rúmir tveir metrar á hæð
+Katrín II mikla|Bældi niður uppreisn Púgatsjovs
+George Washington|Bjó aldrei í Hvíta húsinu
+Mahatma Gandhi|Var hent út úr lest í Suður-Afríku
+Roald Amundsen|Hætti í læknanámi
+Júlíus Sesar|Dulmál er kennt við hann
+Charles Darwin|Rannsakaði hrúðurkarla í átta ár
+Ludwig van Beethoven|Samdi aðeins eina óperu
+Pablo Picasso|Hannaði leiktjöld fyrir ballett
+Nelson Mandela|Var fangi númer 46664
+Reykjavík|Gangstéttir í miðbænum eru hitaðar
+Kaupmannahöfn|Metróið þar er án lestarstjóra
+London|Lestin í Hogwarts fer þaðan
+Berlín|Zidane skallaði mann þar
+Róm|Hlaupari vann þar maraþon berfættur
+New York|Wall Street heitir eftir vegg
+Istanbúl|Austurlandahraðlestin endaði þar
+Egill Skallagrímsson|Giftist ekkju bróður síns
+Snorri Sturluson|Giftist til fjár
+Jónas Hallgrímsson|Rakkaði niður rímur
+Jón Sigurðsson|Var skrifari biskups
+Halldór Laxness|Átti Jagúar
+Vigdís Finnbogadóttir|Var leiðsögumaður
+Jón Páll Sigmarsson|Geoff Capes var helsti keppinautur hans`.split("\n")) { const [n, t] = lina.split("|"), f = SKUGGAR.find((p) => p.n === n).l.find((x) => x.t === t); f.s = 10; f.d = true; }

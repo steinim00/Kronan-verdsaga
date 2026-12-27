@@ -43,8 +43,8 @@ function merkja(id) { try { localStorage.setItem("leikir:skuggar", JSON.stringif
 
 // Sýnissvar í leiðbeiningunum. París er ekki meðal spurninganna, svo ekkert er gefið upp
 const DAEMI = { 100: "Fílar úr dýragarðinum voru étnir í umsátrinu 1870", 85: "Svikahrappur seldi Eiffelturninn", 60: "Bein milljóna manna eru undir borginni", 30: "Mona Lísa hangir þar", 10: "Eiffelturninn er þar" };
-// Auðvelt dæmi með hverri spurningu: stysta tíu stiga svarið
-const daemi = (x) => x.l.filter((f) => f.s === 10).sort((a, b) => a.t.length - b.t.length)[0].t;
+// Dæmið er merkt í skuggagogn.js og gefur alltaf tíu stig
+const daemi = (x) => x.l.find((f) => f.d).t;
 const STIG = [10, 30, 60, 85, 100], runa = () => LOK.tolur()[1][1];
 // Tíu er lágt og dauft, hundrað er fagnaðarlæti
 const HLJOD = {

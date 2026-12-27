@@ -81,9 +81,10 @@ function dagatal(valinn) {
     return `<button type="button" data-dagur="${d}" class="${s ? "spilad" : ""}${d === nu ? " idag" : ""}"${d === valinn ? ' aria-current="date"' : ""}><small>${DAGAR[new Date(d).getUTCDay()]}</small><b>${+d.slice(8)}</b>${s ? `<img class="oldin" src="${ALDIR.smamynd(ALDIR.nr(s.s))}" alt="${ALDIR.LISTI[ALDIR.nr(s.s)].nafn}">` : `<canvas class="nott" width="17" height="17" aria-hidden="true"></canvas>`}<span>${v}</span></button>`; }).join("")}</div>`;
 }
 
+const vidbragd = (k) => (k.x?.l.find((f) => f.t === k.svar)?.d ? "Þetta var dæmið" : VIDBROGD[k.s]);
 // Dómurinn. Hann birtist um leið og svarið er staðfest: `p` er hversu langt gangan er komin og veran hleypur eftir stikunni á sama hraða
 function domur(k, gengur) {
-  return `<div class="rammi svarspjald l${k.s}${gengur ? " gengur" : ""}"><div class="efri"><h2 aria-label="${VIDBROGD[k.s]}">${gengur ? VIDBROGD[k.s].split(" ").map((o, i, l) => `<span>${[...o].map((x, j) => `<i style="animation-delay:${(l.slice(0, i).join("").length + j) * 45}ms">${x}</i>`).join("")}</span>`).join(" ") : VIDBROGD[k.s]}</h2><b class="plus">+${gengur ? 0 : k.s}</b></div><div class="stika" aria-hidden="true"><i style="width:${gengur ? 0 : k.s}%"></i>${STIG.map((s) => `<span style="left:${s}%"${!gengur && s <= k.s ? ' class="nad"' : ""}>${s}</span>`).join("")}${vera(k.s, "hleypur")}</div>`;
+  return `<div class="rammi svarspjald l${k.s}${gengur ? " gengur" : ""}"><div class="efri"><h2 aria-label="${vidbragd(k)}">${gengur ? vidbragd(k).split(" ").map((o, i, l) => `<span>${[...o].map((x, j) => `<i style="animation-delay:${(l.slice(0, i).join("").length + j) * 45}ms">${x}</i>`).join("")}</span>`).join(" ") : vidbragd(k)}</h2><b class="plus">+${gengur ? 0 : k.s}</b></div><div class="stika" aria-hidden="true"><i style="width:${gengur ? 0 : k.s}%"></i>${STIG.map((s) => `<span style="left:${s}%"${!gengur && s <= k.s ? ' class="nad"' : ""}>${s}</span>`).join("")}${vera(k.s, "hleypur")}</div>`;
 }
 function framvinda(e, k, p) {
   const n = k.s * p, st = e.querySelector(".stika"); if (!st) return; st.style.setProperty("--p", n / 100); st.firstChild.style.width = `${n}%`; e.querySelector(".plus").textContent = `+${Math.round(n)}`;
@@ -92,7 +93,7 @@ function framvinda(e, k, p) {
 // Dómurinn í heild þegar gangan er búin. `sidasta` er síðasta spurning leiksins
 function lokadomur(k, stig, sidasta) {
   el("spjaldid").innerHTML = `<div class="fyrsti">${domur(k)}<p class="stadreynd">${k.svar ? `„${k.svar}“` : k.x.q}</p>${k.nanar ? `<p class="nanar">${k.nanar}${heimild(k.x.l.find((f) => f.t === k.svar))}</p>` : ""}</div><div class="afram"><button class="takki stor" data-afram>${sidasta ? "Sjá niðurstöðu" : "Næsta spurning"} <i aria-hidden="true">▶</i></button></div></div>`;
-  framvinda(GB.svid, k, 1); scrollTo(0, 0); GB.svid.querySelector("[data-afram]").focus({ preventScroll: true }); GB.segja(`${k.s} stig. ${VIDBROGD[k.s]} ${k.svar} ${k.nanar || ""} ${stig} stig alls. ${ALDIR.LISTI[ALDIR.nr(stig)].nafn}.`);
+  framvinda(GB.svid, k, 1); scrollTo(0, 0); GB.svid.querySelector("[data-afram]").focus({ preventScroll: true }); GB.segja(`${k.s} stig. ${vidbragd(k)} ${k.svar} ${k.nanar || ""} ${stig} stig alls. ${ALDIR.LISTI[ALDIR.nr(stig)].nafn}.`);
 }
 function syna(k) {
   const stig = k.svor.reduce((a, v) => a + v.s, 0), n = k.svor.length, o = ALDIR.LISTI[ALDIR.nr(stig)], kafli = (h, x, u = "") => `<section><h2>${h}${u ? `<small> · ${u}</small>` : ""}</h2>${x}</section>`;
