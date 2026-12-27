@@ -374,5 +374,489 @@ window.SKUGGAR = [
 10|Er þekkt fyrir súkkulaði|sukkul,tobl|Daniel Peter bjó til mjólkursúkkulaði þar um 1875 með hjálp nágranna síns, Henris Nestlé. Íbúarnir borða sjálfir um tíu kíló á mann á ári.
 10|Er þekkt fyrir ost|ost,fond|Götin í Emmentaler myndast þegar bakteríur gefa frá sér gas. Fondue varð þjóðarréttur eftir auglýsingaherferð ostasamtaka á 20. öld.
 10|Þar eru Alparnir|alp,fjoll,skið|Þeir þekja um 60 prósent landsins og þar eru tugir tinda yfir 4.000 metrum. Gotthard-lestargöngin undir þeim eru þau lengstu í heimi, 57 kílómetrar.
-10|Er í Evrópu|evrop,mið|Það er inni í miðri álfunni og á hvergi land að sjó. Nágrannarnir eru Þýskaland, Frakkland, Ítalía, Austurríki og Liechtenstein.` }
+10|Er í Evrópu|evrop,mið|Það er inni í miðri álfunni og á hvergi land að sjó. Nágrannarnir eru Þýskaland, Frakkland, Ítalía, Austurríki og Liechtenstein.` },
+{ n: "Sókrates", h: "https://en.wikipedia.org/wiki/Socrates", l: `100|Gekk berfættur, meira að segja í frosti|berfæt,skolaus,tasl,skona,skor|Platón segir frá því að í herför við Pótídeu hafi hann gengið berfættur á ís. Hann fór léttar með það en hinir hermennirnir sem voru vel skóaðir.
+100|Stóð kyrr og hugsaði í heilan sólarhring|stoð,kyrr,hreyfð,solarhr|Þetta á að hafa gerst í herbúðunum við Pótídeu. Hinir hermennirnir báru rúmin sín út um kvöldið til að fylgjast með því hvort hann stæði alla nóttina.
+100|Síðustu orð hans voru um hana sem hann skuldaði|hana,hani,skuldað,asklep/siðust+orð|Hann bað vin sinn Kríton að muna að færa guðinum Asklepíosi hana. Menn deila enn um hvað hann átti við, því Asklepíos var guð lækninga.
+85|Lagði til að refsingin yrði ókeypis matur|okeyp,matur,mat,prytan|Þegar hann hafði verið sakfelldur mátti hann stinga upp á refsingu. Hann sagðist eiga skilið að borða ókeypis í ráðhúsinu eins og ólympíumeistarar.
+85|Véfréttin í Delfí sagði engan vera vitrari en hann|vefrett,delfi,delf,vitrar,vitrast|Hann skildi þetta ekki og fór að spyrja spekinga bæjarins spjörunum úr. Niðurstaðan var að hann vissi þó að minnsta kosti að hann vissi ekki neitt.
+85|Var hafður að háði í gamanleik|gamanl,aristof,skyin,hað,grin|Í Skýjunum eftir Aristófanes frá 423 f.Kr. svífur hann um í körfu og kennir mönnum að snúa út úr. Í vörn sinni kenndi hann leikritinu um slæmt orðspor sitt.
+85|Heyrði innri rödd sem varaði hann við|rodd,radd,daimon,varað|Hann sagðist hafa heyrt hana frá barnsaldri. Hún sagði honum aldrei hvað hann ætti að gera, aðeins hvað hann ætti að láta ógert.
+60|Skrifaði ekkert niður sjálfur|skrif,ritað,bok|Það sem við vitum um hann kemur frá öðrum, einkum Platóni og Xenófoni. Þess vegna er óljóst hvað hann sagði í raun og veru.
+60|Eiginkona hans hét Xanþippa|xan,kona,konu,konan,gift,kvænt|Hún hefur orð á sér fyrir að hafa verið skapstór. Sagan segir að hún hafi eitt sinn hellt yfir hann úr fötu eftir skammarræðu.
+60|Barðist sem hermaður|herma,barðist,strið,alkibia|Hann tók þátt í þremur herförum í Pelópsskagastríðinu og fyrir það. Við Pótídeu bjargaði hann lífi Alkibíadesar.
+60|Mamma hans var ljósmóðir|ljosmoð,mamma,moðir|Hún hét Fænarete. Hann sagðist stunda sama starf, nema hvað hann hjálpaði mönnum að fæða hugmyndir.
+60|Pabbi hans var steinsmiður|steinsm,pabbi,faðir,hoggv|Faðir hans hét Sófróniskos. Sókrates er sagður hafa lært iðnina en hætt til að sinna heimspekinni.
+60|Þótti ljótur|ljot,nef,utstæð,ofrið|Honum er lýst með flatt nef, útstæð augu og bumbu. Hann grínaðist með að nasirnar og augun væru betri en annarra því þau næðu í allar áttir.
+60|Neitaði að flýja úr fangelsinu|flyja,flotta,sleppa,fangel,kriton|Vinur hans Kríton hafði undirbúið flóttann. Sókrates sagðist hafa samþykkt lög borgarinnar með því að búa þar alla ævi.
+30|Var dæmdur fyrir að spilla æskunni|spill,æsku,ungd,ungm,guðlast,guðleys,dæmd|Hann var líka sakaður um að trúa ekki á guði borgarinnar. Um 500 manna kviðdómur sakfelldi hann með naumum meirihluta árið 399 f.Kr.
+30|Var kennari Platóns|plato|Platón var tæplega þrítugur þegar Sókrates dó. Sókrates er aðalpersónan í flestum verka hans.
+30|Kenndi með því að spyrja spurninga|spurn,spyrja,spurð,samræð|Hann spurði þangað til viðmælandinn lenti í mótsögn við sjálfan sig. Aðferðin er kennd við hann og enn notuð í kennslu.
+30|Er sagður hafa sagt: ég veit að ég veit ekki neitt|veit|Setningin er stytt útgáfa af því sem hann segir í Málsvörn Sókratesar. Þar segist hann ekki þykjast vita það sem hann veit ekki.
+10|Var látinn drekka eitur|eitur,eitr,oðjurt,drekka,drakk|Drykkurinn var gerður úr óðjurt. Platón lýsir því hvernig hann drakk bikarinn rólegur á meðan vinir hans grétu.
+10|Var heimspekingur|heimspek,spekin|Eldri heimspekingar fengust mest við eðli heimsins. Hann sneri sér að því hvernig menn ættu að lifa.
+10|Var frá Aþenu|aþen,grikk,grisk|Hann fæddist þar um 470 f.Kr. og fór varla úr borginni nema í stríð. Hann eyddi dögunum á torginu og talaði við hvern sem var.` },
+{ n: "Alexander mikli", h: "https://en.wikipedia.org/wiki/Alexander_the_Great", l: `100|Líkið er sagt hafa verið varðveitt í hunangi|hunang|Fornar heimildir segja að því hafi verið komið fyrir í gullkistu fullri af hunangi. Hunang rotnar ekki og var því notað til að varðveita lík.
+100|Hélt drykkjukeppni þar sem tugir dóu|drykkjuk,keppni,drekka+keppn,do,dou,dauð|Þetta var við útför indversks spekings sem fylgdi hernum. Sigurvegarinn drakk um 13 lítra af víni og dó þremur dögum síðar og um 40 aðrir létust líka.
+100|Nefndi borg eftir hestinum sínum|hest,bukef,bucep+borg,nefnd|Borgin hét Búkefala og var þar sem Pakistan er nú. Hesturinn dó þar um 326 f.Kr., líklega úr elli eða sárum.
+85|Líki hans var rænt á leiðinni heim|likinu,liki,lik+ræn,stol,stal|Ptólemeus, einn af hershöfðingjum hans, náði líkfylgdinni á sitt vald og fór með líkið til Egyptalands. Enginn veit hvar gröfin er núna.
+85|Svaf með Ilíonskviðu undir koddanum|ilion,ilias,homer,kodda|Hann geymdi eintakið með rýtingi undir koddanum. Aristóteles hafði búið textann til handa honum og Akkilles var fyrirmynd hans.
+85|Drap vin sinn í ölæði|vin sinn,vininn,kleit,klit/drap,myrt+vin|Kleitos hafði bjargað lífi hans í orustu. Þeir rifust í veislu í Samarkand árið 328 f.Kr. og Alexander sá strax eftir verkinu.
+85|Tamdi hest sem enginn réð við|tamdi,temja,hest,bukef,bucep|Hann var um tíu ára og sá að hesturinn Búkefalos hræddist skuggann sinn. Hann sneri honum að sólinni og komst á bak.
+60|Hjó á Gordíonshnútinn|hnut,gord|Spáð var að sá sem leysti hnútinn myndi ráða yfir Asíu. Alexander hjó hann í sundur með sverði árið 333 f.Kr. samkvæmt frægustu sögunni.
+60|Aristóteles var kennarinn hans|aristo,kennar|Aristóteles kenndi honum frá 13 ára aldri í um þrjú ár. Námið fór fram í þorpinu Míeza í Makedóníu.
+60|Taldi sig son guðs|seif,son guð,guð,amon,ammon|Hann heimsótti véfrétt Ammons í Siwa-vininni í Egyptalandi árið 331 f.Kr. Presturinn er sagður hafa ávarpað hann sem son guðsins.
+60|Nefndi margar borgir eftir sjálfum sér|margar borg,eftir sjalf,borgir|Plútarkos segir að hann hafi stofnað yfir sjötíu borgir en fræðimenn telja þær færri. Kandahar í Afganistan er oft talin ein þeirra.
+60|Var krýndur faraó í Egyptalandi|farao,egypt|Egyptar tóku honum sem frelsara undan Persum árið 332 f.Kr. Afkomendur hershöfðingja hans, Ptólemeusar, réðu landinu fram að Kleópötru.
+60|Herinn neitaði að fara lengra|neitað,uppreisn,snua við,sneri við|Þetta var við ána Hyfasis á Indlandi árið 326 f.Kr. Hermennirnir höfðu þá verið að heiman í átta ár og hann varð að snúa við.
+60|Faðir hans, Filippus II, var myrtur|filip,faðir,pabbi|Lífvörður myrti hann í brúðkaupi dóttur hans árið 336 f.Kr. Alexander varð þá konungur, tvítugur að aldri.
+60|Kveikti í höllinni í Persepólis|persep,kveikt,brennd|Það var árið 330 f.Kr. og heimildum ber ekki saman um ástæðuna. Ein sagan er að það hafi verið ákveðið í drykkjuveislu.
+60|Tapaði aldrei stórorustu|tapað,osigr,taplaus|Hann barðist oft við miklu fjölmennari heri. Herkænska hans er enn kennd í herskólum.
+30|Dó 32 ára|32,ungur,do ung|Hann veiktist í júní 323 f.Kr. og dó á um tíu til tólf dögum. Enn er deilt um hvort það var malaría, taugaveiki eða eitthvað annað.
+30|Dó í Babýlon|babyl|Hann ætlaði að gera borgina að höfuðborg ríkisins. Hún var þar sem Írak er nú.
+30|Lagði Persaveldi undir sig|pers,darius,iran|Hann sigraði Daríus III við Issos og Gágamela. Persaveldi hafði þá verið stærsta ríki heims í um 200 ár.
+30|Stofnaði Alexandríu|alexandr|Borgin var stofnuð 331 f.Kr. við Níl og varð miðstöð lærdóms. Þar voru síðar bókasafnið mikla og vitinn í Faros.
+30|Komst alla leið til Indlands|indland,inds,indv,asi|Þar sigraði hann Póros konung við Hydaspes árið 326 f.Kr. Hann mætti þá stríðsfílum.
+10|Var konungur Makedóníu|makedon,konung,grikk,grisk|Makedónía var norðan við Grikkland. Hann tók við ríkinu 336 f.Kr. og réð líka yfir flestum grísku borgríkjunum.
+10|Var hershöfðingi og sigurvegari|hersh,herfor,herma,strið,stort riki,storveldi|Á rúmum áratug náði ríki hans frá Grikklandi til Indlands. Það sundraðist fljótt eftir dauða hans.` },
+{ n: "Ágústus", h: "https://en.wikipedia.org/wiki/Augustus", l: `100|Bar á sér selskinn til að verjast eldingum|selsk,sel,elding,þrum|Svetóníus segir að hann hafi verið dauðhræddur við þrumuveður. Elding hafði eitt sinn drepið þræl rétt við burðarstólinn hans.
+100|Braut óvart nefið af Alexander mikla|nef,alexand|Hann heimsótti gröfina í Alexandríu og snerti líkið. Sagnaritarinn Cassius Dio segir að hluti af nefinu hafi þá dottið af.
+100|Gekk á þykkum sólum til að sýnast hærri|sola,solum,solar,upphækk,hærri,lagvax,litill,skom|Svetóníus segir frá þessu og nefnir að hann hafi verið fremur lágvaxinn. Hann lét líka höggva af sér unglegar styttur alla ævi.
+85|Sendi dóttur sína í útlegð|dottur,dottir,juliu,julia|Hann hafði sett ströng lög um hjónabandið og Júlía dóttir hans braut þau. Hún var send á litla eyju árið 2 f.Kr. og mátti ekki drekka vín þar.
+85|Hrópaði á Varus að skila sér hersveitunum|varus,hersveit,teutob|Þrjár hersveitir féllu í Teutoborgarskógi árið 9 e.Kr. Hann er sagður hafa barið höfðinu í dyrastaf og hætt að klippa sig í marga mánuði.
+85|Spurði á dánarbeði hvort hann hefði leikið hlutverkið vel|hlutverk,danarb,siðustu orð,leikið,klapp|Hann líkti lífinu við gamanleik og bað vini sína að klappa. Hann dó árið 14 e.Kr., tæplega 76 ára.
+85|Setti stjörnumerkið sitt á peninga|stjornum,steingeit|Merkið var steingeit. Hann lét líka birta stjörnuspá sína opinberlega.
+60|Mánuðurinn ágúst heitir eftir honum|manuð|Mánuðurinn hét áður Sextilis. Nafninu var breytt árið 8 f.Kr. því hann hafði unnið marga af sigrum sínum í þeim mánuði.
+60|Hét upphaflega Oktavíus|okta,octa|Hann fæddist 63 f.Kr. og hét Gaius Octavius. Nafnið Ágústus fékk hann frá öldungaráðinu árið 27 f.Kr. og það merkir hinn virðulegi.
+60|Var ættleiddur af Júlíusi Sesar|ættleidd,sesar,cesar,caesar,frænd|Sesar var ömmubróðir hans. Sesar gerði hann að aðalerfingja sínum í erfðaskránni og Ágústus, þá 18 ára, kallaði sig son hans eftir það.
+60|Sigraði Antóníus og Kleópötru|anton,kleop,aktium,actium|Úrslitin réðust í sjóorustunni við Aktíum 31 f.Kr. Hann lagði svo Egyptaland undir Róm árið eftir.
+60|Sagðist hafa breytt Róm úr múrsteini í marmara|marmar,murst,byggð|Í sjálfsævisögulegu riti telur hann upp 82 hof sem hann lét gera við á einu ári. Hann lét líka reisa nýtt torg í Róm.
+60|Stofnaði fyrsta slökkvilið Rómar|slokkvil,eldvarn,brunal,bruna|Það var árið 6 e.Kr. og í því voru þúsundir leysingja. Þeir gengu um á nóttunni og voru um leið eins konar lögregla.
+60|Átti eiginkonuna Livíu|livi,kona,konu,gift|Hann skildi við aðra konu sína, Scriboníu, sama dag og hún ól honum dótturina Júlíu. Hjónaband þeirra Livíu stóð í rúma hálfa öld.
+60|Sendi skáldið Óvidíus í útlegð|ovid,skald|Óvidíus var sendur til Tomis við Svartahaf árið 8 e.Kr. Sjálfur sagði hann ástæðuna vera kvæði og mistök en skýrði það ekki nánar.
+60|Var í þrístjóraveldi með Antóníusi og Lepídusi|þrist,þriveld,þrimenn,lepid|Það var stofnað 43 f.Kr. til að hefna Sesars. Þeir létu drepa fjölda andstæðinga sinna, meðal annars Cíceró.
+30|Er nefndur í jólaguðspjallinu|jolag,jola,skrasetj,bibli,jesu|Þar segir að boð hafi komið frá honum um að skrásetja skyldi alla heimsbyggðina. Jesús fæddist á valdatíma hans.
+30|Kom á rómverska friðnum|frið,pax|Pax Romana stóð í um 200 ár. Friðurinn var þó fyrst og fremst innan ríkisins, því barist var við landamærin.
+30|Tíberíus tók við af honum|tiber|Tíberíus var stjúpsonur hans og ekki fyrsti kostur. Dóttursynir Ágústusar og fleiri erfingjar dóu á undan honum.
+30|Ríkti í um 40 ár|40 ar,41,fjorut,lengi|Enginn rómverskur keisari ríkti jafn lengi eftir það í Róm. Heilsan var samt léleg alla ævi.
+10|Var fyrsti keisari Rómar|fyrsti,keisar|Hann kallaði sig sjálfur fyrsta borgara ríkisins til að styggja ekki Rómverja. Valdatíminn er talinn frá 27 f.Kr.
+10|Var Rómverji|romverj,romversk,rom|Hann fæddist í Róm árið 63 f.Kr. en fjölskyldan var frá bænum Velitrae. Faðir hans dó þegar hann var fjögurra ára.` },
+{ n: "Djengis Khan", h: "https://en.wikipedia.org/wiki/Genghis_Khan", l: `100|Um hálft prósent karla í heiminum er sagt komið af honum|afkom,prosent,erfðae,dna,gen,ættfað|Rannsókn frá 2003 fann sama Y-litning hjá um 16 milljónum karla. Seinni rannsóknir draga í efa að litningurinn sé frá honum kominn.
+100|Gerði mann sem skaut á hann ör að hershöfðingja|or,skaut,jebe,zurgad+hersh,hann,hest|Örin drap hestinn hans, eða hæfði hann sjálfan eftir öðrum heimildum. Maðurinn gekkst við skotinu og það þótti Djengis Khan virðingarvert. Hann gaf honum nafnið Jebe, sem merkir ör eða örvaroddur.
+100|Er sagður hafa fæðst með blóðköggul í hnefanum|bloð,koggul,hnef,lof|Þetta stendur í Leynisögu Mongóla, elsta riti þeirra. Það þótti merki um að hann yrði mikill leiðtogi.
+85|Drap hálfbróður sinn|broð,bræðr|Hann var þá enn á barnsaldri og þeir höfðu rifist um veiði. Móðir hans varð æf þegar hún frétti það.
+85|Enginn veit hvar hann er grafinn|graf,groð,grof|Sagan segir að allir sem mættu líkfylgdinni hafi verið drepnir til að halda staðnum leyndum. Gröfin er oft talin nálægt fjallinu Burkhan Khaldun.
+85|Konunni hans var rænt og hann sótti hana aftur|borte,konunni,kona,konu,eiginkon|Merkítar rændu Börte skömmu eftir brúðkaupið. Hann fékk liðsauka frá bandamönnum og bjargaði henni nokkrum mánuðum síðar.
+85|Var fangi með tréok um hálsinn|þræl,fang,ok um hals,hals|Tayichiud-ættin tók hann höndum þegar hann var unglingur. Hann rotaði vörðinn með okinu og faldi sig í á.
+60|Hét upphaflega Temújin|temu,temj|Hann var nefndur eftir Tatara sem faðir hans hafði tekið til fanga. Titilinn Djengis Khan fékk hann árið 1206.
+60|Kom á hraðvirku póstkerfi|post,sendib,boðber,yam|Riðið var milli áningarstaða þar sem beið óþreyttur hestur. Boð gátu borist yfir 200 kílómetra á dag.
+60|Leyfði öll trúarbrögð|trua,truf,umburð|Prestar og munkar margra trúarbragða voru undanþegnir skatti. Sjálfur tilbað hann himininn eins og aðrir Mongólar.
+60|Pabba hans var byrlað eitur|eitr,eitur,byrlað,pabb,faðir,foður|Tatarar eitruðu fyrir Yesügei þegar drengurinn var átta eða níu ára. Ættin yfirgaf þá fjölskylduna og hún lifði á rótum og fiski.
+60|Var afi Kúblaí Khans|kubla,kubil,afi,sonarson|Kúblaí lauk við að leggja Kína undir Mongóla og stofnaði Yuan-ættina. Marco Polo sagðist hafa starfað hjá honum.
+60|Raðaði í stöður eftir getu en ekki ætt|getu,verðleik,hæfil|Hann braut upp ættbálkana og blandaði þeim saman í herdeildir. Þannig urðu menn tryggir honum en ekki ættinni.
+60|Lét Mongóla taka upp ritmál|ritmal,letur,skrift,stafrof|Letrið var fengið frá Úígúrum. Það er skrifað lóðrétt og er enn notað í Innri-Mongólíu.
+60|Risastór stytta af honum er í Mongólíu|stytt|Hún er 40 metra há og úr ryðfríu stáli, skammt frá Úlan Bator. Þar situr hann á hesti og hægt er að fara upp í höfuð hestsins.
+60|Dó í herför árið 1227|1227,hestbak,datt|Hann átti þá í stríði við Tangúta í norðvesturhluta Kína. Sumar heimildir segja að hann hafi fallið af hesti en dánarorsökin er óviss.
+30|Sameinaði ættbálka Mongóla|samein,ættbalk|Hann var útnefndur stórkhan á þingi árið 1206. Áður höfðu ættbálkarnir barist hver við annan kynslóðum saman.
+30|Stofnaði stærsta samfellda landveldi sögunnar|stærst,veldi,heimsv|Það varð stærst eftir hans dag, um 24 milljónir ferkílómetra. Breska heimsveldið varð stærra en það var dreift um allan heim.
+30|Var með her bogmanna á hestbaki|hest,bog,riddar|Hver hermaður hafði nokkra hesta til skiptanna. Þeir gátu skotið í allar áttir á fullri ferð.
+30|Lagði undir sig hluta af Kína|kina,peking|Hann náði borginni sem nú heitir Peking árið 1215. Barnabörn hans luku við að leggja landið undir sig.
+30|Var þekktur fyrir grimmd|grimm,milljon,slatr,vond|Borgum sem gáfust upp var oft hlíft en hinum var eytt. Tölur um mannfall eru mjög á reiki en skipta líklega milljónum.
+10|Var Mongóli|mong|Hann fæddist um 1162 nálægt ánni Onon. Andlit hans er á mongólskum peningaseðlum.
+10|Var stríðsherra|strið,herfor,hersh,keisar,leiðtog,hofðing,khan|Orðið khan merkir höfðingi eða konungur. Ríki hans náði við dauða hans frá Kyrrahafi að Kaspíahafi.` },
+{ n: "Kristófer Kólumbus", h: "https://en.wikipedia.org/wiki/Christopher_Columbus", l: `100|Notaði tunglmyrkva til að hræða heimamenn til að gefa sér mat|myrkv,almanak|Hann var strand á Jamaíku árið 1504 og fann myrkvann í almanaki. Hann sagði að guð sinn væri reiður og heimamenn komu hlaupandi með mat.
+100|Taldi sig hafa séð hafmeyjar|hafmey,sæky|Þetta var í janúar 1493 og hann skrifaði að þær væru ekki eins fallegar og af væri látið. Líklega voru þetta sækýr.
+100|Hélt að jörðin væri eins og pera í laginu|peru,pera,perul|Þetta skrifaði hann í þriðju ferðinni árið 1498. Hann taldi jarðnesku paradísina vera á toppnum, þar sem peran mjókkar.
+85|Var fluttur heim í hlekkjum|hlekk,handtek,fang,jarn|Hann var landstjóri á Hispaníólu og var handtekinn árið 1500 eftir kvartanir um harðstjórn. Konungshjónin slepptu honum en hann fékk ekki embættið aftur.
+85|Gæti hafa komið til Íslands|island|Sonur hans hafði eftir honum í ævisögu að hann hefði siglt norður fyrir eyjuna Thule 1477. Fræðimenn deila um hvort hann átti við Ísland og hvort sagan er sönn.
+85|Laug að áhöfninni um hversu langt þeir hefðu siglt|laug,lygi,falsað,dagbok,ahofn|Hann skráði réttar vegalengdir hjá sér en sagði áhöfninni lægri tölur. Þannig vildi hann koma í veg fyrir hræðslu og uppreisn.
+85|Bein hans voru flutt yfir Atlantshaf eftir dauða hans|bein,likams,grafinn,grof,sevil|Þau fóru frá Spáni til Hispaníólu, Kúbu og aftur til Sevilla. Dóminíska lýðveldið segist líka eiga bein hans.
+60|Hélt að jörðin væri miklu minni en hún er|minni,ummal,reikn|Hann taldi að um 4.400 kílómetrar væru frá Kanaríeyjum til Japans. Rétt tala er um 20.000 kílómetrar.
+60|Hélt að hann hefði komist til Asíu|asi,indi,indl,helt|Hann hélt því fram til dauðadags. Þess vegna kallaði hann íbúana indíána.
+60|Portúgalskonungur hafnaði honum fyrst|portug,hafnað|Sérfræðingar Jóhannesar II töldu réttilega að hann vanmæti fjarlægðina. Hann leitaði þá til Spánar og beið þar í mörg ár eftir svari.
+60|Santa María strandaði á jólum|strand,jol|Skipið tók niðri við Hispaníólu á jóladag 1492. Úr viðnum var reist virki sem fékk nafnið La Navidad, eða jólin.
+60|Fór í fjórar ferðir|fjorar,fjorum,4 ferð|Hann fór 1492, 1493, 1498 og 1502. Í annarri ferðinni var hann með 17 skip og yfir þúsund manns.
+60|Kom aldrei til Norður-Ameríku|aldrei,norður am,meginland|Hann sigldi um Karíbahafið og kom að strönd Mið- og Suður-Ameríku. Bandaríkjamenn halda samt upp á daginn hans í október.
+60|Kólumbía heitir eftir honum|kolumbia,columbia,land heit|Hann kom þangað aldrei sjálfur. Höfuðborg Bandaríkjanna er líka í umdæmi sem er kennt við hann, District of Columbia.
+60|Er tengdur sögunni um eggið|egg|Hann á að hafa skorað á menn að láta egg standa upp á endann og braut svo undan því. Sama saga var áður sögð um arkitektinn Brunelleschi.
+60|Kom illa fram við frumbyggja og hneppti þá í þrældóm|þræl,frumbygg,grimm,harðstj|Hann sendi hundruð Taíno-manna sem þræla til Spánar. Stærstur hluti íbúa Hispaníólu dó á fáum áratugum, einkum úr sjúkdómum.
+30|Sigldi á Ninu, Pintu og Santa Maríu|nina,ninu,pint,santa mar,þrju skip,þremur skip|Um 90 manns voru í fyrstu ferðinni. Santa María var stærst en Nina var í mestu uppáhaldi hjá honum.
+30|Ísabella og Ferdinand kostuðu ferðina|isabel,ferdin,spann,spæn,spanar|Þau höfðu þá nýlokið við að vinna Granada af márum. Hann fékk loforð um aðalstign og tíund af öllum auði sem fyndist.
+30|Var frá Genúa|genua,genova,ital|Hann fæddist þar um 1451 og var sonur vefara. Borgin var þá sjálfstætt lýðveldi.
+30|Sigldi yfir Atlantshafið 1492|1492,atlants|Hann lagði af stað frá Palos 3. ágúst og sá land 12. október. Hann fyllti á vistir á Kanaríeyjum á leiðinni.
+30|Tók fyrst land á Bahamaeyjum|baham,san salv,karib|Heimamenn kölluðu eyjuna Guanahani en hann gaf henni nafnið San Salvador. Ekki er alveg víst um hvaða eyju er að ræða.
+30|Leifur Eiríksson var á undan honum|leif,vikin,undan|Leifur kom til Vínlands um árið 1000. Minjar um norræna menn fundust á Nýfundnalandi árið 1960.
+10|Fann Ameríku|amerik,nyja heim|Þar bjuggu þá þegar tugir milljóna manna. Ameríka heitir hins vegar eftir Amerigo Vespucci.
+10|Var sæfari|sæfar,landkonn,sigldi,sjom,skip,sigling|Hann fór ungur á sjó og sigldi bæði um Miðjarðarhaf og til Vestur-Afríku. Hann dó í Valladolid á Spáni 1506.` },
+{ n: "Michelangelo", h: "https://en.wikipedia.org/wiki/Michelangelo", l: `100|Falsaði forngrip og seldi kardínála|fals,fornan,forngr,kardin,kupid,amor|Hann gerði sofandi Kúpíd um 1496 og verkið var látið líta út fyrir að vera fornt. Kardínálinn komst að svikunum en hreifst af hæfileikunum og bauð honum til Rómar.
+100|Málaði gagnrýnanda sinn í helvíti með asnaeyru|asna,gagnryn,biagio,helviti|Biagio da Cesena, siðameistari páfa, kvartaði yfir nektinni í Dómsdegi. Páfi á að hafa svarað að hann réði engu í helvíti og gæti því ekki hjálpað.
+100|Svaf í stígvélunum svo húðin losnaði með þeim|stigv,skom,huð,klofh|Ævisöguritarinn Condivi, sem þekkti hann vel, segir frá þessu. Hann bjó afar fátæklega þótt hann væri vellauðugur.
+85|Nefbrotnaði í slagsmálum við annan listamann|nef|Pietro Torrigiano kýldi hann þegar þeir voru unglingar við nám í Flórens. Nefið var skakkt alla ævi.
+85|Gerði styttu af Móse með horn|horn,mose|Í latnesku Biblíunni stóð að Móse hefði verið hyrndur þegar hann kom af fjallinu. Það er líklega þýðingarvilla, því hebreska orðið getur líka merkt geislandi.
+85|Krufði lík til að læra líffærafræði|kruf,lik,liffær|Hann fékk að gera það í klaustursjúkrahúsi í Flórens um 18 ára aldur. Hann þakkaði fyrir sig með útskornum krossi.
+85|Föt voru máluð yfir nektina í verki eftir hann|nekt,nakin,berrass,foto,fikj,buxur,buxna|Þetta var í Dómsdegi, skömmu eftir dauða hans. Málarinn Daniele da Volterra fékk viðurnefnið buxnagerðarmaðurinn fyrir vikið.
+60|Áritaði bara eitt verk|arita,undirskr,merkti|Það er Pietà. Sagan segir að hann hafi heyrt gesti eigna hana öðrum og laumast inn um nótt til að höggva nafnið sitt í hana.
+60|Málaði Sixtínsku kapelluna standandi en ekki liggjandi|stand,liggj,la ekki|Hann stóð á palli og reigði höfuðið aftur. Hann orti gamanljóð um hvernig málningin lak framan í hann.
+60|Var skáld og orti ljóð|ljoð,skald,orti,sonn|Um 300 kvæði eru til eftir hann. Mörg þeirra eru ástarljóð til vinar hans, Tommaso dei Cavalieri.
+60|Varð 88 ára|88,gamall|Hann vann nánast til síðasta dags og dó 1564. Meðalævi var þá margfalt styttri.
+60|Hannaði hvolfþak Péturskirkjunnar|hvolf,petursk,peturs,arkit|Hann tók við verkinu 71 árs og vildi ekki laun fyrir. Hvolfið var klárað 1590, eftir dauða hans.
+60|Leit á sig sem myndhöggvara en ekki málara|ekki malar,frekar,leit a sig|Hann reyndi að komast undan því að mála Sixtínsku kapelluna. Hann grunaði keppinauta sína um að hafa stungið upp á sér til að láta sér mistakast.
+60|Var keppinautur Leonardos da Vinci|leonard,vinci,keppin|Þeir áttu að mála orustumyndir hvor á sinn vegginn í ráðhúsi Flórens um 1504. Hvorugur lauk við sína.
+60|Bjó hjá Medici-ættinni|medic|Lorenzo hinn glæsti tók hann inn á heimilið um 15 ára aldur. Seinna gerði hann grafhýsi fyrir ættina.
+60|Málaði Dómsdag|domsdag|Myndin er á altarisveggnum í Sixtínsku kapellunni og var klár 1541. Hann er talinn hafa málað sjálfan sig sem fletta húð í henni.
+30|Gerði styttuna af Davíð|david,davið|Hún er rúmir fimm metrar á hæð og var tilbúin 1504. Hann hjó hana úr marmarablokk sem aðrir höfðu gefist upp á.
+30|Gerði Pietà|piet|Hún sýnir Maríu með Krist látinn í fanginu og er í Péturskirkjunni. Maður réðst á hana með hamri 1972 og hún er nú á bak við gler.
+30|Málaði Sköpun Adams|adam,skopun,fing|Guð og Adam teygja sig hvor í annan en snertast ekki. Myndin er miðja vegu í lofti Sixtínsku kapellunnar.
+30|Er frá Flórens|flor,firenz,toskan|Hann fæddist í Caprese 1475 en ólst upp í Flórens. Þar er hann líka grafinn, í kirkjunni Santa Croce.
+30|Ein af Ninja-skjaldbökunum heitir eftir honum|ninja,skjaldb,turtle|Hann er sá með appelsínugula grímu. Hinir eru Leonardo, Donatello og Raphael.
+10|Málaði loftið í Sixtínsku kapellunni|sixt,sist,loft,kapell|Hann vann verkið 1508–1512 fyrir Júlíus II páfa. Þar eru yfir 300 persónur.
+10|Var listamaður á endurreisnartímanum|listam,malari,malað,endurr,myndhog,stytt|Hann var kallaður hinn guðdómlegi þegar í lifanda lífi. Tvær ævisögur komu út um hann áður en hann dó.
+10|Var ítalskur|ital|Hann hét fullu nafni Michelangelo di Lodovico Buonarroti Simoni. Ítalía var þá skipt í mörg ríki.` },
+{ n: "Marteinn Lúther", h: "https://en.wikipedia.org/wiki/Martin_Luther", l: `100|Er sagður hafa hent blekbyttu í djöfulinn|blek,djofl,djoful,kolsk,satan|Þetta átti að gerast í Wartborgarkastala. Gestir sáu lengi blekblett á veggnum og hann var víst endurnýjaður reglulega.
+100|Hjálpaði nunnum að flýja í síldarvagni|sild,tunn,vagn,nunnur,nunnum+flyj,smygl|Tólf nunnur sluppu úr klaustri um páskana 1523 með fisksala. Lúther fann eiginmenn handa flestum þeirra og giftist sjálfur þeirri síðustu.
+100|Kvartaði undan hægðatregðu í bréfum|hægð,harðlif,kloset,kuk,salern|Hann skrifaði vinum sínum opinskátt um þetta frá Wartborg árið 1521. Hann sagðist líka hafa fengið mikilvæga hugljómun í turni þar sem salernið var líklega.
+85|Var rænt af eigin bandamanni|rænt,ran,brottn|Friðrik vitri kjörfursti lét setja ránið á svið eftir ríkisþingið í Worms 1521. Þannig komst Lúther í öruggt skjól.
+85|Faldi sig sem riddarinn Jörg|jorg,riddar,dulbu,dulnefn|Hann lét sér vaxa hár og skegg í Wartborgarkastala. Þar var hann í um tíu mánuði.
+85|Varð munkur eftir að elding sló niður hjá honum|elding,þrum,oveð|Hann var hræddur um líf sitt sumarið 1505 og hét heilagri Önnu að ganga í klaustur. Hann stóð við það tveimur vikum síðar.
+85|Kveikti í bréfi frá páfa|brennd,brenndi,kveikt,bulla,bref|Páfi hótaði honum bannfæringu árið 1520 og gaf honum 60 daga. Lúther brenndi bréfið opinberlega í Wittenberg.
+85|Konan hans bruggaði bjór|bjor,brugg|Katrín stýrði stóru heimili í gömlu klaustri, með búskap og leigjendum. Lúther lofaði bjórinn hennar í bréfum.
+60|Giftist nunnu|nunn,katr,gift,kvænt,bora|Hún hét Katrín frá Bora og þau giftust 1525. Brúðkaup fyrrverandi munks og nunnu þótti hneyksli.
+60|Þýddi Biblíuna á þýsku|þydd,bibli|Hann þýddi Nýja testamentið á um ellefu vikum í Wartborg. Þýðingin átti stóran þátt í að móta þýskt ritmál.
+60|Var bannfærður af páfa|bannf,pafi,pafa,leo|Leó X páfi gerði það í janúar 1521. Banninu hefur aldrei verið aflétt formlega.
+60|Á að hafa sagt: hér stend ég og get ekki annað|her stend,worms,get ekki|Hann neitaði að draga orð sín til baka frammi fyrir keisaranum í Worms 1521. Óvíst er að hann hafi sagt nákvæmlega þetta.
+60|Samdi sálma|salm,borg,tonl,song|Frægastur er Vor guð er borg á bjargi traust. Hann vildi að söfnuðurinn syngi sjálfur og á sínu máli.
+60|Skrifaði ljót rit gegn gyðingum|gyðing|Þekktast er rit frá 1543 þar sem hann hvatti til að brenna samkunduhús. Nasistar notuðu það síðar í áróðri.
+60|Pabbi hans vildi að hann yrði lögfræðingur|logfræð,pabbi,faðir|Faðir hans rak koparbræðslur og hafði kostað hann til náms. Hann varð æfur þegar sonurinn gekk í klaustur.
+60|Prentlistin breiddi út hugmyndir hans|prent,gutenb,bækl|Ritin hans dreifðust um Þýskaland á fáum vikum. Á fyrstu árum siðaskiptanna var hann langmest prentaði höfundur landsins.
+30|Hengdi upp 95 greinar|95,greinar,kirkjuh,kirkjud,negl|Það var 31. október 1517 í Wittenberg. Hann sendi þær örugglega í bréfi en deilt er um hvort hann negldi þær á hurðina.
+30|Mótmælti sölu aflátsbréfa|aflat|Fólki var sagt að með kaupunum mætti stytta tímann í hreinsunareldinum. Peningarnir fóru meðal annars í að byggja Péturskirkjuna.
+30|Kenndi í Wittenberg|wittenb,haskol,professor|Hann var þar prófessor í guðfræði frá 1512 til æviloka. Hann er grafinn í Hallarkirkjunni þar.
+30|Martin Luther King heitir eftir honum|king|Faðir Kings hét Michael og skipti um nafn á þeim feðgum eftir ferð til Þýskalands 1934.
+30|Íslenska þjóðkirkjan er kennd við hann|island,þjoðkirk,lutersk,luthersk|Siðaskiptin gengu í gegn á Íslandi um 1550 þegar Jón Arason var hálshöggvinn. Nýja testamenti Odds Gottskálkssonar kom út 1540.
+30|Var munkur|munk,klaust|Hann var í Ágústínusarreglunni í Erfurt frá 1505. Hann fastaði og vakti svo stíft að hann taldi það hafa skaðað heilsuna.
+10|Kom siðaskiptunum af stað|siðask,siðb,motmæl|Upp úr þeim klofnaði vesturkirkjan í kaþólska og mótmælendur. Trúarstríð geisuðu í Evrópu í meira en öld.
+10|Var þýskur|þysk,þyska|Hann fæddist í Eisleben 1483 og dó í sama bæ 1546. Hann kom þangað aftur til að miðla málum í deilu.
+10|Var prestur og guðfræðingur|prest,guðfr,kirkj,kristin|Hann var vígður 1507. Hann taldi að menn frelsuðust fyrir trú en ekki góðverk.` },
+{ n: "Elísabet I", h: "https://en.wikipedia.org/wiki/Elizabeth_I", l: `100|Guðsonur hennar smíðaði vatnsklósett handa henni|kloset,salern,harington|John Harington lýsti því í bók 1596 og setti eitt upp í Richmondhöll. Uppfinningin sló ekki í gegn fyrr en tæpum tveimur öldum síðar.
+100|Skrifaðist á við Ívan grimma|ivan,russ|Hann stakk upp á bandalagi og hæli hvort hjá öðru ef illa færi. Þegar svörin voru loðin skrifaði hann móðgandi bréf árið 1570.
+100|Bannaði venjulegu fólki að klæðast purpura|purpur,klæð,foto,banna+fot,lit|Lög frá 1574 sögðu hverjir máttu ganga í hvaða efnum og litum. Purpurasilki var aðeins fyrir konungsfjölskylduna.
+85|Var með svartar tennur af sykuráti|tenn,tonn,sykur,nammi|Þýskur gestur lýsti tönnunum þegar hún var 65 ára. Sykur var munaðarvara og því voru skemmdar tennur merki um auð.
+85|Málaði andlitið hvítt með blýfarða|farð,bly,hvit,andlit,malning,malað|Hún fékk bólusótt 1562 og var næstum dáin. Farðinn er talinn hafa átt að fela örin eftir hana.
+85|Sat í fangelsi í Tower|tower,fangel,fangi,turn|María systir hennar lét loka hana þar inni 1554, grunaða um uppreisn. Hún var svo í stofufangelsi í um það bil ár.
+85|Sagðist hafa hjarta konungs í veikburða líkama|hjarta,ræðu,ræða,tilbury,líkam|Þetta sagði hún við herinn í Tilbury 1588 þegar innrásar Spánverja var vænst. Textinn er þekktur úr bréfi sem er skrifað síðar.
+60|Mamma hennar var hálshöggvin|anna bol,anne bol,onnu bol,boleyn,mamma,moðir|Anna Boleyn var tekin af lífi 1536 þegar Elísabet var tveggja ára. Elísabet var þá lýst óskilgetin.
+60|Lét taka Maríu Stúart af lífi|stuart,skotadr,skota|María var frænka hennar og hafði verið í haldi í 19 ár. Hún var tekin af lífi 1587 fyrir aðild að samsæri.
+60|Aðlaði Francis Drake|drake,sjoræn|Hann hafði siglt umhverfis jörðina og rænt spænsk skip á leiðinni. Hann var sleginn til riddara um borð í skipi sínu 1581.
+60|Virginía í Bandaríkjunum heitir eftir henni|virgin|Nafnið vísar í meydrottninguna. Walter Raleigh reyndi að stofna þar nýlendu en íbúar Roanoke hurfu sporlaust.
+60|Var orðuð við Robert Dudley|dudley,leicester,elskh,kærast|Þau voru æskuvinir og hún kallaði hann augun sín. Dauði eiginkonu hans, sem féll niður stiga 1560, vakti miklar grunsemdir.
+60|Talaði mörg tungumál|tungum,latin,fronsk|Hún þýddi til dæmis latneska höfunda sér til gamans. Hún svaraði pólskum sendiherra fullum hálsi á latínu árið 1597.
+60|Var síðasti Túdorinn|tudor,siðast|Ættin hafði setið á valdastóli frá 1485. Þegar hún dó tók Stúartættin við.
+60|Shakespeare var uppi á hennar dögum|shakesp,sjeiksp,leikh|Leikhópur hans sýndi við hirðina. Tímabilið er oft kallað gullöld enskrar leiklistar.
+60|Ríkti í 44 ár|44,45,fjorutiu|Hún tók við 25 ára gömul í nóvember 1558. Hún dó í mars 1603, 69 ára.
+60|Cate Blanchett lék hana í kvikmynd|blanch,judi,dench,kvikm,leikko|Myndirnar komu út 1998 og 2007. Judi Dench fékk Óskarsverðlaun fyrir að leika hana í um átta mínútur í Shakespeare in Love.
+30|Giftist aldrei og var kölluð meydrottningin|gift,mey,ogift,einhleyp|Hún sagðist gift Englandi. Biðlarnir voru margir, þar á meðal Filippus II Spánarkonungur og Eiríkur XIV Svíakonungur.
+30|Sigraði flotann ósigrandi|flot,osigrandi,spann,spæn,armad|Um 130 spænsk skip sigldu á móti Englandi 1588. Óveður á leiðinni heim eyðilagði fleiri skip en Englendingar.
+30|Var dóttir Hinriks VIII|hinrik,henry,dott|Hann hafði óskað sér sonar og fæðing hennar voru vonbrigði. Hún varð þriðja barn hans til að bera krúnuna.
+30|Tók við af Maríu blóðugu, systur sinni|mariu bl,maria bl,bloð,syst|María var hálfsystir hennar og kaþólsk. Hún lét brenna um 280 mótmælendur.
+30|Gerði England aftur að mótmælendaríki|motmæl,kirkj,truar,siðask|Hún varð æðsti stjórnandi ensku kirkjunnar 1559. Páfi bannfærði hana 1570.
+30|Var rauðhærð|rauð,har|Hárið erfði hún frá föður sínum. Þegar hún eltist gekk hún með rauðar hárkollur og átti þær í tugatali.
+10|Var drottning Englands|drottn,englan,ensk,bret|Hún réð yfir Englandi og Írlandi en ekki Skotlandi. Bretland varð ekki til sem eitt ríki fyrr en 1707.` },
+{ n: "Galileo Galilei", h: "https://en.wikipedia.org/wiki/Galileo_Galilei", l: `100|Fingur hans er til sýnis á safni|fing,putt|Aðdáandi tók fingur af líkinu þegar það var flutt til 1737. Hann er nú undir glerkúlu í Galileo-safninu í Flórens ásamt tveimur öðrum og tönn.
+100|Sendi uppgötvanir sínar út sem stafarugl|stafar,dulm,rugl,anagr|Þannig gat hann sannað síðar að hann hefði verið fyrstur án þess að segja strax hvað hann sá. Kepler reyndi að ráða eina þrautina og fékk ranga lausn.
+100|Hélt að hringir Satúrnusar væru tvö tungl eða eyru|eyru,saturn,hringi,hringir|Hann sá hringina 1610 en sjónaukinn var ekki nógu góður. Tveimur árum síðar sneru þeir röndinni að jörðu og hann skildi ekkert í því að þeir voru horfnir.
+85|Páfi viðurkenndi mistökin rúmum 350 árum síðar|350,1992,johannes pall,viðurkenn,afsok|Jóhannes Páll II lýsti því yfir 1992 að dómararnir hefðu haft rangt fyrir sér. Nefnd hafði þá skoðað málið í meira en áratug.
+85|Lagði orð páfa í munn einfeldnings|einfeld,simplic,kjana,heimsk|Persónan í bókinni frá 1632 hét Simplicio. Úrbanus VIII páfi hafði verið vinur hans en tók þetta óstinnt upp.
+85|Nefndi tungl eftir Medici-ættinni til að fá vinnu|medic|Hann kallaði tungl Júpíters Medici-stjörnurnar árið 1610. Skömmu síðar var hann ráðinn til hirðarinnar í Flórens.
+85|Geimfari prófaði kenningu hans á tunglinu|geimf,apoll,hamar,hamri,fjoð|David Scott lét hamar og fjöður falla samtímis í Apollo 15 árið 1971. Þau lentu á sama tíma því þar er ekkert loft.
+60|Dætur hans urðu nunnur|nunn,dætur,dott|Hann eignaðist þrjú börn með Marinu Gamba en þau giftust ekki. Bréfin frá eldri dótturinni, Maríu Celeste, eru varðveitt.
+60|Pabbi hans var tónlistarmaður|pabbi,faðir,tonl,lutu|Vincenzo Galilei lék á lútu og skrifaði um tónfræði. Hann gerði tilraunir með strengi og sonurinn er talinn hafa lært af því.
+60|Varð blindur|blind,sjonin|Hann missti sjónina að fullu um 1638. Það var ekki vegna sólarinnar heldur líklega vegna augnsjúkdóma.
+60|Hætti í læknanámi|lækn|Faðir hans vildi að hann yrði læknir. Hann heillaðist af stærðfræði í Písa og hætti án þess að ljúka prófi.
+60|Er sagður hafa sagt: hún snýst nú samt|snyst,snyr,samt|Hann átti að hafa muldrað þetta eftir að hann afneitaði kenningunni 1633. Setningin sést fyrst á prenti meira en öld síðar.
+60|Var í stofufangelsi síðustu árin|stofuf,fangel,dæmd|Hann var dæmdur 1633 og bjó lengst af eftir það undir eftirliti í Arcetri við Flórens. Þar skrifaði hann eitt mikilvægasta rit sitt um eðlisfræði.
+60|Fann fjögur tungl Júpíters|jupit,tungl jup,fjogur tungl,evropa,io,ganym|Hann sá þau í janúar 1610 og heita þau nú Íó, Evrópa, Ganýmedes og Kallistó. Þau sönnuðu að ekki snerist allt um jörðina.
+60|Sá fjöll og gíga á tunglinu|fjoll,giga,giga a tung|Áður töldu menn að tunglið væri slétt og fullkomin kúla. Hann mat hæð fjallanna út frá skuggunum.
+60|Dó sama ár og Newton fæddist|newton|Það var árið 1642 eftir gamla enska tímatalinu. Samkvæmt okkar tímatali fæddist Newton þó í janúar 1643.
+60|Rannsakaði pendúla|pendul,ljosakr,sveifl|Sagan segir að hann hafi fengið hugmyndina af ljósakrónu í dómkirkjunni í Písa. Undir lok ævinnar hannaði hann gangverk fyrir pendúlklukku en smíðaði hana ekki.
+60|Er nefndur í Bohemian Rhapsody|bohem,queen,lag|Nafn hans er sungið á víxl í óperukaflanum. Gítarleikarinn Brian May er sjálfur stjarneðlisfræðingur.
+30|Bætti sjónaukann og beindi honum að himninum|sjonauk,kiki|Sjónaukinn var fundinn upp í Hollandi 1608. Hans besti stækkaði um það bil þrítugfalt.
+30|Sagði að jörðin snerist um sólina|sol,snuist,miðju,kopern|Kópernikus hafði sett kenninguna fram 1543. Galileo fann rök fyrir henni með sjónaukanum.
+30|Lenti í deilum við kirkjuna|kirkj,paf,rannsoknarr,truv|Rannsóknarrétturinn bannaði honum fyrst að halda fram sólmiðjukenningunni 1616. Bókin hans var bönnuð til 1835.
+30|Er sagður hafa látið kúlur falla úr turninum í Písa|pisa,turn,kulur,kulum|Lærisveinn hans, Viviani, sagði söguna eftir dauða hans. Flestir telja að tilraunin hafi verið hugsuð en ekki gerð þar.
+10|Var stjörnufræðingur|stjornuf,stjorn,geim|Hann lýsti því sem hann sá í Sendiboða stjarnanna 1610. Bókin gerði hann frægan um alla Evrópu.
+10|Var ítalskur|ital|Hann fæddist í Písa 1564, sama ár og Shakespeare. Hann er oftast nefndur skírnarnafni sínu.
+10|Var eðlisfræðingur og vísindamaður|eðlis,visind,stærðf|Einstein kallaði hann föður nútímavísinda. Hann lagði áherslu á mælingar og stærðfræði.` },
+{ n: "Loðvík XIV", h: "https://en.wikipedia.org/wiki/Louis_XIV", l: `100|Aðgerð á endaþarmi hans varð að tískubylgju|endaþ,rass,aðgerð,skurð,fistil|Læknirinn æfði sig á sjúklingum áður en hann skar konunginn 1686. Hirðmenn eru sagðir hafa beðið um sams konar aðgerð þótt ekkert amaði að þeim.
+100|Fæddist með tennur|tenn,tonn|Þær voru tvær og brjóstmæðurnar kvörtuðu sáran. Seinna missti hann flestar tennurnar og hluta af gómnum við tanndrátt.
+100|Kveikt var á gosbrunnunum í Versölum bara þegar hann gekk hjá|gosbr,flaut,blistr,vatn|Ekki var til nóg vatn til að hafa þá alla í gangi í einu. Garðyrkjumenn gáfu merki með flautu þegar konungur nálgaðist.
+85|Hirðmenn fylgdust með honum vakna og klæða sig|vakna,klæða,fotum,rum,hatta|Athöfnin fór fram á hverjum morgni og önnur á kvöldin. Það þótti mikill heiður að fá að rétta honum skyrtuna.
+85|Gekk í skóm með rauðum hælum|hæl,sko|Aðeins þeir sem voru í náðinni við hirðina máttu ganga á slíkum hælum. Hann var auk þess með háa hárkollu.
+85|Dansaði ballett|ballet,dans|Hann kom fram í tugum ballettverka. Hann stofnaði líka dansakademíu 1661 og þess vegna eru heitin í ballett á frönsku.
+85|Er sagður hafa baðað sig mjög sjaldan|bað,þvo,skit,lykt|Læknar töldu að vatn opnaði húðina fyrir sjúkdómum. Hann lét nudda sig með klútum og skipti oft um skyrtu.
+60|Varð konungur fjögurra ára|fjogurra,4 ara,barn|Faðir hans, Loðvík XIII, dó í maí 1643. Móðir hans, Anna af Austurríki, stýrði landinu með Mazarin kardínála.
+60|Giftist ástkonu sinni á laun|laun,maintenon,leynil,astkon|Madame de Maintenon hafði áður verið barnfóstra óskilgetinna barna hans. Þau giftust líklega 1683 en það var aldrei tilkynnt.
+60|Langafabarnið tók við af honum|langaf,barnab,loðvik xv,15|Sonur hans, sonarsonur og eldra langafabarn dóu öll á árunum 1711–1712. Loðvík XV var fimm ára þegar hann varð konungur.
+60|Louisiana heitir eftir honum|louis,luis|La Salle gaf svæðinu nafnið 1682. Það var þá miklu stærra en fylkið er nú og náði yfir allt vatnasvið Mississippi.
+60|Á að hafa sagt: ríkið, það er ég|rikið,etat|Hann er sagður hafa sagt þetta í þinginu í París 1655, þá 16 ára. Engin samtímaheimild styður það.
+60|Hrakti húgenotta úr landi|hugen,motmæl,nantes|Hann afturkallaði Nantes-tilskipunina 1685. Um 200.000 mótmælendur flúðu og tóku iðnþekkingu með sér.
+60|Var með hárkollu|harkoll,koll,harið|Hann fór snemma að missa hárið og var með tugi hárkollugerðarmanna í vinnu. Siðurinn breiddist út um alla Evrópu.
+60|Maðurinn með járngrímuna sat í fangelsi hans|grim,jarngr,bastil|Fanginn dó í Bastillunni 1703 og enginn veit með vissu hver hann var. Gríman var líklega úr svörtu flaueli en ekki járni.
+60|Studdi leikskáldið Molière|molier,leikskald,listam|Hann var guðfaðir fyrsta barns skáldsins. Molière hneig niður á sviði 1673 og konungur sá til þess að hann fengi kristilega greftrun.
+60|Dó úr drepi í fæti|drep,fæti,fot|Læknarnir töldu lengi að þetta væri þursabit. Hann dó 1. september 1715, fjórum dögum fyrir 77 ára afmælið.
+30|Var kallaður sólkonungurinn|solk,sol|Hann lék Apollon, guð sólarinnar, í ballett þegar hann var 14 ára. Sólin varð svo tákn hans um alla höllina.
+30|Lét byggja Versali|versa,holl|Þar var áður veiðihús föður hans. Hirðin flutti þangað 1682 og þúsundir manna bjuggu í höllinni.
+30|Ríkti í 72 ár|72,sjotiu,lengst|Enginn þjóðhöfðingi sem vitað er um með vissu hefur ríkt lengur. Elísabet II komst næst með rúm 70 ár.
+30|Var einvaldur|einv,einræð,valdam|Hann stjórnaði án forsætisráðherra frá 1661. Hann hélt aðlinum uppteknum við hirðina svo hann gerði ekki uppreisn.
+30|Háði mörg stríð|strið,erfðast,her|Hann er sagður hafa viðurkennt á dánarbeði að hafa elskað stríð um of. Frakkland var stórskuldugt þegar hann dó.
+10|Var konungur Frakklands|konung,frakk,fransk|Hann fæddist 1638 eftir að foreldrar hans höfðu verið gift í 23 ár án þess að eiga barn á lífi. Hann var því kallaður hinn guðgefni.` },
+{ n: "Pétur mikli", h: "https://en.wikipedia.org/wiki/Peter_the_Great", l: `100|Dró tennur úr hirðmönnum og safnaði þeim|tenn,tonn,tannl|Hann lærði þetta í Evrópuferðinni og bar oft töng á sér. Pokinn með tönnunum er enn til á safni í Sankti Pétursborg.
+100|Hélt brúðkaup fyrir tugi dverga|dverg|Hann lét safna saman um 70 lágvöxnum mönnum til Pétursborgar árið 1710. Hirðin sat umhverfis og hafði þá að skemmtun.
+100|Lagði hús í London í rúst með hjólbörukappakstri|hjolb,london,garð,rust,evelyn|Hann gisti í húsi rithöfundarins Johns Evelyn 1698. Hópurinn braut rúður, notaði málverk sem skotskífur og ók hjólbörum í gegnum limgerðið.
+85|Safnaði furðum, meðal annars fóstrum í krukkum|furð,krukk,fostr,kunstk,skrytn|Safnið heitir Kunstkamera og er fyrsta almenningssafn Rússlands. Gestum var boðið upp á veitingar til að fá þá til að koma.
+85|Lagði skatt á skegg|skegg|Þeir sem vildu halda skegginu borguðu árlega og fengu málmpening sem kvittun. Hann klippti sjálfur skeggið af hirðmönnum þegar hann kom heim 1698.
+85|Ferðaðist um Evrópu undir dulnefni|dulnef,dulbu,evropu,ferðað|Hann kallaði sig Mikhajlov í ferðinni 1697–1698. Dulargervið dugði illa því hann var rúmir tveir metrar á hæð.
+85|Vann í skipasmíðastöð í Hollandi|skipas,holl,smið,amster,zaandam|Hann vann þar í um fjóra mánuði sem smiður. Húsið sem hann gisti fyrst í, í Zaandam, er nú safn.
+85|Sonur hans dó eftir pyntingar|sonur,son,alex|Alexei flúði til Austurríkis en var lokkaður heim. Hann var dæmdur til dauða 1718 en lést í fangelsinu áður en dómnum var fullnægt.
+60|Var rúmir tveir metrar á hæð|havax,hæð,metr,stor,203|Hann er talinn hafa verið um 203 sentimetrar. Hann var þó með litla fætur og mjóar axlir miðað við hæðina.
+60|Stofnaði drykkjuklúbb sem gerði grín að kirkjunni|drykkj,klubb,fylli,drakk|Félagarnir báru kirkjulega titla og sá æðsti kallaðist fursta-páfi. Samkomurnar gátu staðið dögum saman.
+60|Lét Rússa taka upp nýtt tímatal|timatal,aramot,nyar,dagat|Árið 7208 frá sköpun heimsins varð að árinu 1700. Um leið færðist nýársdagur frá 1. september til 1. janúar.
+60|Seinni konan hans hafði verið þjónustustúlka|katrin,þjonust,þvott,kona,konu|Hún hét Marta og var bóndadóttir frá Eystrasaltslöndunum. Hún tók við af honum sem Katrín I árið 1725.
+60|Ríkti fyrst með hálfbróður sínum|bræðr,broð,ivan|Pétur var tíu ára og Ívan V fimmtán ára. Smíðað var tvöfalt hásæti með gati í bakinu svo hægt væri að hvísla að þeim.
+60|Sigraði Svía við Poltava|poltav,karl xii,karl 12|Orustan var árið 1709 og Karl XII Svíakonungur flúði til Tyrkjaveldis. Hún markaði endalok Svíþjóðar sem stórveldis.
+60|Stofnaði rússneska sjóherinn|sjoher,flota,flott,skip|Áhuginn kviknaði þegar hann fann gamlan enskan bát í skemmu. Báturinn er kallaður afi rússneska flotans.
+60|Fyrstur Rússa til að kalla sig keisara|fyrsti keis,fyrstur,titil,imper|Hann tók upp titilinn imperator árið 1721 eftir sigurinn á Svíum. Áður hétu rússneskir þjóðhöfðingjar tsarar.
+60|Skipaði Rússum að klæðast á vestrænan hátt|fot,foto,klæð,tisk|Brúður í nýju fötunum voru hengdar upp við borgarhliðin sem sýnishorn. Þeir sem komu inn í síðum kuflum voru sektaðir.
+30|Stofnaði Sankti Pétursborg|peturs,petersb|Borgin var reist á mýrlendi frá 1703 og þúsundir verkamanna dóu. Hún er kennd við Pétur postula en ekki hann sjálfan.
+30|Færði Rússland í nútímalegra horf|nutim,vestræn,umbæt,evropuv|Hann stofnaði skóla, einfaldaði stafrófið og kom á embættismannakerfi. Fyrsta rússneska dagblaðið kom út á hans dögum.
+30|Barðist lengi við Svía|svi,norðurl|Norðurlandaófriðurinn mikli stóð 1700–1721. Rússar fengu þá aðgang að Eystrasalti.
+30|Var af Romanov-ættinni|roman|Ættin ríkti frá 1613 til byltingarinnar 1917. Pétur var sonur Alexeis, annars tsarsins af ættinni.
+10|Var keisari Rússlands|keisar,tsar,russ|Hann réð landinu frá 1682 til dauðadags 1725. Ríkið náði þá þegar yfir Síberíu til Kyrrahafs.` },
+{ n: "Katrín II mikla", h: "https://en.wikipedia.org/wiki/Catherine_the_Great", l: `100|Keypti bókasafn heimspekings og leyfði honum að halda því|bokas,diderot,bokav|Denis Diderot vantaði peninga fyrir heimanmundi dóttur sinnar árið 1765. Katrín keypti safnið en bað hann að geyma það og borgaði honum laun sem bókaverði.
+100|Lét byggja rússíbana handa sér|russib,renni,sleð|Brautin var við höllina Oranienbaum og vagnarnir runnu niður hæðir á hjólum. Rússneskar ísrennibrautir eru oft taldar forverar rússíbana, þótt orðið sjálft komi úr dönsku, rutschebane.
+100|Lét bólusetja sig til að sýna að það væri óhætt|boluse,bolus,sprau|Enski læknirinn Thomas Dimsdale gerði það 1768 með efni úr bólusóttarsjúklingi. Hestvagnar biðu til að koma honum úr landi ef hún dæi.
+85|Hét alls ekki Katrín|sophi,sofi,soffi,het ekki,rettu nafni|Hún hét Sophie af Anhalt-Zerbst. Hún fékk nafnið Katrín þegar hún tók rétttrúnað 1744.
+85|Samdi leikrit og óperutexta|leikrit,oper,skrifað|Hún skrifaði á þriðja tug verka fyrir svið, meðal annars gamanleiki um hjátrú. Hún skrifaði líka endurminningar sínar.
+85|Fræg saga um hest og dauða hennar er uppspuni|hest|Óvinir hennar breiddu út alls kyns slúður um hana. Hún fékk í raun heilablóðfall og dó í rúmi sínu í nóvember 1796.
+85|Skrifaðist á við Voltaire|voltair|Þau skrifuðust á í um fimmtán ár en hittust aldrei. Hún keypti bókasafnið hans eftir að hann dó.
+60|Steypti eiginmanni sínum af stóli|steypt,valdar,petri iii,petur iii,petri 3,eiginm,manni sin,mannin|Pétur III hafði aðeins ríkt í sex mánuði árið 1762. Hann lést í haldi rúmri viku síðar og hún sagði hann hafa dáið úr magakveisu.
+60|Var í raun þýsk|þysk,þyskal,pruss|Hún fæddist í Stettin í Prússlandi 1729, þar sem nú er Szczecin í Póllandi. Hún lærði rússnesku á nóttunni og var alltaf með hreim.
+60|Stofnaði Hermitage-safnið|hermit,listas,malverk,safn|Það hófst með því að hún keypti málverkasafn frá Berlín árið 1764. Þar eru nú um þrjár milljónir gripa.
+60|Lagði Krímskaga undir Rússland|krim,svartah|Það gerðist 1783 eftir stríð við Tyrki. Rússar fengu þannig hafnir við Svartahaf.
+60|Tók þátt í að skipta Póllandi upp|poll,polsk|Rússland, Prússland og Austurríki skiptu landinu á milli sín í þremur áföngum. Eftir 1795 var Pólland ekki til á kortinu í 123 ár.
+60|Potemkíntjöldin eru kennd við tíma hennar|potemkintj,tjold,leiktj|Potemkin er sagður hafa reist gerviþorp til að heilla hana í ferð til Krímskaga 1787. Sagan er að mestu talin ýkjur.
+60|Bældi niður uppreisn Púgatsjovs|puga,uppreisn,bænd|Hann var kósakki sem þóttist vera Pétur III, látinn eiginmaður hennar. Hann var tekinn af lífi í Moskvu 1775.
+60|Stofnaði fyrsta ríkisskóla fyrir stúlkur í Rússlandi|stulkn,stelpu,skola,smoln|Smolníj-stofnunin í Pétursborg tók til starfa 1764. Hún var ætluð dætrum aðalsmanna.
+60|Átti marga elskhuga|elskh,astm,kærast,framhj|Um tólf eru þekktir með nafni. Þeir fengu gjarnan lönd og háar stöður að skilnaði.
+60|Rússar námu land í Alaska á hennar tíma|alask|Fyrsta varanlega byggðin var á Kodiak-eyju 1784. Rússar seldu Bandaríkjunum Alaska 1867.
+60|Páll sonur hennar tók við|pall,sonur,paul|Þau voru lítt hrifin hvort af öðru. Hann breytti lögunum svo konur gætu varla tekið við krúnunni og var svo myrtur 1801.
+60|Elle Fanning lék hana í þáttum|fanning,mirren,þætt,the great|Þættirnir heita The Great og fara mjög frjálslega með söguna. Helen Mirren lék hana í annarri þáttaröð 2019.
+30|Átti í sambandi við Potemkin|potem|Hann var hershöfðingi og helsti ráðgjafi hennar. Þau giftust hugsanlega á laun um 1774.
+30|Var upplýstur einvaldur|upplys,einv|Hún las heimspekinga Frakklands og samdi tillögur að nýjum lögum. Kjör bænda í ánauð versnuðu samt á hennar tíma.
+30|Stækkaði Rússland mikið|stækk,utþensl,land|Um 520.000 ferkílómetrar bættust við, sem er fimmfalt Ísland. Mest var það í suðri og vestri.
+30|Ríkti í 34 ár|34,lengi|Engin kona hefur ríkt lengur í Rússlandi. Hún tók við 33 ára og dó 67 ára.
+10|Var keisaraynja Rússlands|keisar,russ,drottn|Hún réð landinu 1762–1796. Fjórar konur ríktu í Rússlandi á 18. öld og hún var sú síðasta.` },
+{ n: "George Washington", h: "https://en.wikipedia.org/wiki/George_Washington", l: `100|Rak eitt stærsta viskíbrugghús landsins|viski,whisk,brugg,afeng|Skoski bústjórinn hans stakk upp á þessu. Árið 1799 voru framleiddir um 40.000 lítrar á búgarðinum Mount Vernon.
+100|Skilaði aldrei bókasafnsbók|bokas,skilað,bok|Hann fékk hana að láni í New York í október 1789. Safnið fékk annað eintak frá Mount Vernon árið 2010 og felldi niður sektina.
+100|Fékk asna að gjöf frá Spánarkonungi|asna,asni,muld|Asninn kom 1785 og hét Royal Gift. Washington notaði hann til að rækta múldýr sem breiddust út um landið.
+85|Gervitennurnar voru úr fílabeini og mannstönnum|tenn,tonn,gervit,tann,filab,flodh,tretenn,tretonn|Þær voru líka úr málmi en aldrei úr tré eins og oft er sagt. Bókhald hans sýnir að hann keypti tennur af þrælum.
+85|Læknar tóku úr honum mikið blóð rétt áður en hann dó|bloð,tappað,tæm,lækn|Hann fékk slæma hálsbólgu í desember 1799. Um 40% af blóðinu er talið hafa verið tekið á hálfum degi.
+85|Var ekki með hárkollu heldur púðraði hárið|harkol,puðr,harið,koll|Hann var rauðbrúnn á hár sem ungur maður. Hárið var tekið saman í tagl að aftan.
+85|Lét bólusetja herinn|boluse,bolus|Bólusótt drap fleiri hermenn en Bretar. Hann fyrirskipaði þetta 1777 og það er talið hafa skipt miklu í stríðinu.
+60|Sagan um kirsuberjatréð er uppspuni|kirsub|Ævisöguritarinn Mason Locke Weems bætti henni við 1806. Þar viðurkennir drengurinn að hafa höggvið tréð því hann geti ekki logið.
+60|Bjó aldrei í Hvíta húsinu|hvita hus|Hann valdi staðinn en John Adams flutti fyrstur inn árið 1800. Washington bjó í New York og Fíladelfíu sem forseti.
+60|Átti þræla|þræl|Yfir 300 þrælar voru á Mount Vernon þegar hann dó. Hann kvað á um í erfðaskrá að þeir sem hann átti sjálfur skyldu fá frelsi.
+60|Fór með herinn yfir Delaware-ána á jólanótt|delaw,jol|Þetta var 1776 og hermennirnir komu Hessum í Trenton að óvörum. Frægt málverk af ferðinni var málað í Þýskalandi 1851.
+60|Vildi ekki sitja þriðja kjörtímabilið|þriðja,kjort,tvo,hætti|Hann hætti 1797 og það varð að hefð. Franklin D. Roosevelt var sá eini sem rauf hana áður en hún varð að lögum 1951.
+60|Var kosinn með öllum atkvæðum kjörmanna|einrom,ollum atkv,atkvæð,kjorm|Það gerðist bæði 1789 og 1792. Enginn annar forseti hefur náð því.
+60|Var landmælingamaður|landmæl,kort|Hann byrjaði á því 16 ára og fékk opinbera stöðu 17 ára. Þannig kynntist hann landinu í vestri og keypti sér jarðir.
+60|Eignaðist engin börn sjálfur|born,barnl,barn|Hann ól upp tvö börn Mörthu konu sinnar og síðar tvö barnabörn hennar. Hann er stundum talinn hafa verið ófrjór eftir berkla.
+60|Bjó á Mount Vernon|mount v,vernon,virgin|Búgarðurinn er í Virginíu við Potomac-ána. Hann er grafinn þar og staðurinn er opinn gestum.
+60|Var giftur Mörthu|marth,mortu,morthu,gift,kona,konu|Hún var rík ekkja þegar þau giftust 1759. Hún fylgdi honum í vetrarbúðir hersins í stríðinu.
+30|Er á eins dollara seðlinum|dollar,seðl,seðil,pening|Myndin er eftir ófullgerðu málverki Gilberts Stuart. Hann er líka á 25 senta peningnum.
+30|Er á Rushmore-fjalli|rushm,fjall|Hann er þar með Jefferson, Roosevelt og Lincoln. Andlitin eru um 18 metra há og voru gerð 1927–1941.
+30|Höfuðborg Bandaríkjanna heitir eftir honum|hofuðb,washington d,borg|Hann valdi henni stað við Potomac-ána 1791. Ríkið Washington á vesturströndinni heitir líka eftir honum.
+30|Stýrði hernum í frelsisstríðinu|frelsis,sjalfst,hersh,hernum,breta,bretum|Hann var yfirhershöfðingi frá 1775. Bretar gáfust upp við Yorktown 1781.
+10|Var fyrsti forseti Bandaríkjanna|fyrsti,forset|Hann tók við embætti 30. apríl 1789 í New York. Hann vildi láta ávarpa sig einfaldlega herra forseti.
+10|Var bandarískur|bandar,amer|Hann fæddist í Virginíu 1732, sem var þá bresk nýlenda. Hann er kallaður faðir þjóðarinnar.` },
+{ n: "Mahatma Gandhi", h: "https://en.wikipedia.org/wiki/Mahatma_Gandhi", l: `100|Er frægur fyrir kjarnorkuárásir í tölvuleik|tolvul,civil,kjarn|Brandarinn er úr leikjaröðinni Civilization. Lengi var sagt að forritunarvilla ylli þessu en höfundurinn Sid Meier segir að hún hafi aldrei verið til.
+100|Tók þátt í fótboltafélögum í Suður-Afríku|fotbolt,fotb,knattsp|Félögin eru sögð hafa heitið Passive Resisters eftir baráttuaðferð hans. Leikirnir voru notaðir til að dreifa boðskapnum.
+100|Drakk geitamjólk þótt hann hefði heitið að hætta að drekka mjólk|geit,mjolk|Hann var fárveikur 1918 og neitaði mjólk. Konan hans benti á að heitið hefði snúist um kýr og hann lét undan en sá eftir því.
+85|Skrifaði Hitler bréf|hitler,bref|Hann ávarpaði hann sem vin og bað hann um að afstýra stríði í júlí 1939. Bresk yfirvöld hleyptu bréfinu ekki áfram.
+85|Fékk aldrei friðarverðlaun Nóbels|nobel,friðarv|Hann var tilnefndur fimm sinnum, síðast 1948, árið sem hann var myrtur. Þá voru verðlaunin ekki veitt og sagt að enginn lifandi maður verðskuldaði þau.
+85|Giftist 13 ára|13 ara,þrettan,gift,barnab,kvænt|Kasturba var á svipuðum aldri og hjónabandið var ákveðið af foreldrum. Hann gagnrýndi síðar barnabrúðkaup harðlega.
+85|Hitti Charlie Chaplin|chaplin|Þeir hittust í Lundúnum 1931 og Gandhi hafði aldrei séð mynd með honum. Þeir ræddu um vélar og áhrif þeirra á vinnandi fólk.
+60|Var hent út úr lest í Suður-Afríku|lest|Hann var með miða á fyrsta farrými 1893 en það var ætlað hvítum. Hann sagði atvikið hafa breytt lífi sínu.
+60|Var lögfræðingur|logfr,logm,london|Hann lærði í Lundúnum 1888–1891. Hann var svo feiminn að hann kom ekki upp orði þegar hann átti að yfirheyra vitni í Bombay.
+60|Bjó í Suður-Afríku í um 20 ár|suður af,suðuraf,afrik|Hann fór þangað 1893 til að sinna einu dómsmáli og var að mestu til 1914. Þar mótaði hann baráttuaðferð sína.
+60|Var grænmetisæta|grænm,kjot|Hann prófaði kjöt á laun sem unglingur og sagðist hafa dreymt jarmandi geit í maganum. Í Lundúnum gekk hann í félag grænmetisæta.
+60|Spann sjálfur þráð í fötin sín|spann,spuna,rokk,vef|Hann vildi að Indverjar hættu að kaupa breska vefnaðarvöru. Fyrsta útgáfa af fána hreyfingarinnar var með rokki.
+60|Fór í hungurverkföll|hungur,fasta,svelt|Hann fastaði á annan tug sinnum í baráttunni. Í janúar 1948 gerði hann það til að stöðva átök hindúa og múslima.
+60|Var myrtur 1948|myrt,skot,drep,1948|Nathuram Godse, þjóðernissinnaður hindúi, skaut hann á leið til bænastundar í Delí. Honum þótti Gandhi of hliðhollur múslimum.
+60|Var ekki skyldur Indiru Gandhi|indir,skyld|Hún var dóttir Nehrus og fékk nafnið frá manni sínum, Feroze Gandhi. Hún var forsætisráðherra Indlands í tæp 16 ár.
+60|Ben Kingsley lék hann í kvikmynd|kingsl,kvikm,biom,mynd|Myndin er frá 1982 og fékk átta Óskarsverðlaun. Um 300.000 manns komu fram í jarðarfararatriðinu.
+60|Afmælisdagur hans er alþjóðadagur|afmæl,2 okt,alþjoð|Alþjóðlegur dagur án ofbeldis er 2. október. Sameinuðu þjóðirnar ákváðu það 2007.
+30|Hét ekki Mahatma í raun|mahat,mohan,titil|Mahatma er heiðursheiti og merkir mikil sál. Hann hét Mohandas Karamchand Gandhi.
+30|Leiddi saltgönguna|salt,ganga,gong|Hann gekk um 390 kílómetra til sjávar 1930 til að mótmæla breskum saltskatti. Tugþúsundir voru handteknar í kjölfarið.
+30|Barðist fyrir sjálfstæði Indlands|sjalfst,bret,frelsi,nylend|Landið fékk sjálfstæði 1947 en var þá skipt í Indland og Pakistan. Hann var andvígur skiptingunni.
+30|Beitti friðsamlegri baráttu|frið,ofbeld,borgarar,ohlyð|Aðferðina kallaði hann satyagraha, sem merkir að halda fast í sannleikann. Hann hvatti fólk til að hlýða ekki ranglátum lögum.
+30|Er á indverskum peningaseðlum|seðl,pening,rupi|Hann hefur verið á öllum seðlum í almennri útgáfu frá 1996. Myndin er tekin af ljósmynd frá 1946.
+30|Var með kringlótt gleraugu og í lendaskýlu|glerau,lendask,lendak,skoll,klæð|Hann tók upp þann klæðnað 1921 til að sýna samstöðu með fátækum. Churchill kallaði hann hálfnakinn fakír.
+30|Var fyrirmynd Martins Luthers King|king,mandel,fyrirm|King fór til Indlands 1959 til að kynna sér aðferðir hans. Nelson Mandela nefndi hann líka sem fyrirmynd.
+10|Var indverskur|indv,indl|Hann fæddist í Porbandar í Gújarat 1869. Faðir hans var forsætisráðherra í litlu furstadæmi.
+10|Var friðarsinni og leiðtogi|leiðtog,friðars,barattu,stjornm|Hann er oft kallaður faðir indversku þjóðarinnar. Hann gegndi þó aldrei opinberu embætti.` },
+{ n: "Roald Amundsen", h: "https://en.wikipedia.org/wiki/Roald_Amundsen", l: `100|Ísbjörn réðst á hann|isbj,bjorn,birn|Birnan var með hún og kom að honum við skipið Maud haustið 1918. Hundurinn hans dró athygli hennar frá honum og hann slapp með djúp sár á bakinu.
+100|Fékk fyrsta flugskírteini almenns borgara í Noregi|flugsk,flugmann,flugp,flugprof|Það var árið 1914. Hann keypti sér líka flugvél en gaf hernum hana þegar fyrri heimsstyrjöldin hófst.
+100|Svaf við opinn glugga sem strákur til að herða sig|glugga,gluggi,herða,kuld|Hann vildi venjast kulda því hann ætlaði að verða heimskautafari. Mamma hans hélt að hann væri bara hrifinn af fersku lofti.
+85|Borðaði sleðahundana sína á leiðinni|borð,ataði,atu,slatr/at,eta+hund|Lagt var af stað í lokaferðina með 52 hunda og 11 komu til baka. Flestir voru felldir á fyrir fram ákveðnum stað til matar.
+85|Sagði áhöfninni ekki að þeir væru á leið á suðurpólinn|ahofn,leynd,laug,madeir,sagði ekki|Allir héldu að stefnan væri á norðurpólinn. Hann sagði frá því við Madeira og sendi Scott skeyti um að hann væri á leiðinni.
+85|Skildi eftir bréf handa Scott á pólnum|bref,hakon|Hann bað Scott að koma bréfi til Hákonar Noregskonungs ef hann færist sjálfur á heimleiðinni. Bréfið fannst síðar í síðustu tjaldbúðum Scotts.
+85|Lærði af Inúítum að klæða sig|inuit,eskim,netsil,skinn,klæð|Hann dvaldi í tvo vetur hjá Netsilik-fólki í Norður-Kanada. Hann lærði að nota hreindýraskinn og stýra hundasleðum.
+85|Varð gjaldþrota|gjaldþ,skuld,blank,fatæk|Það gerðist um 1924 eftir misheppnaða flugleiðangra. Auðmaðurinn Lincoln Ellsworth bjargaði næstu ferð.
+60|Hvarf við leit að öðrum landkönnuði|hvarf,leit,nobil,tynd,flugsl|Hann fór í júní 1928 í flugvél að leita að Ítalanum Umberto Nobile. Nobile bjargaðist en vél Amundsens fannst aldrei.
+60|Flaug yfir norðurpólinn í loftskipi|loftsk,norge,norðurp,flaug|Skipið hét Norge og ferðin var farin í maí 1926 með Nobile. Þetta er oft talið fyrsta óumdeilda ferðin á pólinn.
+60|Sigldi fyrstur Norðvesturleiðina|norðvest|Hann fór á litla skipinu Gjøa 1903–1906 norður fyrir Ameríku. Margir höfðu farist við að reyna þetta á undan honum.
+60|Hætti í læknanámi|lækn|Hann hafði lofað mömmu sinni að verða læknir. Hann hætti um leið og hún dó, 21 árs gamall.
+60|Notaði skipið Fram|fram|Fridtjof Nansen lánaði honum það. Skipið er nú til sýnis á safni í Ósló.
+60|Giftist aldrei|gift,kvænt,einhleyp,ogift,okvænt|Hann átti þó í samböndum við giftar konur. Hann tók líka að sér um tíma tvær stúlkur frá austasta hluta Síberíu.
+60|Var í fyrsta leiðangrinum sem hafði vetursetu á Suðurskautinu|belgic,vetur|Skipið Belgica festist í ís 1898 og áhöfnin fékk skyrbjúg. Hann og læknirinn Frederick Cook fengu menn til að borða ferskt sela- og mörgæsakjöt.
+60|Rannsóknarstöð á suðurpólnum heitir eftir honum|stoð,rannsoknars|Hún heitir Amundsen-Scott og er bandarísk. Þar hefur verið búið samfellt frá 1956.
+60|Komst á pólinn 14. desember 1911|1911,14 des,desem|Fimm menn komust þangað saman. Scott kom fimm vikum síðar, 17. janúar 1912.
+30|Vann kapphlaupið við Scott|scott,kapphl,skott,enskur|Scott og fjórir félagar hans dóu allir á bakaleiðinni. Amundsen sagðist mundu hafa gefið frá sér frægðina til að fá hann aftur.
+30|Notaði hundasleða|hund,sleð|Scott treysti á vélsleða, smáhesta og að menn drægju sleðana sjálfir. Hundarnir réðu miklu um að Amundsen varð á undan.
+30|Fór um á skíðum|skið|Ólafur Bjaaland, sem var með í för, var skíðameistari. Hann heflaði sleðana á leiðinni til að létta þá.
+30|Skildi eftir tjald og norska fánann|tjald,fan|Tjaldið var kallað Polheim. Það er enn á staðnum en grafið undir marga metra af snjó.
+10|Komst fyrstur á suðurpólinn|suðurp,suðursk,fyrstur,polinn,pol|Ferðin fram og til baka tók 99 daga. Fréttin barst heiminum í mars 1912 þegar hann kom til Tasmaníu.
+10|Var norskur|norsk,noreg|Hann fæddist í Borge sunnan við Ósló árið 1872. Fjölskyldan átti skip og stundaði siglingar.
+10|Var landkönnuður|landkonn,konnuð,heimsk,ferðal|Hann ákvað það um 15 ára aldur eftir lestur um John Franklin. Hann leiddi eða tók þátt í leiðöngrum í meira en 30 ár.` },
+{ n: "Júlíus Sesar", h: "https://en.wikipedia.org/wiki/Julius_Caesar", l: `100|Sagði sjóræningjum sem rændu honum að heimta hærra lausnargjald|lausnarg/ræning+lausn,meira,hærra|Sjóræningjar tóku hann á Eyjahafi þegar hann var um 25 ára og vildu fá 20 talentur. Hann móðgaðist og sagði þeim að biðja um 50.
+100|Lét taka sjóræningjana sem rændu honum af lífi|sjoræn,piræt|Hann hafði lofað þeim því í gríni á meðan hann var fangi þeirra. Þegar lausnargjaldið var greitt safnaði hann skipum, elti þá uppi og lét krossfesta þá.
+100|Er sagður hafa borið lárviðarsveig til að fela skallann|skall,skoll,larvið,harlaus|Sagnaritarinn Svetóníus segir að skallinn hafi angrað hann mjög. Hann greiddi hárið fram yfir enni og tók því fagnandi að mega alltaf bera sveiginn.
+85|Færði gíraffa til Rómar|giraf|Þetta var árið 46 f.Kr. og er fyrsti gíraffinn sem vitað er um í Evrópu. Rómverjar kölluðu hann úlfaldapardus því þeim þótti hann líkur báðum dýrum.
+85|Skrifaði um sjálfan sig í þriðju persónu|þriðju pers,3 pers|Í Gallastríðinu skrifar hann alltaf „Sesar gerði“ en ekki „ég gerði“. Þannig hljómaði sjálfshólið eins og hlutlaus frásögn.
+85|Skildi við konuna sína eftir að maður laumaðist dulbúinn á kvennahátíð|pompeia,kvennahat,dulbu,clodius,klodius/skild+kon|Clodius laumaðist dulbúinn sem kona á hátíð á heimili Sesars árið 62 f.Kr. Sesar skildi við Pompeiu og sagði að kona hans yrði að vera hafin yfir allan grun.
+85|Lét byggja brú yfir Rín á tíu dögum|bruna,bruar,bru yfir,rin,rinar|Þetta var árið 55 f.Kr. og brúin var úr timbri. Hann fór yfir með herinn, dvaldi þar í 18 daga og reif svo brúna á eftir sér.
+60|Kom á júlíanska tímatalinu|dagatal,timatal,juliansk,hlaupar|Það tók gildi 45 f.Kr. og byggði á 365 dögum og hlaupári fjórða hvert ár. Til að leiðrétta skekkjuna varð árið á undan 445 daga langt.
+60|Mánuðurinn júlí heitir eftir honum|manuð|Mánuðurinn hét áður Quintilis, sem merkir sá fimmti, því rómverska árið hófst áður í mars. Nafninu var breytt árið 44 f.Kr. því Sesar var fæddur í mánuðinum.
+60|Fór með her til Bretlands|bretland,britann,englands|Hann fór þangað tvisvar, árin 55 og 54 f.Kr. Hann settist ekki að og Rómverjar lögðu landið ekki undir sig fyrr en tæpri öld síðar.
+60|Átti soninn Caesarion með Kleópötru|caesarion,sesarion,kaisarion/son,barn+kleop|Drengurinn fæddist 47 f.Kr. og hét fullu nafni Ptólemeus Sesar. Hann var síðasti faraóinn að nafninu til og Oktavíanus lét drepa hann árið 30 f.Kr.
+60|Var myrtur 15. mars|mars,idus|Dagurinn var kallaður idus marsmánaðar. Sagt er að spámaður hafi varað Sesar við honum en hann ekki tekið mark á því.
+60|Var útnefndur einræðisherra til lífstíðar|einræð,diktator,alræð|Það gerðist snemma árs 44 f.Kr., aðeins fáum vikum áður en hann var myrtur. Margir öldungaráðsmenn óttuðust að hann ætlaði sér að verða konungur.
+60|Var í þrístjóraveldi með Pompeiusi og Crassusi|þrist,þriveld,crassus,krassus,pompeius|Bandalagið varð til um 60 f.Kr. og var óformlegt. Það leystist upp eftir að Crassus féll í stríði við Parþa og Sesar og Pompeius urðu óvinir.
+60|Dulmál er kennt við hann|dulmal,dulkoð|Í Sesarsdulmáli er hver stafur færður um fast bil í stafrófinu. Sesar færði þá um þrjá stafi þegar hann sendi leynileg bréf.
+60|Shakespeare skrifaði leikrit um hann|shakesp,sjeiksp,leikrit|Leikritið er frá um 1599. Sesar deyr í miðju verki og aðalpersónan er í raun Brútus.
+30|Sagði: teningunum er kastað|tening,alea,kastað|Hann á að hafa sagt þetta þegar hann fór með her yfir Rúbíkon árið 49 f.Kr. Þar með var borgarastríð óumflýjanlegt.
+30|Sagði: ég kom, ég sá, ég sigraði|eg kom,veni,vidi,vici,sigraði|Á latínu er það „veni, vidi, vici“. Hann lýsti þannig skjótum sigri á Farnakesi II við Zela árið 47 f.Kr.
+30|Fór yfir Rúbíkon|rubik|Áin markaði mörk Ítalíu og þangað mátti hershöfðingi ekki fara með her sinn. Enn er talað um að fara yfir Rúbíkon þegar ekki verður aftur snúið.
+30|Lagði Gallíu undir sig|galli,gallverj,frakkland|Stríðið stóð 58–50 f.Kr. og náði yfir svæðið þar sem Frakkland er nú. Hann sigraði gallverska höfðingjann Vercingetorix við Alesíu.
+30|Átti í ástarsambandi við Kleópötru|kleop|Þau kynntust í Alexandríu 48 f.Kr. þegar hún deildi um völdin við bróður sinn. Hún var stödd í Róm þegar Sesar var myrtur.
+30|Sagði: Og þú líka, Brútus|brutus,og þu|Setningin er þekktust úr leikriti Shakespeares. Svetóníus segir að Sesar hafi líklega dáið þegjandi en nefnir líka þá sögu að hann hafi ávarpað Brútus á grísku.
+30|Var stunginn til bana|stung,hnif,drepinn,myrt,rytin|Um sextíu menn tóku þátt í samsærinu og hann fékk 23 stungur. Hann féll við styttu af Pompeiusi, gömlum keppinaut sínum.
+10|Var leiðtogi Rómar|rom,keisar,leiðtog,konsul|Hann varð einráður en aldrei keisari. Orðið keisari er samt dregið af nafni hans og sömuleiðis rússneska orðið tsar.
+10|Var hershöfðingi|hersh,herfor,herma,strið|Hann var annálaður fyrir hraða og fyrir að deila kjörum með hermönnunum. Hann skrifaði sjálfur bækur um stríðin sín.` },
+{ n: "Jóhanna af Örk", h: "https://en.wikipedia.org/wiki/Joan_of_Arc", l: `100|Barðist með Gilles de Rais, sem var síðar dæmdur fyrir að myrða börn|gilles,barnamorð,raðmorð,blaskegg/myrð+born|Hann var einn ríkasti maður Frakklands og barðist með henni við Orléans. Hann var tekinn af lífi 1440 og er stundum talinn ein fyrirmynd Bláskeggs.
+100|Stökk úr háum turni til að reyna að sleppa úr haldi|stokk,turn,hoppa|Hún stökk úr kastalaturni í Beaurevoir, um 20 metra að því er talið er. Hún slasaðist en lifði af og sagðist síðar hafa séð eftir þessu.
+100|Var rekin aftur heim þegar hún bað fyrst um að hitta konunginn|rekin,send heim,hafnað,baudric,vaucoul|Hún bað Robert de Baudricourt í Vaucouleurs um fylgd árið 1428. Hann sagði frænda hennar að senda hana heim með kinnhest en gaf sig næsta ár.
+85|Klæðnaður hennar var notaður gegn henni í réttarhöldunum|karlmannsf,karlafot,karlfot,buxur,fot,fatn,klæð|Það þótti brot gegn lögmáli Guðs að kona gengi í karlmannsfötum. Hún klæddist þeim aftur í fangelsinu og það varð henni að falli.
+85|Þekkti krónprinsinn þótt hann reyndi að fela sig meðal hirðmanna|þekkti,fela,faldi,kronprins|Sagan segir að Karl hafi látið annan mann þykjast vera hann þegar þau hittust í Chinon árið 1429. Hún gekk samt beint til hans.
+85|Var með stutt hár og varð innblástur að tískuklippingu|stutt har,hargr,klipp,bob|Hárgreiðslumaðurinn Antoine í París sagðist hafa sótt hugmyndina til hennar árið 1909. Klippingin var forveri drengjakollsins sem sló í gegn á þriðja áratugnum.
+85|Er talin hafa verið ólæs|olæs,skrifandi/kunni,gat+lesa,skrifa|Hún sagðist sjálf hvorki þekkja A né B. Hún lét aðra skrifa bréfin sín en til eru þrjú bréf sem hún skrifaði nafn sitt undir.
+60|Var dæmd fyrir villutrú|villutr,trull,norn,galdr|Réttarhöldin fóru fram í Rúðuborg 1431 undir stjórn Pierre Cauchon biskups. Hann var hliðhollur Englendingum.
+60|Dómnum yfir henni var snúið við 25 árum síðar|snuið,ogilt,syknuð,saklaus,endurupp|Kirkjan tók málið upp að nýju að beiðni móður hennar meðal annarra. Dómurinn var lýstur ógildur árið 1456.
+60|Særðist af ör við Orléans|særð,orv,af or|Örin fór á milli háls og axlar þegar ráðist var á virkið Les Tourelles í maí 1429. Hún sneri aftur í bardagann sama dag.
+60|Búrgundar náðu henni og seldu Englendingum|burgund,seld,seldu,compieg|Hún var tekin við Compiègne í maí 1430. Englendingar borguðu 10.000 franka fyrir hana en Karl konungur gerði lítið til að bjarga henni.
+60|Var tekin í dýrlingatölu 1920|dyrlingat,tekin i dyr,gerð+dyrl,heilog,1920|Benedikt XV páfi tók hana í dýrlingatölu nærri 500 árum eftir dauða hennar. Dagur hennar er 30. maí.
+60|Átti sitt eigið gunnfánamerki|gunnf,fana,fani,merki|Fáninn var hvítur með mynd af Kristi og liljum. Hún sagðist elska hann fjörutíu sinnum meira en sverðið sitt.
+60|Fylgdi konunginum til krýningar í Reims|reims,krynin,krynd,karl vii,karl 7,karls|Karl VII var krýndur í dómkirkjunni 17. júlí 1429. Hún stóð hjá honum með fánann sinn á meðan.
+60|Mark Twain skrifaði bók um hana|twain|Bókin kom út 1896 og er söguleg skáldsaga. Twain sagði hana vera bestu bókina sína en fáir hafa verið sammála honum.
+30|Heyrði raddir dýrlinga|radd,vitran,synir,engil,erkieng,mikael|Hún sagðist fyrst hafa heyrt þær um 13 ára aldur. Hún taldi þær vera Mikael erkiengil, heilaga Katrínu og heilaga Margréti.
+30|Frelsaði borgina Orléans|orlean|Englendingar höfðu setið um borgina í rúmt hálft ár. Umsátrinu lauk níu dögum eftir að hún kom þangað vorið 1429.
+30|Barðist í hundrað ára stríðinu|hundrað,100 ara|Stríðið stóð í raun í 116 ár, 1337–1453. Það snerist um tilkall Englandskonunga til frönsku krúnunnar.
+30|Dó 19 ára|19,nitjan,ung,tanning,unglin|Fæðingardagurinn er ekki þekktur en hún er talin fædd um 1412. Hún sagðist sjálf vera um það bil 19 ára í réttarhöldunum.
+30|Var bóndadóttir|bond,sveit,domrem|Hún ólst upp í Domrémy í austurhluta Frakklands. Þorpið heitir nú Domrémy-la-Pucelle, kennt við meyna.
+30|Barðist gegn Englendingum|englend,ensk,breta,bretum|Þeir réðu þá stórum hluta Norður-Frakklands ásamt bandamönnum sínum, Búrgundum. Sókn hennar sneri stríðsgæfunni.
+30|Er verndardýrlingur Frakklands|vernd|Hún er einn af nokkrum verndardýrlingum landsins. Þjóðhátíðardagur henni til heiðurs er annar sunnudagur í maí.
+10|Var brennd á báli|bal,brennd,brenn,rouen,ruð|Hún var brennd á torgi í Rúðuborg 30. maí 1431. Öskunni var hent í Signu svo enginn gæti safnað helgum leifum hennar.
+10|Var frönsk|fronsk,frakk|Héraðið þar sem hún fæddist var á mörkum Frakklands og Heilaga rómverska ríkisins. Frakkar kalla hana Jeanne d'Arc.
+10|Leiddi her|her,strið,hermað,barð|Hún bar fánann og hvatti hermennina áfram en reyndir herforingjar stýrðu með henni. Hún sagðist aldrei hafa drepið mann.` },
+{ n: "Charles Darwin", h: "https://en.wikipedia.org/wiki/Charles_Darwin", l: `100|Borðaði framandi dýr, meðal annars uglu, í sérstökum klúbbi|uglu,ugla,klubb,borð,bragð,smakk|Klúbburinn var í Cambridge og félagarnir borðuðu fugla og dýr sem fólk lagði sér ekki venjulega til munns. Darwin sagði bragðið af brúnu uglunni ólýsanlegt.
+100|Tók saman lista yfir kosti og galla þess að gifta sig|kosti,galla,lista|Listinn er frá 1838. Með hjónabandi mælti meðal annars að kona væri betri félagsskapur en hundur en á móti kom minni tími til lestrar.
+100|Lét leika á fagott fyrir ánamaðka til að prófa heyrn þeirra|fagott,anamað,maðk,orma|Francis sonur hans blés í fagottið. Ormarnir létu sér fátt um finnast en brugðust strax við titringi þegar pottarnir stóðu á píanói.
+85|Var næstum hafnað út af nefinu|nef|FitzRoy skipstjóri á Beagle trúði því að lesa mætti skapgerð manna úr andlitinu. Honum fannst nef Darwins benda til þess að hann skorti þrek í ferðina.
+85|Fæddist sama dag og Abraham Lincoln|lincoln|Þeir fæddust báðir 12. febrúar 1809. Darwin fæddist í Shrewsbury á Englandi en Lincoln í bjálkakofa í Kentucky.
+85|Hætti í læknanámi því hann þoldi ekki blóð|bloð,lækn|Hann lærði í Edinborg og flúði út af tveimur skurðaðgerðum sem voru gerðar án svæfingar. Önnur þeirra var á barni.
+85|Safnaði bjöllum og stakk einni upp í sig|bjoll|Hann var með sitt hvora bjölluna í höndunum þegar hann sá þá þriðju. Hann stakk þá einni upp í sig en hún spýtti brennandi vökva á tunguna.
+60|Giftist frænku sinni|frænk,emma,emmu,gift|Hann giftist Emmu Wedgwood 1839. Þau voru systkinabörn og afi þeirra stofnaði postulínsverksmiðjuna Wedgwood.
+60|Lærði til prests|prest,guðfr|Faðir hans sendi hann í Cambridge þegar læknanámið gekk ekki. Hann lauk prófi 1831 og fór um borð í Beagle síðar sama ár.
+60|Rannsakaði hrúðurkarla í átta ár|hruður|Hann skrifaði fjögur rit um þá á árunum 1846–1854. Sagan segir að sonur hans hafi haldið að allir feður ynnu við hrúðurkarla.
+60|Beið í tuttugu ár með að birta kenninguna|beið,tuttugu,20 ar,frest|Hann skrifaði fyrstu drög að kenningunni 1842 en bókin kom út 1859. Hann vissi að hugmyndin yrði umdeild og vildi safna meiri gögnum.
+60|Var oft veikur|veik,heilsu,sjuk|Hann þjáðist áratugum saman af ógleði, hjartslætti og þreytu. Enn er deilt um hvað amaði að honum.
+60|Var á peningaseðli í Bretlandi|seðl,seðil,peningas|Hann var á bakhlið tíu punda seðilsins frá 2000 til 2018. Jane Austen kom svo í hans stað.
+60|Alfred Wallace fékk sömu hugmynd|wallace,wallas|Wallace sendi honum ritgerð frá Austur-Indíum 1858. Hugmyndir beggja voru kynntar á sama fundi í Lundúnum það sumar.
+60|Er grafinn í Westminster Abbey|westminst,grafinn|Hann var jarðsettur þar 1882, skammt frá Isaac Newton. Sjálfur hafði hann búist við að hvíla í kirkjugarðinum í þorpinu sínu.
+60|Skrifaði um kjötætuplöntur|kjotæt,plont|Bókin kom út 1875. Hann gaf sóldögg meðal annars kjöt og ost til að sjá hvað hún gæti melt.
+60|Átti tíu börn|tiu born,10 born,born|Þrjú þeirra dóu ung. Dauði Annie, sem varð tíu ára, fékk mjög á hann.
+30|Sigldi með skipinu Beagle|beagle,bigl,sigld,skip|Ferðin átti að taka tvö ár en stóð í nærri fimm, 1831–1836. Hann var sjóveikur nánast allan tímann.
+30|Fór til Galapagoseyja|galap|Hann var þar í fimm vikur haustið 1835. Hann tók eftir því að dýrin voru örlítið ólík frá einni eyju til annarrar.
+30|Skrifaði Uppruna tegundanna|uppruna,tegund,bok|Bókin kom út 24. nóvember 1859 og fyrsta prentun, 1.250 eintök, seldist strax. Orðið þróun kom varla fyrir í henni í fyrstu.
+30|Rannsakaði finkur|fink,fugl|Goggar þeirra eru misjafnir eftir því hvað þær éta. Fuglafræðingurinn John Gould benti honum á að þær væru aðskildar tegundir.
+30|Var með mikið skegg|skegg|Hann lét það vaxa eftir fimmtugt, meðal annars vegna exems. Sumir vinir hans þekktu hann ekki þegar þeir sáu hann aftur.
+30|Deildi við kirkjuna|kirkj,guð,trua,bibli|Frægust er rökræðan í Oxford 1860 milli Huxleys og Wilberforce biskups. Darwin var sjálfur veikur heima.
+10|Setti fram þróunarkenninguna|þroun,nattur,natturuval|Kjarninn er náttúruval: þeir einstaklingar sem henta umhverfinu best eignast fleiri afkomendur. Þannig breytast tegundir á löngum tíma.
+10|Sagði að menn og apar væru skyldir|apa,apar,opum,simpans|Hann fjallaði um þetta í bókinni um ætt mannsins 1871. Hann hélt því ekki fram að menn væru komnir af núlifandi öpum heldur ættu þeir sameiginlegan forföður.
+10|Var enskur vísindamaður|ensk,englend,bret,bresk,visindam,liffræð|Hann var náttúrufræðingur og safnaði bæði dýrum, plöntum og steingervingum. Hann fékkst líka mikið við jarðfræði.` },
+{ n: "Ludwig van Beethoven", h: "https://en.wikipedia.org/wiki/Ludwig_van_Beethoven", l: `100|Taldi nákvæmlega 60 kaffibaunir í hvern bolla|kaffi,baun|Ritari hans, Anton Schindler, segir frá þessu. Beethoven taldi baunirnar sjálfur, einkum þegar gestir voru í heimsókn.
+100|Hellti yfir sig vatni á meðan hann samdi|vatn,hellti|Hann stóð við vaskinn, hellti yfir hendurnar á sér og söng hástöfum. Vatnið lak niður til nágrannanna og leigusalar voru lítt hrifnir.
+100|Var handtekinn því hann leit út eins og flækingur|handtek,flæk,loggu,logreg|Þetta var í Wiener Neustadt um 1820. Hann sagðist vera Beethoven en lögreglan trúði honum ekki fyrr en tónlistarmaður í bænum staðfesti það.
+85|Tónlist hans er á gullplötum Voyager-geimfaranna|voyager,geim|Þar eru fyrsti kafli fimmtu sinfóníunnar og Cavatina úr strengjakvartett opus 130. Geimförunum var skotið á loft 1977.
+85|Hárlokkur hans sýndi mikið blý|bly,harlokk,harið|Rannsókn frá 2024 á lokkum sem taldir eru ósviknir sýndi blý langt yfir eðlilegu marki. Frægasti lokkurinn reyndist hins vegar vera úr konu.
+85|Tileinkaði Napóleoni sinfóníu en strikaði nafnið út|napol,strik,eroic,hetjusinf|Hann reiddist þegar Napóleon gerðist keisari 1804 og strikaði svo fast að gat kom á blaðið. Verkið er þriðja sinfónían, Eroica.
+85|Lengd geisladisksins er sögð miðuð við níundu sinfóníuna|geisladisk,diskur,cd|Sagan segir að diskurinn hafi þurft að rúma 74 mínútna upptöku af sinfóníunni. Verkfræðingar sem unnu að honum hafa sagt að ástæðurnar hafi verið flóknari.
+60|Lærði hjá Haydn|haydn|Hann kom til Vínar 1792 og var í tímum hjá honum í rúmt ár. Honum fannst Haydn ekki leiðrétta sig nægilega vel og leitaði til annarra á laun.
+60|Bréf til ódauðlegu ástkonunnar fannst eftir dauða hans|odauð,astkon,astarbr,bref|Bréfið er frá júlí 1812 og var líklega aldrei sent. Fræðimenn deila enn um hver konan var.
+60|Skrifaði Heiligenstadt-erfðaskrána um heyrnarmissinn|heiligen,erfðask|Hann skrifaði hana 1802 til bræðra sinna. Hann sagði listina eina hafa haldið í sér lífinu en sendi bréfið aldrei.
+60|Giftist aldrei|gift,kvænt,einhleyp,ogift,okvænt|Hann varð oft ástfanginn, gjarnan af aðalskonum sem hann gat ekki gifst. Hann bar upp bónorð oftar en einu sinni.
+60|Barðist um forræði yfir bróðursyni sínum|bræðr,broðurs,frænd,forræð|Karl missti föður sinn 1815 og Beethoven stóð í málaferlum við móður hans í nokkur ár. Sambandið við drenginn var erfitt.
+60|Samdi aðeins eina óperu|oper,fidelio|Hún heitir Fidelio og segir frá konu sem dulbýst sem karl til að bjarga manni sínum úr fangelsi. Hann endursamdi hana tvisvar.
+60|Þurfti að láta snúa sér við til að sjá klappið|klapp,snua,snuið|Þetta var við frumflutning níundu sinfóníunnar í Vín 1824. Söngkonan Caroline Unger sneri honum að salnum.
+60|Faðir hans var drykkfelldur og strangur|faðir,pabbi,foður,drykkf|Johann vildi gera úr honum nýjan Mozart og sagði hann yngri en hann var. Hann er sagður hafa dregið drenginn fram úr á nóttunni til að æfa sig.
+60|Hundurinn í kvikmyndinni Beethoven heitir eftir honum|hund|Kvikmyndin er frá 1992 og hundurinn er af tegundinni sankti Bernharðshundur. Hann geltir með þegar fimmta sinfónían er leikin.
+60|Notaði heyrnarhorn|horn,heyrnart,heyrnarh|Johann Nepomuk Mälzel smíðaði hornin, sá sami og fékk einkaleyfi á taktmælinum. Síðustu árin skrifuðu gestir í samtalsbækur í staðinn.
+30|Samdi Tunglskinssónötuna|tungl,sonat|Hún er frá 1801 og hann kallaði hana það aldrei sjálfur. Nafnið kom frá gagnrýnandanum Ludwig Rellstab eftir dauða Beethovens.
+30|Samdi Für Elise|elise,elis|Verkið er frá 1810 en kom ekki út fyrr en 1867. Enginn veit með vissu hver Elise var og mögulega misritaðist nafnið Therese.
+30|Níunda sinfónían geymir Óðinn til gleðinnar|niund,gleði,9 sinf,evropusam|Textinn er eftir Friedrich Schiller. Laglínan er nú einkennislag Evrópusambandsins.
+30|Samdi fimmtu sinfóníuna|fimmtu,5 sinf,orlaga|Hún var frumflutt 1808 á fjögurra tíma tónleikum í ísköldum sal. Upphafstaktarnir fjórir eru stundum kallaðir örlögin að berja að dyrum.
+30|Samdi níu sinfóníur|niu,sinfon|Sú fyrsta var frumflutt 1800 og sú níunda 1824. Hann skildi eftir sig drög að þeirri tíundu.
+30|Bjó í Vín|i vin,til vin,vinarb,austurr|Hann settist þar að 22 ára og bjó þar til æviloka. Hann flutti tugum sinnum innan borgarinnar.
+30|Fæddist í Bonn|bonn|Hann var skírður þar 17. desember 1770. Bonn varð löngu síðar höfuðborg Vestur-Þýskalands.
+30|Lék á píanó|piano|Hann varð fyrst frægur í Vín sem píanóleikari og var sérlega góður í að spinna. Hann samdi 32 píanósónötur.
+10|Missti heyrnina|heyrn,heyrð,heyrna|Hún fór að dofna fyrir þrítugt og hann var orðinn nær heyrnarlaus síðustu tíu árin. Hann samdi samt mörg af sínum bestu verkum þá.
+10|Var tónskáld|tonsk,tonlist,samdi|Verk hans brúa bilið milli klassíska og rómantíska tímans. Hann lifði að miklu leyti á styrkjum frá aðalsmönnum og sölu nótna.
+10|Var þýskur|þysk,þjoðv|Afi hans og nafni kom frá Mechelen, þar sem Belgía er nú. Þaðan er „van“ í nafninu en það er ekki aðalstitill.` },
+{ n: "Pablo Picasso", h: "https://en.wikipedia.org/wiki/Pablo_Picasso", l: `100|Fullt nafn hans er yfir tuttugu orð|fullt nafn/nafn+lang,orð,tuttugu|Hann var skírður eftir dýrlingum og ættingjum og nafnið byrjar á Pablo Diego José Francisco de Paula. Picasso er ættarnafn móður hans.
+100|Var yfirheyrður vegna þjófnaðar á Mónu Lísu|mona,monu,lisu,þjofn,stolið,yfirheyr|Þetta var 1911. Vinur hans, skáldið Apollinaire, var handtekinn og Picasso yfirheyrður, en þjófurinn reyndist vera starfsmaður safnsins.
+100|Fyrsta orðið hans er sagt hafa verið blýantur|fyrsta orð,blyant|Móðir hans sagði að hann hefði sagt „piz“, sem er stytting á spænska orðinu lápiz. Það merkir blýantur.
+85|Bjó með greifingjahundinum Lump|hund,lump,greif|Ljósmyndarinn David Douglas Duncan kom með hundinn í heimsókn 1957 og hann settist þar að. Lump birtist í mörgum mynda Picassos eftir Las Meninas.
+85|Er sagður hafa brennt eigin teikningar til að halda á sér hita|brenn,hita,kveikt|Hann var ungur og blankur í París og deildi herbergi með skáldinu Max Jacob. Þeir áttu eitt rúm og skiptust á að sofa í því.
+85|Skrifaði leikrit og ljóð|leikr,ljoð|Hann byrjaði að yrkja um 1935. Leikrit hans um þrána var lesið upp í París 1944 og Camus, Sartre og de Beauvoir tóku þátt.
+85|Ljósmóðirin hélt að hann væri andvana fæddur|andvan,ljosmoð,vindl,fæddist dain|Frændi hans, sem var læknir, er sagður hafa blásið vindlareyk framan í barnið. Þá fór það að gráta.
+60|Var í Kommúnistaflokknum|kommun|Hann gekk í franska flokkinn 1944 og var í honum til dauðadags. Hann fékk friðarverðlaun Leníns.
+60|Gerði friðardúfuna|dufu,dufa,frið|Fyrsta myndin var á veggspjaldi fyrir friðarþing í París 1949. Dúfan varð síðan alþjóðlegt tákn friðar.
+60|Átti fjögur börn með þremur konum|fjogur born,4 born,born|Þau heita Paulo, Maya, Claude og Paloma. Hann var 67 ára þegar sú yngsta fæddist.
+60|Nefndi dótturina Paloma|paloma|Nafnið merkir dúfa á spænsku. Hún fæddist í apríl 1949, um sama leyti og friðarþingið með dúfunni á veggspjaldinu, og varð þekktur skartgripahönnuður.
+60|Málaði Ungfrúrnar í Avignon|avignon,ungfru|Myndin er frá 1907 og sýnir fimm konur á vændishúsi í Barselóna. Vinir hans voru hneykslaðir en hún er nú talin marka upphaf nútímalistar.
+60|Átti mörg ástarsambönd|astarsamb,astkon,kvennam,kærust,framhj|Þekktastar eru Fernande Olivier, Marie-Thérèse Walter, Dora Maar og Françoise Gilot. Gilot var sú eina sem fór frá honum að fyrra bragði.
+60|Gerði stóran skúlptúr í Chicago|skulpt,chicago,styttu,hoggm|Verkið er 15 metra hátt, úr stáli og stendur á torgi í miðborginni frá 1967. Hann þáði enga greiðslu og sagði aldrei hvað það sýndi.
+60|Pabbi hans kenndi honum að mála|pabbi,faðir,foður|Faðir hans var myndlistarkennari og málaði helst dúfur. Sagan segir að hann hafi hætt að mála þegar sonurinn, 13 ára, var orðinn betri.
+60|Hannaði leiktjöld fyrir ballett|leiktj,ballet|Hann hannaði leikmynd og búninga við Parade 1917 fyrir Rússneska ballettinn. Þar kynntist hann fyrri eiginkonu sinni, dansaranum Olgu Khokhlovu.
+60|Lifði til 91 árs|91|Hann dó í Mougins í Frakklandi 8. apríl 1973. Hann skildi eftir sig tugi þúsunda verka en enga erfðaskrá.
+30|Átti blátt tímabil|blatt,blaa,blau|Það stóð um það bil 1901–1904. Hann málaði fátækt og einmana fólk í bláum tónum eftir að vinur hans Casagemas svipti sig lífi.
+30|Átti bleikt tímabil|bleik,rosa|Það tók við um 1904–1906 og myndefnið varð léttara. Hann málaði þá mikið af trúðum og fjöllistafólki.
+30|Bjó lengi í Frakklandi|paris,frakkl|Hann settist að í París 1904 og var þar líka á hernámsárunum. Hann sótti um franskan ríkisborgararétt 1940 en fékk ekki.
+30|Fæddist í Málaga|malaga|Hann fæddist þar 25. október 1881. Fjölskyldan flutti til La Coruña þegar hann var tæplega tíu ára og síðar til Barselóna.
+30|Málverk hans seljast á metfé|dyrar,dyrust,dyrt,metfe,milljon|Mynd úr röðinni Konurnar í Alsír seldist á 179 milljónir dollara árið 2015. Það var þá hæsta verð sem fengist hafði fyrir málverk á uppboði.
+30|Vann með Georges Braque|braque,brak|Þeir unnu svo náið saman 1908–1914 að erfitt er að þekkja verk þeirra í sundur. Braque líkti þeim við fjallgöngumenn í sama bandi.
+10|Málaði Guernica|guern,gernik|Myndin er frá 1937 og sýnir loftárás á baskneskan bæ í spænska borgarastríðinu. Hún er 7,8 metra breið og hangir í Madrid.
+10|Var kúbisti|kub|Í kúbisma er myndefnið brotið upp og sýnt frá mörgum hliðum í einu. Hann mótaði stefnuna með Georges Braque.
+10|Var málari|malar,malað,malv,mynd,list|Hann gerði líka höggmyndir, leirmuni og grafík. Hann er oft talinn áhrifamesti myndlistarmaður 20. aldar.
+10|Var spænskur|span,spæn|Hann sór þess eið að snúa ekki heim á meðan Franco væri við völd. Franco lifði hann, svo hann komst aldrei aftur.` }
 ].map((p) => ({ ...p, l: p.l.split("\n").map((x) => { const [s, t, k, n] = x.split("|"); return { s: +s, t, n, k: k.split("/").map((l) => l.split("+").map((o) => o.split(","))) }; }) }));
