@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-26",
-  "comparedTo": "2026-12-25",
-  "productCount": 8808,
+  "date": "2026-12-27",
+  "comparedTo": "2026-12-26",
+  "productCount": 8790,
   "changedCount": 0,
   "increasedCount": 0,
   "returnedCount": 0,
@@ -12,13 +12,25 @@
   "topIncreasesByAmount": [],
   "topDecreasesByAmount": [],
   "weekly": {
-    "comparedTo": "2026-12-19",
-    "changedCount": 42,
-    "increasedCount": 32,
+    "comparedTo": "2026-12-20",
+    "changedCount": 41,
+    "increasedCount": 33,
     "returnedCount": 5,
-    "decreasedCount": 10,
-    "avgPercentChange": 0.02,
+    "decreasedCount": 8,
+    "avgPercentChange": 0.03,
     "topIncreases": [
+      {
+        "sku": "100270579",
+        "name": "Tarczynski ham frankfurters",
+        "brand": "Tarczynski",
+        "category": "Kjöt",
+        "unit": "stk",
+        "priceBefore": 399,
+        "priceAfter": 599,
+        "percent": 50.13,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
       {
         "sku": "100248276",
         "name": "Espuna salchichón cular skorin",
@@ -411,30 +423,6 @@
     ],
     "topDecreases": [
       {
-        "sku": "100264951",
-        "name": "PapStar leiðisljós rautt 48 tíma",
-        "brand": "PapStar",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 509,
-        "priceAfter": 399,
-        "percent": -21.61,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100264952",
-        "name": "PapStar leiðisljós hvítt 48 tíma",
-        "brand": "PapStar",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 509,
-        "priceAfter": 399,
-        "percent": -21.61,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100270016",
         "name": "Tesa límband glært 15mm x 33m",
         "brand": "Tesa",
@@ -532,6 +520,19 @@
       }
     ],
     "topIncreasesByAmount": [
+      {
+        "sku": "100270579",
+        "name": "Tarczynski ham frankfurters",
+        "brand": "Tarczynski",
+        "category": "Kjöt",
+        "unit": "stk",
+        "priceBefore": 399,
+        "priceAfter": 599,
+        "percent": 50.13,
+        "amount": 200,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
       {
         "sku": "100273022",
         "name": "Espuna chorizo sarta",
@@ -995,32 +996,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100264951",
-        "name": "PapStar leiðisljós rautt 48 tíma",
-        "brand": "PapStar",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 509,
-        "priceAfter": 399,
-        "percent": -21.61,
-        "amount": -110,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100264952",
-        "name": "PapStar leiðisljós hvítt 48 tíma",
-        "brand": "PapStar",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 509,
-        "priceAfter": 399,
-        "percent": -21.61,
-        "amount": -110,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100206748",
         "name": "Eat me þroskað mangó",
         "brand": "Eat me",
@@ -1088,12 +1063,12 @@
     ]
   },
   "monthly": {
-    "comparedTo": "2026-11-24",
-    "changedCount": 271,
+    "comparedTo": "2026-11-25",
+    "changedCount": 268,
     "increasedCount": 109,
     "returnedCount": 11,
-    "decreasedCount": 162,
-    "comparableCount": 8423,
+    "decreasedCount": 159,
+    "comparableCount": 8372,
     "avgPercentChange": 0.02,
     "avgPercentChangeProjected": 0.02,
     "isPartialPeriod": false,
@@ -1194,18 +1169,6 @@
         "percent": 20.13,
         "allTimeLow": false,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100265982",
-        "name": "Bob's jarðarber 400g",
-        "brand": "Bob's",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1249,
-        "priceAfter": 1498,
-        "percent": 19.94,
-        "allTimeLow": false,
-        "allTimeHigh": true
       },
       {
         "sku": "100174011",
@@ -1400,6 +1363,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100265982",
+        "name": "Bob's jarðarber 400g",
+        "brand": "Bob's",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1329,
+        "priceAfter": 1498,
+        "percent": 12.72,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100273022",
         "name": "Espuna chorizo sarta",
         "brand": "Espuna",
@@ -1424,8 +1399,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100266564",
-        "name": "Home Fashion servíettur ljósbláar stórar",
+        "sku": "100266565",
+        "name": "Home Fashion servíettur brúngráar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -1436,8 +1411,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100266565",
-        "name": "Home Fashion servíettur brúngráar stórar",
+        "sku": "100266564",
+        "name": "Home Fashion servíettur ljósbláar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -1556,42 +1531,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100272875",
-        "name": "BioTechUSA 100% mysuprótein 400g vanilla",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272878",
-        "name": "BioTechUSA 100% mysuprótein 400g natural",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272877",
-        "name": "BioTechUSA 100% mysuprótein 400gr súkkulaði",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100113126",
         "name": "T&A romain salat",
         "brand": "T&A",
@@ -1698,6 +1637,42 @@
         "percent": 7.62,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "100222201",
+        "name": "Amino Energy jarðarberja og limebragð",
+        "brand": "Amino Energy",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 3530,
+        "priceAfter": 3799,
+        "percent": 7.62,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100245300",
+        "name": "Kikkoman sweet soja minna salt",
+        "brand": "Kikkoman",
+        "category": "Eldamennskan",
+        "unit": "stk",
+        "priceBefore": 460,
+        "priceAfter": 495,
+        "percent": 7.61,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100206748",
+        "name": "Eat me þroskað mangó",
+        "brand": "Eat me",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 649,
+        "priceAfter": 698,
+        "percent": 7.55,
+        "allTimeLow": false,
+        "allTimeHigh": false
       }
     ],
     "topDecreases": [
@@ -2002,18 +1977,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100270202",
-        "name": "Hnýfill kirsuberja viðarreykt bleikja",
-        "brand": "Hnýfill",
-        "category": "Á brauð",
-        "unit": "KG",
-        "priceBefore": 8799,
-        "priceAfter": 7998,
-        "percent": -9.1,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100230706",
         "name": "Peking önd",
         "brand": "",
@@ -2096,18 +2059,6 @@
         "percent": -7.27,
         "allTimeLow": true,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100204532",
-        "name": "Reykhólar reykt bleikja",
-        "brand": "Reykhólar",
-        "category": "Á brauð",
-        "unit": "KG",
-        "priceBefore": 6899,
-        "priceAfter": 6399,
-        "percent": -7.25,
-        "allTimeLow": false,
-        "allTimeHigh": true
       },
       {
         "sku": "100271790",
@@ -2300,6 +2251,30 @@
         "percent": -5.48,
         "allTimeLow": true,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100255796",
+        "name": "Nicks ís sea salt caramel",
+        "brand": "Nicks",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 850,
+        "percent": -5.45,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100255793",
+        "name": "Nicks ís chocolate brownie",
+        "brand": "Nicks",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 850,
+        "percent": -5.45,
+        "allTimeLow": true,
+        "allTimeHigh": false
       }
     ],
     "topIncreasesByAmount": [
@@ -2339,45 +2314,6 @@
         "priceAfter": 1898,
         "percent": 19.45,
         "amount": 309,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272875",
-        "name": "BioTechUSA 100% mysuprótein 400g vanilla",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "amount": 300,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272878",
-        "name": "BioTechUSA 100% mysuprótein 400g natural",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "amount": 300,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100272877",
-        "name": "BioTechUSA 100% mysuprótein 400gr súkkulaði",
-        "brand": "BioTechUSA",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 2999,
-        "priceAfter": 3299,
-        "percent": 10,
-        "amount": 300,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -2447,19 +2383,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100265982",
-        "name": "Bob's jarðarber 400g",
-        "brand": "Bob's",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1249,
-        "priceAfter": 1498,
-        "percent": 19.94,
-        "amount": 249,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100255051",
         "name": "BelOrta rifsber 125g",
         "brand": "BelOrta",
@@ -2508,6 +2431,19 @@
         "priceAfter": 1299,
         "percent": 18.2,
         "amount": 200,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100265982",
+        "name": "Bob's jarðarber 400g",
+        "brand": "Bob's",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1329,
+        "priceAfter": 1498,
+        "percent": 12.72,
+        "amount": 169,
         "allTimeLow": false,
         "allTimeHigh": true
       },
@@ -2837,6 +2773,45 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100272875",
+        "name": "BioTechUSA 100% mysuprótein 400g vanilla",
+        "brand": "BioTechUSA",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 3199,
+        "priceAfter": 3299,
+        "percent": 3.13,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100272877",
+        "name": "BioTechUSA 100% mysuprótein 400gr súkkulaði",
+        "brand": "BioTechUSA",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 3199,
+        "priceAfter": 3299,
+        "percent": 3.13,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100272878",
+        "name": "BioTechUSA 100% mysuprótein 400g natural",
+        "brand": "BioTechUSA",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 3199,
+        "priceAfter": 3299,
+        "percent": 3.13,
+        "amount": 100,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "05500211",
         "name": "Lýsi hákarlalýsisperlur",
         "brand": "Lýsi",
@@ -2982,19 +2957,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100270202",
-        "name": "Hnýfill kirsuberja viðarreykt bleikja",
-        "brand": "Hnýfill",
-        "category": "Á brauð",
-        "unit": "KG",
-        "priceBefore": 8799,
-        "priceAfter": 7998,
-        "percent": -9.1,
-        "amount": -801,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100270095",
         "name": "Freyju konfekt 880g",
         "brand": "Freyju",
@@ -3019,19 +2981,6 @@
         "amount": -500,
         "allTimeLow": true,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100204532",
-        "name": "Reykhólar reykt bleikja",
-        "brand": "Reykhólar",
-        "category": "Á brauð",
-        "unit": "KG",
-        "priceBefore": 6899,
-        "priceAfter": 6399,
-        "percent": -7.25,
-        "amount": -500,
-        "allTimeLow": false,
-        "allTimeHigh": true
       },
       {
         "sku": "100230706",
@@ -3604,15 +3553,41 @@
         "amount": -31,
         "allTimeLow": true,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100267596",
+        "name": "Happy Hydrate kreatín lemon lime",
+        "brand": "Happy Hydrate",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 2630,
+        "priceAfter": 2599,
+        "percent": -1.18,
+        "amount": -31,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "01900036",
+        "name": "Kjarna palmín djúpsteikingarfeiti",
+        "brand": "Kjarna",
+        "category": "Mjólkurvörur og egg",
+        "unit": "stk",
+        "priceBefore": 620,
+        "priceAfter": 590,
+        "percent": -4.84,
+        "amount": -30,
+        "allTimeLow": true,
+        "allTimeHigh": false
       }
     ]
   },
   "monthToDate": {
     "comparedTo": "2026-12-02",
-    "changedCount": 216,
+    "changedCount": 214,
     "increasedCount": 86,
     "returnedCount": 15,
-    "decreasedCount": 130,
+    "decreasedCount": 128,
     "avgPercentChange": 0.01,
     "topIncreases": [
       {
@@ -3844,8 +3819,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100266564",
-        "name": "Home Fashion servíettur ljósbláar stórar",
+        "sku": "100266565",
+        "name": "Home Fashion servíettur brúngráar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -3856,8 +3831,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100266565",
-        "name": "Home Fashion servíettur brúngráar stórar",
+        "sku": "100266564",
+        "name": "Home Fashion servíettur ljósbláar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -5340,8 +5315,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100266564",
-        "name": "Home Fashion servíettur ljósbláar stórar",
+        "sku": "100266565",
+        "name": "Home Fashion servíettur brúngráar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -5353,8 +5328,8 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100266565",
-        "name": "Home Fashion servíettur brúngráar stórar",
+        "sku": "100266564",
+        "name": "Home Fashion servíettur ljósbláar stórar",
         "brand": "Home Fashion",
         "category": "Heimilið",
         "unit": "stk",
@@ -6348,15 +6323,15 @@
           "category": "Grænmeti"
         },
         {
-          "sku": "100250986",
-          "name": "Súrkál fyrir sælkera Kimchi Kóreönsk blanda",
+          "sku": "100250997",
+          "name": "Súrkál fyrir sælkera Curtido Suðrænt og seiðandi",
           "brand": "Súrkál fyrir sælkera",
           "price": 1198,
           "category": "Grænmeti"
         },
         {
-          "sku": "100250997",
-          "name": "Súrkál fyrir sælkera Curtido Suðrænt og seiðandi",
+          "sku": "100250986",
+          "name": "Súrkál fyrir sælkera Kimchi Kóreönsk blanda",
           "brand": "Súrkál fyrir sælkera",
           "price": 1198,
           "category": "Grænmeti"
@@ -6493,6 +6468,13 @@
           "category": "Frystivara"
         },
         {
+          "sku": "100090266",
+          "name": "Silver Fern Farms Dádýra Lundir",
+          "brand": "Silver Fern Farms",
+          "price": 12999,
+          "category": "Frystivara"
+        },
+        {
           "sku": "00201534",
           "name": "Nautalund erlend",
           "brand": "",
@@ -6511,13 +6493,6 @@
           "name": "Goða lambahryggur frosinn",
           "brand": "Goða",
           "price": 10118,
-          "category": "Frystivara"
-        },
-        {
-          "sku": "100132054",
-          "name": "Norðlenska lambalæri frosið",
-          "brand": "Norðlenska",
-          "price": 8313,
           "category": "Frystivara"
         }
       ]
@@ -6590,10 +6565,10 @@
           "category": "Kjöt"
         },
         {
-          "sku": "00201547",
-          "name": "Kjötborð ungnautalund  Danish Crown",
-          "brand": "Kjötborð",
-          "price": 16003,
+          "sku": "100265652",
+          "name": "Krónu lambalæri fyllt",
+          "brand": "Krónu",
+          "price": 16910,
           "category": "Kjöt"
         }
       ]
@@ -6666,10 +6641,10 @@
           "category": "Jólin"
         },
         {
-          "sku": "100242318",
-          "name": "Norðlenska Þurverkað hangilæri",
-          "brand": "Norðlenska",
-          "price": 13229,
+          "sku": "100249287",
+          "name": "Nóatúns tvíreykt hangikjöt",
+          "brand": "Nóatúns",
+          "price": 14998,
           "category": "Jólin"
         }
       ]
@@ -6721,8 +6696,8 @@
           "category": "Brauð, kökur og kex"
         },
         {
-          "sku": "100258561",
-          "name": "Sætar syndir súkkulaðikaka með oreo",
+          "sku": "100258565",
+          "name": "Sætar syndir súkkulaðikaka með saltkaramellu",
           "brand": "Sætar syndir",
           "price": 7259,
           "category": "Brauð, kökur og kex"
@@ -6735,8 +6710,8 @@
           "category": "Brauð, kökur og kex"
         },
         {
-          "sku": "100258565",
-          "name": "Sætar syndir súkkulaðikaka með saltkaramellu",
+          "sku": "100258561",
+          "name": "Sætar syndir súkkulaðikaka með oreo",
           "brand": "Sætar syndir",
           "price": 7259,
           "category": "Brauð, kökur og kex"
@@ -7025,13 +7000,6 @@
           "category": "Laugardags"
         },
         {
-          "sku": "100233041",
-          "name": "Nóa Nóa konfekt 1.2 kg",
-          "brand": "Nóa",
-          "price": 5930,
-          "category": "Laugardags"
-        },
-        {
           "sku": "05002076",
           "name": "Nóa konfekt 1 kg",
           "brand": "Nóa",
@@ -7050,6 +7018,13 @@
           "name": "Lindu konfekt 880g",
           "brand": "Lindu",
           "price": 3980,
+          "category": "Laugardags"
+        },
+        {
+          "sku": "100274627",
+          "name": "Circolo jólahringir",
+          "brand": "Circolo",
+          "price": 3490,
           "category": "Laugardags"
         }
       ]
@@ -7108,13 +7083,6 @@
           "category": "Börnin"
         },
         {
-          "sku": "100268979",
-          "name": "Libero bleiur mega up&go nr. 6, 13-20kg",
-          "brand": "Libero",
-          "price": 3099,
-          "category": "Börnin"
-        },
-        {
           "sku": "100268981",
           "name": "Libero bleiur mega up&go nr. 5, 9-14kg",
           "brand": "Libero",
@@ -7122,8 +7090,15 @@
           "category": "Börnin"
         },
         {
-          "sku": "100268983",
-          "name": "Libero bleiur comfort mega nr. 6, 13-20kg",
+          "sku": "100268979",
+          "name": "Libero bleiur mega up&go nr. 6, 13-20kg",
+          "brand": "Libero",
+          "price": 3099,
+          "category": "Börnin"
+        },
+        {
+          "sku": "100268982",
+          "name": "Libero bleiur comfort mega  nr. 3, 5-8kg",
           "brand": "Libero",
           "price": 3099,
           "category": "Börnin"
@@ -7299,13 +7274,6 @@
           "category": "Vegan"
         },
         {
-          "sku": "100270607",
-          "name": "Orasi sojamjólk án sykurs",
-          "brand": "Orasi",
-          "price": 329,
-          "category": "Vegan"
-        },
-        {
           "sku": "100270609",
           "name": "Orasi sojamjólk",
           "brand": "Orasi",
@@ -7313,8 +7281,15 @@
           "category": "Vegan"
         },
         {
-          "sku": "100270605",
-          "name": "Orasi möndlumjólk án sykurs",
+          "sku": "100270607",
+          "name": "Orasi sojamjólk án sykurs",
+          "brand": "Orasi",
+          "price": 329,
+          "category": "Vegan"
+        },
+        {
+          "sku": "100270616",
+          "name": "Orasi hrísmjólk",
           "brand": "Orasi",
           "price": 329,
           "category": "Vegan"
@@ -7488,6 +7463,13 @@
           "category": "Fiskur"
         },
         {
+          "sku": "100269943",
+          "name": "Fiskverzlun Hafliða humarhalar skelflettir fulleldaðir",
+          "brand": "Fiskverzlun Hafliða",
+          "price": 4699,
+          "category": "Fiskur"
+        },
+        {
           "sku": "100269941",
           "name": "Fiskverzlun Hafliða humarhalar millistórir",
           "brand": "Fiskverzlun Hafliða",
@@ -7499,13 +7481,6 @@
           "name": "Fiskverzlun Hafliða þorskhnakkar 1 flokkur",
           "brand": "Fiskverzlun Hafliða",
           "price": 4419,
-          "category": "Fiskur"
-        },
-        {
-          "sku": "100026532",
-          "name": "Fiskverzlun Hafliða bleikjuflök",
-          "brand": "Fiskverzlun Hafliða",
-          "price": 4399,
           "category": "Fiskur"
         }
       ]
@@ -7907,15 +7882,15 @@
           "category": "Drykkir"
         },
         {
-          "sku": "100263194",
-          "name": "Bonaqua dós mangó acaí",
+          "sku": "100259301",
+          "name": "Bonaqua dós sítrónu",
           "brand": "Bonaqua",
           "price": 112,
           "category": "Drykkir"
         },
         {
-          "sku": "100259301",
-          "name": "Bonaqua dós sítrónu",
+          "sku": "100263194",
+          "name": "Bonaqua dós mangó acaí",
           "brand": "Bonaqua",
           "price": 112,
           "category": "Drykkir"
@@ -7969,13 +7944,6 @@
     "Dýrin": {
       "cheapest": [
         {
-          "sku": "100179825",
-          "name": "First Price kattamatur með fiski í álboxi",
-          "brand": "First Price",
-          "price": 94,
-          "category": "Dýrin"
-        },
-        {
           "sku": "100260290",
           "name": "Brit kettlingamatur í poka chicken",
           "brand": "Brit",
@@ -8001,6 +7969,13 @@
           "name": "Brit kattamatur í poka salmon&trout",
           "brand": "Brit",
           "price": 129,
+          "category": "Dýrin"
+        },
+        {
+          "sku": "100267331",
+          "name": "Hundaskítspokar m. handfangi",
+          "brand": "",
+          "price": 149,
           "category": "Dýrin"
         }
       ],
@@ -8090,7 +8065,7 @@
       "brand": "BelOrta",
       "category": "Ávextir",
       "changes": 4,
-      "days": 13,
+      "days": 14,
       "lastPrice": 998
     },
     {
@@ -8099,7 +8074,7 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 23,
-      "days": 152,
+      "days": 153,
       "lastPrice": 229
     },
     {
@@ -8108,17 +8083,8 @@
       "brand": "Ódýrt",
       "category": "Jólin",
       "changes": 3,
-      "days": 26,
+      "days": 27,
       "lastPrice": 8908
-    },
-    {
-      "sku": "100001107",
-      "name": "KEA hamborgarhryggur m/beini",
-      "brand": "KEA",
-      "category": "Kjöt",
-      "changes": 2,
-      "days": 20,
-      "lastPrice": 8928
     },
     {
       "sku": "100004511",
@@ -8128,6 +8094,15 @@
       "changes": 3,
       "days": 31,
       "lastPrice": 265
+    },
+    {
+      "sku": "100001107",
+      "name": "KEA hamborgarhryggur m/beini",
+      "brand": "KEA",
+      "category": "Kjöt",
+      "changes": 2,
+      "days": 21,
+      "lastPrice": 8928
     }
   ],
   "shrinkflationAlerts": []
