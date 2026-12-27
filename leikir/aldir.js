@@ -1,17 +1,17 @@
 // Ferðin í gegnum aldirnar: níu tímabil frá steinöld að ragnarökum. Séð frá hlið: ferðalangurinn gengur til hægri og landslagið rennur fram hjá í fastri stærð.
 window.ALDIR = (() => {
 const { dot, strigi, dopp, slembi, spor, kyrrt, BAYER } = PIXLAR.tol;
-// fra er stigafjöldinn sem þarf (svar gefur 0, 10, 30, 60, 85 eða 100, hinar aldirnar gengur hann í gegnum), ar er fyrsta og síðasta ár tímabilsins, him er himinninn frá efsta lit að sjóndeildarhring
+// fra er samanlagður stigafjöldi sem þarf af 700, ar er fyrsta og síðasta ár tímabilsins, him er himinninn frá efsta lit að sjóndeildarhring
 const LISTI = [
   { fra: 0, nafn: "Steinöld", a: "á steinöld", ar: [-10000, -3300], lysing: "Eldurinn er nýjung og mammútur í matinn.", him: ["#140d28", "#38193f", "#6d2c48", "#aa4f40", "#e08a4a"], jord: ["#3c2a1c", "#1d1410", "#6b4a2a"], fjoll: ["#4a2440", "#6d3548"], stj: 1 },
-  { fra: 10, nafn: "Bronsöld", a: "á bronsöld", ar: [-3300, -1200], lysing: "Pýramídar rísa og verkamenn fá bjór í laun.", him: ["#123a72", "#22609c", "#4f92bd", "#94bfc6", "#f0d9a0"], jord: ["#b98a45", "#6e4c22", "#e0b768"], fjoll: ["#b08a62", "#cda878"] },
-  { fra: 20, nafn: "Járnöld", a: "á járnöld", ar: [-1200, -500], lysing: "Járnið bítur og heimspekingar ganga á sandölum.", him: ["#1c3f63", "#3a7196", "#74a9b8", "#b9d2c2", "#f3e6bd"], jord: ["#6f8a45", "#46592a", "#a9bd62"], fjoll: ["#6d8a86", "#8ea79c"] },
-  { fra: 30, nafn: "Rómartímabilið", a: "á rómartímabilið", ar: [-500, 476], lysing: "Allir vegir liggja til Rómar, líka þessi.", him: ["#3b2a5a", "#7a4668", "#bd6d62", "#e8a468", "#fbdc9c"], jord: ["#a8925a", "#6b5a34", "#cdb878"], fjoll: ["#7a5668", "#97707a"] },
-  { fra: 45, nafn: "Víkingaöld", a: "á víkingaöld", ar: [793, 1066], lysing: "Langskipin sigla og nágrannarnir fela silfrið.", him: ["#0a0f2e", "#111a47", "#1b2862", "#2c3f80", "#4a5f9f"], jord: ["#24504a", "#16302f", "#4a8a66"], fjoll: ["#222d63", "#36458a"], snjor: 1, stj: 1, ljos: 1 },
-  { fra: 60, nafn: "Endurreisn", a: "á endurreisnartímann", ar: [1400, 1600], lysing: "Hvelfingar, málverk og vélar sem enginn þorir að prófa.", him: ["#2a1f4e", "#5a3a70", "#a25a7a", "#dc8c76", "#f7cf90"], jord: ["#4f6b34", "#22301c", "#8aa24a"], fjoll: ["#6a4a72", "#875c7c"] },
-  { fra: 70, nafn: "Iðnbylting", a: "í iðnbyltinguna", ar: [1760, 1900], lysing: "Gufan knýr allt og enginn sér til sólar.", him: ["#1d1a18", "#38302a", "#5c4a3a", "#86694a", "#ba935c"], jord: ["#3a332c", "#171412", "#5e5346"], fjoll: ["#3f362f", "#53473c"] },
-  { fra: 85, nafn: "Geimöld", a: "á geimöld", ar: [1957, 2026], lysing: "Tunglið er innan seilingar. Mundu eftir hjálminum.", him: ["#02030c", "#060a1e", "#0c1638", "#16275e", "#294a8c"], jord: ["#5f6b84", "#262d40", "#8b97b0"], fjoll: ["#2a3557", "#3b4a72"], stj: 1 },
-  { fra: 100, nafn: "Ragnarök", a: "í ragnarök", ar: null, lysing: "Fenrisúlfur gleypir tunglið. Lengra kemst enginn.", him: ["#12030a", "#3a0a14", "#7a1818", "#c03c1c", "#f58a24"], jord: ["#2a0c0a", "#0e0405", "#ff6a1c"], fjoll: ["#22070c", "#4a1012"] },
+  { fra: 75, nafn: "Bronsöld", a: "á bronsöld", ar: [-3300, -1200], lysing: "Pýramídar rísa og verkamenn fá bjór í laun.", him: ["#123a72", "#22609c", "#4f92bd", "#94bfc6", "#f0d9a0"], jord: ["#b98a45", "#6e4c22", "#e0b768"], fjoll: ["#b08a62", "#cda878"] },
+  { fra: 150, nafn: "Járnöld", a: "á járnöld", ar: [-1200, -500], lysing: "Járnið bítur og heimspekingar ganga á sandölum.", him: ["#1c3f63", "#3a7196", "#74a9b8", "#b9d2c2", "#f3e6bd"], jord: ["#6f8a45", "#46592a", "#a9bd62"], fjoll: ["#6d8a86", "#8ea79c"] },
+  { fra: 225, nafn: "Rómartímabilið", a: "á rómartímabilið", ar: [-500, 476], lysing: "Allir vegir liggja til Rómar, líka þessi.", him: ["#3b2a5a", "#7a4668", "#bd6d62", "#e8a468", "#fbdc9c"], jord: ["#a8925a", "#6b5a34", "#cdb878"], fjoll: ["#7a5668", "#97707a"] },
+  { fra: 300, nafn: "Víkingaöld", a: "á víkingaöld", ar: [793, 1066], lysing: "Langskipin sigla og nágrannarnir fela silfrið.", him: ["#0a0f2e", "#111a47", "#1b2862", "#2c3f80", "#4a5f9f"], jord: ["#24504a", "#16302f", "#4a8a66"], fjoll: ["#222d63", "#36458a"], snjor: 1, stj: 1, ljos: 1 },
+  { fra: 375, nafn: "Endurreisn", a: "á endurreisnartímann", ar: [1400, 1600], lysing: "Hvelfingar, málverk og vélar sem enginn þorir að prófa.", him: ["#2a1f4e", "#5a3a70", "#a25a7a", "#dc8c76", "#f7cf90"], jord: ["#4f6b34", "#22301c", "#8aa24a"], fjoll: ["#6a4a72", "#875c7c"] },
+  { fra: 425, nafn: "Iðnbylting", a: "í iðnbyltinguna", ar: [1760, 1900], lysing: "Gufan knýr allt og enginn sér til sólar.", him: ["#1d1a18", "#38302a", "#5c4a3a", "#86694a", "#ba935c"], jord: ["#3a332c", "#171412", "#5e5346"], fjoll: ["#3f362f", "#53473c"] },
+  { fra: 475, nafn: "Geimöld", a: "á geimöld", ar: [1957, 2026], lysing: "Tunglið er innan seilingar. Mundu eftir hjálminum.", him: ["#02030c", "#060a1e", "#0c1638", "#16275e", "#294a8c"], jord: ["#5f6b84", "#262d40", "#8b97b0"], fjoll: ["#2a3557", "#3b4a72"], stj: 1 },
+  { fra: 550, nafn: "Ragnarök", a: "í ragnarök", ar: null, lysing: "Fenrisúlfur gleypir tunglið. Lengra kemst enginn.", him: ["#12030a", "#3a0a14", "#7a1818", "#c03c1c", "#f58a24"], jord: ["#2a0c0a", "#0e0405", "#ff6a1c"], fjoll: ["#22070c", "#4a1012"] },
 ];
 const SIDAST = LISTI.length - 1, nr = (stig) => LISTI.findLastIndex((o) => stig >= o.fra);
 // Ártalið á leiðinni: i er öldin og hl hversu langt er komið inn í hana
@@ -99,10 +99,11 @@ function ferdalangur(i, skref) {
 
 // ---- Sviðið. Hver öld er B punktar á breidd, ferðalangurinn stendur kyrr á skjánum og jörðin rennur undir honum
 const B = 240, ST = 84, UPPI = 66, tala = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, "."), byrjar = (i) => { const a = LISTI[i].ar?.[0]; return a == null ? "Heimsendir" : a < 0 ? `${tala(-a)} f.Kr.` : `${a}`; };
-const stadur = (stig) => nr(stig) * B + ST, oldvid = (x) => Math.max(0, Math.min(SIDAST, Math.floor(x / B)));
+// Staður á veginum fyrir samanlögð stig. Hver öld byrjar við skiltið sitt
+const stadur = (stig) => { const i = nr(stig), til = i < SIDAST ? LISTI[i + 1].fra : 700, hl = Math.min(1, (stig - LISTI[i].fra) / (til - LISTI[i].fra)), fra = i ? 16 : ST; return i * B + fra + hl * ((i < SIDAST ? B : 170) - fra); }, oldvid = (x) => Math.max(0, Math.min(SIDAST, Math.floor(x / B)));
 let e, um, skilti, c, W, H, GY, FX, P, cam = ST, ferd = null, ulf = null, gleypt = false, verk = 0, sidast = 0, skref = () => {}, loft = {}, land, milli, ulfbuinn, breidd = 0, haed = 0;
 function maela() {
-  if (!e || (innerWidth === breidd && innerHeight <= haed)) return; breidd = innerWidth; haed = innerHeight; const breitt = innerWidth > 700; P = breitt ? 4 : 3; W = Math.ceil(innerWidth / P); H = Math.ceil((innerHeight + 260) / P); GY = Math.round((innerHeight * (breitt ? 0.73 : 0.75)) / P); FX = Math.round(W * (breitt ? 0.42 : 0.3));
+  if (!e || innerWidth < 50 || innerHeight < 50 || (innerWidth === breidd && innerHeight <= haed)) return; breidd = innerWidth; haed = innerHeight; const breitt = innerWidth > 700; P = breitt ? 4 : 3; W = Math.ceil(innerWidth / P); H = Math.ceil((innerHeight + 260) / P); GY = Math.round((innerHeight * (breitt ? 0.73 : 0.75)) / P); FX = Math.round(W * (breitt ? 0.42 : 0.3));
   e.width = W; e.height = H; e.style.width = W * P + "px"; e.style.height = H * P + "px"; c = e.getContext("2d"); loft = {}; land = null; const s = document.documentElement.style; s.setProperty("--fx", FX * P + "px"); s.setProperty("--fy", GY * P + "px"); skilti.innerHTML = LISTI.map((o, i) => `<span style="left:${(i * B + 4) * P}px">${i ? `<b>${o.nafn}</b>` : ""}<small>${byrjar(i)}</small></span>`).join(""); teikna(0);
 }
 const himna = (i) => (loft[i] ??= (() => { const h = strigi(W, GY), f = strigi(W + 140, GY); himinn(h.getContext("2d"), W, GY, i); fjoll(f.getContext("2d"), W + 140, GY, i); return [h, f]; })());
@@ -124,7 +125,7 @@ function teikna(t) {
   for (let k = Math.max(1, i - 1); k <= Math.min(SIDAST, i + 2); k++) { const x = k * B - x0; if (x < -80 || x > W) continue; for (let y = GY - 64; y < GY; y += 4) dot(c, "#f4ecd0", x, y, 1, 2); }
   skilti.style.transform = `translateX(${-x0 * P}px)`;
   for (let x = Math.ceil(x0 / 40) * 40; x < x0 + W; x += 40) { const k = x / B, old = x >= 0 && Number.isInteger(k) && k <= SIDAST; dot(c, old ? "#f4ecd0" : "#8d9cd3", x - x0, GY + 9, 1, old ? 6 : 3); }
-  const f = ferd ? 1 + (Math.floor(t / 115) & 1) : 0; c.drawImage(ferdalangur(i, f), FX - 7, GY - 20 - (f === 2 ? 1 : 0)); skref(i, Math.min(1, (cam - i * B) / B), ferd ? Math.min(1, (cam - ferd.fra) / (ferd.til - ferd.fra)) : 1);
+  const f = ferd ? 1 + (Math.floor(t / 115) & 1) : 0; c.drawImage(ferdalangur(i, f), FX - 7, GY - 20 - (f === 2 ? 1 : 0)); skref(i, Math.min(1, i ? (cam - i * B) / B : Math.max(0, cam - ST) / (B - ST)), ferd ? Math.min(1, (cam - ferd.fra) / (ferd.til - ferd.fra)) : 1);
 }
 // Tunglið hangir á himni þar til úlfurinn nær því. ulf er tíminn (ms) frá því hann birtist, gleypt er lokastaðan
 const ULF = { kominn: 1250, glefs: 1750, lok: 3300 };
@@ -148,9 +149,9 @@ function slag(t) {
 const svid = {
   opna(f) { skref = f || (() => {}); if (um?.isConnected) return; um = document.createElement("div"); um.id = "aldasvid"; um.setAttribute("aria-hidden", "true"); um.innerHTML = "<canvas></canvas><div></div>"; [e, skilti] = um.children; document.body.prepend(um); breidd = haed = 0; maela(); addEventListener("resize", maela); },
   loka() { cancelAnimationFrame(verk); verk = 0; removeEventListener("resize", maela); um?.remove(); um = e = c = null; ferd = ulf = null; },
-  setja(stig) { ferd = ulf = null; gleypt = stig === 100; cam = stadur(stig); teikna(0); },
+  setja(stig) { ferd = ulf = null; gleypt = nr(stig) === SIDAST; cam = stadur(stig); teikna(0); },
   // Gengur í gegnum aldirnar að áfangastað stiganna og kallar á `nyold` við hver aldaskipti
-  ganga(stig, buinn, nyold) { gleypt = false; const til = stadur(stig); if (kyrrt() || til - cam < 1) { cam = til; teikna(0); return buinn(); } ferd = { fra: cam, til, t: 0, ms: 1100 + ((til - cam) / B) * 520, buinn, nyold, old: oldvid(cam) }; sidast = 0; verk ||= requestAnimationFrame(slag); },
+  ganga(stig, buinn, nyold) { const til = stadur(stig); if (kyrrt() || til - cam < 1) { cam = til; teikna(0); return buinn(); } ferd = { fra: cam, til, t: 0, ms: 1300 + ((til - cam) / B) * 900, buinn, nyold, old: oldvid(cam) }; sidast = 0; verk ||= requestAnimationFrame(slag); },
   // Fenrisúlfur gleypir tunglið. `glefs` er kallað þegar kjálkarnir skella saman og `buinn` þegar allt er búið
   gleypa(buinn, glefs) { if (kyrrt()) { gleypt = true; teikna(0); return buinn(); } ulfbuinn = { buinn, glefs }; ulf = 0; sidast = 0; verk ||= requestAnimationFrame(slag); },
   sleppa() { if (ferd) ferd.t = ferd.ms; else if (ulf != null) ulf = Math.max(ulf, ULF.lok - 1); },

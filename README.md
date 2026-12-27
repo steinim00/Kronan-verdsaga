@@ -56,7 +56,7 @@ skilaboð um að gögn vanti í staðinn fyrir að birta tóma/villandi lista.
 
 ## Leikja-flipinn
 
-`leikir/` er sjálfstæð síða með níu leikjum. `leikir.js` er kjarninn og útlit hvers leiks er í `thema.css`; nýrri leikirnir eru hver í sinni skrá og skrá sig með `GB.skra`. Skuggabaldur er leikur dagsins og svo eins margar spurningar í röð og maður vill: niðurstaðan, leikur dagsins og stigataflan eru í `skuggalok.js` og geymast aðeins í vafranum. Ferðin frá steinöld að ragnarökum er í `aldir.js`, séð frá hlið og nánari texti við hverja staðreynd er fjórði dálkurinn í `skuggagogn.js`. Spilin eru í `timalina.js` (ártal|atburður) og
+`leikir/` er sjálfstæð síða með níu leikjum. `leikir.js` er kjarninn og útlit hvers leiks er í `thema.css`; nýrri leikirnir eru hver í sinni skrá og skrá sig með `GB.skra`. Skuggabaldur er sjö spurningar í leik með einni samfelldri ferð, einn leikur dagsins og svo eins margir og maður vill: niðurstaðan, leikur dagsins og stigataflan eru í `skuggalok.js` og geymast aðeins í vafranum. Ferðin frá steinöld að ragnarökum er í `aldir.js`, séð frá hlið og nánari texti við hverja staðreynd er fjórði dálkurinn í `skuggagogn.js`. Spilin eru í `timalina.js` (ártal|atburður) og
 spurningarnar í `milljon.js` (spurning|rétt|rangt|rangt|rangt, létt, miðlungs og þungt skilið að með auðri línu).
 
 ## Staðbundin keyrsla (til að prófa)
