@@ -86,8 +86,10 @@ function svara(t) {
 function skila(s, svar, nanar = "") {
   cancelAnimationFrame(ramma); document.activeElement?.blur(); Object.assign(k, { s, svar: s ? svar : "", nanar }); lota.n++; lota.stig += s; k.lota = lota; LOK.vista(k); const nu = k, b = document.querySelector(".bola"), o = document.querySelector(".oldnafn"); document.getElementById("spjaldid").innerHTML = s ? `${LOK.domur(k, true)}</div>` : ""; hamur("ferd"); scrollTo(0, 0);
   if (s) { b.className = `bola l${s}`; b.innerHTML = `<i></i><i></i><i></i><span>„${svar}“</span><em></em>`; HLJOD[s](); if (s === 100) { navigator.vibrate?.([60, 40, 60, 40, 220]); document.querySelector(".bio").classList.add("fagna"); } }
+  const lok = () => { if (k !== nu || !b.isConnected) return; hamur("lok"); LOK.syna(k); if (s) GB.tonn(588, 0, 0.6, 0.1); else HLJOD[0](); };
   ALDIR.svid.ganga(s, () => {
-    if (k !== nu || !b.isConnected) return; b.innerHTML = o.innerHTML = ""; hamur("lok"); LOK.syna(k); if (s) GB.tonn(588, 0, 0.6, 0.1); else HLJOD[0]();
+    if (k !== nu || !b.isConnected) return; b.innerHTML = o.innerHTML = ""; if (s < 100) return lok();
+    hamur("ulfur"); GB.tonn(46, 0, 1.7, 0.4, "sawtooth", 74); GB.tonn(69, 0.3, 1.4, 0.18, "sawtooth", 104); ALDIR.svid.gleypa(lok, () => { GB.tonn(150, 0, 0.16, 0.5, "square", 40); GB.tonn(38, 0.05, 1.5, 0.45, "sine", 28); navigator.vibrate?.([140, 60, 260]); });
   }, (i) => { GB.tonn(196 * 1.122 ** i, 0, 0.5, 0.09); const y = (document.querySelector(".svarspjald")?.getBoundingClientRect().bottom || 0) + 16, efst = b.querySelector("span")?.getBoundingClientRect().top || 0; o.style.top = `${y - document.querySelector(".bio").getBoundingClientRect().top}px`; o.innerHTML = efst - y > 60 ? `<span>${ALDIR.LISTI[i].nafn}</span>` : ""; });
 }
 const TAKN = { 0: "⬛", 10: "⬜", 30: "🟦", 60: "🟪", 85: "🟥", 100: "🟨" };
@@ -97,7 +99,7 @@ async function deila(b, glugga) {
 }
 function haetta() { cancelAnimationFrame(ramma); ALDIR.svid.loka(); }
 // Ýtt á skjáinn eða enter á meðan gengið er: beint á áfangastað
-const flyta = (e) => { if (document.querySelector("[data-hamur=ferd]") && (e.type === "pointerdown" || e.key === "Enter" || e.key === " ")) { if (!e.repeat) ALDIR.svid.sleppa(); e.preventDefault(); } };
+const flyta = (e) => { if (document.querySelector("[data-hamur=ferd],[data-hamur=ulfur]") && (e.type === "pointerdown" || e.key === "Enter" || e.key === " ")) { if (!e.repeat) ALDIR.svid.sleppa(); e.preventDefault(); } };
 addEventListener("pointerdown", flyta); addEventListener("keydown", flyta);
 // Sviðið fyllir það sem lyklaborðið skilur eftir
 const haed = () => { const h = window.visualViewport?.height || innerHeight, e = document.documentElement; e.style.setProperty("--vh", `${h}px`); e.classList.toggle("lagt", h < 600); };

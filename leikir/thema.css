@@ -211,3 +211,4 @@ html[data-l=skuggabaldur]{--f:"Jersey 10",monospace;--t:"VT323",monospace;--grae
 .afram{display:grid;gap:10px;margin-bottom:8px}.afram p{text-align:center;font-size:24px;line-height:1;text-shadow:0 2px #04060e,2px 0 #04060e,-2px 0 #04060e}[data-l=skuggabaldur] .afram .lina{margin:0 4px;border:3px solid #7f8fd8;background:#0b1026;min-height:50px}.afram .lina i{font-style:normal;font-size:.7em}
 .bio[data-hamur=ferd] .hud{visibility:visible}.gengur{padding-bottom:4px}@media(max-height:720px){.bola span{display:none}}[data-l=skuggabaldur] .l0 .komst{color:#a3adbd}
 .stigin .vera{margin:-4px 0}
+[data-hamur=ulfur] :is(.hud,#spjaldid){opacity:0;transition:opacity .25s steps(4)}
