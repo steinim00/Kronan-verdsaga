@@ -1049,5 +1049,182 @@ window.SKUGGAR = [
 30|Er stærsta borg Tyrklands|stærst,fjolm|Þar búa yfir fimmtán milljónir. Það er um fimmtungur þjóðarinnar.
 30|Galatasaray og Fenerbahçe eru þaðan|galat,fener,besik,fotb|Galatasaray er Evrópumegin en Fenerbahçe Asíumegin. Leikir þeirra þykja með þeim heitustu í heimi.
 10|Er í Tyrklandi|tyrk|Landið varð lýðveldi 1923. Atatürk, fyrsti forsetinn, dó í borginni 1938.
-10|Þar eru margar moskur|mosk,islam,musl|Þær eru yfir þrjú þúsund. Bænakallið heyrist fimm sinnum á dag.` }
+10|Þar eru margar moskur|mosk,islam,musl|Þær eru yfir þrjú þúsund. Bænakallið heyrist fimm sinnum á dag.` },
+{ n: "Egill Skallagrímsson", h: "https://is.wikipedia.org/wiki/Egill_Skallagr%C3%ADmsson", l: `100|Ældi framan í gestgjafa sinn|ældi,æla,ælt,spjo,spuð,gubb,armoð|Ármóður skegg gaf honum súrmjólk í stað matar og svo allt of mikið öl. Egill tók um axlir hans og spúði yfir andlitið, og krækti síðar úr honum auga.
+100|Beit mann á barkann í einvígi|beit,bit,bark,tonn|Vopnin bitu ekki á Atla skamma í hólmgöngu í Noregi. Egill fleygði þá frá sér sverðinu og beit hann til bana.
+100|Vildi dreifa silfri yfir Alþingi til að koma af stað slagsmálum|dreif,strá,sá silfr,alþing,slagsm|Hann var þá gamall og blindur og fannst þetta skemmtileg hugmynd. Honum var bannað að fara á þingið.
+85|Drap mann sjö ára gamall|sjo ara,7 ara,barn,ungur+drap,myrt,vig/fyrsta vig|Hann hafði tapað í knattleik fyrir eldri strák sem hét Grímur. Hann sótti sér öxi og hjó hann í höfuðið, og mamma hans sagði hann efni í víking.
+85|Orti þriggja ára|þriggja,3 ara|Hann reið einn á eftir foreldrum sínum í veislu sem hann mátti ekki fara í. Þar flutti hann vísu og fékk skeljar og andaregg að launum.
+85|Faldi silfrið sitt og drap þrælana sem hjálpuðu honum|faldi,falið,fjarsj,grafið silf,silfur,silfri|Aðalsteinn Englakonungur hafði gefið honum tvær kistur af silfri. Þær eiga að vera einhvers staðar við Mosfell og fólk leitar enn.
+85|Hauskúpan hans þoldi axarhögg|hauskup,axarh,paget,hofuðkup|Beinin voru grafin upp löngu seinna og reynt var að kljúfa hauskúpuna. Hún hvítnaði bara, og sumir læknar telja að hann hafi verið með beinasjúkdóm sem kallast Paget.
+85|Reisti níðstöng með hrosshaus|niðst,hrossh,hesth,hross|Stöngin var reist gegn Eiríki blóðöx og Gunnhildi drottningu. Hann sneri hausnum að landi og bað landvættirnar að reka þau burt.
+60|Risti rúnir á horn með eitri|run,eitur,eitr,horn|Hann rauð rúnirnar með blóði sínu og þá sprakk hornið. Þetta var í veislu hjá Bárði í Atley.
+60|Bjargaði lífi sínu með kvæði|hofuðl,bjargaði,kvæði/kvæð+eirik,lif|Kvæðið heitir Höfuðlausn og var lof um Eirík blóðöx, óvin hans. Hann orti það á einni nóttu í Jórvík.
+60|Orti Sonatorrek eftir syni sína|sonat,syni,sonur,boðvar/miss,dau+son|Böðvar sonur hans drukknaði í Borgarfirði og Gunnar dó úr sótt. Þorgerður dóttir hans fékk hann til að yrkja.
+60|Þótti ljótur|ljot,ofrið,skolla,skollot|Hann var stórskorinn, með breitt nef og varð snemma sköllóttur. Hann gat látið aðra augabrúnina síga niður á kinn en hina upp í hársrætur.
+60|Giftist ekkju bróður síns|asgerð,ekkj,gift,kvænt|Hún hét Ásgerður og hafði alist upp með þeim bræðrum. Þórólfur bróðir hans féll í orustu á Englandi.
+60|Drap son konungs|son konu,rognv,konungss|Rögnvaldur var ungur sonur Eiríks blóðöxar. Egill drap líka Berg-Önund, sem hafði af honum arf.
+60|Varð blindur í ellinni|blind|Hann var kominn á níræðisaldur og átti það til að detta. Eldabuskan rak hann frá eldinum því hann var fyrir.
+60|Barðist fyrir Englandskonung|aðalst,englandsk,englak,england|Hann og Þórólfur voru í liði Aðalsteins konungs í mikilli orustu á Vínheiði. Hún er oft talin sama orusta og Brunanburh árið 937.
+60|Arinbjörn var besti vinur hans|arinb,vinur,vin|Hann bjargaði Agli úr klípu hjá Eiríki blóðöx. Egill orti um hann lofkvæðið Arinbjarnarkviðu.
+60|Pabbi hans drap næstum því son sinn í reiðikasti|brak,pabbi hans dr,faðir hans dr,reiðik|Ambáttin Þorgerður brák kom drengnum til bjargar. Skalla-Grímur elti hana út í Brákarsund við Borgarnes og drap hana.
+60|Bjó á Mosfelli á gamals aldri|mosf|Hann var þar hjá Þórdísi, stjúpdóttur sinni og bróðurdóttur. Þar dó hann um 990.
+30|Bjó á Borg á Mýrum|borg,myrar,myrum,borgarn|Faðir hans nam þar land. Rithöfundurinn Snorri Sturluson bjó þar um tíma löngu síðar.
+30|Var sonur Skalla-Gríms|skallag,skalla g,kveld|Afi hans var Kveld-Úlfur, sem sagður var hamrammur. Fjölskyldan flúði Noreg undan Haraldi hárfagra.
+30|Á sína eigin Íslendingasögu|saga,sogu,islendingas|Egils saga er líklega skrifuð á árunum 1220–1240. Margir telja Snorra Sturluson hafa skrifað hana.
+30|Átti í deilum við Eirík blóðöx|eirik,blóðox,bloðox,gunnh|Eiríkur var konungur í Noregi og síðar í Jórvík. Gunnhildur kona hans hafði jafnvel enn meiri óbeit á Agli.
+10|Var víkingur|viking,bardag,strið,vig,drap|Hann fór í herferðir allt frá Eystrasaltslöndum til Englands. Hann var uppi á 10. öld.
+10|Var skáld|skald,orti,ljoð,vis|Hann er oft talinn mesta skáld víkingaaldar. Hann er meðal þeirra fyrstu sem notuðu endarím í norrænum kveðskap.` },
+{ n: "Snorri Sturluson", h: "https://is.wikipedia.org/wiki/Snorri_Sturluson", l: `100|Fór í fóstur eftir að kona réðst á pabba hans með hníf|hnif,foster,fostr,fostur|Presthjú í Reykholti áttu í deilu við Hvamm-Sturlu, föður hans, og húsfreyjan lagði til hans. Í sáttaskyni bauð Jón Loftsson í Odda Snorra fóstur þegar hann var um þriggja ára.
+100|Fór heim í óleyfi konungs með orðunum „út vil ek“|ut vil,ovil,oleyf,bannað|Hákon gamli hafði bannað Íslendingum að fara úr landi 1239. Snorri fór samt og konungur taldi hann eftir það vera landráðamann.
+100|Orti kvæði sem sýnir um hundrað ólíka bragarhætti|hattat,bragarh,hundrað|Það heitir Háttatal og er 102 erindi. Það er lof um Hákon konung og Skúla jarl og um leið kennslubók í skáldskap.
+85|Fyrrverandi tengdasonur hans stóð að drápinu|tengdas,gissur,gizur/gissur+drep,drap,myrt|Gissur Þorvaldsson hafði verið giftur Ingibjörgu dóttur hans. Kolbeinn ungi, sem studdi hann, hafði líka verið tengdasonur Snorra.
+85|Átti heitan pott|pott,laug,snorral,bað|Hún heitir Snorralaug og er í Reykholti. Hún er meðal elstu mannvirkja landsins og vatn var leitt í hana úr hver.
+85|Tolkien fékk nöfn á dverga úr bókinni hans|tolk,hringad,hobbit,gandalf,marvel,thor|Þorinn, Balinn og Gandalfur eru allir í dvergatalinu í Eddu. Myndasögur Marvel um Þór og Loka eiga sömu rætur.
+85|Faldi sig í kjallara þegar hann var drepinn|kjallar,faldi|Um sjötíu menn komu að Reykholti um nótt í september 1241. Fimm þeirra fóru niður í kjallarann til hans.
+60|Síðustu orð hans voru: eigi skal höggva|eigi,hoggva,siðustu orð|Símon knútur skipaði Árna beiska að höggva hann. Snorri endurtók orðin tvisvar, segir í Sturlungu.
+60|Var lögsögumaður|logsog,log|Hann gegndi embættinu tvisvar, fyrst 1215–1218 og svo aftur frá 1222. Lögsögumaður var æðsti embættismaður þjóðveldisins.
+60|Er talinn hafa skrifað Egils sögu|egil|Stíllinn þykir líkur Heimskringlu og Snorri bjó sjálfur á Borg. Hann var auk þess kominn af Agli.
+60|Ólst upp í Odda á Rangárvöllum|odda,oddi,rang|Þar var eitt helsta menntasetur landsins. Jón Loftsson fóstri hans var dóttursonur Noregskonungs.
+60|Lofaði konungi að koma Íslandi undir Noreg|lofað,undir nor,konung,landrað|Það gerði hann líklega í fyrri Noregsferðinni 1218–1220. Hann gerði þó lítið í því eftir að hann kom heim.
+60|Var vinur Skúla jarls|skul,jarl|Skúli gaf honum skip og fimmtán stórgjafir. Hann gerði síðar uppreisn gegn Hákoni konungi og var drepinn 1240.
+60|Norðmenn gáfu Íslendingum styttu af honum|stytt,vigel|Hún er eftir Gustav Vigeland og var afhjúpuð í Reykholti 1947. Ólafur krónprins afhenti hana.
+60|Giftist til fjár|gift,herdis,hallv,rik,auð|Herdís, fyrri kona hans, færði honum Borg á Mýrum. Seinna bjó hann með Hallveigu Ormsdóttur, sem var talin ríkasta kona landsins.
+60|Bræður hans voru Sighvatur og Þórður|bræð,broð,sighv,sturla|Hann átti líka í hörðum deilum við Sturlu, son Sighvats. Sturla og Sighvatur féllu í Örlygsstaðabardaga 1238.
+60|Skrifaði Ólafs sögu helga|olafs|Hún er til sem sérstök saga og er líka kjarninn í Heimskringlu. Ólafur féll á Stiklarstöðum 1030.
+30|Skrifaði Heimskringlu|heimsk,noregsk,konungas|Hún segir sögu Noregskonunga frá Óðni til 1177. Bókin átti stóran þátt í þjóðarvitund Norðmanna á 19. öld.
+30|Skrifaði Snorra-Eddu|edda,eddu,goðaf,norræn goð|Hún var kennslubók fyrir ung skáld. Án hennar vissum við miklu minna um norrænu goðin.
+30|Bjó í Reykholti|reykh|Hann flutti þangað 1206 og lét reisa virki um bæinn. Þar er nú rannsóknarsetrið Snorrastofa.
+30|Var drepinn 1241|1241,drep,myrt,vegin|Það var aðfaranótt 23. september. Tuttugu árum síðar gengu Íslendingar Noregskonungi á hönd.
+30|Var uppi á Sturlungaöld|sturlun|Öldin er kennd við ættina hans. Þá börðust fáeinar ættir um völdin í landinu.
+10|Var rithöfundur og sagnaritari|rith,skrif,sagna,skald,bok|Hann er líklega þekktasti Íslendingur miðalda. Bækurnar hans hafa verið þýddar á fjölda tungumála.
+10|Var höfðingi|hofðing,goð,vald,stjornm|Hann átti goðorð víða um landið. Hann er sagður hafa komið á þing með hundruð manna.` },
+{ n: "Jónas Hallgrímsson", h: "https://en.wikipedia.org/wiki/J%C3%B3nas_Hallgr%C3%ADmsson", l: `100|Maður sem taldi sig ná sambandi við hann að handan lét flytja beinin heim|miðil,handan,sigurjon,alaf,hugsana,framlið|Það var Sigurjón á Álafossi, glímukappi og iðnrekandi. Hann sagði Jónas vilja hvíla í Öxnadal.
+100|Óvíst er að réttu beinin séu á Þingvöllum|rettu bein,ovist,bakar,rong bein,rangur|Fleiri höfðu verið grafnir í sömu gröf í Kaupmannahöfn. Gárungar segja að þar hvíli danskur bakari.
+100|Átti þátt í að kenna Íslendingum að synda|synda,sund|Hann og félagar hans í Fjölni þýddu sundreglur eftir Danann Nachtegall 1836. Fáir Íslendingar voru þá syndir.
+85|Dó eftir að hafa dottið í stiga|stiga,datt,dottið,fotbr,fullur,drukkinn,olvað|Hann fótbrotnaði á leið upp til sín í Kaupmannahöfn í maí 1845. Hann las í bók um nóttina og vildi ekki vekja neinn, en dó nokkrum dögum síðar.
+85|Eina samtímamyndin af honum var teiknuð eftir að hann dó|teikn,mynd,portr,danarb|Vinur hans, Helgi Sigurðsson, teiknaði hann á líkbörunum. Aðrar myndir af honum byggja á henni.
+85|Kemur fyrir í skáldsögu eftir Milan Kundera|kunder|Bókin heitir Fáfræðin og fjallar um að snúa heim. Þar er sagt frá beinaflutningunum.
+85|Beinin voru flutt norður í Öxnadal en enginn vildi jarða þau|bein,grafinn upp,oxnadal+bein,jarð|Ríkið vildi hafa þau á Þingvöllum en Sigurjón ók með kistuna norður 1946. Prestar neituðu að jarðsyngja og kistan fór aftur suður.
+60|Bjó til fjölda íslenskra orða|nyyrð,orð,reikist,morgæs,aðdrattar,sporb,ljosvak,stjornuf|Hann er til dæmis sagður höfundur orðanna reikistjarna, sporbaugur og mörgæs. Mörg þeirra komu fram þegar hann þýddi bók um stjörnufræði.
+60|Dagur íslenskrar tungu er á afmælisdegi hans|dagur isl,16 nov,tungu,afmæl|Hann er 16. nóvember og hefur verið haldinn síðan 1996. Þá eru veitt verðlaun sem kennd eru við hann.
+60|Er á tíu þúsund króna seðlinum|seðl,seðil,10 000,tiu þus,pening|Seðillinn kom út 2013 og þar er líka lóa. Hann er verðmætasti seðill landsins.
+60|Gaf út tímaritið Fjölni|fjoln,timarit|Hann stofnaði það með Konráði Gíslasyni, Brynjólfi Péturssyni og Tómasi Sæmundssyni. Fyrsta heftið kom út 1835.
+60|Orti Ferðalok til stúlku sem hann reið með yfir heiðar|þora,þoru,galtar,stulk,kærast|Hún hét Þóra Gunnarsdóttir og var prestsdóttir. Sagan segir að hann hafi greitt henni lokka við Galtará.
+60|Orti fyrstu íslensku sonnettuna|sonnet,sonett|Hún er Ég bið að heilsa. Formið er ítalskt og hefur fjórtán línur.
+60|Skrifaði fyrstu íslensku smásöguna|smasog,grasaf|Hún heitir Grasaferð og segir frá tveimur krökkum sem fara til fjalla. Hún birtist í Fjölni eftir dauða hans.
+60|Rakkaði niður rímur|rimur,rima,breiðfj,ritdom|Hann skrifaði harðan dóm um rímur Sigurðar Breiðfjörð í Fjölni 1837. Margir reiddust, enda voru rímur vinsælasta skemmtun landsins.
+60|Pabbi hans drukknaði þegar hann var barn|drukkn,pabbi,faðir,hraunsv|Hann drukknaði í Hraunsvatni við silungsveiði árið 1816. Jónas var þá átta ára.
+60|Rannsakaði jarðfræði og eldfjöll Íslands|jarðfr,eldfj,rannsak,geysi|Hann ferðaðist um landið í nokkur sumur um 1840. Hann vann að lýsingu á Íslandi sem hann náði ekki að klára.
+60|Giftist aldrei|gift,kvænt,einhleyp,ogift,okvænt|Hann er sagður hafa beðið Christiane Knudsen í Reykjavík en fengið nei. Hann átti engin börn svo vitað sé.
+60|Stytta af honum er í Hljómskálagarðinum|stytt,hljomsk|Hún er eftir Einar Jónsson og var afhjúpuð 1907, á aldarafmælinu. Hún stóð fyrst annars staðar í miðbænum.
+30|Orti Ég bið að heilsa|bið að heils,nu andar|Hann orti hana í Danmörku og sendi vorboðann, þröstinn, heim. Ingi T. Lárusson samdi lagið sem flestir þekkja.
+30|Orti Ísland, farsælda frón|farsæl,fron,island|Kvæðið birtist fremst í fyrsta hefti Fjölnis. Hann bar þar saman gullöldina og eigin samtíma.
+30|Orti Gunnarshólma|gunnarsh,gunnar|Kvæðið er um þá ákvörðun Gunnars á Hlíðarenda að snúa aftur heim. Tómas Sæmundsson hvatti hann til að yrkja það.
+30|Var frá Öxnadal|oxnad,hraun|Hann fæddist á Hrauni 1807 og ólst að mestu upp á Steinsstöðum. Hraundrangi gnæfir yfir bænum.
+30|Bjó í Kaupmannahöfn|kaupm,danm,danmork|Hann fór þangað í nám 1832, fyrst í lögfræði. Hann lærði svo náttúruvísindi.
+30|Var náttúrufræðingur|natturuf,visind|Hann skrifaði meðal annars um fugla, fiska og jarðeldasögu. Hann fékk styrk til rannsókna frá danska ríkinu.
+10|Var skáld|skald,ljoð,orti,kvæð|Hann er oft kallaður listaskáldið góða. Hann varð aðeins 37 ára.
+10|Var Íslendingur á 19. öld|isl,19 old|Hann var einn fremsti fulltrúi rómantísku stefnunnar. Hann vildi vekja þjóðina og hreinsa tungumálið.` },
+{ n: "Jón Sigurðsson", h: "https://en.wikipedia.org/wiki/J%C3%B3n_Sigur%C3%B0sson", l: `100|Varð óvinsæll út af kláða í sauðfé|klað,sauðfe,kind|Hann vildi lækna fjárkláðann með böðum en margir bændur vildu skera féð niður. Hann var sendur til landsins 1859 til að stýra lækningum.
+100|Breskur auðmaður borgaði honum fyrir Íslandssögu sem hann skrifaði aldrei|powell,auðm,enskur,bresk,islandss,velsk|Hann hét George Powell og var mikill Íslandsvinur. Hann keypti líka bókasafn Jóns en leyfði honum að hafa það til æviloka.
+100|Er talinn hafa fengið sárasótt|sarasott,syfil,kynsj|Hann lá lengi veikur veturinn 1840. Sagnfræðinga greinir á um hversu örugg heimildin er.
+85|Lét unnustu sína bíða í tólf ár|tolf ar,12 ar,beið,biða,festar|Hann fór til Kaupmannahafnar 1833 en Ingibjörg sat eftir í Reykjavík. Þau giftust ekki fyrr en 1845.
+85|Kona hans dó níu dögum á eftir honum|niu dog,9 dog,dogum a eft|Hann dó 7. desember 1879 og hún þann 16. Þau voru flutt heim og jarðsett saman í Reykjavík vorið eftir.
+85|Lauk aldrei háskólaprófi|prof,lauk,haskol,menntun,utskrif/skola,nam+klar,hætt,lauk|Hann lærði málfræði og sögu í Kaupmannahöfn í mörg ár. Hann vann þess í stað við handrit og útgáfur.
+85|Giftist frænku sinni|frænk,systkinab,skyld|Ingibjörg Einarsdóttir var bróðurdóttir föður hans, svo þau voru systkinabörn. Hún var um sjö árum eldri en hann.
+60|Var aldrei forseti landsins|aldrei fors,ekki fors,bokmenntaf|Viðurnefnið fékk hann sem forseti Hafnardeildar Hins íslenska bókmenntafélags. Hann var líka oft forseti Alþingis.
+60|Er tengdur orðunum „Vér mótmælum allir“|motmæl,ver mot,þjoðfund,trampe|Það var á Þjóðfundinum 1851 þegar Trampe greifi sleit fundi. Jón mótmælti fyrst og þingmenn tóku undir með þessum orðum.
+60|Gaf út Ný félagsrit|felagsr,timarit|Ritið kom út 1841–1873 og var helsti vettvangur sjálfstæðisbaráttunnar. Hann skrifaði mikið af því sjálfur.
+60|Húsið hans í Kaupmannahöfn er safn|jonsh,safn,hus|Það heitir Jónshús og er við Øster Voldgade. Carl Sæmundsen kaupmaður gaf Alþingi það 1966.
+60|Er á fimm hundruð króna seðlinum|seðl,seðil,500,fimm hundr,pening|Á bakhliðinni er Menntaskólinn í Reykjavík, þar sem Alþingi kom fyrst saman eftir endurreisnina. Seðillinn kom út 1981.
+60|Háskóli Íslands var stofnaður á aldarafmæli hans|haskoli isl,1911,aldaraf|Það var 17. júní 1911. Skólinn var fyrst til húsa í Alþingishúsinu.
+60|Var þingmaður Ísfirðinga|þingm,alþing,isfirð,isaf|Hann var kosinn þegar Alþingi var endurreist og sat fyrst 1845. Hann bjó samt alltaf í Danmörku.
+60|Vann við íslensk handrit|handr,arnas,fornr,skjala|Hann starfaði hjá Árnasafni og gaf út fornrit og skjöl. Þannig safnaði hann líka rökum fyrir kröfum Íslendinga.
+60|Var skrifari biskups|biskup,skrifar|Það var hjá Steingrími Jónssyni í Laugarnesi 1830–1833. Þar fékk hann aðgang að stóru safni handrita.
+60|Var kallaður óskabarn Íslands|oskab,sverð,skjold,somi|Á silfurskildi á kistu hans stóð: Óskabarn Íslands, sómi þess, sverð og skjöldur. Skjöldurinn var frá Íslendingum.
+60|Vildi frjálsa verslun|versl|Hann skrifaði mikið um hana í Ný félagsrit. Verslunin var loks gefin öllum þjóðum frjáls 1855.
+30|Þjóðhátíðardagurinn er á afmælisdegi hans|17,þjoðhat,afmæl,juni|Hann fæddist 17. júní 1811. Þess vegna var lýðveldið stofnað þann dag 1944.
+30|Er frá Hrafnseyri við Arnarfjörð|hrafns,arnarf,vestf|Faðir hans var þar prestur. Á staðnum er safn um hann.
+30|Stytta af honum er á Austurvelli|austurv,stytt|Hún er eftir Einar Jónsson og snýr að Alþingishúsinu. Hún stóð fyrst við Stjórnarráðið en var flutt 1931.
+30|Bjó lengst af í Kaupmannahöfn|kaupm,danm|Þau Ingibjörg héldu þar opið hús fyrir Íslendinga. Hann bjó þar í 46 ár.
+30|Er kallaður forseti|forset|Heiti hans er oft Jón forseti í daglegu tali. Fyrsti togarinn sem Íslendingar létu smíða hét líka Jón forseti.
+10|Leiddi sjálfstæðisbaráttuna|sjalfst,barattu,frels,hetj,stjornm|Hann barðist með rökum og skrifum en ekki vopnum. Íslendingar fengu stjórnarskrá 1874 en hann var ekki boðinn á hátíðina.
+10|Var Íslendingur á 19. öld|isl,19 old|Hann var líka einn fremsti fræðimaður landsins. Hann varð 68 ára.` },
+{ n: "Halldór Laxness", h: "https://en.wikipedia.org/wiki/Halld%C3%B3r_Laxness", l: `100|Vegabréfið var tekið af honum í Bandaríkjunum|vegabr,passi,kærð+banda,handtek|Hann hafði skrifað gagnrýna grein um Bandaríkin í blað í Kanada 1929. Rithöfundurinn Upton Sinclair hjálpaði honum úr vandanum.
+100|Var ákærður fyrir að gefa út Íslendingasögu með nútímastafsetningu|hrafnk,laxdæl,akærð,nutimast,islendingas|Hrafnkatla kom út 1942, stuttu eftir að Alþingi hafði bannað slíkt án leyfis. Hæstiréttur sýknaði útgefendurna því lögin brutu gegn prentfrelsi.
+100|Missti styrk frá Alþingi út af ljóði|styrk,unglingur,unglingurinn i|Únglíngurinn í skóginum birtist í Eimreiðinni 1925 og þótti óskiljanlegur. Þetta er oft talið fyrsta súrrealíska ljóðið á íslensku.
+85|Bjó í klaustri|klaust,munk,luxem,clerv|Hann fór í klaustur í Clervaux í Lúxemborg 1922, tvítugur að aldri. Hann velti fyrir sér að gerast munkur.
+85|Reyndi fyrir sér í Hollywood|hollyw,kvikmyndah,handrit|Hann bjó í Bandaríkjunum 1927–1929 og skrifaði þar drög að kvikmyndahandritum. Úr einu þeirra varð sagan um Sölku Völku.
+85|Sjálfstætt fólk seldist í hundruðum þúsunda í Bandaríkjunum|450,metsol,seld,seldist|Bókin var valin í stóran bókaklúbb 1946 og fór í yfir 450.000 eintökum. Eftir það kom lítið út eftir hann þar vestra í hálfa öld.
+85|Lofaði Sovétríki Stalíns|stalin,sovet,russl,kommun,gersk|Hann var við sýndarréttarhöld í Moskvu 1938 og skrifaði Gerska æfintýrið. Hann gerði upp við þá trú sína í Skáldatíma 1963.
+60|Gerðist kaþólskur|kaþol,skirð|Hann var skírður í janúar 1923. Vefarinn mikli frá Kasmír fjallar um baráttu af því tagi.
+60|Tók sér nafnið Kiljan|kiljan,guðjons,nafn|Hann hét Halldór Guðjónsson. Kiljan er írskur dýrlingur og Laxnes er bærinn þar sem hann ólst upp.
+60|Gaf út fyrstu bókina 17 ára|17,barn natt,fyrstu bok,ungur|Hún heitir Barn náttúrunnar og kom út 1919. Hann kostaði útgáfuna sjálfur.
+60|Þýddi Hemingway|heming,þydd,vopnin|Vopnin kvödd kom út 1941 og sumum þótti málfarið of djarft. Hann þýddi líka Birtíng eftir Voltaire.
+60|Notaði sína eigin stafsetningu|stafset,einsog,ung|Hann skrifaði til dæmis einsog í einu orði og lángur með á. Margir kennarar voru lítt hrifnir.
+60|Bjó á Gljúfrasteini|gljuf|Húsið var byggt 1945 og er nú safn. Þar er sundlaug í garðinum.
+60|Átti Jagúar|jagu,jagur,bil|Bíllinn er hvítur, frá 1968, og stendur enn við Gljúfrastein. Hann ók honum þó sjaldnast hratt.
+60|Varð 95 ára|95,gamall|Hann fæddist 1902 og dó 1998. Hann hafði þá verið með alzheimer í nokkur ár.
+60|Skrifaði Atómstöðina um hersetuna|atom,herst,keflav|Hún kom út 1948, tveimur árum eftir Keflavíkursamninginn. Aðalpersónan er norðanstúlkan Ugla.
+60|Dóttir hans er kvikmyndaleikstjóri|dott,guðny,ungfruin|Guðný Halldórsdóttir gerði meðal annars Ungfrúna góðu og húsið og Kristnihald undir Jökli. Báðar eru eftir sögum hans.
+60|Skrifaði Kristnihald undir Jökli|kristnih,jokl|Sagan kom út 1968. Umboðsmaður biskups er sendur vestur því presturinn er hættur að messa.
+60|Skrifaði Gerplu|gerpl|Hún kom út 1952 og er skopstæling á fornsögum. Hún byggir á Fóstbræðrasögu og er skrifuð á fornlegu máli.
+30|Skrifaði Sjálfstætt fólk|sjalfst,bjart,sumarh|Hún kom út í tveimur hlutum 1934–1935. Bjartur í Sumarhúsum vill frekar tapa öllu en skulda öðrum.
+30|Skrifaði Sölku Völku|salk,solk|Hún gerist í sjávarþorpi þar sem verkalýðsbarátta er að hefjast. Hún kom út 1931–1932.
+30|Skrifaði Íslandsklukkuna|islandskl,hreggv,snæfr,klukk|Aðalpersónurnar eru Jón Hreggviðsson, Snæfríður Íslandssól og Arnas Arnæus. Hún kom út í þremur hlutum 1943–1946.
+30|Skrifaði Heimsljós|heimslj,ljosvik|Hún fjallar um alþýðuskáldið Ólaf Kárason Ljósvíking. Fyrirmyndin var Magnús Hj. Magnússon.
+30|Ólst upp í Mosfellssveit|mosf,laxnes|Fjölskyldan flutti þangað þegar hann var þriggja ára. Hann fæddist á Laugavegi í Reykjavík.
+10|Fékk Nóbelsverðlaunin í bókmenntum|nobel|Það var 1955 og hann er eini Íslendingurinn sem hefur fengið þau. Hann tók við þeim úr hendi Svíakonungs.
+10|Var rithöfundur|rith,skrif,skald,bok,hofund|Hann skrifaði yfir fimmtíu bækur af öllu tagi. Þær hafa verið þýddar á meira en fjörutíu tungumál.` },
+{ n: "Vigdís Finnbogadóttir", h: "https://en.wikipedia.org/wiki/Vigd%C3%ADs_Finnbogad%C3%B3ttir", l: `100|Tafði undirskrift laga á kvennafrídegi|undirskr,flugfr,verkfall,skrifa undir/kvennafr+undir,frest,tafð,log|Lögin bönnuðu verkfall flugfreyja og áttu að taka gildi 24. október 1985, tíu árum eftir kvennafrídaginn. Hún frestaði því að skrifa undir en gerði það svo.
+100|Gróðursetti alltaf þrjú tré í einu|þrju tre,3 tre/gróðurs,plant+þrj,3|Eitt var fyrir stúlkur, annað fyrir drengi og það þriðja fyrir ófædd börn. Þetta gerði hún þegar hún heimsótti byggðir landsins.
+100|Mótmælti bandarísku herstöðinni|herst,herinn,motmælt,keflavikurg,nato|Hún tók þátt í mótmælum áður en hún bauð sig fram. Þetta var notað gegn henni í kosningabaráttunni 1980.
+85|Var fyrst einhleypra kvenna á Íslandi til að ættleiða barn|ættleid,ættleið,einhleyp,einstæð|Það var 1972 og dóttirin heitir Ástríður. Hún var einstæð móðir þegar hún varð forseti.
+85|Kenndi frönsku í sjónvarpinu|sjonvarp|Þættirnir voru á RÚV í byrjun áttunda áratugarins. Þjóðin þekkti því andlitið þegar hún bauð sig fram.
+85|Vann með aðeins um þriðjungi atkvæða|þriðjung,33,34,naum,atkvæð|Hún fékk 33,6% og Guðlaugur Þorvaldsson rúm 32%. Í framboði voru líka Albert Guðmundsson og Pétur Thorsteinsson.
+85|Fékk yfir 90% atkvæða þegar sitjandi forseti fékk fyrst mótframboð|90,92,motframb,sigrun|Sigrún Þorsteinsdóttir bauð sig fram gegn henni 1988. Vigdís fékk 92,7%.
+60|Var leikhússtjóri|leikh,iðno|Hún stýrði Leikfélagi Reykjavíkur í Iðnó 1972–1980. Þar voru sett upp mörg ný íslensk verk.
+60|Lærði í Frakklandi|frakkl,sorb,paris,gren|Hún var í Grenoble og við Sorbonne í París. Hún lærði líka leikhúsfræði í Kaupmannahöfn.
+60|Var í embætti þegar Reagan og Gorbatsjov hittust|reagan,regan,gorb,hofði,hofða,leiðtogaf|Fundurinn var í Höfða í október 1986. Hún tók á móti þeim báðum.
+60|Er velgjörðasendiherra tungumála|unesco,tungum,sendih|UNESCO útnefndi hana 1998. Hún hefur barist fyrir því að lítil tungumál lifi.
+60|Var leiðsögumaður|leiðsog,ferðam,guide|Hún fór með erlenda ferðamenn um landið á sumrin. Hún sá líka um þjálfun annarra leiðsögumanna.
+60|Hvatti til skógræktar|skog,tre,trja,gróðurs,plant|Hún gerði landgræðslu að einu helsta máli sínu. Vigdísarlundir eru víða um land.
+60|Var forseti í 16 ár|16,sextan,lengi|Hún sat fjögur kjörtímabil, 1980–1996. Engin kona hefur verið lýðræðislega kjörinn þjóðhöfðingi svo lengi.
+60|Hús við Háskólann er kennt við hana|verold,hus vig,stofnun,haskol|Það heitir Veröld og var opnað 2017. Þar er stofnun í erlendum tungumálum sem ber nafn hennar.
+60|Gerð var sjónvarpsþáttaröð um hana|þætt,þatt,seri,nina dogg,sjonvarpsþ|Þættirnir Vigdís voru sýndir á RÚV í byrjun árs 2025. Nína Dögg Filippusdóttir og Elín Hall léku hana.
+60|Var fráskilin|skilin,fraskil,skild|Hún giftist lækninum Ragnari Arinbjarnar 1954 en þau skildu. Sumum þótti óhugsandi að forseti hefði engan maka.
+60|Kvennafrídagurinn 1975 ruddi brautina|1975,kvennab,kvennafr,rauðsok,braut|Þá lögðu um 90% íslenskra kvenna niður störf. Vigdís hefur sjálf sagt að án hans hefði hún ekki orðið forseti.
+30|Var kosin 1980|1980,kosin,kjorin|Kosið var 29. júní og hún tók við 1. ágúst. Hún veifaði til fólksins af svölunum í prjónuðum kjól.
+30|Kenndi frönsku|fronsk,kennar|Hún kenndi meðal annars í MR og MH. Hún kenndi líka franska leiklist við Háskóla Íslands.
+30|Bjó á Bessastöðum|bessa|Forsetar hafa haft þar aðsetur frá Sveini Björnssyni. Miklar viðgerðir hófust á staðnum á hennar tíma.
+30|Ólafur Ragnar tók við af henni|olaf,grimss|Það var 1. ágúst 1996. Kristján Eldjárn var forseti á undan henni.
+10|Var forseti Íslands|forset|Hún var fjórði forseti lýðveldisins. Hún er fædd í Reykjavík 15. apríl 1930.
+10|Var fyrst kvenna kjörin forseti í lýðræðislegum kosningum|fyrst,kona,kven,heimi|Kjörið vakti athygli um allan heim. Áður hafði kona verið forseti í Argentínu en ekki verið kosin.` },
+{ n: "Jón Páll Sigmarsson", h: "https://en.wikipedia.org/wiki/J%C3%B3n_P%C3%A1ll_Sigmarsson", l: `100|Sagði að ekki tæki því að lifa ef maður gæti ekki tekið réttstöðulyftu|lifa,tæki,no reason,reason|Þetta hrópaði hann á ensku á móti í Skotlandi 1987, í miðri lyftu. Setningin er enn vinsæl í lyftingasölum.
+100|Vann mót við kastala í Skotlandi þar sem þrír bestu áttust við|kastal,skotl,huntly,pure|Það var við Huntly-kastala 1987 og hét Pure Strength. Hann sigraði þá Bill Kazmaier og Geoff Capes og vann átta greinar af tíu.
+100|Dansaði með 186 kílóa stein í fanginu|dans,stein,husaf,hellu|Það var Húsafellshellan í keppninni um sterkasta mann Íslands. Hann var þekktur fyrir að skemmta áhorfendum á meðan hann keppti.
+85|Fór á selveiðar sem strákur|sel,skaleyj,breiðafj,sveit|Hann var á sumrin í sveit í Skáleyjum á Breiðafirði. Hann fæddist í Hafnarfirði og bjó um tíma í Stykkishólmi.
+85|Var Íslandsmeistari í vaxtarrækt|vaxtar,bodyb,fitness|Hann keppti í þyngsta flokki samhliða kraftlyftingunum. Hann þótti óvenju vel skorinn af kraftamanni.
+85|Öskraði að hann væri ekki eskimói heldur víkingur|eskim,i am a vik,not an|Áhorfandi kallaði hann eskimóa í keppninni 1985. Hann svaraði fullum hálsi og lyfti svo 495 kílóa kerru.
+85|Varð fyrstur til að vinna fjórum sinnum|fjorum,4 sinn,fyrstur|Hann vann 1984, 1986, 1988 og 1990. Magnús Ver Magnússon jafnaði metið síðar.
+85|Setti Evrópumet í réttstöðulyftu|evropum,met,370,heimsm|Hann bætti metið nokkrum sinnum og fór hæst í 370 kíló í desember 1984.
+85|Tapaði fyrir Capes með minnsta mun|tapað,1983,1985,annað sæti,silfur|Hann varð annar bæði 1983 og 1985 og munaði einu og hálfu stigi í bæði skiptin. Capes var breskur lögreglumaður og kúluvarpari.
+60|Dó við lyftingar|lyft+do,dauð,dain/do i,dainn,do við,let lif|Hann var að taka réttstöðulyftu í æfingasal sínum 16. janúar 1993. Ósæðin brast en hann var með meðfæddan hjartagalla.
+60|Varð aðeins 32 ára|32,ungur,do ung|Hann fæddist 28. apríl 1960 og dó í janúar 1993. Hann hafði þá unnið titilinn síðast rúmum tveimur árum áður.
+60|Var íþróttamaður ársins|iþrottam,1981|Hann hlaut titilinn 1981 fyrir kraftlyftingar. Þá var hann aðeins 21 árs.
+60|Geoff Capes var helsti keppinautur hans|cape,geoff,keppin|Þeir skiptust á að vinna á árunum 1983–1986. Þeir voru samt góðir vinir utan keppni.
+60|Æfði í Jakabóli|jakab|Það var frægur og hrár æfingasalur í Laugardal. Hann byrjaði þar 1978.
+60|Rak líkamsræktarstöð|gym,likamsr,æfingast|Hún hét Gym 80. Þar dó hann á æfingu.
+60|Heimildamynd var gerð um hann|heimildam,kvikm,mynd|Hún kom út 2006 og heitir eftir frægasta slagorði hans. Hún var ein mest sótta íslenska heimildamyndin í bíó.
+60|Var sterkasti maður Íslands fimm sinnum|fimm,5 sinn,sterkasti maður isl|Það var á árunum 1985–1992. Hann keppti líka á Hálandaleikum í Skotlandi.
+60|Magnús Ver tók við keflinu|magnus,ver|Hann vann titilinn 1991, 1994, 1995 og 1996. Báðir unnu því fjórum sinnum.
+60|Er í frægðarhöll aflraunamanna|frægðarh,hall of|Hann var tekinn inn 2012. Félagi hans, Hjalti Úrsus Árnason, hélt mót í minningu hans.
+60|Hafþór Júlíus kom síðar í hans stað|hafþor,fjallið,julius|Hann vann titilinn Sterkasti maður heims 2018. Hann er með húðflúr af Jóni Páli á kálfanum.
+30|Sagði: ekkert mál fyrir Jón Pál|ekkert mal|Hann kallaði þetta oft þegar hann lyfti. Krakkar um allt land hermdu eftir honum.
+30|Var ljóshærður og kallaður víkingurinn|ljosh,viking,harið|Hann kom gjarnan fram í hlutverki víkings. Hann var 24 ára þegar hann vann fyrst, yngstur allra sigurvegara.
+30|Keppti í kraftlyftingum|kraftl,lyfting,rettst,bekkp|Greinarnar eru hnébeygja, bekkpressa og réttstöðulyfta. Hann byrjaði að lyfta 1976.
+30|Var uppi á níunda áratugnum|80,niund,1984|Hann var einn þekktasti Íslendingur heims á þeim tíma. Keppnin var sýnd í sjónvarpi í mörgum löndum.
+10|Var sterkasti maður heims|sterk|Hann vann keppnina í fyrsta sinn 1984. Þar er meðal annars dregið, borið og lyft steinum.
+10|Var kraftajötunn|krafta,aflraun,jotun,voðv,vöðv|Hann var 193 sentimetrar á hæð. Hann lagði grunninn að vinsældum aflrauna á Íslandi.` }
 ].map((p) => ({ ...p, l: p.l.split("\n").map((x) => { const [s, t, k, n] = x.split("|"); return { s: +s, t, n, k: k.split("/").map((l) => l.split("+").map((o) => o.split(","))) }; }) }));
