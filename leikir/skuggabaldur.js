@@ -12,16 +12,27 @@ function villur(a, b) {
   for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) { m[i][j] = Math.min(m[i - 1][j] + 1, m[i][j - 1] + 1, m[i - 1][j - 1] + (a[i - 1] !== b[j - 1])); if (i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) m[i][j] = Math.min(m[i][j], m[i - 2][j - 2] + 1); }
   return m[a.length][b.length];
 }
-const nalaegt = (w, x) => x.length >= 5 && w[0] === x[0] && [-1, 0, 1].some((d) => w.length >= x.length + d && villur(w.slice(0, x.length + d), x) <= (x.length >= 8 ? 2 : 1));
-const FYLLI = new Set("hann hans hafa hafdi hefur voru vard verid their theim theirra thar thad thessi sem med fyrir eftir ekki eins mjog land landid sinn sina sinu sinni margir mikid mikil gera gerdi einu einn eina var saga segir sagt".split(" "));
-// Tillaga: staðreyndin sem passar best við það sem er skrifað. `rumt` tekur líka með svör sem líkjast orðalaginu
-function tillaga(t, rumt) {
-  const o = ord(t), w = o.trim().split(" ").filter(Boolean), efni = w.filter((x) => x.length > 3 && !FYLLI.has(x)); if (o.trim().length < 2) return null; let best = null;
+// Orð sem segja ekkert ein og sér: smáorð (vega ekkert) og algengar sagnir og lýsingarorð (nægja ekki til að þekkja staðreynd)
+const FYLLI = new Set("hann hans hana hun hafa hafdi hefur var voru vard verid vera their theim theirra thar thad thessi sem med fyrir eftir ekki eins mjog land landid sinn sina sinu sinni sin ser sig margir mikid mikil gera gerdi einu einn eina eitt var saga segir sagt yfir undir allt alltaf allir bara upp nidur fra til um og ad en er i a af vid thegar kom for fekk thvi hja nema nokkur eitthvad ara thaer thau sidan their neitt hennar het heitir heiti gekk the and of was not".split(" "));
+const ALMENN = "atti,eiga,bjo,buid,vann,vinn,drakk,drekk,bord,samdi,safnad,stal,stol,staerst,stor,litil,fyrst,heims,heimi,fann,fund,laerd,spil,hannad,hvit,svart,raud,blatt,elskad,hatad,sigld,keyrd,kenn,talad,taladi,skrif,faed,sof,svaf,fing,met,metid,goð,god,bannad,ut,inn,dreng,folk,skip,hus,borg,skrit,skryt,veit,dansi".split(",").map((x) => ord(x).trim());
+const almennt = (w) => ALMENN.some((x) => w.startsWith(x) && w.length <= x.length + 4);
+// Fellur orð að stofni? 1 = já, 0.7 = líklega innsláttarvilla. Stuttir stofnar taka ekki við löngum samsettum orðum (páf er ekki páfagaukur)
+const einfalt = (x) => x.replace(/(.)\1/g, "$1"), stafir = (x) => [...x].sort().join("");
+const fellur = (w, x) => {
+  if (w.length <= x.length + (x.length < 4 ? 4 : x.length < 5 ? 5 : 12)) { if (w.startsWith(x)) return 1; if (x.length > 4 && (einfalt(w).startsWith(einfalt(x)) || stafir(w.slice(0, x.length)) === stafir(x))) return 0.8; }
+  return x.length > 5 && w[0] === x[0] && w.length <= x.length + (x.length > 7 ? 12 : 4) && [-1, 0, 1].some((d) => w.length >= x.length + d && villur(w.slice(0, x.length + d), x) <= (x.length > 7 ? 2 : 1)) ? 0.7 : 0;
+};
+// Tillaga: staðreyndin sem passar best. Lykilorð þurfa að passa og líka drjúgur hluti af því sem var skrifað, svo bull fái ekki stig
+function tillaga(t) {
+  const o = ord(t).trim(), w = o.split(" ").filter(Boolean), heiti = ord(k.x.q).trim().split(" "), efni = w.filter((x) => (x.length > 2 || /\d/.test(x)) && !FYLLI.has(x) && !heiti.some((h) => h.length > 3 && x.slice(0, 5) === h.slice(0, 5))), sertaek = efni.filter((x) => !almennt(x)); if (o.length < 2) return null; let best = null;
   for (const f of k.x.l) {
-    const stofnar = f.k.flat(2).map((x) => ord(x).trim()), texti = ord(f.t).trim().split(" ").filter((x) => x.length > 3 && !FYLLI.has(x)), er = (x) => (o + " ").includes(" " + x), profa = (h) => f.k.some((l) => l.every((u) => u.some((x) => h(ord(x).trim()))));
-    const hitta = efni.filter((x) => texti.some((y) => y.slice(0, 4) === x.slice(0, 4)) || stofnar.some((y) => x.startsWith(y))).length, hluti = efni.length ? hitta / efni.length : 0;
-    const grunnur = profa(er) ? 1 : profa((x) => er(x) || w.some((y) => nalaegt(y, x))) ? 0.8 : rumt && hitta && hluti >= 0.5 ? 0.5 : 0; if (!grunnur) continue;
-    const n = grunnur + 0.8 * hluti + 0.4 * (hitta / Math.max(3, texti.length)) + f.s / 2000; if (!best || n > best.n) best = { n, f };
+    const heil = ord(f.t).trim(); if (heil === o) return f; const naerri = o.length > 7 && Math.abs(heil.length - o.length) < 5 && villur(o, heil) <= Math.min(4, o.length / 7);
+    const G = f.k.map((l) => l.map((u) => u.map((x) => ord(x).trim()))), stofnar = G.flat(2), texti = ord(f.t).trim().split(" ").filter((x) => x.length > 2 && !FYLLI.has(x));
+    const stig = (x) => x.includes(" ") ? ((" " + o).includes(" " + x) ? 1 : 0) : Math.max(0, ...w.map((y) => fellur(y, x))), lykill = Math.max(0, ...G.map((l) => Math.min(...l.map((u) => Math.max(...u.map(stig))))));
+    const vaegi = (x) => Math.max(0, ...stofnar.map((y) => (y.includes(" ") ? ((" " + o).includes(" " + y) && y.split(" ").some((z) => x.startsWith(z)) ? 1 : 0) : fellur(x, y))), ...texti.map((y) => (x === y || (y.length > 4 && x.length > 4 && x.slice(0, 5) === y.slice(0, 5)) || (y.length === 4 && x.length < 8 && x.slice(0, 4) === y) ? 0.9 : x.length > 5 && x[0] === y[0] && Math.abs(x.length - y.length) < 3 && villur(x, y) <= (x.length > 8 ? 2 : 1) ? 0.8 : 0)));
+    const grunnur = sertaek.length ? sertaek : efni, V = grunnur.map(vaegi), hluti = V.length ? V.reduce((a, b) => a + b, 0) / V.length : lykill, hitt = V.filter((v) => v > 0).length, allt = efni.length ? efni.map(vaegi).reduce((a, b) => a + b, 0) / efni.length : lykill;
+    const gilt = naerri || lykill ? hluti >= (sertaek.length ? 0.33 : 0.7) : hitt >= 2 && hluti >= 0.6 && sertaek.length; if (!gilt) continue;
+    const n = (naerri ? 2 : 0) + lykill + 0.8 * allt + 0.4 * (hitt / Math.max(3, texti.length)) + f.s / 2000; if (!best || n > best.n) best = { n, f };
   }
   return best?.f || null;
 }
@@ -30,6 +41,10 @@ const sedar = () => { try { return JSON.parse(localStorage.getItem("leikir:skugg
 const velja = () => { const s = sedar(); return GB.stokka(GB.stokka(spurningar()).sort((a, b) => s.indexOf(a.id) - s.indexOf(b.id)).slice(0, FJOLDI)); };
 function merkja(id) { try { localStorage.setItem("leikir:skuggar", JSON.stringify([...sedar().filter((x) => x !== id), id])); } catch { /* þá getur hún komið aftur */ } }
 
+// Sýnissvar í leiðbeiningunum. París er ekki meðal spurninganna, svo ekkert er gefið upp
+const DAEMI = { 100: "Fílar úr dýragarðinum voru étnir í umsátrinu 1870", 85: "Svikahrappur seldi Eiffelturninn", 60: "Bein milljóna manna eru undir borginni", 30: "Mona Lísa hangir þar", 10: "Eiffelturninn er þar" };
+// Auðvelt dæmi með hverri spurningu: stysta tíu stiga svarið
+const daemi = (x) => x.l.filter((f) => f.s === 10).sort((a, b) => a.t.length - b.t.length)[0].t;
 const STIG = [10, 30, 60, 85, 100], runa = () => LOK.tolur()[1][1];
 // Tíu er lágt og dauft, hundrað er fagnaðarlæti
 const HLJOD = {
@@ -52,7 +67,7 @@ function stilla() { ALDIR.svid.hlidra(document.querySelector("[data-hamur=spurn]
 function byrja() {
   haetta(); k = L = null; ALDIR.svid.opna(); ALDIR.svid.setja(0); ALDIR.svid.hlidra(0); const d = LOK.idag(), buid = LOK.dagar()[d];
   GB.syna(`<div class="bio" data-hamur="byrjun"><div class="titill"><h1>Skuggabaldur</h1><p>Sjö spurningar á dag</p><p>Því fáránlegra svar, því lengra kemstu í gegnum aldirnar.</p><p class="gult">Kemstu alla leið í ragnarök?</p></div>
-<div class="botn"><details class="hvernig"><summary>Hvernig á að spila</summary><div class="rammi"><p>Þú færð sjö persónur, lönd eða borgir og 45 sekúndur fyrir hvert. Nefndu eins fáránlega staðreynd og þú getur, en hún verður að vera sönn. Ef leikurinn kannast við svarið stingur hann upp á staðreynd og þú staðfestir með því að svara aftur. Stigin safnast saman í eina ferð og það þarf 550 af 700 til að ná í ragnarök.</p><ul class="stigin">${[...STIG].reverse().map((s) => `<li class="l${s}"><b>${s}</b>${LOK.vera(s)}<span>${LOK.VIDBROGD[s]}<small>${LOK.VERUR[s]}</small></span></li>`).join("")}</ul></div></details>
+<div class="botn"><details class="hvernig"><summary>Hvernig á að spila</summary><div class="rammi"><p>Þú færð sjö persónur, lönd eða borgir og 45 sekúndur fyrir hvert. Nefndu eins fáránlega staðreynd og þú getur, en hún verður að vera sönn. Ef leikurinn kannast við svarið stingur hann upp á staðreynd og þú staðfestir með því að svara aftur. Stigin safnast saman í eina ferð og það þarf 550 af 700 til að ná í ragnarök.</p><h3>Dæmi: París</h3><ul class="stigin">${[...STIG].reverse().map((s) => `<li class="l${s}"><b>${s}</b>${LOK.vera(s)}<span>„${DAEMI[s]}“<small>${LOK.VIDBROGD[s]} · ${LOK.VERUR[s]}</small></span></li>`).join("")}</ul></div></details>
 ${buid ? `<button class="takki stor" data-nyr>Nýr leikur <i aria-hidden="true">▶</i></button><button class="lina" data-dagur="${d}">Sjá niðurstöðu dagsins</button>` : `<button class="takki stor" data-dagur="${d}">Byrja <i aria-hidden="true">▶</i></button>`}<p class="undirmal">Leikur #${LOK.dagsnr(d) + 1} · Runa ${runa()}</p></div></div>`);
 }
 function hefja(l, dagur) { L = { l, svor: [], dagur }; k = null; skjar(); ALDIR.svid.setja(0); spyrja(); }
@@ -65,7 +80,7 @@ function opnaDag(d) {
 const afram = () => { if (L.svor.length < L.l.length) return spyrja(); LOK.vista(L, alls()); if (L.dagur && L.fyrsta) L.met = GB.met("skuggabaldur", "v7", alls()); hamur("lok"); punktar(); LOK.syna(L); };
 function spyrja() {
   document.querySelector(".bio").classList.remove("fagna"); const nr = L.svor.length, x = L.l[nr]; k = { x, eftir: x.timi, tillaga: null }; merkja(x.id); punktar(nr);
-  document.getElementById("spjaldid").innerHTML = `<div class="rammi spjald"><p>Nefndu fáránlega staðreynd</p><h1>${x.q}</h1><small>því fáránlegra, því lengra ▶</small></div>
+  document.getElementById("spjaldid").innerHTML = `<div class="rammi spjald"><p>Nefndu fáránlega staðreynd</p><h1>${x.q}</h1><small>t.d. „${daemi(x)}“ gefur 10 stig<i>því fáránlegra, því lengra ▶</i></small></div>
 <div class="botn"><p class="sbod" id="kbod" role="status"></p><form id="kform" class="sform"><canvas id="tungl" width="17" height="17" aria-hidden="true"></canvas><b id="sek"></b><label class="sr" for="ksvar">Svar</label><input id="ksvar" maxlength="140" autocomplete="off" autocapitalize="sentences" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="takki">Svara</button></form><div class="timi" aria-hidden="true"><i></i></div>
 <div class="undir"><button data-hljodsk>${GB.hljodAf() ? "Hljóð af" : "Hljóð á"}</button><button data-sleppa>Sleppa</button></div></div>`;
   hamur("spurn"); scrollTo(0, 0); const inn = document.getElementById("ksvar"); inn.focus({ preventScroll: true });
@@ -82,7 +97,7 @@ function tikk(t) {
 }
 // Enter sendir svarið. Ef leikurinn kannast við það kemur rétt orðuð tillaga í reitinn og annað enter staðfestir hana
 function svara(t) {
-  if (!t.trim()) return; if (k.tillaga) return samthykkja(); const inn = document.getElementById("ksvar"), f = tillaga(t) || tillaga(t, true);
+  if (!t.trim()) return; if (k.tillaga) return samthykkja(); const inn = document.getElementById("ksvar"), f = tillaga(t);
   if (f) { k.tillaga = f; if (ord(f.t) === ord(t)) return samthykkja(); inn.value = f.t; inn.setSelectionRange(0, 0); inn.scrollLeft = 0; bod(`Áttirðu við <b>„${f.t}“</b>? Ýttu aftur á ${matchMedia("(pointer:coarse)").matches ? "Svara" : "enter"} til að staðfesta.`); return GB.tonn(440, 0, 0.18, 0.08); }
   bod("Þekki þessa ekki. Prófaðu aðra!"); inn.classList.remove("hrist"); void inn.offsetWidth; inn.classList.add("hrist"); GB.tonn(130, 0, 0.18, 0.12, "triangle", 98); inn.select();
 }

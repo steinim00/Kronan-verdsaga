@@ -279,7 +279,7 @@ window.SKUGGAR = [
 30|Frumbyggjar hafa búið þar í tugþúsundir ára|frumb|Menning þeirra er oft talin sú elsta samfellda í heimi, að minnsta kosti 50.000 ára gömul. Áður en Evrópumenn komu voru töluð þar yfir 250 tungumál.
 30|Þar er Kóralrifið mikla|koral,rif|Það er um 2.300 kílómetra langt og er stærsta mannvirki lífvera á jörðinni. Hlýnun sjávar hefur valdið mikilli fölnun kóralla undanfarna áratugi.
 30|Þar er frægt óperuhús|oper|Daninn Jørn Utzon teiknaði húsið í Sydney en hætti í deilum og sá það aldrei fullbúið. Það var opnað 1973, tíu árum á eftir áætlun og margfalt dýrara en til stóð.
-30|Kóalabirnir búa þar|koal|Þeir eru pokadýr en ekki birnir og sofa allt að tuttugu tíma á dag. Þeir éta nær eingöngu lauf tröllatrjáa, sem eru eitruð flestum öðrum dýrum.
+30|Kóalabirnir búa þar|koal,koalab|Þeir eru pokadýr en ekki birnir og sofa allt að tuttugu tíma á dag. Þeir éta nær eingöngu lauf tröllatrjáa, sem eru eitruð flestum öðrum dýrum.
 30|Þar er mikið af eitruðum og hættulegum dýrum|eitr,snak,slong,kongul,krokod,hakarl,hættul|Þar er meðal annars taipansnákurinn, sem er með eitt öflugasta snákaeitur í heimi. Dauðsföll eru þó fá, því móteitur er til við flestu.
 30|Ólympíuleikarnir 2000 voru í Sydney|olymp|Cathy Freeman tendraði eldinn og vann svo 400 metra hlaup. Vala Flosadóttir fékk þar brons í stangarstökki.
 30|Þar eru jól um hásumar|jol,sumar|Þá er oft yfir 30 stiga hiti og margir halda upp á daginn með grilli eða strandferð. Snjór er samt algengur á jólakortunum.
@@ -348,7 +348,7 @@ window.SKUGGAR = [
 10|Þar er kalt og dimmt á veturna|kalt,kuld,snjo,myrk,dimm|Nyrst kemur sólin ekki upp í um fimmtíu daga og heitir tímabilið kaamos. Á sumrin sest hún hins vegar ekki í rúma tvo mánuði á sömu slóðum.` },
 { n: "Sviss", h: "https://en.wikipedia.org/wiki/Switzerland", l: `100|Það er bannað að eiga bara einn naggrís|naggr,marsv|Lögin eru frá 2008 og ná til félagslyndra dýra sem líður illa einum. Hægt hefur verið að leigja naggrís tímabundið þegar annar af tveimur deyr. Reglurnar eiga líka við um páfagauka og gullfiska.
 100|Svissneskir hermenn réðust óvart inn í Liechtenstein|liecht,licht,ovart|Um 170 hermenn villtust á næturæfingu í rigningu í mars 2007 og gengu á annan kílómetra inn í landið. Þar er enginn her og enginn tók eftir neinu fyrr en Svisslendingar hringdu og báðust afsökunar.
-100|Þar er pláss í byrgjum fyrir nær alla íbúana|byrgi,byrgj,sprengjus|Lög frá sjöunda áratugnum kváðu á um að allir skyldu eiga öruggt rými ef til kjarnorkustríðs kæmi. Mörg byrgi eru undir íbúðarhúsum og nýtast sem geymslur, vínkjallarar og æfingarými.
+100|Þar er pláss í byrgjum fyrir nær alla íbúana|byrgi,byrgj,sprengjus,skýli|Lög frá sjöunda áratugnum kváðu á um að allir skyldu eiga öruggt rými ef til kjarnorkustríðs kæmi. Mörg byrgi eru undir íbúðarhúsum og nýtast sem geymslur, vínkjallarar og æfingarými.
 85|Konur fengu ekki kosningarétt fyrr en 1971|konur,kven,1971,kosn|Karlar felldu tillöguna í atkvæðagreiðslu 1959 en samþykktu hana 1971. Í hálfkantónunni Appenzell Innerrhoden fengu konur ekki að kjósa í heimabyggð fyrr en dómstóll greip inn í 1990.
 85|Skammstöfunin CH er komin úr latínu|helvet,confoed,latin,skammst|Hún stendur fyrir Confoederatio Helvetica, svissneska sambandið. Helvetar voru keltneskur þjóðflokkur á svæðinu. Latínan var valin svo ekkert af tungumálunum fjórum fengi forgang.
 85|LSD var fundið upp þar|lsd,hofmann|Albert Hofmann bjó það til í Basel 1938 og uppgötvaði áhrifin fyrir slysni 1943. Þremur dögum síðar tók hann stærri skammt og hjólaði heim í vímu. Sá dagur er kallaður hjóladagurinn.
@@ -491,7 +491,7 @@ window.SKUGGAR = [
 { n: "Michelangelo", h: "https://en.wikipedia.org/wiki/Michelangelo", l: `100|Falsaði forngrip og seldi kardínála|fals,fornan,forngr,kardin,kupid,amor|Hann gerði sofandi Kúpíd um 1496 og verkið var látið líta út fyrir að vera fornt. Kardínálinn komst að svikunum en hreifst af hæfileikunum og bauð honum til Rómar.
 100|Málaði gagnrýnanda sinn í helvíti með asnaeyru|asna,gagnryn,biagio,helviti|Biagio da Cesena, siðameistari páfa, kvartaði yfir nektinni í Dómsdegi. Páfi á að hafa svarað að hann réði engu í helvíti og gæti því ekki hjálpað.
 100|Svaf í stígvélunum svo húðin losnaði með þeim|stigv,skom,huð,klofh|Ævisöguritarinn Condivi, sem þekkti hann vel, segir frá þessu. Hann bjó afar fátæklega þótt hann væri vellauðugur.
-85|Nefbrotnaði í slagsmálum við annan listamann|nef|Pietro Torrigiano kýldi hann þegar þeir voru unglingar við nám í Flórens. Nefið var skakkt alla ævi.
+85|Nefbrotnaði í slagsmálum við annan listamann|nef,nefbrot|Pietro Torrigiano kýldi hann þegar þeir voru unglingar við nám í Flórens. Nefið var skakkt alla ævi.
 85|Gerði styttu af Móse með horn|horn,mose|Í latnesku Biblíunni stóð að Móse hefði verið hyrndur þegar hann kom af fjallinu. Það er líklega þýðingarvilla, því hebreska orðið getur líka merkt geislandi.
 85|Krufði lík til að læra líffærafræði|kruf,lik,liffær|Hann fékk að gera það í klaustursjúkrahúsi í Flórens um 18 ára aldur. Hann þakkaði fyrir sig með útskornum krossi.
 85|Föt voru máluð yfir nektina í verki eftir hann|nekt,nakin,berrass,foto,fikj,buxur,buxna|Þetta var í Dómsdegi, skömmu eftir dauða hans. Málarinn Daniele da Volterra fékk viðurnefnið buxnagerðarmaðurinn fyrir vikið.
@@ -580,7 +580,7 @@ window.SKUGGAR = [
 60|Rannsakaði pendúla|pendul,ljosakr,sveifl|Sagan segir að hann hafi fengið hugmyndina af ljósakrónu í dómkirkjunni í Písa. Undir lok ævinnar hannaði hann gangverk fyrir pendúlklukku en smíðaði hana ekki.
 60|Er nefndur í Bohemian Rhapsody|bohem,queen,lag|Nafn hans er sungið á víxl í óperukaflanum. Gítarleikarinn Brian May er sjálfur stjarneðlisfræðingur.
 30|Bætti sjónaukann og beindi honum að himninum|sjonauk,kiki|Sjónaukinn var fundinn upp í Hollandi 1608. Hans besti stækkaði um það bil þrítugfalt.
-30|Sagði að jörðin snerist um sólina|sol,snuist,miðju,kopern|Kópernikus hafði sett kenninguna fram 1543. Galileo fann rök fyrir henni með sjónaukanum.
+30|Sagði að jörðin snerist um sólina|sol,snuist,miðju,kopern/miðj+alheim|Kópernikus hafði sett kenninguna fram 1543. Galileo fann rök fyrir henni með sjónaukanum.
 30|Lenti í deilum við kirkjuna|kirkj,paf,rannsoknarr,truv|Rannsóknarrétturinn bannaði honum fyrst að halda fram sólmiðjukenningunni 1616. Bókin hans var bönnuð til 1835.
 30|Er sagður hafa látið kúlur falla úr turninum í Písa|pisa,turn,kulur,kulum|Lærisveinn hans, Viviani, sagði söguna eftir dauða hans. Flestir telja að tilraunin hafi verið hugsuð en ekki gerð þar.
 10|Var stjörnufræðingur|stjornuf,stjorn,geim|Hann lýsti því sem hann sá í Sendiboða stjarnanna 1610. Bókin gerði hann frægan um alla Evrópu.
@@ -603,15 +603,15 @@ window.SKUGGAR = [
 60|Maðurinn með járngrímuna sat í fangelsi hans|grim,jarngr,bastil|Fanginn dó í Bastillunni 1703 og enginn veit með vissu hver hann var. Gríman var líklega úr svörtu flaueli en ekki járni.
 60|Studdi leikskáldið Molière|molier,leikskald,listam|Hann var guðfaðir fyrsta barns skáldsins. Molière hneig niður á sviði 1673 og konungur sá til þess að hann fengi kristilega greftrun.
 60|Dó úr drepi í fæti|drep,fæti,fot|Læknarnir töldu lengi að þetta væri þursabit. Hann dó 1. september 1715, fjórum dögum fyrir 77 ára afmælið.
-30|Var kallaður sólkonungurinn|solk,sol|Hann lék Apollon, guð sólarinnar, í ballett þegar hann var 14 ára. Sólin varð svo tákn hans um alla höllina.
+30|Var kallaður sólkonungurinn|solk,sol,solkon|Hann lék Apollon, guð sólarinnar, í ballett þegar hann var 14 ára. Sólin varð svo tákn hans um alla höllina.
 30|Lét byggja Versali|versa,holl|Þar var áður veiðihús föður hans. Hirðin flutti þangað 1682 og þúsundir manna bjuggu í höllinni.
 30|Ríkti í 72 ár|72,sjotiu,lengst|Enginn þjóðhöfðingi sem vitað er um með vissu hefur ríkt lengur. Elísabet II komst næst með rúm 70 ár.
 30|Var einvaldur|einv,einræð,valdam|Hann stjórnaði án forsætisráðherra frá 1661. Hann hélt aðlinum uppteknum við hirðina svo hann gerði ekki uppreisn.
 30|Háði mörg stríð|strið,erfðast,her|Hann er sagður hafa viðurkennt á dánarbeði að hafa elskað stríð um of. Frakkland var stórskuldugt þegar hann dó.
 10|Var konungur Frakklands|konung,frakk,fransk|Hann fæddist 1638 eftir að foreldrar hans höfðu verið gift í 23 ár án þess að eiga barn á lífi. Hann var því kallaður hinn guðgefni.` },
-{ n: "Pétur mikli", h: "https://en.wikipedia.org/wiki/Peter_the_Great", l: `100|Dró tennur úr hirðmönnum og safnaði þeim|tenn,tonn,tannl|Hann lærði þetta í Evrópuferðinni og bar oft töng á sér. Pokinn með tönnunum er enn til á safni í Sankti Pétursborg.
+{ n: "Pétur mikli", h: "https://en.wikipedia.org/wiki/Peter_the_Great", l: `100|Dró tennur úr hirðmönnum og safnaði þeim|tenn,tonn,tannl|Hann lærði þetta í Evrópuferðinni og bar oft töng á sér. Tennurnar fóru í furðusafnið hans í Sankti Pétursborg.
 100|Hélt brúðkaup fyrir tugi dverga|dverg|Hann lét safna saman um 70 lágvöxnum mönnum til Pétursborgar árið 1710. Hirðin sat umhverfis og hafði þá að skemmtun.
-100|Lagði hús í London í rúst með hjólbörukappakstri|hjolb,london,garð,rust,evelyn|Hann gisti í húsi rithöfundarins Johns Evelyn 1698. Hópurinn braut rúður, notaði málverk sem skotskífur og ók hjólbörum í gegnum limgerðið.
+100|Lagði hús í London í rúst með hjólbörukappakstri|hjolb,london,garð,rust,evelyn|Hann gisti í húsi rithöfundarins Johns Evelyn 1698. Sagan segir að þeir hafi ekið hjólbörum í gegnum limgerðið, og þrjár ónýtar hjólbörur eru á reikningnum fyrir skemmdirnar.
 85|Safnaði furðum, meðal annars fóstrum í krukkum|furð,krukk,fostr,kunstk,skrytn|Safnið heitir Kunstkamera og er fyrsta almenningssafn Rússlands. Gestum var boðið upp á veitingar til að fá þá til að koma.
 85|Lagði skatt á skegg|skegg|Þeir sem vildu halda skegginu borguðu árlega og fengu málmpening sem kvittun. Hann klippti sjálfur skeggið af hirðmönnum þegar hann kom heim 1698.
 85|Ferðaðist um Evrópu undir dulnefni|dulnef,dulbu,evropu,ferðað|Hann kallaði sig Mikhajlov í ferðinni 1697–1698. Dulargervið dugði illa því hann var rúmir tveir metrar á hæð.
@@ -1108,7 +1108,7 @@ window.SKUGGAR = [
 85|Beinin voru flutt norður í Öxnadal en enginn vildi jarða þau|bein,grafinn upp,oxnadal+bein,jarð|Ríkið vildi hafa þau á Þingvöllum en Sigurjón ók með kistuna norður 1946. Prestar neituðu að jarðsyngja og kistan fór aftur suður.
 60|Bjó til fjölda íslenskra orða|nyyrð,orð,reikist,morgæs,aðdrattar,sporb,ljosvak,stjornuf|Hann er til dæmis sagður höfundur orðanna reikistjarna, sporbaugur og mörgæs. Mörg þeirra komu fram þegar hann þýddi bók um stjörnufræði.
 60|Dagur íslenskrar tungu er á afmælisdegi hans|dagur isl,16 nov,tungu,afmæl|Hann er 16. nóvember og hefur verið haldinn síðan 1996. Þá eru veitt verðlaun sem kennd eru við hann.
-60|Er á tíu þúsund króna seðlinum|seðl,seðil,10 000,tiu þus,pening|Seðillinn kom út 2013 og þar er líka lóa. Hann er verðmætasti seðill landsins.
+60|Er á tíu þúsund króna seðlinum|seðl,seðil,10 000,tiu þus,pening,10000|Seðillinn kom út 2013 og þar er líka lóa. Hann er verðmætasti seðill landsins.
 60|Gaf út tímaritið Fjölni|fjoln,timarit|Hann stofnaði það með Konráði Gíslasyni, Brynjólfi Péturssyni og Tómasi Sæmundssyni. Fyrsta heftið kom út 1835.
 60|Orti Ferðalok til stúlku sem hann reið með yfir heiðar|þora,þoru,galtar,stulk,kærast|Hún hét Þóra Gunnarsdóttir og var prestsdóttir. Sagan segir að hann hafi greitt henni lokka við Galtará.
 60|Orti fyrstu íslensku sonnettuna|sonnet,sonett|Hún er Ég bið að heilsa. Formið er ítalskt og hefur fjórtán línur.
@@ -1151,7 +1151,7 @@ window.SKUGGAR = [
 30|Er kallaður forseti|forset|Heiti hans er oft Jón forseti í daglegu tali. Fyrsti togarinn sem Íslendingar létu smíða hét líka Jón forseti.
 10|Leiddi sjálfstæðisbaráttuna|sjalfst,barattu,frels,hetj,stjornm|Hann barðist með rökum og skrifum en ekki vopnum. Íslendingar fengu stjórnarskrá 1874 en hann var ekki boðinn á hátíðina.
 10|Var Íslendingur á 19. öld|isl,19 old|Hann var líka einn fremsti fræðimaður landsins. Hann varð 68 ára.` },
-{ n: "Halldór Laxness", h: "https://en.wikipedia.org/wiki/Halld%C3%B3r_Laxness", l: `100|Vegabréfið var tekið af honum í Bandaríkjunum|vegabr,passi,kærð+banda,handtek|Hann hafði skrifað gagnrýna grein um Bandaríkin í blað í Kanada 1929. Rithöfundurinn Upton Sinclair hjálpaði honum úr vandanum.
+{ n: "Halldór Laxness", h: "https://en.wikipedia.org/wiki/Halld%C3%B3r_Laxness", l: `100|Vegabréfið var tekið af honum í Bandaríkjunum|vegabr,passi,kærð+banda,handtek,passann|Hann hafði skrifað gagnrýna grein um Bandaríkin í blað í Kanada 1929. Rithöfundurinn Upton Sinclair hjálpaði honum úr vandanum.
 100|Var ákærður fyrir að gefa út Íslendingasögu með nútímastafsetningu|hrafnk,laxdæl,akærð,nutimast,islendingas|Hrafnkatla kom út 1942, stuttu eftir að Alþingi hafði bannað slíkt án leyfis. Hæstiréttur sýknaði útgefendurna því lögin brutu gegn prentfrelsi.
 100|Missti styrk frá Alþingi út af ljóði|styrk,unglingur,unglingurinn i|Únglíngurinn í skóginum birtist í Eimreiðinni 1925 og þótti óskiljanlegur. Þetta er oft talið fyrsta súrrealíska ljóðið á íslensku.
 85|Bjó í klaustri|klaust,munk,luxem,clerv|Hann fór í klaustur í Clervaux í Lúxemborg 1922, tvítugur að aldri. Hann velti fyrir sér að gerast munkur.
@@ -1210,7 +1210,7 @@ window.SKUGGAR = [
 85|Varð fyrstur til að vinna fjórum sinnum|fjorum,4 sinn,fyrstur|Hann vann 1984, 1986, 1988 og 1990. Magnús Ver Magnússon jafnaði metið síðar.
 85|Setti Evrópumet í réttstöðulyftu|evropum,met,370,heimsm|Hann bætti metið nokkrum sinnum og fór hæst í 370 kíló í desember 1984.
 85|Tapaði fyrir Capes með minnsta mun|tapað,1983,1985,annað sæti,silfur|Hann varð annar bæði 1983 og 1985 og munaði einu og hálfu stigi í bæði skiptin. Capes var breskur lögreglumaður og kúluvarpari.
-60|Dó við lyftingar|lyft+do,dauð,dain/do i,dainn,do við,let lif|Hann var að taka réttstöðulyftu í æfingasal sínum 16. janúar 1993. Ósæðin brast en hann var með meðfæddan hjartagalla.
+60|Dó við lyftingar|lyft+do,dauð,dain/do i,dainn,do við,let lif/do+rækt|Hann var að taka réttstöðulyftu í æfingasal sínum 16. janúar 1993. Ósæðin brast en hann var með meðfæddan hjartagalla.
 60|Varð aðeins 32 ára|32,ungur,do ung|Hann fæddist 28. apríl 1960 og dó í janúar 1993. Hann hafði þá unnið titilinn síðast rúmum tveimur árum áður.
 60|Var íþróttamaður ársins|iþrottam,1981|Hann hlaut titilinn 1981 fyrir kraftlyftingar. Þá var hann aðeins 21 árs.
 60|Geoff Capes var helsti keppinautur hans|cape,geoff,keppin|Þeir skiptust á að vinna á árunum 1983–1986. Þeir voru samt góðir vinir utan keppni.

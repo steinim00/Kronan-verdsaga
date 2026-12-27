@@ -4,6 +4,8 @@ window.SKUGGALOK = (() => {
 const LYKILL = "leikir:skuggabaldur7:", STIG = [10, 30, 60, 85, 100], UPPHAF = "2026-12-20", DAGAR = ["sun", "mán", "þri", "mið", "fim", "fös", "lau"];
 const HEITI = { 100: "Skuggabaldur", 85: "Furðulegt", 60: "Skrítið", 30: "Þekkt", 10: "Allir vita" };
 const VIDBROGD = { 0: "Ekkert svar", 10: "Þetta vita allir", 30: "Nokkuð þekkt", 60: "Þetta er skrítið", 85: "Stórfurðulegt!", 100: "Algjör skuggabaldur!" };
+// Heimildin aftan við fróðleikinn, þar sem hún hefur verið staðfest
+const heimild = (f) => (f?.h ? ` <a class="heimildin" href="${f.h[1]}" target="_blank" rel="noopener">(${f.h[0]})</a>` : "");
 const VERUR = { 0: "Mammútur", 10: "Skarabíti", 30: "Ben-Húr", 60: "Ljónið hans Leonardos", 85: "Geimhundur", 100: "Skuggabaldur" };
 const saekja = (l, annars) => { try { return JSON.parse(localStorage.getItem(LYKILL + l)) ?? annars; } catch { return annars; } };
 const geyma = (l, v) => { try { localStorage.setItem(LYKILL + l, JSON.stringify(v)); } catch { /* geymist þá ekki */ } };
@@ -67,8 +69,8 @@ function svarid(v, i) {
 function opnaSvar(d, k) {
   const v = k.svor[+d.dataset.nr], e = d.querySelector(".innra"); if (e.innerHTML) return; let sia = 0; const l = [...v.x.l].sort((a, b) => b.s - a.s);
   const mitt = l.find((f) => f.t === v.svar);
-  e.innerHTML = `${mitt ? `<div class="mittsvar"><h3>${mitt.t}</h3><p>${mitt.n}</p></div>` : ""}<h3 class="allt-heiti">Öll svörin</h3><div class="siur">${[0, ...[...STIG].reverse()].map((s) => [s, s ? l.filter((f) => f.s === s).length : l.length]).filter((x) => x[1]).map(([s, n]) => `<button type="button" class="${s ? "l" + s : ""}" data-sia="${s}" aria-pressed="${!s}">${s ? HEITI[s] : "Öll"} <span>${n}</span></button>`).join("")}</div><input type="search" placeholder="Leita í svörunum" aria-label="Leita í svörunum" autocomplete="off"><ul tabindex="0" aria-label="Öll svörin"></ul>${v.x.h ? `<a class="heimild" href="${v.x.h}" target="_blank" rel="noopener">Lesa meira</a>` : ""}`;
-  const inn = e.querySelector("input"), teikna = () => { const t = einfalt(inn.value.trim()), r = l.filter((f) => (!sia || f.s === sia) && einfalt(f.t).includes(t)); e.querySelector("ul").innerHTML = r.length ? r.map((f) => `<li><details class="l${f.s}${f.t === v.svar ? " mitt" : ""}"${f.s === 100 && f !== mitt ? " open" : ""}><summary>${vera(f.s)}<span>${f.t}</span><b>+${f.s}</b></summary><p>${f.n}</p></details></li>`).join("") : `<li class="ekkert">Ekkert svar fannst.</li>`; };
+  e.innerHTML = `${mitt ? `<div class="mittsvar"><h3>${mitt.t}</h3><p>${mitt.n}${heimild(mitt)}</p></div>` : ""}<h3 class="allt-heiti">Öll svörin</h3><div class="siur">${[0, ...[...STIG].reverse()].map((s) => [s, s ? l.filter((f) => f.s === s).length : l.length]).filter((x) => x[1]).map(([s, n]) => `<button type="button" class="${s ? "l" + s : ""}" data-sia="${s}" aria-pressed="${!s}">${s ? HEITI[s] : "Öll"} <span>${n}</span></button>`).join("")}</div><input type="search" placeholder="Leita í svörunum" aria-label="Leita í svörunum" autocomplete="off"><ul tabindex="0" aria-label="Öll svörin"></ul>${v.x.h ? `<a class="heimild" href="${v.x.h}" target="_blank" rel="noopener">Lesa meira</a>` : ""}`;
+  const inn = e.querySelector("input"), teikna = () => { const t = einfalt(inn.value.trim()), r = l.filter((f) => (!sia || f.s === sia) && einfalt(f.t).includes(t)); e.querySelector("ul").innerHTML = r.length ? r.map((f) => `<li><details class="l${f.s}${f.t === v.svar ? " mitt" : ""}"${f.s === 100 && f !== mitt ? " open" : ""}><summary>${vera(f.s)}<span>${f.t}</span><b>+${f.s}</b></summary><p>${f.n}${heimild(f)}</p></details></li>`).join("") : `<li class="ekkert">Ekkert svar fannst.</li>`; };
   inn.addEventListener("input", teikna); e.querySelector(".siur").addEventListener("click", (a) => { const b = a.target.closest("button"); if (!b) return; sia = +b.dataset.sia; e.querySelectorAll(".siur button").forEach((x) => x.setAttribute("aria-pressed", x === b)); teikna(); }); teikna();
 }
 
@@ -89,7 +91,7 @@ function framvinda(e, k, p) {
 }
 // Dómurinn í heild þegar gangan er búin. `sidasta` er síðasta spurning leiksins
 function lokadomur(k, stig, sidasta) {
-  el("spjaldid").innerHTML = `<div class="fyrsti">${domur(k)}<p class="stadreynd">${k.svar ? `„${k.svar}“` : k.x.q}</p>${k.nanar ? `<p class="nanar">${k.nanar}</p>` : ""}</div><div class="afram"><button class="takki stor" data-afram>${sidasta ? "Sjá niðurstöðu" : "Næsta spurning"} <i aria-hidden="true">▶</i></button></div></div>`;
+  el("spjaldid").innerHTML = `<div class="fyrsti">${domur(k)}<p class="stadreynd">${k.svar ? `„${k.svar}“` : k.x.q}</p>${k.nanar ? `<p class="nanar">${k.nanar}${heimild(k.x.l.find((f) => f.t === k.svar))}</p>` : ""}</div><div class="afram"><button class="takki stor" data-afram>${sidasta ? "Sjá niðurstöðu" : "Næsta spurning"} <i aria-hidden="true">▶</i></button></div></div>`;
   framvinda(GB.svid, k, 1); scrollTo(0, 0); GB.svid.querySelector("[data-afram]").focus({ preventScroll: true }); GB.segja(`${k.s} stig. ${VIDBROGD[k.s]} ${k.svar} ${k.nanar || ""} ${stig} stig alls. ${ALDIR.LISTI[ALDIR.nr(stig)].nafn}.`);
 }
 function syna(k) {

@@ -101,7 +101,7 @@ function ferdalangur(i, skref) {
 const B = 240, ST = 84, UPPI = 66, tala = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, "."), byrjar = (i) => { const a = LISTI[i].ar?.[0]; return a == null ? "Heimsendir" : a < 0 ? `${tala(-a)} f.Kr.` : `${a}`; };
 // Staður á veginum fyrir samanlögð stig. Hver öld byrjar við skiltið sitt
 const stadur = (stig) => { const i = nr(stig), til = i < SIDAST ? LISTI[i + 1].fra : 700, hl = Math.min(1, (stig - LISTI[i].fra) / (til - LISTI[i].fra)), fra = i ? 16 : ST; return i * B + fra + hl * ((i < SIDAST ? B : 170) - fra); }, oldvid = (x) => Math.max(0, Math.min(SIDAST, Math.floor(x / B)));
-let e, um, skilti, c, W, H, GY, FX, P, cam = ST, ferd = null, ulf = null, gleypt = false, verk = 0, sidast = 0, skref = () => {}, loft = {}, land, milli, ulfbuinn, breidd = 0, haed = 0;
+let e, um, skilti, c, W, H, GY, FX, P, cam = ST, ferd = null, ulf = null, gleypt = false, verk = 0, sidast = 0, lifs = 0, buid = false, skref = () => {}, loft = {}, land, milli, ulfbuinn, breidd = 0, haed = 0;
 function maela() {
   if (!e || innerWidth < 50 || innerHeight < 50 || (innerWidth === breidd && innerHeight <= haed)) return; breidd = innerWidth; haed = innerHeight; const breitt = innerWidth > 700; P = breitt ? 4 : 3; W = Math.ceil(innerWidth / P); H = Math.ceil((innerHeight + 260) / P); GY = Math.round((innerHeight * (breitt ? 0.73 : 0.75)) / P); FX = Math.round(W * (breitt ? 0.42 : 0.3));
   e.width = W; e.height = H; e.style.width = W * P + "px"; e.style.height = H * P + "px"; c = e.getContext("2d"); loft = {}; land = null; const s = document.documentElement.style; s.setProperty("--fx", FX * P + "px"); s.setProperty("--fy", GY * P + "px"); skilti.innerHTML = LISTI.map((o, i) => `<span style="left:${(i * B + 4) * P}px">${i ? `<b>${o.nafn}</b>` : ""}<small>${byrjar(i)}</small></span>`).join(""); teikna(0);
@@ -117,6 +117,35 @@ function landid() {
 const blanda = {}; // Bayer-net til að leysa einn himin upp í annan
 function net(v) { const k = Math.round(v * 16); return (blanda[k] ??= (() => { const m = strigi(4, 4), g = m.getContext("2d"); for (let q = 0; q < 16; q++) if (k > BAYER[q]) dot(g, "#000", q & 3, q >> 2); return m; })()); }
 function bakgrunnur(g, i) { const [h, f] = himna(i); g.drawImage(h, 0, 0); g.drawImage(f, -Math.round(Math.max(0, Math.min(140, (cam - i * B + 70) * 0.35))), 0); }
+// ---- Lífið á sviðinu: eldar flökta, reykur stígur, stjörnur tindra, fuglar og ský líða hjá, líka á meðan beðið er eftir svari
+const slemba = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
+function reykur(x, y, t, litur, ha, fj = 6) { for (let n = 0; n < fj; n++) { const p = (t / 3600 + n / fj) % 1, r = 1 + p * 4, cx = Math.round(x + Math.sin(p * 5 + n) * 2 + p * 9), cy = Math.round(y - p * ha); for (let b = -Math.ceil(r); b <= r; b++) for (let a = -Math.ceil(r); a <= r; a++) if (a * a + b * b <= r * r && dopp((cx + a) & 63, (cy + b) & 63, 0.85 * (1 - p))) dot(c, litur, cx + a, cy + b); } }
+function logi(x, y, t, st = 1) {
+  const f = Math.floor(t / 110); for (let a = -3; a <= 3; a++) { const ha = Math.round((7 - Math.abs(a) * 1.7 + slemba(f + a * 7) * 5) * st); dot(c, "#ff7a1c", x + a, y - ha, 1, ha); if (Math.abs(a) < 3) dot(c, "#ffc65a", x + a, y - Math.round(ha * 0.6), 1, Math.round(ha * 0.6)); if (Math.abs(a) < 2) dot(c, "#fff0b0", x + a, y - Math.round(ha * 0.3), 1, Math.round(ha * 0.3)); }
+  for (let n = 0; n < 4; n++) { const p = (t / 1700 + n / 4) % 1, l = Math.floor(t / 1700 + n / 4); dot(c, p < 0.5 ? "#ffe27a" : "#ff8a2a", x + (slemba(l * 5 + n) - 0.5) * (6 + p * 12), y - 10 * st - p * 26); }
+}
+const fuglar = (t, litur, n, h) => { for (let k = 0; k < n; k++) { const p = (t / (21000 + k * 2600) + k * 0.13) % 1.4, x = Math.round(p * (W + 20) - 12), y = Math.round(GY * (h + k * 0.035) + Math.sin(t / 900 + k * 2) * 3), v = Math.floor(t / 190 + k) & 1; if (x > W + 4) continue; dot(c, litur, x, y); for (const s of [-1, 1]) { dot(c, litur, x + s, y - (v ? 1 : 0)); dot(c, litur, x + s * 2, y - (v ? 2 : -1)); } } };
+const sky = (t, litur, n) => { for (let k = 0; k < n; k++) { const br = 26 + slemba(k + 3) * 26, x = ((t / (170 + k * 50) + slemba(k + 9) * (W + 90)) % (W + 90)) - 70, y = GY * (0.1 + slemba(k + 5) * 0.2); for (let b = 0; b < 7; b++) for (let a = 0; a < br; a++) { const q = 1 - Math.hypot((a - br / 2) / (br / 2), (b - 4) / (3 + 2 * Math.sin(a * 0.4 + k))); if (q > 0 && dopp((Math.floor(x) + a) & 63, Math.round(y + b) & 63, q * 0.9)) dot(c, litur, Math.floor(x) + a, Math.round(y + b)); } } };
+function lif(i, x0, t, blandast) {
+  const o = LISTI[i];
+  if (blandast < 0.3) {
+    if (o.stj) for (let k = 0; k < 26; k++) { const b = Math.sin(t / (380 + slemba(k) * 700) + k * 2.1); if (b > 0.35) { const x = Math.floor(slemba(k + 40) * W), y = Math.floor(slemba(k + 80) * GY * 0.5); dot(c, "#fff6cf", x, y); if (b > 0.88 && k % 3 === 0) for (const [a, d] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) dot(c, "#8fa0d8", x + a, y + d); } }
+    if (i === 0 || i === 7) { const l = Math.floor(t / 7000), p = (t % 7000) / 500; if (p < 1) for (let q = 0; q < 9; q++) dot(c, q < 3 ? "#ffffff" : "#8fa0d8", slemba(l) * W * 0.7 + p * 46 - q, GY * (0.06 + slemba(l + 7) * 0.2) + (p * 46 - q) * 0.45); }
+    if (i === 1 || i === 2 || i === 3 || i === 5) { sky(t, i === 3 ? "#ffd9a8" : "#eef3ff", 3); fuglar(t, "#1a2036", i === 5 ? 5 : 3, 0.3); }
+    if (i === 6) fuglar(t, "#15111c", 4, 0.28);
+    if (i === 7) { const x = (t / 60) % (W + 60) - 10; dot(c, "#dfe6ff", x, GY * 0.16 + x * 0.05, 2, 1); if (Math.floor(t / 400) & 1) dot(c, "#ff5c5c", x + 2, GY * 0.16 + x * 0.05); }
+    if (o.ljos) for (let x = 0; x < W; x++) { const m = Math.sin(x * 0.045 - t / 2600) * 0.6 + Math.sin(x * 0.019 + t / 3900) * 0.4; if (m < 0.05) continue; const y = Math.round(GY * 0.3 + 7 * Math.sin(x * 0.06 + t / 3000) + 4 * Math.sin(x * 0.021 - t / 4700)), ha = 13 + Math.round(6 * Math.sin(x * 0.4 + t / 700)); for (let j = 0; j < ha; j++) if (dopp(x & 63, (y - j) & 63, m * (1 - j / ha))) dot(c, j < 4 ? "#8affc9" : "#2fae9a", x, y - j); }
+  }
+  if (i === SIDAST || i + 1 === SIDAST) { const ma = i === SIDAST ? 26 : Math.round(blandast * 26); for (let k = 0; k < ma; k++) { const p = (t / (5200 + slemba(k) * 4200) + slemba(k + 20)) % 1, x = slemba(k + 60) * W + Math.sin(p * 6 + k) * 9; dot(c, k % 3 ? "#ff7a1c" : "#ffe27a", x, GY - p * GY * 0.8, 1, k % 4 ? 1 : 2); } }
+  for (let k = Math.max(0, i - 1); k <= Math.min(SIDAST, i + 2); k++) {
+    const x = k * B - x0; if (x > W + 60 || x < -B - 60) continue;
+    if (k === 0) { reykur(x + 151, GY - 20, t, "#8f857c", 44); logi(x + 150, GY - 2, t); }
+    if (k === 4) for (let q = 0; q < 14; q++) if (Math.sin(t / 420 + q * 1.9) > 0.45) dot(c, "#9fd6ea", x + 96 + q * 8 + Math.round(slemba(q) * 5), GY + 1 + (q % 3), 3, 1);
+    if (k === 6) { reykur(x + 176, GY - 44, t, "#3b3440", 58, 8); reykur(x + 187, GY - 36, t + 900, "#4a4350", 50, 7); for (const d of [18, 212]) if (slemba(Math.floor(t / 130) + d) > 0.16) for (let b = -9; b <= 9; b++) for (let a = -9; a <= 9; a++) if (a * a + b * b < 81 && dopp((a + 32) & 63, (b + 32) & 63, 0.34 * (1 - Math.hypot(a, b) / 9))) dot(c, "#ffd98a", x + d + a, GY - 34 + b); }
+    if (k === 7 && Math.floor(t / 600) & 1) { dot(c, "#ff5c5c", x + 229, GY - 32, 3, 3); dot(c, "#ffd0d0", x + 230, GY - 31); }
+    if (k === SIDAST) logi(x + 205, GY - 13, t, 1.5);
+  }
+}
 function teikna(t) {
   if (!c) return; const i = oldvid(cam), til = Math.min(SIDAST, i + 1), v = i < SIDAST ? Math.max(0, Math.min(1, (cam - til * B + 60) / 60)) : 0; bakgrunnur(c, i);
   if (v > 0) { milli ??= strigi(1, 1); if (milli.width !== W || milli.height !== GY) { milli.width = W; milli.height = GY; } const m = milli.getContext("2d"); m.globalCompositeOperation = "source-over"; m.clearRect(0, 0, W, GY); bakgrunnur(m, til); m.globalCompositeOperation = "destination-in"; m.fillStyle = m.createPattern(net(v), "repeat"); m.fillRect(0, 0, W, GY); c.drawImage(milli, 0, 0); }
@@ -125,7 +154,8 @@ function teikna(t) {
   for (let k = Math.max(1, i - 1); k <= Math.min(SIDAST, i + 2); k++) { const x = k * B - x0; if (x < -80 || x > W) continue; for (let y = GY - 64; y < GY; y += 4) dot(c, "#f4ecd0", x, y, 1, 2); }
   skilti.style.transform = `translateX(${-x0 * P}px)`;
   for (let x = Math.ceil(x0 / 40) * 40; x < x0 + W; x += 40) { const k = x / B, old = x >= 0 && Number.isInteger(k) && k <= SIDAST; dot(c, old ? "#f4ecd0" : "#8d9cd3", x - x0, GY + 9, 1, old ? 6 : 3); }
-  const f = ferd ? 1 + (Math.floor(t / 115) & 1) : 0; c.drawImage(ferdalangur(i, f), FX - 7, GY - 20 - (f === 2 ? 1 : 0)); skref(i, Math.min(1, i ? (cam - i * B) / B : Math.max(0, cam - ST) / (B - ST)), ferd ? Math.min(1, (cam - ferd.fra) / (ferd.til - ferd.fra)) : 1);
+  if (!kyrrt()) lif(i, x0, t || sidast, v);
+  const f = ferd ? 1 + (Math.floor(t / 115) & 1) : 0; c.drawImage(ferdalangur(i, f), FX - 7, GY - 20 - (f === 2 ? 1 : 0)); if (!f && t % 3700 < 140) dot(c, "#eebd94", FX + 1, GY - 13); if (t && !ferd && !buid) return; skref(i, Math.min(1, i ? (cam - i * B) / B : Math.max(0, cam - ST) / (B - ST)), ferd ? Math.min(1, (cam - ferd.fra) / (ferd.til - ferd.fra)) : 1);
 }
 // Tunglið hangir á himni þar til úlfurinn nær því. ulf er tíminn (ms) frá því hann birtist, gleypt er lokastaðan
 const ULF = { kominn: 1250, glefs: 1750, lok: 3300 };
@@ -142,12 +172,13 @@ function ragnarok(syn) {
 function slag(t) {
   const dt = Math.min(60, t - (sidast || t)); sidast = t;
   if (ulf != null) { verk = requestAnimationFrame(slag); if (document.hidden) return; const adur = ulf; ulf += dt; if (adur < ULF.glefs && ulf >= ULF.glefs) ulfbuinn.glefs?.(); if (ulf >= ULF.lok) { const b = ulfbuinn.buinn; ulf = null; gleypt = true; teikna(t); return b(); } return teikna(t); }
-  if (!ferd) return (verk = 0); verk = requestAnimationFrame(slag); if (document.hidden) return; ferd.t += dt;
+  if (!ferd) { if (kyrrt()) return (verk = 0); verk = requestAnimationFrame(slag); if (document.hidden || t - lifs < 95) return; lifs = t; return teikna(t); } // tíu myndir á sekúndu duga í bið
+  verk = requestAnimationFrame(slag); if (document.hidden) return; ferd.t += dt;
   const p = Math.min(1, ferd.t / ferd.ms), m = p < 0.15 ? (p * p) / 0.3 : p > 0.75 ? 0.8 - ((1 - p) ** 2) / 0.5 + 0 : p - 0.075; cam = ferd.fra + (ferd.til - ferd.fra) * Math.min(1, m / 0.8); const i = oldvid(cam); if (i !== ferd.old) { ferd.old = i; ferd.nyold?.(i); }
-  if (p >= 1) { const b = ferd.buinn; cam = ferd.til; ferd = null; teikna(t); return b?.(); } teikna(t);
+  if (p >= 1) { const b = ferd.buinn; cam = ferd.til; ferd = null; buid = true; teikna(t); buid = false; return b?.(); } teikna(t);
 }
 const svid = {
-  opna(f) { skref = f || (() => {}); if (um?.isConnected) return; um = document.createElement("div"); um.id = "aldasvid"; um.setAttribute("aria-hidden", "true"); um.innerHTML = "<canvas></canvas><div></div>"; [e, skilti] = um.children; document.body.prepend(um); breidd = haed = 0; maela(); addEventListener("resize", maela); },
+  opna(f) { skref = f || (() => {}); if (um?.isConnected) return; um = document.createElement("div"); um.id = "aldasvid"; um.setAttribute("aria-hidden", "true"); um.innerHTML = "<canvas></canvas><div></div>"; [e, skilti] = um.children; document.body.prepend(um); breidd = haed = 0; maela(); addEventListener("resize", maela); if (!kyrrt()) verk ||= requestAnimationFrame(slag); },
   loka() { cancelAnimationFrame(verk); verk = 0; removeEventListener("resize", maela); um?.remove(); um = e = c = null; ferd = ulf = null; },
   setja(stig) { ferd = ulf = null; gleypt = nr(stig) === SIDAST; cam = stadur(stig); teikna(0); },
   // Gengur í gegnum aldirnar að áfangastað stiganna og kallar á `nyold` við hver aldaskipti
