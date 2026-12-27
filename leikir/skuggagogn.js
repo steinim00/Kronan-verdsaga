@@ -1,4 +1,4 @@
-// Skuggabaldur: persóna eða land birtist og leikmaðurinn nefnir staðreynd. Hver lína: stig|staðreynd|lykilorð|nánar.
+// Skuggabaldur: persóna, land eða borg birtist og leikmaðurinn nefnir staðreynd. Hver lína: stig|staðreynd|lykilorð|nánar.
 // Lykilorðin eru orðstofnar án brodda (ð, þ og æ halda sér): komma = eða, + = og, / = önnur leið að sömu staðreynd.
 window.SKUGGAR = [
 { n: "Isaac Newton", h: "https://www.history.com/articles/9-things-you-may-not-know-about-isaac-newton", l: `100|Stakk bitlausri nál á milli augans og augnloksins til að rannsaka sjónina|nal,prjon,tein,pinn+aug|Newton notaði bitlausa nál, svokallaða bodkin, og ýtti henni undir augað eins nærri botninum og hann komst. Hann sá þá litaða hringi og teiknaði tilraunina í minnisbók sína. Hann vildi vita hvort litir yrðu til í ljósinu eða í auganu sjálfu.
@@ -833,5 +833,221 @@ window.SKUGGAR = [
 10|Málaði Guernica|guern,gernik|Myndin er frá 1937 og sýnir loftárás á baskneskan bæ í spænska borgarastríðinu. Hún er 7,8 metra breið og hangir í Madrid.
 10|Var kúbisti|kub|Í kúbisma er myndefnið brotið upp og sýnt frá mörgum hliðum í einu. Hann mótaði stefnuna með Georges Braque.
 10|Var málari|malar,malað,malv,mynd,list|Hann gerði líka höggmyndir, leirmuni og grafík. Hann er oft talinn áhrifamesti myndlistarmaður 20. aldar.
-10|Var spænskur|span,spæn|Hann sór þess eið að snúa ekki heim á meðan Franco væri við völd. Franco lifði hann, svo hann komst aldrei aftur.` }
+10|Var spænskur|span,spæn|Hann sór þess eið að snúa ekki heim á meðan Franco væri við völd. Franco lifði hann, svo hann komst aldrei aftur.` },
+{ n: "Nelson Mandela", h: "https://en.wikipedia.org/wiki/Nelson_Mandela", l: `100|Var á hryðjuverkalista Bandaríkjanna til 2008|hryðju,lista,terror|Flokkur hans, ANC, hafði verið settur á listann á tímum aðskilnaðarstefnunnar. Nafn Mandela var tekið af honum skömmu fyrir níræðisafmælið.
+100|Skírnarnafn hans merkir vandræðagemsi|vandræð,rolih,oþekk|Hann hét Rolihlahla, sem merkir bókstaflega að toga í trjágrein. Orðið er notað um þá sem koma sér í klandur.
+100|Kom fram í kvikmynd um Malcolm X|malcolm|Myndin er eftir Spike Lee og kom út 1992. Hann leikur kennara í lokaatriðinu en vildi ekki fara með síðustu orðin í frægri setningu Malcolms.
+85|Dulbjó sig sem bílstjóri|dulbj,dulbu,bilstj|Hann fór huldu höfði 1961–1962 og fjölmiðlar kölluðu hann svörtu akurliljuna. Hann var í gervi bílstjóra þegar hann var handtekinn.
+85|Æfði hnefaleika|hnefal,box|Hann var hrifnari af tækninni en ofbeldinu í íþróttinni. Hann gerði æfingar í klefanum á hverjum morgni í fangelsinu.
+85|Mandela-áhrifin eru kennd við hann|ahrif,effect,minning,misminn|Það er þegar margir muna sama hlutinn vitlaust. Nafnið kom til því fjöldi fólks taldi sig muna að hann hefði dáið í fangelsi á níunda áratugnum.
+85|Klæddist rúgbítreyju til að sameina þjóðina|rugb,ruðn,invict,springb|Suður-Afríka vann HM í rúgbí á heimavelli 1995. Hann afhenti bikarinn í treyju liðsins, sem margir svartir höfðu tengt við kúgun.
+60|Sat í fangelsi í 27 ár|27,fangel,fangi|Hann var handtekinn 1962 og sleppt 11. febrúar 1990. Útsendingin frá því þegar hann gekk út var sýnd um allan heim.
+60|Var fangi á Robben-eyju|robben,eyju|Hann var þar í 18 ár og vann í kalknámu. Birtan þar skaðaði augu hans.
+60|Fékk nafnið Nelson frá kennara|kennar,nafnið|Það var siður að gefa afrískum börnum ensk nöfn þegar þau byrjuðu í skóla. Hann sagðist ekki vita hvers vegna hún valdi Nelson.
+60|Var lögfræðingur|logfr,logm|Hann og Oliver Tambo opnuðu stofu í Jóhannesarborg snemma á sjötta áratugnum. Hún var sú fyrsta í landinu sem svartir menn ráku.
+60|Fékk friðarverðlaun Nóbels|nobel,friðarv,klerk|Hann deildi þeim 1993 með F.W. de Klerk, síðasta forseta aðskilnaðarstjórnarinnar. Þeir höfðu samið um lok hennar.
+60|Giftist á áttræðisafmælinu|attræð,80,graca,machel,þrisv,þrjar kon|Hann giftist Graçu Machel 18. júlí 1998. Hún hafði áður verið gift forseta Mósambík og er því fyrrverandi forsetafrú tveggja landa.
+60|Var giftur Winnie|winni,gift,kona,konu|Þau giftust 1958 og hún hélt nafni hans á lofti á meðan hann sat inni. Þau skildu 1996.
+60|Morgan Freeman lék hann|morgan,freeman,idris,elba,kvikm,leik|Freeman lék hann í Invictus 2009. Idris Elba lék hann í annarri mynd fjórum árum síðar.
+60|Var fangi númer 46664|466,numer|Hann var fangi 466 árið 1964, og þannig varð talan til. Hún var síðar notuð sem heiti á baráttu gegn alnæmi.
+60|Sat bara eitt kjörtímabil|kjort,eitt timab,hætti|Hann var forseti 1994–1999 og bauð sig ekki fram aftur. Það þótti óvenjulegt og gott fordæmi.
+60|Var kallaður Madiba|madib|Það er nafn ættarinnar hans og er notað af virðingu. Hann er líka oft kallaður faðir þjóðarinnar.
+60|Alþjóðadagur er kenndur við hann|dagur,18 jul,afmæl|Hann er 18. júlí, á afmælisdegi hans. Fólk er hvatt til að gefa 67 mínútur af tíma sínum, eina fyrir hvert ár sem hann barðist.
+30|Barðist gegn aðskilnaðarstefnunni|aðskiln,apart,kynþ,rasis|Stefnan var lögfest frá 1948 og skildi að svarta og hvíta á öllum sviðum. Hún leið undir lok í byrjun tíunda áratugarins.
+30|Leiddi flokkinn ANC|anc,þjoðarr,flokk|Afríska þjóðarráðið var stofnað 1912 og bannað 1960. Það vann fyrstu frjálsu kosningarnar 1994.
+30|Var þekktur fyrir litríkar skyrtur|skyrt,litrik|Þær voru úr silki með mynstri og eru kallaðar Madiba-skyrtur. Hann gekk helst ekki með bindi eftir að hann varð forseti.
+30|Dó 95 ára|95,2013|Hann dó í Jóhannesarborg 5. desember 2013. Tugir þjóðhöfðingja komu í minningarathöfnina.
+10|Var forseti Suður-Afríku|forset,leiðtog|Hann tók við 10. maí 1994. Hann varð fyrsti svarti forseti landsins og sá fyrsti sem allir landsmenn máttu kjósa.
+10|Var frá Suður-Afríku|suður af,suðuraf,afrik|Hann fæddist í þorpinu Mvezo 1918. Faðir hans var höfðingi og hann ólst upp hjá höfðingja Thembu-fólksins eftir að faðirinn dó.` },
+{ n: "Reykjavík", h: "https://en.wikipedia.org/wiki/Reykjav%C3%ADk", l: `100|Stjórnarráðið er í gömlu fangelsi|fangels,tugth,tukth,stjornarr|Húsið við Lækjargötu var reist sem tugthús á árunum 1761–1771. Fangelsið var formlega lagt niður 1816.
+100|Flokkur lofaði ísbirni í dýragarðinn og vann kosningarnar|isbj,isbirn,husdyra,handklæ|Það var Besti flokkurinn 2010. Hann lofaði líka ókeypis handklæðum á sundstöðum og fékk sex af fimmtán borgarfulltrúum.
+100|Bill Clinton fékk sér pylsu með eintómu sinnepi þar|clint,pyls,sinnep,bæjarins|Hann kom við á Bæjarins beztu árið 2004. Enn er hægt að biðja um eina Clinton.
+85|Grínisti varð borgarstjóri|grinist,gnarr,jon gn,leikar|Jón Gnarr var borgarstjóri 2010–2014. Hann mætti meðal annars í kjól í gleðigönguna.
+85|Þar er safn með typpum|typp,reða,lim,phall|Hið íslenzka reðasafn sýnir hundruð sýna úr spendýrum. Það var stofnað 1997 og var um tíma á Húsavík.
+85|Hundahald var bannað í um 60 ár|hund|Bannið tók gildi 1924, meðal annars til að verjast sullaveiki. Það var rýmkað 1984 en hundar þurftu þá sérstakt leyfi.
+85|Hallgrímskirkja var rúm 40 ár í byggingu|40 ar,41,lengi,bygg+hallg|Framkvæmdir hófust 1945 og kirkjan var vígð 1986. Arkitektinn, Guðjón Samúelsson, dó löngu áður, árið 1950.
+60|Einvígi Fischers og Spasskíjs var haldið þar|fischer,fisher,spass,einvig,skak|Það var 1972 í Laugardalshöll og hefur verið kallað einvígi aldarinnar. Fischer er grafinn á Íslandi, í Laugardælum við Selfoss.
+60|Reagan og Gorbatsjov hittust í Höfða|reagan,regan,gorb,hofða,hofði|Leiðtogafundurinn var í október 1986 og lauk án samkomulags. Hann er samt talinn hafa flýtt fyrir lokum kalda stríðsins.
+60|Er nyrsta höfuðborg sjálfstæðs ríkis|nyrst,norðlæg|Borgin er á 64. breiddargráðu norður. Nuuk er örlítið norðar en Grænland er ekki sjálfstætt ríki.
+60|Ingólfur Arnarson settist þar að|ingolf,ondveg,hallveig,landnam|Hann kastaði öndvegissúlum sínum fyrir borð og hét því að búa þar sem þær ræki á land. Samkvæmt Landnámu fundust þær þremur vetrum síðar.
+60|Nafnið kemur af gufu|gufu,gufa,reyk,nafnið|Landnámsmenn sáu gufu stíga upp af heitum laugum. Þvottalaugarnar í Laugardal eru líklega þær þekktustu.
+60|Fékk kaupstaðarréttindi 1786|1786,kaupst,afmæli|Afmælið er 18. ágúst og Menningarnótt er haldin í kringum það. Þar bjuggu þá innan við 200 manns.
+60|Bretar gengu þar á land 1940|hernam,1940,bretar|Það var að morgni 10. maí og enginn skaut á þá. Bandaríkjamenn tóku við vörnunum árið eftir.
+60|Friðarsúla Yoko Ono er í Viðey|friðars,yoko,ono,lennon,viðey|Hún var fyrst tendruð 2007. Ljósið logar frá 9. október, afmælisdegi Lennons, til 8. desember, dánardags hans.
+60|Er bókmenntaborg UNESCO|bokmennt,unesco|Borgin fékk titilinn 2011 og var sú fimmta í heiminum. Hún var sú fyrsta þar sem enska er ekki móðurmál.
+60|Skúli fógeti er kallaður faðir borgarinnar|skul,foget,innrett|Hann stóð fyrir Innréttingunum um miðja 18. öld, einkum ullarvinnslu. Elsta hús miðborgarinnar, Aðalstræti 10, er frá þeim tíma.
+60|Gangstéttir í miðbænum eru hitaðar|hitað,snjobr,gangst,hitav,heitt vatn|Notað er affallsvatn af húshitun. Nær öll hús borgarinnar eru hituð með jarðhita.
+60|Björk er þaðan|bjork|Hún fæddist þar 1965 og gaf út fyrstu plötuna ellefu ára. Hljómsveitin Sigur Rós var líka stofnuð í borginni.
+30|Hallgrímskirkja er þar|hallgr|Turninn er 74,5 metrar á hæð. Formið minnir á stuðlaberg.
+30|Harpa er þar|harp|Húsið var opnað 2011 og Ólafur Elíasson hannaði glerhjúpinn. Það fékk Mies van der Rohe-verðlaunin 2013.
+30|Perlan er þar|perla|Hún stendur ofan á hitaveitutönkum í Öskjuhlíð. Hún var opnuð 1991.
+30|Tjörnin er þar|tjorn,ond,andir,endur,raðhus|Ráðhúsið stendur að hluta úti í henni og var opnað 1992. Þar er hefð að gefa öndunum brauð.
+30|Esjan blasir við þaðan|esja,esju|Fjallið er 914 metrar þar sem það er hæst. Gönguleiðin upp að Steini er ein sú vinsælasta í nágrenni borgarinnar.
+30|KR og Valur eru þaðan|kr,valur,fram,vikingur,fotb|KR er elsta knattspyrnufélag landsins, stofnað 1899. Valur var stofnaður 1911 af drengjum í KFUM.
+10|Er höfuðborg Íslands|hofuð,island|Þar búa um 140.000 manns. Á höfuðborgarsvæðinu öllu búa nærri tveir þriðju hlutar landsmanna.
+10|Er stærsta borg Íslands|stærst,fjolm,borg|Lengi var hún eina borgin í landinu. Árið 1901 bjuggu þar innan við sjö þúsund manns.` },
+{ n: "Kaupmannahöfn", h: "https://en.wikipedia.org/wiki/Copenhagen", l: `100|Pétur mikli reið hesti upp í turn þar|petur,sivalat,rundet,hest+turn|Það var í Sívalaturni 1716 og kona hans er sögð hafa komið á eftir í vagni. Í turninum er skábraut í stað stiga.
+100|Þar er hægt að skíða á þaki sorpbrennslu|skið,sorp,brennsl,copenh,amager|Húsið heitir CopenHill og brekkan var opnuð 2019. Hún er klædd gerviefni svo hægt er að renna sér allt árið.
+100|Höfðinu var stolið af Litlu hafmeyjunni|hofðin,hofuðið,hofuðl,afhofð,sagað,skemmd,haus+hafm/haus,hofði+stol,sag|Það var sagað af 1964 og aftur 1998. Hún hefur líka misst handlegg og verið sprengd af stallinum.
+85|Jónas Hallgrímsson datt þar í stiga og dó|jonas,stiga|Hann fótbrotnaði í maí 1845 og dó nokkrum dögum síðar úr blóðeitrun, 37 ára. Hann hafði búið í Sankti Pederstræti.
+85|Íslensk handrit brunnu þar 1728|handrit,arna magn,arni magn,brunn,brann,bruna|Eldurinn eyddi stórum hluta borgarinnar á þremur dögum. Árni Magnússon bjargaði flestum bestu handritunum en missti nær allar prentuðu bækurnar.
+85|Bretar létu sprengjum rigna yfir borgina 1807|1807,bretar,spreng,flugeld,herskip,flota|Þeir vildu ná danska flotanum svo Napóleon fengi hann ekki. Árásin stóð í þrjár nætur og var skotið eldflaugum meðal annars.
+85|Elsti skemmtigarður heims er rétt fyrir utan borgina|bakken,elsti skemm,skemmtig|Hann heitir Dyrehavsbakken og rekur sögu sína til 1583. Fólk sótti fyrst í lind sem þar fannst.
+60|Fríríkið Kristjanía er þar|kristj,christi,fririk,hass|Hópur fólks settist að í yfirgefinni herstöð 1971. Íbúarnir keyptu landið af ríkinu 2012.
+60|Tívolíið þar er sagt hafa veitt Walt Disney innblástur|disney|Hann kom þangað nokkrum árum áður en Disneyland var opnað 1955. Hann hreifst af því hve snyrtilegt og líflegt var þar.
+60|Var höfuðborg Íslands|hofuðborg isl,isl,island|Þaðan var landinu stjórnað í margar aldir. Ísland varð fullvalda 1918 og lýðveldi 1944.
+60|Fleiri hjól eru þar en bílar|fleiri hj,en bil|Hjólin fóru fram úr bílum í miðborginni 2016. Stór hluti íbúanna hjólar í vinnu og skóla.
+60|Veitingastaðurinn Noma er þaðan|noma,veiting,redzep|Hann hefur fimm sinnum verið valinn besti veitingastaður heims. Nafnið er stytting á norrænum mat.
+60|Brú liggur þaðan til Svíþjóðar|eyrars,bruin,bru til,the bridge,malm,sviþ|Eyrarsundsbrúin var opnuð 2000 og er tæpir átta kílómetrar. Hún endar á manngerðri eyju og þaðan er farið í göngum.
+60|Carlsberg-bjórinn er þaðan|carls,bjor,tuborg|J.C. Jacobsen stofnaði brugghúsið 1847 og nefndi það eftir Carl syni sínum. Þar var pH-kvarðinn fundinn upp.
+60|Christian Eriksen hneig niður á Parken|erikse,parken|Hann fór í hjartastopp í leik gegn Finnum á EM 2021. Hann sneri aftur á völlinn innan árs.
+60|H.C. Andersen bjó þar|andersen|Hann flutti þangað 14 ára og bjó lengi við Nýhöfn. Hann er grafinn í Assistens-kirkjugarði.
+60|Jörundur hundadagakonungur fæddist þar|jorund,hundad|Hann var sonur úrsmiðs og fæddist 1780. Hann tók völdin á Íslandi sumarið 1809 og réð í um tvo mánuði.
+60|Nafnið þýðir höfn kaupmanna|nafnið,hofn,kaupm|Absalon biskup reisti þar virki um 1167. Rústirnar eru undir Kristjánsborgarhöll.
+60|Metróið þar er án lestarstjóra|metro,neðanj,lestarst|Það var opnað 2002 og gengur allan sólarhringinn. Hringlínan bættist við 2019.
+30|Litla hafmeyjan er þar|hafm|Hún var afhjúpuð 1913 og er aðeins 1,25 metrar á hæð. Edvard Eriksen gerði hana og kona hans sat fyrir.
+30|Strikið er þar|strik|Það er rúmur kílómetri og varð göngugata 1962. Það er samsett úr nokkrum götum.
+30|Tívolí er þar|tivol|Það var opnað 1843 við hliðina á þar sem aðallestarstöðin er nú. Rússíbani úr tré frá 1914 er enn í notkun.
+30|Nýhöfn er þar|nyhofn,nyhavn,litrik|Skurðurinn var grafinn á 17. öld. Þar voru áður krár fyrir sjómenn en nú veitingastaðir í litríkum húsum.
+30|Fólk hjólar mikið þar|hjol|Hjólastígar eru samtals nokkur hundruð kílómetrar. Borgin er oft efst á listum yfir bestu hjólaborgir heims.
+30|Danska konungsfjölskyldan býr þar|konung,drottn,amal,margr,friðr,mary|Höllin heitir Amalíuborg og er í raun fjórar hallir við sama torg. Friðrik X tók við af móður sinni 14. janúar 2024.
+10|Er höfuðborg Danmerkur|hofuð,danm,dan|Hún varð höfuðborg á 15. öld og tók við af Hróarskeldu. Hún er á eyjunum Sjálandi og Amager.
+10|Þar er töluð danska|donsk,dansk|Íslenskir námsmenn hafa sótt þangað öldum saman. Hafnarháskóli var stofnaður 1479.` },
+{ n: "London", h: "https://en.wikipedia.org/wiki/London", l: `100|Átta manns dóu þar í bjórflóði|bjor,floð|Risastór ámur sprungu í brugghúsi við Tottenham Court Road 1814. Hundruð þúsunda lítra flæddu um hverfið.
+100|Fyrstu umferðarljósin þar sprungu|umferðarlj,gotulj,sprakk,sprung|Þau voru sett upp við þinghúsið í desember 1868 og gengu fyrir gasi. Þau sprungu nokkrum vikum síðar og lögregluþjónn slasaðist.
+100|Tvö hús þar eru bara framhliðar|framhl,gervih,plathus,leinster,fals+hus|Þau eru við Leinster Gardens 23–24. Á bak við þau er op þar sem gufulestir gátu hleypt út gufu.
+85|Hrafnar eru sagðir halda konungsríkinu uppi|hrafn,krumm|Minnst sex hrafnar eru alltaf í Tower. Þjóðsagan segir að ríkið falli ef þeir fara.
+85|Mengunarþoka drap þar þúsundir árið 1952|þoka,þoku,smog,mengun|Hún lá yfir í fimm daga í desember. Talið er að 4.000 til 12.000 manns hafi dáið.
+85|Haldnar voru hátíðir á ísilagðri Thames|isil,frostm,a isnum,fros,fil|Sú síðasta var 1814 og þá er fíll sagður hafa verið leiddur yfir ána. Áin rann hægar á þeim tíma og veturnir voru kaldari.
+85|Leigubílstjórar þurfa að kunna um 25.000 götur utan að|leigub,taxi,cab,gotur|Prófið tekur mörg ár og heitir The Knowledge. Rannsókn sýndi að hluti heilans sem sér um rötun stækkar hjá þeim.
+60|Elsta neðanjarðarlestarkerfi heims er þar|neðanj,lest,tube,underg|Fyrsta línan var opnuð 1863 og gufulestir gengu eftir henni. Fólk svaf á stöðvunum í loftárásum í seinni heimsstyrjöld.
+60|Stór hluti borgarinnar brann 1666|brann,bruni,eldur,1666,bakar|Eldurinn kviknaði í bakaríi í Pudding Lane og logaði í fjóra daga. Yfir 13.000 hús eyðilögðust.
+60|Big Ben er klukkan en ekki turninn|klukka,bjalla,ekki turn,elisabetart|Bjallan vegur um 13,7 tonn. Turninn fékk nafnið Elísabetarturn 2012.
+60|Hefur haldið Ólympíuleikana þrisvar|olymp,þrisv,2012|Það var 1908, 1948 og 2012. Borgin varð fyrst til að halda þá þrisvar.
+60|Þjóðverjar vörpuðu sprengjum á hana í stríðinu|blitz,loftar,spreng,þjoðv|Loftárásirnar hófust 7. september 1940 og stóðu 57 nætur í röð nær óslitið. Elísabet, móðir Elísabetar II, neitaði að fara úr borginni.
+60|Rómverjar stofnuðu hana|romv,londin,romar|Þeir kölluðu hana Londinium og stofnuðu hana um árið 47. Búdíka drottning lét brenna hana um 13 árum síðar.
+60|Kobbi kviðrista var þar|kobbi,jack the,ripper,kviðr|Hann myrti að minnsta kosti fimm konur í Whitechapel 1888. Enginn veit hver hann var.
+60|Lestin í Hogwarts fer þaðan|hogw,harry,potter,king,9|Brautarpallurinn er númer 9 og þrír fjórðu á King's Cross. Þar er nú kerra hálf inni í vegg fyrir ferðamenn.
+60|Sherlock Holmes bjó þar|sherl,holmes,baker|Hann bjó við Baker Street 221b. Það heimilisfang var ekki til þegar Conan Doyle skrifaði sögurnar.
+60|Plága drap þar um 100.000 manns 1665|plag,pest,svartid,svarti dau|Það var nærri fjórðungur íbúanna. Hús þeirra veiku voru merkt með rauðum krossi.
+60|Globe-leikhúsið er þar|globe,shakes,leikh|Upphaflega húsið brann 1613. Eftirlíkingin var opnuð 1997 og er eina húsið í borginni sem má vera með stráþak.
+30|Áin Thames rennur þar|thames,temps,tems|Hún var lýst líffræðilega dauð 1957. Nú lifa þar yfir hundrað fisktegundir og selir.
+30|Buckinghamhöll er þar|buck,holl,konung,lifv,drottn|Í henni eru 775 herbergi. Hún hefur verið aðsetur þjóðhöfðingjans frá 1837.
+30|Þar eru rauðir tveggja hæða strætóar|stræt,rauð,rut,simakl|Fyrsti tveggja hæða strætóinn var dreginn af hestum. Rauði liturinn varð ráðandi 1907 þegar eitt félagið vildi skera sig úr.
+30|London Eye er þar|eye,parisarh|Hjólið er 135 metrar á hæð og var opnað árið 2000. Það átti upphaflega að standa í fimm ár.
+30|Arsenal, Chelsea og Tottenham eru þaðan|arsen,chels,totten,spurs,west ham,fotb,wembl|Fleiri lið í efstu deild koma þaðan en úr nokkurri annarri borg. Arsenal var stofnað af verkamönnum í vopnaverksmiðju.
+30|Tower Bridge er þar|bridge,bru|Brúin var opnuð 1894 og opnast enn um 800 sinnum á ári. Strætó stökk yfir gapið 1952 þegar hún fór að lyftast.
+30|Big Ben er þar|big ben,ben,þingh|Klukkan byrjaði að slá 1859. Hún heitir líklega eftir Benjamin Hall, sem stýrði framkvæmdunum.
+10|Er höfuðborg Bretlands|hofuð,bret,englan,ensk|Þar búa um níu milljónir. Hún hefur verið miðstöð ríkisins frá miðöldum.
+10|Er á Englandi og þar er töluð enska|engla,ensk|Þar eru líka töluð yfir 300 önnur tungumál. Meira en þriðjungur íbúanna fæddist utan Bretlands.` },
+{ n: "Berlín", h: "https://en.wikipedia.org/wiki/Berlin", l: `100|Nammi var varpað þar úr flugvélum handa börnum|nammi,sælg,sukkul,rusin,tyggj|Bandaríski flugmaðurinn Gail Halvorsen byrjaði á því í loftbrúnni 1948. Hann festi nammið við litlar fallhlífar úr vasaklútum.
+100|Þúsundir kanína bjuggu á milli múranna|kanin/kanin+mur,vegg|Svæðið milli innri og ytri múrsins var lokað fólki en þar var gras og friður. Gerð var heimildamynd um kanínurnar 2009.
+100|Þar var risastórt fangelsi með einum fanga|spand,hess,einn fang,einum fang|Rudolf Hess var einn í Spandau í rúm 20 ár. Fangelsið var rifið þegar hann dó 1987 svo það yrði ekki að pílagrímsstað nasista.
+85|Múrinn féll eftir mistök á blaðamannafundi|mistok,blaðam,schab,shab,misskiln|Günter Schabowski las tilkynningu sem hann hafði varla kynnt sér 9. nóvember 1989. Hann sagði að reglurnar tækju gildi strax og fólk þusti að múrnum.
+85|Er með fleiri brýr en Feneyjar|bryr,feney|Þær eru oft sagðar um 1.700 en í Feneyjum eru þær rúmlega 400. Borgin er full af ám, skurðum og vötnum.
+85|Villisvín ganga þar um götur|villis,svin|Þúsundir þeirra lifa í skógunum í borginni. Árið 2020 stal eitt þeirra tölvu af manni sem elti það nakinn.
+85|Karlinn á gönguljósunum varð að tákni|gongulj,ampel,karlinn,kallinn,græni kal,gangbr|Hann heitir Ampelmännchen, er með hatt og kemur frá Austur-Berlín. Honum var bjargað þegar átti að skipta honum út eftir sameininguna.
+60|Döner kebab varð vinsæll þar|kebab,doner|Tyrkneskir innflytjendur seldu hann í brauði frá því um 1970. Yfir þúsund kebabstaðir eru í borginni.
+60|Kennedy sagðist vera Berlínarbúi þar|kenned,ich bin,bollu,bolla|Hann sagði það á þýsku í ræðu 26. júní 1963. Það er flökkusaga að fólk hafi talið hann segjast vera sultubolla.
+60|Var haldið á floti með loftbrú|loftbr,flugv,umsat|Sovétmenn lokuðu leiðum að Vestur-Berlín 1948. Bandamenn flugu með mat og kol í tæpt ár, þegar mest var lenti vél á mínútu fresti.
+60|Jesse Owens vann þar fern gullverðlaun|owens,jesse,1936,olymp|Það var á Ólympíuleikunum 1936. Nasistar höfðu ætlað að nota leikana til að sýna yfirburði aríska kynstofnsins.
+60|Hitler dó þar í byrgi|hitler,byrgi,bunk|Það var 30. apríl 1945 þegar Rauði herinn var kominn inn í borgina. Þar er nú bílastæði og látlaust upplýsingaskilti.
+60|David Bowie bjó þar|bowie|Hann flutti þangað 1976 og deildi íbúð með Iggy Pop. Lagið Heroes er um par við múrinn.
+60|Zidane skallaði mann þar|zidan,skall,2006,materaz|Það var í úrslitaleik HM 2006 á Ólympíuleikvanginum. Ítalir unnu Frakka í vítakeppni.
+60|Checkpoint Charlie var þar|checkp,charl,landamærast|Það var þekktasta landamærastöðin milli austurs og vesturs. Skriðdrekar stórveldanna stóðu þar hvorir á móti öðrum í október 1961.
+60|Var skipt í fjóra hluta eftir stríðið|fjora,fjogur,skipt,hernams,austur og v|Bandaríkjamenn, Bretar, Frakkar og Sovétmenn fengu hver sinn hluta. Borgin var öll inni í miðju sovéska svæðinu.
+60|Er þekkt fyrir teknó og næturklúbba|tekno,techno,klubb,bergh,næturl,djamm|Frægastur er Berghain í gömlu orkuveri. Teknómenning borgarinnar komst á skrá Þjóðverja yfir óáþreifanlegan menningararf 2024.
+60|Karrípylsan var fundin upp þar|curry,karri,pyls|Herta Heuwer er sögð hafa blandað sósuna 1949. Hún fékk tómatsósuna eða kryddið hjá breskum hermönnum.
+60|Björn er tákn borgarinnar|bjorn,birn,bangs|Hann hefur verið í innsigli hennar frá 13. öld. Gullbjörninn er aðalverðlaun kvikmyndahátíðarinnar þar.
+60|Brjóstmynd af Nefertítí er þar|nefer,brjostm,safnaey|Hún er um 3.300 ára gömul og er í Neues Museum. Egyptar vilja fá hana aftur.
+60|Glerhvolf er ofan á þinghúsinu|þingh,reichst,rikisþ,glerh,hvolf|Þinghúsið skemmdist í bruna 1933. Hvolfið er eftir Norman Foster og var opnað 1999.
+30|Berlínarmúrinn var þar|mur|Hann var reistur í ágúst 1961 og stóð í 28 ár. Hann umlukti alla Vestur-Berlín og var um 155 kílómetrar.
+30|Brandenborgarhliðið er þar|brand,hlið|Það var reist um 1790. Napóleon tók hestvagninn ofan af því með sér til Parísar en honum var skilað.
+30|Sjónvarpsturninn er þar|sjonvarpst,turn|Hann er 368 metrar og hæsta mannvirki Þýskalands. Austur-Þjóðverjar opnuðu hann 1969.
+30|Minnisvarði um helförina er þar|helfor,minnisv,gyðing|Hann er gerður úr 2.711 steinblokkum og var opnaður 2005. Hann er skammt frá Brandenborgarhliðinu.
+30|Er stærsta borg Þýskalands|stærst,fjolm|Þar búa um 3,7 milljónir. Hún er fjölmennasta borg Evrópusambandsins.
+10|Er höfuðborg Þýskalands|hofuð,þyskal|Hún varð það aftur við sameininguna 1990. Bonn var höfuðborg Vestur-Þýskalands þangað til.
+10|Þar er töluð þýska|þysk|Mállýskan þar þykir hrjúf en skondin. Um fjórðungur íbúanna er með erlent ríkisfang.` },
+{ n: "Róm", h: "https://en.wikipedia.org/wiki/Rome", l: `100|Dauður páfi var grafinn upp og dreginn fyrir rétt þar|dauð,lik,grafinn upp,formos/pafi,pafa+rett,dæmd|Formósus páfi hafði verið látinn í um sjö mánuði árið 897. Líkið var klætt í skrúða, sett í hásæti og sakfellt.
+100|Gæsir björguðu borginni|gæs|Gallar reyndu að laumast upp á Kapítólhæð um 390 f.Kr. Sagan segir að heilagar gæsir Júnóar hafi vakið varðmennina.
+100|Keisari þar lagði skatt á þvag|þvag,piss,hland,vespas|Það var notað til að þvo þvott og súta skinn. Vespasíanus er sagður hafa sagt við son sinn að peningar lyktuðu ekki.
+85|Kettir búa í rústunum þar sem Sesar var myrtur|kett,katt,kottur,kisu,argent|Svæðið heitir Largo di Torre Argentina. Sjálfboðaliðar reka þar kattaathvarf.
+85|Peningarnir úr Trevi-brunninum fara til góðgerðarmála|goðger,fatæk,caritas,pening,mynt,klink|Kirkjusamtökin Caritas fá þá og hjálpa meðal annars fátækum. Yfir milljón evrur safnast á ári.
+85|Hringleikahúsið er sagt hafa verið fyllt af vatni fyrir sjóorustur|sjoorr,sjoor,vatni,fyllt,skip|Fornir höfundar segja frá þessu við opnunina árið 80. Fræðimenn deila um hversu djúpt vatnið gat verið.
+85|Pantheon er með stærsta óstyrkta steypuhvolf í heimi|panth,steyp,hvolf|Það er um 43 metrar í þvermál og nærri 1.900 ára gamalt. Efst er níu metra breitt op og þar rignir inn.
+60|Var stofnuð 753 f.Kr. samkvæmt þjóðsögunni|753,stofnuð|Afmælið er haldið hátíðlegt 21. apríl. Rómverjar töldu árin frá stofnun borgarinnar.
+60|Tveir bræður sem úlfynja ól upp eru sagðir hafa stofnað hana|romul,remus,ulf,bræð,tvibur|Rómúlus og Remus rifust um hvar borgin ætti að vera. Rómúlus drap bróður sinn og borgin heitir eftir honum.
+60|Er byggð á sjö hæðum|sjo hæð,hæðum,7 hæð|Þær eru austan við Tíber. Vatíkanhæðin er ekki ein þeirra.
+60|Brann á dögum Nerós|nero,brann,bruni,eldur|Eldurinn logaði í rúma viku árið 64. Hann lék ekki á fiðlu á meðan, því hún var ekki til.
+60|Vatíkanið er inni í borginni|vatik|Það er minnsta ríki heims, um hálfur ferkílómetri. Það varð sjálfstætt 1929 með samningi við Mussolini.
+60|Hlaupari vann þar maraþon berfættur|berf,bikil,maraþ,olymp,1960|Abebe Bikila frá Eþíópíu gerði það á Ólympíuleikunum 1960. Nýju skórnir pössuðu honum ekki.
+60|Allir vegir liggja þangað|vegir,allir veg|Vegakerfi Rómverja var um 80.000 kílómetrar af lögðum vegum. Hluti af Via Appia frá 312 f.Kr. er enn til.
+60|Spænsku tröppurnar eru þar|spæn,tropp|Þær eru 135 og voru kláraðar 1725. Bannað hefur verið að sitja á þeim frá 2019.
+60|Neðanjarðargrafir kristinna eru þar|katak,neðanj,grafir,grafh|Þær eru tugir og gangarnir mörg hundruð kílómetrar. Kristnir menn vildu frekar jarða fólk en brenna.
+60|Er kölluð borgin eilífa|eilif|Rómversk skáld notuðu orðin þegar á fyrstu öld f.Kr. Fólk trúði því að borgin myndi standa hvað sem gengi á.
+60|Audrey Hepburn og Gregory Peck óku um hana á vespu|audrey,hepb,peck,vesp,roman hol,kvikm|Myndin er Roman Holiday frá 1953. Hepburn fékk Óskarsverðlaun fyrir hana.
+60|Carbonara er réttur þaðan|carbon,karbon,cacio|Í honum eru egg, pecorino-ostur, svínakjálki og pipar en enginn rjómi. Elstu heimildir um hann eru frá því um miðja 20. öld.
+30|Hringleikahúsið er þar|hringl,coloss,kolos|Það var opnað árið 80 og rúmaði um 50.000 manns. Það hét áður Flavíska hringleikahúsið.
+30|Trevi-brunnurinn er þar|trevi,brunn|Hann var kláraður 1762. Sá sem kastar mynt yfir öxlina á að snúa aftur til borgarinnar.
+30|Páfinn býr þar|paf,kaþol,peturs|Hann er um leið biskup í Róm. Fyrsti biskupinn þar var Pétur postuli samkvæmt hefðinni.
+30|Skylmingaþrælar börðust þar|skylm,gladi|Flestir voru þrælar eða fangar en sumir buðu sig fram. Þeir dóu sjaldnar en ætla mætti af bíómyndum.
+30|Áin Tíber rennur þar|tiber|Í henni er eyjan Tiberina þar sem spítali hefur verið frá 1584. Áin er um 400 kílómetra löng.
+30|Roma og Lazio eru þaðan|lazio,as roma,totti,fotb|Liðin deila sama leikvangi. Francesco Totti lék með Roma allan ferilinn, í um 25 ár.
+10|Er höfuðborg Ítalíu|hofuð,ital|Hún varð höfuðborg 1871, eftir Tórínó og Flórens. Þar búa um 2,8 milljónir.
+10|Var miðja Rómaveldis|romav,romversk,romverj,keisar,sesar,forn|Þar bjó um ein milljón manna þegar best lét. Engin borg í Vestur-Evrópu varð jafn stór aftur fyrr en London um 1800.` },
+{ n: "New York", h: "https://en.wikipedia.org/wiki/New_York_City", l: `100|Fílar voru leiddir yfir brú þar til að sanna að hún héldi|fil,barnum|P.T. Barnum fór með 21 fíl yfir Brooklyn-brúna 1884. Ári áður höfðu tólf manns troðist undir þegar fólk hélt að hún væri að hrynja.
+100|Flugvél flaug á Empire State-bygginguna 1945|flugvel,flaug a,1945,b 25+empir|Það var bandarísk herflugvél í þoku og fjórtán dóu. Lyftuvörður lifði af að hrapa 75 hæðir í lyftu.
+100|Hollendingar létu hana af hendi og héldu múskateyju|muskat,krydd,surin,run,skipti|Það var með friðarsamningi við Englendinga 1667. Hollendingar fengu að halda eyjunni Run og Súrínam.
+85|Línudansari gekk á milli Tvíburaturnanna|linud,linu,petit,vir,streng|Philippe Petit gerði það í leyfisleysi 1974, í um 400 metra hæð. Hann var á línunni í um 45 mínútur og var handtekinn á eftir.
+85|Þar er mesti gullforði heims í kjallara|gull,forði,kjallar|Gullið er í seðlabankanum á Manhattan, um 24 metrum undir götunni. Megnið af því er í eigu annarra ríkja.
+85|Hollendingar eru sagðir hafa keypt Manhattan fyrir 60 gyllini|keypt,gyllin,perlur,24 doll,60|Það var 1626 og seljendurnir voru frumbyggjar. Þeir litu líklega ekki á þetta sem sölu á landinu.
+85|Þotu var nauðlent þar á ánni Hudson|hudson,nauðl,sully,sullen/flugv,þot+lent,a anni|Gæsir fóru í báða hreyflana í janúar 2009. Allir 155 um borð björguðust og Tom Hanks lék flugstjórann.
+60|Hét áður Nýja-Amsterdam|amster,holl|Hollendingar stofnuðu byggðina um 1624. Englendingar tóku hana 1664 og nefndu hana eftir hertoganum af York.
+60|Var höfuðborg Bandaríkjanna um tíma|var hofuðb,hofuðborg|Það var 1785–1790. George Washington sór þar embættiseið 1789.
+60|Sameinuðu þjóðirnar eru þar|samein,sþ,un,þjoðirn|Byggingin var tilbúin um 1950. Rockefeller-fjölskyldan gaf peninga fyrir lóðinni.
+60|Hipphopp varð til þar|hiphop,hip,rapp,bronx,hopp|Upphafið er oft rakið til veislu DJ Kool Herc í Bronx 11. ágúst 1973. Hann lengdi taktkaflana með tveimur eins plötum.
+60|Neðanjarðarlestin er með flestar stöðvar í heimi|neðanj,lest,subway,metro|Þær eru 472. Hún gengur allan sólarhringinn og var opnuð 1904.
+60|Milljónir innflytjenda komu um Ellis-eyju|ellis,innfl|Um tólf milljónir fóru þar í gegn 1892–1954. Um 40% Bandaríkjamanna eru sögð eiga þar forföður.
+60|Hryðjuverkin 11. september voru þar|11 sept,hryðj,tvibura,world tr,2001|Tveimur farþegaþotum var flogið á Tvíburaturnana 2001. Nær þrjú þúsund manns létust í árásunum alls.
+60|John Lennon var myrtur þar|lennon,bitl|Það var 8. desember 1980 fyrir utan heimili hans, Dakota-bygginguna. Minningarreitur um hann er í Central Park.
+60|Wall Street heitir eftir vegg|wall,kauph,vegg|Hollendingar reistu hann á 17. öld til að verjast árásum. Kauphöllin þar er sú stærsta í heimi.
+60|Er kölluð Stóra eplið|epli,apple|Blaðamaður sem skrifaði um veðreiðar gerði nafnið vinsælt á þriðja áratugnum. Ferðamálaráð tók það upp á þeim áttunda.
+60|Þættirnir Friends gerast þar|friend,vinir,seinf,sex and,þætt|Þeir voru þó teknir upp í Kaliforníu. Blokkin úr þáttunum stendur í Greenwich Village.
+60|Söngleikir eru sýndir á Broadway|broadw,songl,leikh|Leikhúsin eru 41 og flest standa ekki við götuna sjálfa. Óperudraugurinn gekk þar í 35 ár.
+60|Hundruð tungumála eru töluð þar|tungum,800,innflytj|Oft er talað um 800. Meira en þriðjungur íbúanna fæddist í öðru landi.
+30|Frelsisstyttan er þar|frelsiss,stytt,frakk|Hún var gjöf frá Frökkum og vígð 1886. Gustave Eiffel hannaði grindina inni í henni.
+30|Central Park er þar|central,garður,almenn|Garðurinn er manngerður frá grunni og var opnaður 1858. Hann er stærri en Mónakó.
+30|Times Square er þar|times,square,aramot|Torgið heitir eftir dagblaðinu New York Times. Kúla hefur verið látin síga þar um áramót frá 1907.
+30|Empire State-byggingin er þar|empire,king kong|Hún var reist á rúmu ári og opnuð 1931. Hún var hæsta bygging heims í um 40 ár.
+30|Gulir leigubílar eru þar|leigub,gul,taxi|Þeir eru rúmlega þrettán þúsund. Leyfi til að aka þeim seldist á yfir milljón dollara þegar verðið var hæst.
+30|Skiptist í Manhattan, Brooklyn og þrjú önnur hverfi|manhat,brookl,queens,hverf,staten|Hin eru Queens, Bronx og Staten Island. Þau sameinuðust í eina borg 1898.
+30|Köngulóarmaðurinn er þaðan|kongul,spider,peter park|Hann ólst upp í Queens eins og fleiri persónur Marvel. Höfundurinn Stan Lee fæddist líka í borginni.
+10|Er í Bandaríkjunum|bandar,usa,amer|Hún er fjölmennasta borg landsins með um átta og hálfa milljón íbúa. Höfuðborg fylkisins er samt Albany.
+10|Er full af skýjakljúfum|skyj,haar,hahys,stor,bygging|Hæst er One World Trade Center, 1.776 fet. Talan vísar til ársins sem Bandaríkin lýstu yfir sjálfstæði.` },
+{ n: "Istanbúl", h: "https://en.wikipedia.org/wiki/Istanbul", l: `100|Norrænn maður risti nafnið sitt í Ægisif|rist,krot,halfdan,runir,runum,graffit|Það sem sést best er nafnið Hálfdan. Hann var líklega í lífverði keisarans á víkingaöld.
+100|Skip voru dregin yfir land til að ná borginni|skip,dreg|Mehmet II lét draga tugi skipa á smurðum trjábolum 1453. Þannig komst hann fram hjá keðju sem lokaði Gullna horninu.
+100|Köttur varð frægur í Ægisif|gli/kott,katt,kott+ægis,moska,hagia,sofia,fræg|Læðan hét Gli, var rangeygð og bjó þar í um 16 ár. Obama klappaði henni þegar hann kom þangað 2009.
+85|Dauðarefsing var þar við að drekka kaffi|kaffi|Soldáninn Múrad IV bannaði kaffi, áfengi og tóbak 1633. Hann er sagður hafa gengið um dulbúinn og tekið menn sjálfur af lífi.
+85|Krossfarar rændu borgina þótt hún væri kristin|krossf,1204|Þeir voru á leið til Egyptalands 1204 en skulduðu Feneyingum fé. Bronshestarnir á Markúsarkirkjunni í Feneyjum eru þaðan.
+85|Norrænir menn voru þar í lífverði keisara|væring,lifv,norræn,harald,vikin|Þeir kölluðust Væringjar. Haraldur harðráði var einn þeirra og Bolli Bollason í Laxdælu líka.
+85|Medúsuhöfuð eru þar í gömlum vatnsgeymi|medus,vatnsg,geym,cistern,undir borg|Geymirinn er frá 6. öld og súlurnar eru 336. Annað höfuðið er á hvolfi og hitt á hlið og enginn veit hvers vegna.
+60|Hét áður Konstantínópel|konst,const|Hún hét eftir Konstantínusi mikla. Nafnið Istanbúl varð opinbert alþjóðlega 1930.
+60|Hét upphaflega Býsans|bysans,byzan,byzant|Grikkir stofnuðu borgina á 7. öld f.Kr. Austurrómverska ríkið er oft kennt við nafnið.
+60|Norrænir menn kölluðu hana Miklagarð|miklag,miklig|Nafnið merkir borgin mikla. Hún var þá stærsta borg Evrópu.
+60|Ægisif hefur verið bæði kirkja, moska og safn|ægis,hagia,sofi,safn|Hún var vígð 537 og var stærsta kirkja heims í nærri þúsund ár. Hún varð safn 1934 og aftur moska 2020.
+60|Er ekki höfuðborg Tyrklands|ekki hofuð,ankar|Margir halda það en höfuðborgin er Ankara. Atatürk flutti stjórnina þangað 1923.
+60|Tyrkir náðu henni 1453|1453,fell,ottom,osman,tyrkir|Umsátrið stóð í 53 daga og sigurvegarinn var 21 árs. Oft er miðað við þetta sem lok miðalda.
+60|Liverpool vann þar upp þriggja marka forskot|liverp,milan,2005,meistarad,3 3|Það var í úrslitaleik Meistaradeildarinnar 2005 gegn AC Milan. Liverpool skoraði þrjú mörk á sex mínútum og vann í vítakeppni.
+60|Þar er einn elsti og stærsti yfirbyggði markaður heims|markað,bazar,basar|Hann var stofnaður skömmu eftir 1453. Þar eru um 4.000 verslanir við rúmlega 60 götur.
+60|Götukettir eru úti um allt|kett,kott,katt,kis|Þeir skipta líklega yfir hundrað þúsundum og íbúar gefa þeim. Heimildamyndin Kedi frá 2016 er um þá.
+60|Austurlandahraðlestin endaði þar|austurl,hraðl,orient,agatha,christi|Fyrsta ferðin frá París var 1883. Agatha Christie gisti oft á hótelinu Pera Palace.
+60|Soldánar bjuggu í Topkapi-höll|soldan,topk,kvennab|Höllin var aðsetur þeirra í um 400 ár. Þar var kvennabúr með hundruðum herbergja og nú er höllin safn.
+60|Varð höfuðborg Rómaveldis|romav,romar,ny rom,rom|Konstantínus mikli vígði borgina 330 og hún var kölluð Nýja-Róm. Austurhluti ríkisins hélt velli þar í rúm þúsund ár eftir það.
+30|Er í tveimur heimsálfum|heimsalf,evrop,asi,tveimur|Bosporussund skilur Evrópu og Asíu að. Um tveir þriðju íbúanna búa Evrópumegin.
+30|Bosporussund rennur í gegnum hana|bospor,sæviðar,sund|Það tengir Svartahaf og Marmarahaf. Þar er það þrengst um 700 metrar á breidd.
+30|Bláa moskan er þar|blaa,bla mos|Hún var reist 1609–1616 og er með sex bænaturna. Nafnið fékk hún af bláum flísum innandyra.
+30|Er stærsta borg Tyrklands|stærst,fjolm|Þar búa yfir fimmtán milljónir. Það er um fimmtungur þjóðarinnar.
+30|Galatasaray og Fenerbahçe eru þaðan|galat,fener,besik,fotb|Galatasaray er Evrópumegin en Fenerbahçe Asíumegin. Leikir þeirra þykja með þeim heitustu í heimi.
+10|Er í Tyrklandi|tyrk|Landið varð lýðveldi 1923. Atatürk, fyrsti forsetinn, dó í borginni 1938.
+10|Þar eru margar moskur|mosk,islam,musl|Þær eru yfir þrjú þúsund. Bænakallið heyrist fimm sinnum á dag.` }
 ].map((p) => ({ ...p, l: p.l.split("\n").map((x) => { const [s, t, k, n] = x.split("|"); return { s: +s, t, n, k: k.split("/").map((l) => l.split("+").map((o) => o.split(","))) }; }) }));

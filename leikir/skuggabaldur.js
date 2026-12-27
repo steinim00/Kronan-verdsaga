@@ -1,4 +1,4 @@
-// Skuggabaldur: sjö persónur og lönd í hverjum leik og ein staðreynd um hvert. Því fáránlegri sem hún er því fleiri stig (10, 30, 60, 85 eða 100)
+// Skuggabaldur: sjö persónur, lönd og borgir í hverjum leik og ein staðreynd um hvert. Því fáránlegri sem hún er því fleiri stig (10, 30, 60, 85 eða 100)
 // og öll stigin leggjast í eina langa ferð í gegnum aldirnar. Leikur dagsins er sá sami hjá öllum og svo má spila eins marga leiki og maður vill.
 (() => {
 // L er leikurinn (spurningar og svör), k er spurningin sem er í gangi
@@ -52,7 +52,7 @@ function stilla() { ALDIR.svid.hlidra(document.querySelector("[data-hamur=spurn]
 function byrja() {
   haetta(); k = L = null; ALDIR.svid.opna(); ALDIR.svid.setja(0); ALDIR.svid.hlidra(0); const d = LOK.idag(), buid = LOK.dagar()[d];
   GB.syna(`<div class="bio" data-hamur="byrjun"><div class="titill"><h1>Skuggabaldur</h1><p>Sjö spurningar á dag</p><p>Því fáránlegra svar, því lengra kemstu í gegnum aldirnar.</p><p class="gult">Kemstu alla leið í ragnarök?</p></div>
-<div class="botn"><details class="hvernig"><summary>Hvernig á að spila</summary><div class="rammi"><p>Þú færð sjö persónur og lönd og 45 sekúndur fyrir hvert. Nefndu eins fáránlega staðreynd og þú getur, en hún verður að vera sönn. Ef leikurinn kannast við svarið stingur hann upp á staðreynd og þú staðfestir með því að svara aftur. Stigin safnast saman í eina ferð og það þarf 550 af 700 til að ná í ragnarök.</p><ul class="stigin">${[...STIG].reverse().map((s) => `<li class="l${s}"><b>${s}</b>${LOK.vera(s)}<span>${LOK.VIDBROGD[s]}<small>${LOK.VERUR[s]}</small></span></li>`).join("")}</ul></div></details>
+<div class="botn"><details class="hvernig"><summary>Hvernig á að spila</summary><div class="rammi"><p>Þú færð sjö persónur, lönd eða borgir og 45 sekúndur fyrir hvert. Nefndu eins fáránlega staðreynd og þú getur, en hún verður að vera sönn. Ef leikurinn kannast við svarið stingur hann upp á staðreynd og þú staðfestir með því að svara aftur. Stigin safnast saman í eina ferð og það þarf 550 af 700 til að ná í ragnarök.</p><ul class="stigin">${[...STIG].reverse().map((s) => `<li class="l${s}"><b>${s}</b>${LOK.vera(s)}<span>${LOK.VIDBROGD[s]}<small>${LOK.VERUR[s]}</small></span></li>`).join("")}</ul></div></details>
 ${buid ? `<button class="takki stor" data-nyr>Nýr leikur <i aria-hidden="true">▶</i></button><button class="lina" data-dagur="${d}">Sjá niðurstöðu dagsins</button>` : `<button class="takki stor" data-dagur="${d}">Byrja <i aria-hidden="true">▶</i></button>`}<p class="undirmal">Leikur #${LOK.dagsnr(d) + 1} · Runa ${runa()}</p></div></div>`);
 }
 function hefja(l, dagur) { L = { l, svor: [], dagur }; k = null; skjar(); ALDIR.svid.setja(0); spyrja(); }
