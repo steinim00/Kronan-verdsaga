@@ -6,7 +6,7 @@
 let L, k, ramma = 0, skref = 0; const LOK = SKUGGALOK, FJOLDI = 7, alls = () => L.svor.reduce((a, v) => a + v.s, 0);
 // Hver staðreynd á sín lykilorð. Orð í svarinu þarf að byrja á stofninum, broddar og íslenskir stafir skipta ekki máli
 const ord = (t) => " " + t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/ð/g, "d").replace(/þ/g, "th").replace(/æ/g, "ae").replace(/[^a-z0-9]+/g, " ").trim();
-const spurningar = () => SKUGGAR.map((p) => ({ id: p.n, q: p.n, timi: 45, h: p.h, l: p.l }));
+const spurningar = () => SKUGGAR.map((p) => ({ id: p.n, q: p.n, timi: 45, h: p.h, l: p.l, bid: p.bid })), virkar = () => spurningar().filter((x) => !x.bid);
 // Fjöldi innsláttarvillna milli tveggja orða (víxlaðir stafir telja sem ein)
 function villur(a, b) {
   const m = [...Array(a.length + 1)].map((_, i) => [i]); for (let j = 1; j <= b.length; j++) m[0][j] = j;
@@ -39,7 +39,7 @@ function tillaga(t) {
 }
 // Spurningar sem hafa ekki komið nýlega ganga fyrir.
 const sedar = () => { try { return JSON.parse(localStorage.getItem("leikir:skuggar")) || []; } catch { return []; } };
-const velja = () => { const s = sedar(); return GB.stokka(GB.stokka(spurningar()).sort((a, b) => s.indexOf(a.id) - s.indexOf(b.id)).slice(0, FJOLDI)); };
+const velja = () => { const s = sedar(); return GB.stokka(GB.stokka(virkar()).sort((a, b) => s.indexOf(a.id) - s.indexOf(b.id)).slice(0, FJOLDI)); };
 function merkja(id) { try { localStorage.setItem("leikir:skuggar", JSON.stringify([...sedar().filter((x) => x !== id), id])); } catch { /* þá getur hún komið aftur */ } }
 
 // Sýnissvar í leiðbeiningunum. París er ekki meðal spurninganna, svo ekkert er gefið upp
@@ -66,7 +66,7 @@ function byrja() {
 ${buid ? `<button class="takki stor" data-nyr>Nýr leikur <i aria-hidden="true">▶</i></button><button class="lina" data-dagur="${d}">Sjá niðurstöðu dagsins</button>` : `<button class="takki stor" data-dagur="${d}">Byrja <i aria-hidden="true">▶</i></button>`}<p class="undirmal">Leikur #${LOK.dagsnr(d) + 1} · Runa ${runa()}</p></div></div>`);
 }
 function hefja(l, dagur) { L = { l, svor: [], dagur }; k = null; skjar(); ALDIR.svid.setja(0); spyrja(); }
-const leikaDag = (d) => hefja(LOK.gata(d, spurningar(), FJOLDI), d);
+const leikaDag = (d) => hefja(LOK.gata(d, virkar(), FJOLDI), d);
 // Dagur sem er búinn sýnir niðurstöðuna aftur, annars hefst leikurinn
 function opnaDag(d) {
   const g = LOK.dagar()[d], allar = spurningar(), svor = (g?.svor || []).map((v) => { const x = allar.find((x) => x.id === v.q); return x && { x, s: v.s, svar: v.t }; }).filter(Boolean); if (!svor.length) return leikaDag(d);

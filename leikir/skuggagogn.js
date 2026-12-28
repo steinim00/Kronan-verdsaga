@@ -1052,6 +1052,155 @@ window.SKUGGAR = [
 30|Bláa moskan er þar|blaa,bla mos|Hún var reist 1609–1616 og er með sex bænaturna. Nafnið fékk hún af bláum flísum innandyra.
 10|Er í Tyrklandi|tyrk|Landið varð lýðveldi 1923. Atatürk, fyrsti forsetinn, dó í borginni 1938.
 10|Þar eru margar moskur|mosk,islam,musl|Þær eru yfir þrjú þúsund. Bænakallið heyrist fimm sinnum á dag.` },
+{ n: "Edinborg", h: "https://en.wikipedia.org/wiki/Edinburgh", l: `100|Mörgæs þar hefur verið slegin til riddara|morgæs,nils,olav|Hún heitir Nils Olav, býr í dýragarðinum og er heiðursforingi í lífverði Noregskonungs. Hún var öðluð 2008.
+100|Bókarkápa úr skinni morðingja er þar á safni|skinn,huð+morð,bok,veski/burke+veski,bok|Hún er úr húð Williams Burke, sem var hengdur 1829, og er geymd á safni skurðlækna.
+100|Björn sem þjónaði í pólska hernum endaði ævina þar|wojt,vojt,bjorn,polsk|Hann hét Wojtek og er sagður hafa borið skotfæri við Monte Cassino. Eftir stríðið bjó hann í dýragarði borgarinnar.
+100|Almenningsgarður þar var áður skólpvatn|skolp,nor loch,princes,stoðuvatn,vatn+garð|Vatnið hét Nor Loch og tók lengi við úrgangi úr gamla bænum. Það var ræst fram og þar er nú Princes Street-garðurinn.
+85|Átti eitt fyrsta slökkvilið heims á vegum borgar|slokkvi,brunavorð,braidwood|James Braidwood stofnaði það 1824. Hann stýrði síðar slökkviliði Lundúna og dó þar við störf.
+85|Hundur er sagður hafa gætt grafar þar í 14 ár|bobby,greyfriar,hund|Hann hét Greyfriars Bobby. Styttan af honum er fjölsótt og gestir nudda á henni trýnið.
+85|Fallbyssu er skotið þar klukkan eitt|fallbyss,klukkan eitt,skotið|Það er gert alla daga nema sunnudaga og nokkra hátíðisdaga. Siðurinn hófst 1861 svo skipverjar gætu stillt klukkurnar.
+85|Varð fyrsta bókmenntaborg UNESCO|bokmennta,unesco|Það var árið 2004. Reykjavík bættist í hópinn 2011.
+85|Virðulegur smiður þar var þjófur á nóttunni|brodie,þjof,innbrot,jekyll,hyde|Deacon Brodie sat í borgarráði en braust inn hjá fólki á nóttunni. Hann er talinn ein kveikjan að sögunni um Jekyll og Hyde.
+60|Burke og Hare myrtu fólk þar og seldu líkin|burke,hare,lik+seld,krufn|Þeir drápu sextán manns árið 1828 og seldu líkin til krufningar við læknaskóla.
+60|Kindin Dolly er þar til sýnis|dolly,klon,einræk,kind|Hún var fyrsta spendýrið sem var klónað úr frumu úr fullorðnu dýri. Hún fæddist rétt utan við borgina 1996.
+60|Arthur Conan Doyle fæddist þar|doyle,sherlock,holmes|Það var 1859. Fyrirmyndin að Sherlock Holmes var Joseph Bell sem kenndi honum læknisfræði við háskólann þar.
+60|Alexander Graham Bell fæddist þar|graham,bell,sima|Hann fæddist 1847 og fékk síðar einkaleyfi á símanum í Bandaríkjunum.
+60|Útdautt eldfjall er inni í borginni|eldfj,arthur+seat,sæti|Hæðin heitir Arthur's Seat og er um 250 metra há. Kastalakletturinn er líka leifar af eldfjalli.
+60|Trainspotting gerist þar|trainsp,welsh,mcgregor|Sagan er eftir Irvine Welsh og kom út 1993. Danny Boyle gerði myndina þremur árum síðar.
+60|J.K. Rowling skrifaði þar um Harry Potter|rowling,potter|Hún sat oft á kaffihúsum við skriftirnar og býr enn í borginni.
+60|Er kölluð Aþena norðursins|aþen,reekie,gamla reyk|Hún var miðstöð skosku upplýsingarinnar. Annað viðurnefni er Auld Reekie, eða gamla reykháfan.
+60|Hearts og Hibernian eru þaðan|hearts,hibern,hibs|Félögin eru frá 1874 og 1875 og leikir þeirra eru meðal elstu grannaslaga heims.
+30|Þar er haldin ein stærsta listahátíð heims|fringe,hatið,listahat,jaðar|Fringe-hátíðin er í ágúst og hófst 1947. Sýningarnar skipta þúsundum.
+30|Þar er frægur kastali á kletti|kastal|Hann gnæfir yfir gamla bæinn. Þar eru skosku krúnudjásnin geymd.
+30|Skoska þingið er þar|þing|Það tók aftur til starfa 1999 eftir nærri þrjú hundruð ára hlé.
+10|Er höfuðborg Skotlands|hofuð,skot|Glasgow er þó fjölmennari.
+10|Er í Bretlandi|bret|Hún er við Forth-fjörð á austurströndinni.` },
+{ n: "Liverpool", h: "https://en.wikipedia.org/wiki/Liverpool", l: `100|Síðasta uppgjöfin í þrælastríðinu var þar|þrælastr,borgarastr,suðurrik,shenandoah,uppgjof|Skipherrann á CSS Shenandoah gaf sig fram við borgarstjórann í nóvember 1865, hálfu ári eftir stríðslok. Hann þorði ekki heim af ótta við að vera dæmdur sjóræningi.
+100|Auðmaður lét grafa þar göng án þess að neinn viti hvers vegna|gong,williamson|Joseph Williamson réð fjölda manna til verksins snemma á 19. öld. Líklega vildi hann veita þeim vinnu.
+100|Hálfbróðir Hitlers bjó þar|hitler,halfbr|Alois Hitler giftist írskri konu og þau eignuðust þar soninn William Patrick 1911. Hann gekk síðar í bandaríska sjóherinn og barðist gegn frænda sínum.
+100|Nafn hennar stóð á skut Titanic|titanic|Skipið var skráð þar því White Star Line hafði skrifstofur í borginni. Það kom þó aldrei þangað.
+85|Var stærsta þrælahöfn Evrópu á 18. öld|þræla,þrælahofn,þrælask|Skip þaðan fluttu gríðarlegan fjölda Afríkumanna yfir Atlantshaf. Þar er nú safn um þrælaverslun.
+85|Fyrsta járnbrautin milli borga lá þaðan|jarnbr,lest,manchester|Hún var opnuð 1830 og lá til Manchester. Þingmaðurinn William Huskisson varð fyrir lest við opnunina og dó.
+85|Datt út af heimsminjaskrá UNESCO|unesco,heimsminj|Það gerðist 2021 vegna nýbygginga við höfnina, meðal annars nýs leikvangs Everton.
+85|Fyrsta moskan á Englandi var þar|mosk|Lögmaðurinn William Quilliam tók íslam og opnaði hana seint á 19. öld.
+85|Þar er elsta kínverska samfélag Evrópu|kinahv,kinversk,kina|Kínverskir sjómenn settust þar að á 19. öld.
+60|Flugvöllurinn heitir eftir John Lennon|flugv|Hann fékk nafnið 2002. Kjörorðið er sótt í lagið Imagine: fyrir ofan okkur er aðeins himinninn.
+60|Hélt Eurovision fyrir Úkraínu|eurov,ukra|Keppnin var þar 2023 því ekki var hægt að halda hana í Úkraínu. Loreen vann.
+60|Var menningarborg Evrópu 2008|menningarb,2008|Hún deildi titlinum með Stafangri í Noregi.
+60|Íbúarnir eru kenndir við kássu|scous,skas,kass|Þeir eru kallaðir Scousers eftir réttinum scouse sem sjómenn borðuðu. Hann er skyldur lapskássu.
+60|Penny Lane er gata þar|penny,strawberry|Bítlarnir sungu um hana 1967. Strawberry Field var barnaheimili í borginni.
+60|Goðsagnakenndur fugl er tákn hennar|fugl,liver bird|Hann heitir liver bird. Tveir risastórir eru á þaki hússins Royal Liver Building.
+60|Þjóðverjar gerðu miklar loftárásir á hana|loftar,spreng,blitz,stríð|Höfnin var mikilvæg í seinni heimsstyrjöld. Um 2.500 manns dóu á svæðinu.
+60|Fjöldi Íra settist þar að|irar,irsk,irland,hungurs|Flestir komu á árum hungursneyðarinnar um 1845–1850. Margir héldu áfram til Ameríku.
+60|Hinderhlaupið Grand National er haldið þar|grand nat,hestahl,veðreið,aintree|Það er á Aintree-brautinni og er eitt frægasta kappreiðahlaup heims.
+30|Cavern-klúbburinn er þar|cavern,klubb|Bítlarnir komu þar fram nærri þrjú hundruð sinnum. Þar sá Brian Epstein þá fyrst 1961.
+30|Áin Mersey rennur þar|mersey|Gerry and the Pacemakers sungu um ferjuna yfir hana.
+30|Everton er þaðan|everton|Félagið lék áður á Anfield en flutti þaðan 1892 eftir deilur um leigu.
+30|Er mikil hafnarborg|hofn,hafnarb|Fyrsta skipakví borgarinnar var opnuð 1715.
+10|Bítlarnir voru þaðan|bitl,beatles,lennon,mccartn|John, Paul, George og Ringo ólust allir upp í borginni.
+10|Þar er frægt fótboltalið|fotbolt,anfield,klopp,salah|Það leikur í rauðu á Anfield og hefur oft orðið Evrópumeistari.
+10|Er á Englandi|engl,bretl|Hún er á norðvesturströndinni.` },
+{ n: "Feneyjar", h: "https://en.wikipedia.org/wiki/Venice", l: `100|Líki guðspjallamanns er sagt hafa verið smyglað þangað undir svínakjöti|markus+lik,bein,smygl,svin/svinakj,smygl|Kaupmenn stálu líki Markúsar í Alexandríu um 828. Verðir múslima vildu ekki snerta svínakjötið.
+100|Hópar slógust þar með hnefunum á brúm|slogust,slagsm,hnef|Reynt var að henda andstæðingunum í síkin. Slagsmálin voru bönnuð 1705.
+100|Bronshestum þar var stolið í Konstantínópel|hest|Krossfarar tóku þá 1204. Napóleon flutti þá til Parísar en þeim var skilað eftir fall hans.
+100|Casanova strauk þar úr fangelsi|casanova|Hann slapp út um þakið á Hertogahöllinni 1756. Hann fæddist í borginni.
+85|Orðið gettó kemur þaðan|getto,ghetto,gyðing|Gyðingum var skipað að búa á afmörkuðu svæði 1516. Þar hafði áður verið málmsteypa.
+85|Enska orðið yfir sóttkví er rakið þangað|sottkv,quarant,karant|Skip þurftu að bíða í fjörutíu daga vegna plágunnar. Quaranta þýðir fjörutíu.
+85|Gestir borga fyrir að koma þangað í dagsferð|gjald,borga,aðgang,kosta|Gjaldið var tekið upp 2024 og gildir á annasömustu dögunum.
+85|Bannað er að gefa dúfunum á aðaltorginu|dufu,dufn|Bannið tók gildi 2008 því driturinn skemmdi byggingarnar.
+85|Gondólarnir eru svartir samkvæmt lögum|svart|Aðalsmenn kepptust um að skreyta báta sína svo stjórnvöld settu reglur til að stöðva það.
+85|Stærstu skemmtiferðaskipin fá ekki að sigla þar inn|skemmtif,cruise,farþegask|Bannið tók gildi 2021. Áður sigldu þau rétt hjá Markúsartorgi.
+60|Marco Polo var þaðan|marco,polo|Flugvöllurinn heitir eftir honum. Hann sagði frá ferðum sínum í fangelsi í Genúa.
+60|Vivaldi fæddist þar|vivaldi,arstið|Hann var prestur og kenndi stúlkum á munaðarleysingjahæli á fiðlu.
+60|Þar er elsta kvikmyndahátíð heims|kvikmyndah,gullljon,gullna ljon|Hún var fyrst haldin 1932. Aðalverðlaunin heita Gullna ljónið.
+60|Napóleon batt enda á lýðveldið þar|napol,lyðveld|Það var 1797 eftir um ellefu aldir.
+60|Hertogar voru kosnir til að stjórna henni|hertog,doge|Þeir kölluðust doge. Höllin þeirra er við Markúsartorg.
+60|Shakespeare lét leikrit gerast þar|shakes,kaupmað,othell,oþell,shylock|Það eru Kaupmaðurinn í Feneyjum og fyrsti þáttur Óþellós.
+60|Torgið fer reglulega undir vatn|floð,undir vatn,acqua|Flóðið 2019 náði 1,87 metrum. Síðan 2020 hafa hreyfanlegir flóðgarðar varið borgina.
+60|Gler er blásið á eyjunni Murano|gler,murano|Glerblásararnir voru fluttir þangað 1291, líklega vegna eldhættu.
+60|Þar er haldinn frægur tvíæringur|tviær,biennal,listahat|Myndlistarsýningin hófst 1895. Ísland hefur tekið þátt í henni í áratugi.
+60|Andvarpabrúin er þar|andvarp|Fangar gengu yfir hana á leið í fangelsið og eiga að hafa andvarpað við síðustu sýn á borgina.
+30|Þar er haldið grímukarnival|grim,karniv,kjotkv|Napóleonstíminn batt enda á það en það var endurvakið 1979.
+30|Þar eru engir bílar|bil|Sjúkrabílar, slökkvibílar og ruslabílar eru allir bátar.
+30|Er að sökkva|sokkv,siga|Hún stendur á trjástaurum sem voru reknir niður í leirinn.
+30|Markúsartorg er þar|markusart,torg|Þar eru Markúsarkirkjan og klukkuturninn sem hrundi 1902 og var endurreistur.
+30|Rialto-brúin er þar|rialto|Hún er elsta brúin yfir Canal Grande og var fullgerð 1591.
+30|Er byggð á yfir hundrað eyjum|eyj|Milli þeirra eru yfir fjögur hundruð brýr.
+10|Er á Ítalíu|ital|Hún er við Adríahaf í norðausturhluta landsins.
+10|Þar eru síki í stað gatna|siki,vatn,kanal|Stærst þeirra er Canal Grande.
+10|Þar er siglt á gondólum|gondol|Um fjögur hundruð ræðarar hafa leyfi.` },
+{ n: "Prag", h: "https://en.wikipedia.org/wiki/Prague", l: `100|Risastór stytta af Stalín var sprengd þar|stalin|Hún var afhjúpuð 1955 en sprengd sjö árum síðar. Myndhöggvarinn hafði svipt sig lífi fyrir afhjúpunina.
+100|Risavaxin börn skríða upp sjónvarpsturninn|born,ungbor,sjonvarpst|Þau eru eftir listamanninn David Černý og eru tíu talsins. Turninn er 216 metra hár.
+100|Stjörnufræðingur með gervinef er grafinn þar|tycho,tyko,brahe,gervinef,nef|Tycho Brahe missti hluta af nefinu í einvígi. Hann dó í borginni 1601 og Kepler tók við starfi hans.
+100|Einstein var prófessor þar|einstein|Hann kenndi þar í þrjú misseri frá vorinu 1911.
+85|Mönnum var hent þar út um glugga og stríð hófst|glugg,hent ut,þrjatiu|Það var 1618 og varð upphaf þrjátíu ára stríðsins. Mennirnir lifðu fallið af.
+85|Orðið robot varð til þar|robot,velmenn,capek|Karel Čapek notaði það í leikriti sínu 1920. Það er dregið af orði yfir nauðungarvinnu.
+85|Leirrisinn Gólem er sagður hafa verið gerður þar|golem,leir|Rabbíninn Löw á að hafa vakið hann til lífs til að verja gyðinga. Hann er sagður liggja á lofti samkunduhúss.
+85|Mozart frumflutti Don Giovanni þar|mozart,giovanni|Það var í október 1787 og hann stjórnaði sjálfur. Leikhúsið stendur enn.
+85|Þar er einn stærsti leikvangur sem byggður hefur verið|leikvang,strahov|Strahov tók yfir tvö hundruð þúsund manns og var notaður fyrir fjöldaleikfimi.
+85|Námsmaður kveikti þar í sér í mótmælaskyni|palach,kveikti i ser,namsm|Jan Palach gerði það í janúar 1969 eftir innrás Sovétmanna.
+60|Heydrich var ráðinn af dögum þar|heydri,anthro|Tékkóslóvakískir fallhlífarhermenn gerðu það 1942. Nasistar hefndu sín á þorpinu Lidice.
+60|Franz Kafka var þaðan|kafka|Hann skrifaði á þýsku og vann hjá tryggingafélagi.
+60|Skriðdrekar bundu enda á vor sem er kennt við hana|vor,1968,skriðdr,dubc|Umbótum Alexanders Dubček lauk með innrás Varsjárbandalagsins í ágúst 1968.
+60|Þar er stjörnuklukka frá miðöldum|klukk,stjornukl|Hún er frá 1410 og er elsta stjörnuklukka heims sem enn gengur.
+60|Flauelsbyltingin varð þar|flauel,havel,1989|Kommúnistar misstu völdin 1989 án blóðsúthellinga. Leikskáldið Václav Havel varð forseti.
+60|Þar er einn stærsti kastali heims|kastal,holl|Heimsmetabók Guinness telur hann stærsta forna kastala heims. Forsetinn hefur þar aðsetur.
+60|Húsið sem virðist dansa er þar|dans,ginger,fred,gehry|Frank Gehry teiknaði það með Vlado Milunić. Það er kennt við Fred Astaire og Ginger Rogers.
+60|Veggur er kenndur við John Lennon þar|lennon|Ungt fólk fór að skrifa á hann eftir morðið á Lennon 1980.
+60|Sparta og Slavia eru þaðan|sparta,slavia|Slavia er frá 1892 og Sparta 1893 og félögin eru erkifjendur í fótbolta.
+30|Karlsbrúin er þar|karlsbr,bru|Karl IV lét hefja smíðina 1357. Á henni eru þrjátíu styttur.
+30|Áin Moldá rennur þar|molda,vltava|Smetana samdi frægt tónverk um hana.
+30|Er kölluð borg hinna hundrað turna|turn|Þeir eru í raun mörg hundruð.
+30|Er þekkt fyrir bjór|bjor,ol|Tékkar drekka mestan bjór í heimi miðað við höfðatölu.
+10|Er höfuðborg Tékklands|hofuð,tekk|Þar býr um 1,4 milljón manna.
+10|Var höfuðborg Tékkóslóvakíu|slovak|Ríkið klofnaði friðsamlega í tvennt um áramótin 1992–1993.` },
+{ n: "New Orleans", h: "https://en.wikipedia.org/wiki/New_Orleans", l: `100|Nicolas Cage á þar pýramída fyrir gröf|cage,pyram|Hann lét reisa hana 2010. Hún er tæpir þrír metrar á hæð og stendur í elsta kirkjugarði borgarinnar.
+100|Sjóræningi hjálpaði til við að verja hana|sjoræn,lafitt|Jean Lafitte lagði til menn og vopn gegn Bretum 1815 og fékk sakaruppgjöf.
+100|Fræg orrusta var háð þar eftir að friður var saminn|friður,friðarsam,orrust,1815,jackson|Friðurinn var undirritaður í Gent á aðfangadag 1814 en fréttin barst ekki í tæka tíð. Andrew Jackson sigraði Breta tveimur vikum síðar.
+100|Fyrsta óperan í Bandaríkjunum var sett upp þar|oper|Það er sögð hafa verið Silvain eftir Grétry árið 1796.
+85|Maður var handtekinn þar fyrir að sitja í lestarvagni hvítra|plessy,vagn+hvit,lest|Homer Plessy gerði það viljandi 1892. Hann tapaði fyrir Hæstarétti og aðskilnaður var leyfður í rúma hálfa öld.
+85|Látnir hvíla þar ofanjarðar|ofanj,grafh,kirkjug,grafir|Siðurinn er oft skýrður með hárri vatnsstöðu en kom líka með Frökkum og Spánverjum.
+85|Er nefnd eftir frönskum hertoga|hertog,nefnd eft,orlean|Filippus af Orléans stýrði Frakklandi á meðan Loðvík XV var barn. Borgin var stofnuð 1718.
+85|Spánverjar réðu henni í nokkra áratugi|span|Þeir fengu hana 1763. Flest húsin í franska hverfinu eru raunar frá þeirra tíma.
+85|Kokteillinn Sazerac er þaðan|sazer,kokteil|Hann er kenndur við lyfsalann Antoine Peychaud og er opinber drykkur borgarinnar.
+60|Vúdúdrottning bjó þar|vudu,voodoo,laveau|Marie Laveau dó 1881. Gestir krotuðu lengi krossa á gröfina í von um að fá ósk uppfyllta.
+60|Bandaríkin keyptu hana af Napóleon|napol,keypt,louisiana-k|Hún fylgdi með Louisiana árið 1803 og stærð Bandaríkjanna tvöfaldaðist.
+60|Sporvagninn Girnd gerist þar|girnd,tennessee,desire,sporv|Tennessee Williams skrifaði leikritið 1947. Desire var í raun heiti á sporvagnaleið.
+60|Þúsundir leituðu skjóls á íþróttaleikvangi|leikvang,superdome,skjol|Superdome varð neyðarathvarf þegar fellibylur reið yfir 2005.
+60|Louis Armstrong fæddist þar|armstrong,satchmo|Hann lærði á kornett á heimili fyrir vandræðadrengi. Flugvöllurinn heitir eftir honum.
+60|Prinsessan og froskurinn gerist þar|prinsess,frosk,tiana,disney|Disney-myndin er frá 2009. Tiana dreymir um að opna veitingastað.
+60|Hús rísandi sólar á að hafa verið þar|risandi,rising sun,animals|The Animals gerðu lagið frægt 1964. Óvíst er hvort húsið var til.
+60|Er kölluð The Big Easy|big easy,crescent,nola,viðurn|Hún er líka kölluð hálfmánaborgin eftir bugðu á ánni.
+60|Stór hluti hennar er undir sjávarmáli|sjavarm|Hún er varin með flóðgörðum og dælum.
+30|Fellibylurinn Katrina lagði hana í rúst|katrin,fellib,floð|Flóðgarðar brustu 2005 og um 80 prósent borgarinnar fóru undir vatn.
+30|Þar er haldið upp á Mardi Gras|mardi,karniv,kjotkv,sprengid,perluf|Hátíðin nær hámarki á sprengidag. Fólk safnar perlufestum sem er hent af vögnum.
+30|Áin Mississippi rennur þar|missis|Borgin er um 170 kílómetra frá ósunum.
+30|Bourbon-stræti er þar|bourbon,franska hv|Það er í franska hverfinu og er þekkt fyrir næturlíf. Það er kennt við konungsættina en ekki drykkinn.
+10|Djassinn varð til þar|djass,jazz|Hann þróaðist þar um aldamótin 1900 úr blús, ragtime og lúðratónlist.
+10|Er í Bandaríkjunum|bandar,amerik,louisi|Hún er stærsta borg Louisiana.` },
+{ n: "Sarajevó", h: "https://en.wikipedia.org/wiki/Sarajevo", l: `100|Sellóleikari lék þar einn í rústum|sello|Vedran Smailović lék í 22 daga til minningar um 22 sem dóu í röð eftir brauði 1992.
+100|Fegurðarsamkeppni var haldin þar í miðju umsátri|fegurð,ungfru,miss|Keppendurnir héldu á borða 1993 sem á stóð: Ekki láta þá drepa okkur.
+100|Sprengjuför í götunum eru fyllt með rauðu|ros,sprengjuf,rauð|Þau eru kölluð rósir og sýna hvar fólk lést í umsátrinu.
+100|Bílstjóri beygði þar vitlaust og sagan breyttist|bilstj,beyg,vitlaus|Bíll Frans Ferdinands þurfti að stoppa rétt hjá Gavrilo Princip, sem skaut hann þá.
+85|Göng undir flugvellinum héldu lífi í íbúunum|gong,flugv|Þau voru um 800 metra löng og grafin 1993. Hluti þeirra er nú safn.
+85|Bobsleðabraut þar varð að skotstöðu|bobsl,sleðabr,skotst|Hún var gerð fyrir Ólympíuleika en varð að víglínu. Nú er hún þakin veggjakroti.
+85|U2 samdi lag um borgina|u2,bono,pavar|Lagið heitir Miss Sarajevo og Luciano Pavarotti söng með þeim 1995.
+85|Fékk rafknúna sporvagna á undan flestum borgum|sporv|Fyrstu vagnarnir voru dregnir af hestum 1885 en rafmagnið kom 1895.
+85|Bókavörður bjargaði þar fornu gyðingahandriti|handrit,haggad,bokav|Haggadan er frá um 1350. Derviš Korkut, sem var múslimi, faldi hana fyrir nasistum.
+85|Torvill og Dean fengu þar fullt hús fyrir Boléro|torvill,dean,bolero,listdans|Þau fengu 6,0 frá öllum dómurum fyrir listræna túlkun í ísdansi 1984.
+60|Var í einu lengsta umsátri nútímans|umsat,setið um|Það stóð frá 1992 til 1996, eða í um 1.425 daga. Yfir ellefu þúsund manns dóu.
+60|Vetrarólympíuleikarnir 1984 voru þar|olymp,1984,vetraro|Lukkudýrið var úlfurinn Vučko. Júgóslavía vann sín fyrstu verðlaun á vetrarleikum.
+60|Tyrkir stofnuðu hana|tyrk,ottom,osman|Það var á 15. öld. Nafnið er dregið af orði yfir höll.
+60|Er kölluð Jerúsalem Evrópu|jerus|Þar eru moska, samkunduhús og kirkjur kaþólskra og rétttrúaðra í sama hverfi.
+60|Fótboltamaðurinn Edin Džeko er þaðan|dzeko,dseko,džeko,fotboltam|Hann ólst upp í umsátrinu og varð markahæsti leikmaður landsliðsins.
+60|Kvikmyndahátíð var stofnuð þar í stríðinu|kvikmynd|Hún hófst 1995 og er sú stærsta í suðausturhluta Evrópu.
+60|Var í Júgóslavíu|jugosl|Landið lýsti yfir sjálfstæði 1992 og stríðið hófst um leið.
+30|Frans Ferdinand var myrtur þar|ferdin,erkihert,rikisarf|Hann var ríkisarfi Austurríkis-Ungverjalands. Sófía kona hans var líka skotin 28. júní 1914.
+30|Atburður þar kom fyrri heimsstyrjöldinni af stað|heimsst,fyrri heim,strið+hof,stað,byrj|Austurríki-Ungverjaland lýsti yfir stríði á hendur Serbíu mánuði eftir morðið.
+30|Gavrilo Princip skaut mann þar|princip,gavril|Hann var 19 ára og of ungur til að fá dauðadóm. Hann dó úr berklum í fangelsi 1918.
+30|Þar var stríð á tíunda áratugnum|strið|Dayton-samningurinn batt enda á Bosníustríðið 1995.
+10|Er höfuðborg Bosníu og Hersegóvínu|hofuð,bosn|Þar búa um 275 þúsund manns.
+10|Er á Balkanskaga|balkan|Hún er í dal við ána Miljacka, umkringd fjöllum.` },
 { n: "Egill Skallagrímsson", h: "https://is.wikipedia.org/wiki/Egill_Skallagr%C3%ADmsson", l: `100|Ældi framan í gestgjafa sinn|ældi,æla,ælt,spjo,spuð,gubb,armoð|Ármóður skegg gaf honum súrmjólk í stað matar og svo allt of mikið öl. Egill tók um axlir hans og spúði yfir andlitið, og krækti síðar úr honum auga.
 100|Drap son konungs|son konu,rognv,konungss|Rögnvaldur var ungur sonur Eiríks blóðöxar. Egill drap líka Berg-Önund, sem hafði af honum arf.
 100|Pabbi hans drap næstum því son sinn í reiðikasti|brak,pabbi hans dr,faðir hans dr,reiðik|Ambáttin Þorgerður brák kom drengnum til bjargar. Skalla-Grímur elti hana út í Brákarsund við Borgarnes og drap hana.
@@ -1696,6 +1845,12 @@ Berlín|Zidane skallaði mann þar
 Róm|Hlaupari vann þar maraþon berfættur
 New York|Wall Street heitir eftir vegg
 Istanbúl|Austurlandahraðlestin endaði þar
+Edinborg|Fallbyssu er skotið þar klukkan eitt
+Liverpool|Fyrsta moskan á Englandi var þar
+Feneyjar|Bannað er að gefa dúfunum á aðaltorginu
+Prag|Veggur er kenndur við John Lennon þar
+New Orleans|Er nefnd eftir frönskum hertoga
+Sarajevó|Kvikmyndahátíð var stofnuð þar í stríðinu
 Egill Skallagrímsson|Giftist ekkju bróður síns
 Snorri Sturluson|Giftist til fjár
 Jónas Hallgrímsson|Rakkaði niður rímur
@@ -1717,3 +1872,5 @@ Diego Maradona|Var með mynd af Fidel Castro á fætinum
 Michael Jordan|Lærði landafræði í háskóla
 Usain Bolt|Vildi spila með Manchester United
 Bobby Fischer|Hætti í menntaskóla 16 ára`.split("\n")) { const [n, t] = lina.split("|"), f = SKUGGAR.find((p) => p.n === n).l.find((x) => x.t === t); f.s = 10; f.d = true; }
+// Í bið: ólíkleg í vísbendingaspurningu eins og er. Koma ekki upp í nýjum leikjum en gömul úrslit sjást áfram. Nafn tekið héðan = aftur með.
+for (const n of "Michael Jordan,Usain Bolt,Diego Maradona,Muhammad Ali,Jón Páll Sigmarsson,Bobby Fischer,Alexander mikli,Ágústus,Djengis Khan,Loðvík XIV,Pétur mikli,Katrín II mikla,Júlíus Sesar,Napóleon Bonaparte,Kleópatra,Wolfgang Amadeus Mozart,Ludwig van Beethoven,London,Róm,New York".split(",")) SKUGGAR.find((p) => p.n === n).bid = true;
