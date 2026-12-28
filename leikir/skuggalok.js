@@ -3,7 +3,7 @@
 window.SKUGGALOK = (() => {
 const LYKILL = "leikir:skuggabaldur7:", STIG = [10, 30, 60, 85, 100], UPPHAF = "2026-12-20", DAGAR = ["sun", "mán", "þri", "mið", "fim", "fös", "lau"];
 const HEITI = { 100: "Skuggabaldur", 85: "Furðulegt", 60: "Skrítið", 30: "Þekkt", 10: "Allir vita" };
-const VIDBROGD = { 0: "Ekkert svar", 10: "Of augljóst", 30: "Þriðja vísbending", 60: "Önnur vísbending", 85: "Fyrsta eða önnur vísbending", 100: "Fyrsta vísbending!" };
+const VIDBROGD = { 0: "Ekkert svar", 10: "Of augljóst til að vera nefnt", 30: "Þriðja vísbending", 60: "Önnur vísbending", 85: "Seint í fyrstu eða snemma í annarri vísbendingu", 100: "Snemma í fyrstu vísbendingu!" };
 // Heimildin aftan við fróðleikinn, þar sem hún hefur verið staðfest
 const heimild = (f) => (f?.h ? ` <a class="heimildin" href="${f.h[1]}" target="_blank" rel="noopener">(${f.h[0]})</a>` : "");
 const VERUR = { 0: "Mammútur", 10: "Skarabíti", 30: "Ben-Húr", 60: "Ljónið hans Leonardos", 85: "Geimhundur", 100: "Skuggabaldur" };

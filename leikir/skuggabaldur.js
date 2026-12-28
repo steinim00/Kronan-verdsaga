@@ -1,5 +1,5 @@
 // Skuggabaldur: sjö persónur, lönd, borgir og dýr í hverjum leik og ein staðreynd um hvert. Stigin fara eftir því hvenær staðreyndin kæmi í vísbendingaspurningu:
-// 100 í fyrstu vísbendingu, 85 í fyrstu eða annarri, 60 í annarri, 30 í þriðju og 10 ef hún er of augljós,
+// 100 snemma í fyrstu vísbendingu, 85 seint í fyrstu eða snemma í annarri, 60 í annarri, 30 í þriðju og 10 ef hún er of augljós til að vera nefnd,
 // og öll stigin leggjast í eina langa ferð í gegnum aldirnar. Leikur dagsins er sá sami hjá öllum og svo má spila eins marga leiki og maður vill.
 (() => {
 // L er leikurinn (spurningar og svör), k er spurningin sem er í gangi
