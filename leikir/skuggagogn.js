@@ -1,4 +1,4 @@
-// Skuggabaldur: persóna, land eða borg birtist og leikmaðurinn nefnir staðreynd. Hver lína: stig|staðreynd|lykilorð|nánar.
+// Skuggabaldur: persóna, land, borg eða dýr birtist og leikmaðurinn nefnir staðreynd. Hver lína: stig|staðreynd|lykilorð|nánar.
 // Lykilorðin eru orðstofnar án brodda (ð, þ og æ halda sér): komma = eða, + = og, / = önnur leið að sömu staðreynd.
 window.SKUGGAR = [
 { n: "Isaac Newton", h: "https://www.history.com/articles/9-things-you-may-not-know-about-isaac-newton", l: `100|Stakk bitlausri nál á milli augans og augnloksins til að rannsaka sjónina|nal,prjon,tein,pinn+aug|Newton notaði bitlausa nál, svokallaða bodkin, og ýtti henni undir augað eins nærri botninum og hann komst. Hann sá þá litaða hringi og teiknaði tilraunina í minnisbók sína. Hann vildi vita hvort litir yrðu til í ljósinu eða í auganu sjálfu.
@@ -1235,7 +1235,421 @@ window.SKUGGAR = [
 30|Keppti í kraftlyftingum|kraftl,lyfting,rettst,bekkp|Greinarnar eru hnébeygja, bekkpressa og réttstöðulyfta. Hann byrjaði að lyfta 1976.
 30|Var uppi á níunda áratugnum|80,niund,1984|Hann var einn þekktasti Íslendingur heims á þeim tíma. Keppnin var sýnd í sjónvarpi í mörgum löndum.
 10|Var sterkasti maður heims|sterk|Hann vann keppnina í fyrsta sinn 1984. Þar er meðal annars dregið, borið og lyft steinum.
-10|Var kraftajötunn|krafta,aflraun,jotun,voðv,vöðv|Hann var 193 sentimetrar á hæð. Hann lagði grunninn að vinsældum aflrauna á Íslandi.` }
+10|Var kraftajötunn|krafta,aflraun,jotun,voðv,vöðv|Hann var 193 sentimetrar á hæð. Hann lagði grunninn að vinsældum aflrauna á Íslandi.` },
+{ n: "Kolkrabbi", h: "https://en.wikipedia.org/wiki/Octopus", l: `100|Kýlir fiska sem veiða með honum|kyl,kyli,lem,lamdi,slær,boxa|Kolkrabbar veiða stundum með fiskum og nota höggin til að halda hópnum á tánum. Þetta hefur náðst á myndband.
+100|Safnar kókosskeljum og býr til skýli úr þeim|kokos,skel|Ein tegund ber skeljarnar með sér undir sér og leggst inn í þær þegar hætta steðjar að.
+100|Getur gengið á tveimur örmum|gengur,labbar,gengið,labbað,tveimur,uppretti|Vísindamenn lýstu þessu árið 2005 hjá tveimur tegundum. Hinir armarnir eru þá notaðir sem dulargervi.
+100|Armur sem dettur af heldur áfram að hreyfast|afskor,laus/arm+dett,skor,hreyf|Armarnir hafa sitt eigið taugakerfi og bregðast við snertingu án þess að heilinn komi þar nærri.
+85|Flestar taugafrumurnar eru í örmunum|taug,heil+arm,fot,fæt/niu heil,niu heila|Þær eru yfir 500 milljónir, svipað og í hundi. Um tveir þriðju eru í örmunum en ekki í hausnum.
+85|Kemst í gegnum gat sem er varla stærra en hundraðkall|gat,rifu,þrong,smyg,troð,gegnum|Um tveir og hálfur sentimetri dugar mörgum tegundum, því engin bein eru fyrir.
+85|Móðirin sveltir sig á meðan hún gætir eggjanna|svelt,moðir,mamm,egg|Hún étur ekkert á meðan hún ver eggin og deyr þegar þau hafa klakist út.
+85|Einn strauk úr sædýrasafni gegnum niðurfall|struk,strauk,sleppa,slapp,flott,flyr,inky,niðurf,safni|Hann hét Inky og hvarf úr safni á Nýja-Sjálandi árið 2016. Slóðin lá að röri sem endaði í sjónum.
+85|Karlinn er með einn arm sem er ætlaður til mökunar|mok,makast,mak,kynf,typp,sæði|Sá armur flytur sæðið yfir til kerlingarinnar. Oftast er það þriðji armurinn hægra megin.
+85|Íslensk valdaklíka í viðskiptum var kennd við hann|klika,viðsk,fyrirt,eimsk,veldi,auðm|Eimskip, Sjóvá og fleiri fyrirtæki voru kölluð Kolkrabbinn á síðustu öld. Þá var líka talað um Smokkfiskinn.
+60|Er með þrjú hjörtu|hjort,hjart|Eitt dælir blóði um líkamann og hin tvö um tálknin.
+60|Er með blátt blóð|bloð|Það er kopar í blóðinu í stað járns og þess vegna er það bláleitt.
+60|Er með gogg|gogg,nef,bit|Hann er úr kítíni, harður og beittur, og er eini harði hluti líkamans.
+60|Armarnir vaxa aftur|vaxa,vex,endurn|Sumar tegundir losa sig sjálfar við arm til að sleppa undan óvini.
+60|Er litblindur|litbl,ser ekki lit|Venjulegi kolkrabbinn greinir ekki liti en nær samt að falla inn í umhverfið. Húðin skynjar líklega ljós.
+60|Er étinn lifandi í Kóreu|lifandi,kore,kæf,etin,borðað,hrar|Rétturinn heitir san-nakji. Sogskálarnar geta fest í hálsinum og fólk hefur kafnað á honum.
+60|Er eitraður|eitr|Allar tegundir eru með eitur, en aðeins blákolkrabbinn svokallaði er hættulegur mönnum.
+60|Lifir stutt|lifir stutt,skamml,ævi,ara gam,stutt+lif|Sumar tegundir verða ekki nema hálfs árs og fáar verða eldri en fjögurra ára.
+60|Karlinn deyr fljótlega eftir mökun|karl+dey,deyr,deyr eftir|Hann hrörnar hratt þegar hann hefur makast. Kerlingin fer sömu leið þegar eggin klekjast.
+60|Einn spáði fyrir um úrslit á HM í fótbolta|paul,spað,spa,hm,fotbolt|Páll kolkrabbi bjó í Þýskalandi og valdi rétt lið í öllum átta leikjunum sem hann var spurður um 2010.
+60|Armarnir geta spannað tæpa fimm metra|metr,risa,risast,stærst,kilo|Það á við risakolkrabbann í Kyrrahafi. Þyngsti sem hefur verið vigtaður lifandi var 71 kíló.
+30|Skiptir um lit|lit,felul,felur|Í húðinni eru þúsundir litfrumna sem hann opnar og lokar á augabragði.
+30|Er beinlaus|bein,mjuk|Líkaminn er nær eintómir vöðvar og getur því lagast að nánast hvaða lögun sem er.
+30|Er mjög gáfaður|gafa,gafu,klar,greind,snjall,kruk,þraut|Hann getur leyst þrautir og leikið sér að hlutum. Hann er oft talinn greindasti hryggleysinginn.
+30|Er fyrirmynd að sæskrímsli|skrims,krak,kraken|Krakinn í norskum þjóðsögum er oft teiknaður sem risavaxinn kolkrabbi sem dregur skip í djúpið.
+30|Er skyldur sniglum|snigl,lindyr,skeldyr,smokkf|Hann er lindýr eins og sniglar og kræklingar. Nánasti ættinginn er smokkfiskurinn.
+30|Er með sogskálar|sogsk,sog|Með þeim getur hann bæði gripið og bragðað á því sem hann snertir.
+10|Er með átta arma|atta,8,arm,fæt,fot,lapp|Þeir eru kallaðir armar en ekki griparmar, sem smokkfiskar hafa.
+10|Sprautar bleki|blek|Blekið er dökkt og þykkt og felur hann á meðan hann forðar sér.
+10|Lifir í sjónum|sjo,haf,synd|Hann finnst í öllum heimshöfum, bæði á grunnsævi og í miklu dýpi.` },
+{ n: "Ísbjörn", h: "https://en.wikipedia.org/wiki/Polar_bear", l: `100|Er settur í fangelsi í kanadískum bæ|fangel,tugth,jail,churchill,lokaður inn|Í Churchill í Manitoba eru birnir sem flækjast í bæinn geymdir í sérstöku húsi þar til ísinn leggur aftur.
+100|Einn bjó í Lundúnaturni|lundun,london,tower,hinrik,konung+england|Hinrik III Englandskonungur fékk hann að gjöf 1252. Björninn er sagður hafa fengið að veiða í Thames.
+100|Verður stundum grænn í dýragörðum|græn,þorung|Í hlýju loftslagi vaxa þörungar inni í holum hárunum. Þá slær grænni slikju á feldinn.
+100|Lifrin er of eitruð til að borða|lifr,lifur,a vitam,a-vitam|Í henni safnast svo mikið A-vítamín úr selum að menn geta veikst alvarlega af einum bita.
+85|Er með svarta húð|huð,skinn/svart+huð|Húðin dregur í sig hita. Hún sést best á nefinu og vörunum.
+85|Íslendingur gaf Danakonungi einn slíkan|auðun,danakon,gaf+konung,þatt|Auðunar þáttur vestfirska segir frá Auðuni sem keypti björninn á Grænlandi fyrir aleiguna og fór með hann til Sveins Úlfssonar.
+85|Húnninn er bara um 600 grömm þegar hann fæðist|gromm,600,litlir,pinul,nyfæd,hunn,hunar|Hann er bleikur, blindur og á stærð við naggrís. Móðirin getur samt verið 300 kíló.
+85|Eignast stundum afkvæmi með skógarbirni|skogarb,grabj,grizzl,pizzl,blend,afkvæm|Blendingarnir eru sjaldgæfir en hafa fundist í náttúrunni. Þeir eru stundum kallaðir pizzly á ensku.
+85|Karlinn drepur stundum húna|drep+hun,ung,afkvæm/etur+hun,ung,eigin/mannæt,kannib/drep,borðar born,etur born|Hann gerir það til að komast yfir móðurina eða einfaldlega til matar.
+85|Hárin eru ekki hvít heldur glær og hol|hol,glær,gegnsæ,litlaus|Þau virðast hvít af því að þau dreifa ljósinu, svipað og snjór gerir.
+60|Er talinn til sjávarspendýra|sjavarsp|Hann er svo háður hafinu að hann er flokkaður með selum og hvölum að því leyti.
+60|Latneska heitið þýðir sjávarbjörn|latn,maritim,sjavarbj,hafbj|Fræðiheitið er Ursus maritimus. Það fékk hann á 18. öld.
+60|Getur synt dögum saman|synd,synt,sund|Í einni rannsókn stóð meðalsundið yfir í rúma þrjá daga og var um 154 kílómetrar.
+60|Sá stærsti vó um tonn|tonn,1000,1002,þyngst,stærsti sem|Hann var skotinn 1960 og mældist 1.002 kíló. Venjulegur karl er 300–800 kíló.
+60|Hefur auglýst Coca-Cola|coca,cola,kok,kók,auglys|Fyrsta auglýsingin með ísbirni birtist 1922. Teiknuðu birnirnir á tíunda áratugnum gerðu þá heimsfræga.
+60|Knútur í Berlín varð heimsfrægur|knut,berlin|Mamma hans hafnaði honum 2006 og dýrahirðir ól hann upp. Hann drapst aðeins fjögurra ára.
+60|Einn var felldur í Jökulfjörðum 2024|jokulf,2024,skotin,felld,hofðast|Eldri kona sá hann við sumarbústaðinn sinn á Höfðaströnd. Lögregla felldi hann að höfðu samráði við Umhverfisstofnun.
+60|Aðeins óléttar birnur leggjast í híði|hiði,dvala,vetrard,sofa,sefur|Aðrir ísbirnir eru á ferli allan veturinn. Birnan fæðir húnana inni í snjóhellinum.
+60|Hleypur á 40 kílómetra hraða|hleyp,hlaup,hraði,40 k,hratt|Það er þó bara í stuttum sprettum. Hann ofhitnar fljótt og gengur því yfirleitt rólega.
+60|Finnur lykt langar leiðir|lykt,þef|Hann finnur sel af mjög löngu færi, jafnvel þótt selurinn sé undir snjó.
+30|Étur aðallega seli|sel|Hann situr við öndunarop í ísnum og bíður. Hringanórinn er uppáhaldið.
+30|Kemur stundum til Íslands með hafís|island,hafis,reka|Hundruð landtaka hafa verið skráð frá landnámi. Þeir hafa nánast alltaf verið felldir.
+30|Hittir aldrei mörgæsir|morgæs|Ísbirnir búa á norðurslóðum en mörgæsir á suðurhveli. Þau sjást aðeins saman í auglýsingum.
+30|Er stærsta rándýrið á landi|stærst,rand,bjarnd,bjornin|Aðeins kodiakbjörninn kemst nálægt honum að stærð.
+30|Er á undanhaldi vegna loftslagsbreytinga|utrym,loftsl,hlynun,hætt,brað|Þegar ísinn bráðnar missir hann veiðisvæðin. Um 22–31 þúsund dýr eru eftir.
+30|Býr á Grænlandi|grænl,svalb,kanad,alask,russl|Hann er líka í Kanada, Alaska, Rússlandi og á Svalbarða. Hann er í skjaldarmerki Grænlands.
+10|Er hvítur|hvit|Feldurinn felur hann vel í snjónum. Á sumrin verður hann oft gulleitur.
+10|Býr á norðurslóðum|norð,is,kald,kuld|Hann heldur sig mest á hafísnum í kringum Norður-Íshafið.` },
+{ n: "Lundi", h: "https://en.wikipedia.org/wiki/Atlantic_puffin", l: `100|Hefur sést klóra sér með priki í Grímsey|prik,spyt,verkf,klor|Þetta náðist á myndavél 2018. Annað dæmi er frá Wales og þetta voru fyrstu dæmin um að sjófugl notaði verkfæri.
+100|Var talinn til fiska svo borða mætti hann á föstu|fisk+talin,fost,kaþol,kirkj,munk/fasta,föstu,fostu|Kirkjan bannaði kjöt á föstudögum. Lundinn bragðast eins og fiskur og slapp því í gegn.
+100|Goggurinn glóir í útfjólubláu ljósi|glo,utfjol,uv,lys,sjalfl|Fuglafræðingur uppgötvaði þetta 2018. Líklega sjá aðrir lundar þetta þótt við gerum það ekki.
+100|Hundar með sex tær voru ræktaðir til að veiða hann|hund,sex tær,lundeh|Norski lundahundurinn er með aukatær og mjög liðugan háls til að komast inn í þröngar holurnar.
+85|Einn náðist með 62 fiska í goggnum|62,marga fisk,fiska i einu,morgum fisk|Það er breska metið. Venjulega ber hann um tíu síli í einu og raðar þeim þversum.
+85|Hljómar eins og vélsög ofan í holunni|velsog,keðjus,sog,hljom,hljoð,urr,rymj|Úti á sjó þegir hann nánast alveg. Í holunni urrar hann hins vegar hátt.
+85|Fellir litinn af goggnum á veturna|vetur,vetr,fell,grar,dett|Skrautplöturnar losna af eftir varptímann. Þá verður goggurinn minni og grárri.
+85|Getur ekki flogið hluta vetrar|ofleyg,ekki flog,getur ekki|Hann fellir allar flugfjaðrirnar í einu og situr því á sjónum í einn til tvo mánuði.
+85|Hjartað er stundum borðað hrátt|hjart,hratt|Gordon Ramsay gerði það í sjónvarpsþætti sem var tekinn upp í Vestmannaeyjum og sumir áhorfendur kvörtuðu.
+85|Unginn er með sérstakt klósett í holunni|kloset,skit,kuk,salern,drit|Hann fer í hliðargöng eða að opinu til að gera þarfir sínar svo dúnninn haldist hreinn.
+85|Latneska heitið þýðir litli bróðir|latn,litli br,fraterc,munk,norðr|Fræðiheitið er Fratercula arctica. Fjaðrirnar þóttu minna á munkakufl.
+60|Er kallaður prófastur|profast|Svarti búningurinn og virðulegt göngulagið minnir á prest. Orðið er gamalt gælunafn.
+60|Brotlendir oft|lend,klaufs,klunn,brotl,skell|Hann er þungur miðað við vængina. Á sjónum hlunkast hann oft á magann.
+60|Blakar vængjunum um 400 sinnum á mínútu|blak,400,væng|Vængirnir eru stuttir og henta betur til að synda. Hann þarf því að hamast til að haldast á lofti.
+60|Verpir aðeins einu eggi|egg|Það er stórt miðað við fuglinn. Foreldrarnir skiptast á að liggja á í um sex vikur.
+60|Grefur sér holu|hol,graf,gref,bur|Hann notar gogginn og klærnar. Stundum leggur hann undir sig kanínuholur.
+60|Er oftast með sama makann árum saman|maka,trur,monog,par,sama kerl|Hjónin eru aðskilin á veturna en hittast aftur við sömu holu á vorin.
+60|Um 60% allra lunda verpa á Íslandi|60,prosent,flestir,meirihl|Í heild eru þetta nokkrar milljónir para. Vestmannaeyjar eru stærsta byggðin.
+60|Er veiddur með háfi|haf,veidd|Veiðimaðurinn situr á brúninni og sveiflar háfnum þegar fuglinn flýgur hjá.
+60|Getur kafað í heila mínútu|kaf,minut|Neðansjávar flýgur hann með vængjunum. Oftast er hann þó niðri í um hálfa mínútu.
+60|Nær 80 kílómetra hraða|80,hraði,hratt|Hann flýgur oftast lágt yfir sjónum, um tíu metra yfir öldunum.
+60|Minjagripabúðir eru kenndar við hann|minjag,buð,turist,ferðam,puffin,lundab,bangs|Ferðamannabúðir í Reykjavík eru oft kallaðar lundabúðir. Þar er hann á bollum, böngsum og seglum.
+60|Er kallaður páfagaukur hafsins|pafag,truð|Hann er líka kallaður trúður hafsins. Það er út af gogginum og göngulaginu.
+30|Krakkar í Eyjum bjarga pysjunum|pysj,krakk,born,bjarg,lundap,kasta,henda|Ljósin í bænum rugla ungana á haustin. Krakkarnir safna þeim í kassa og sleppa þeim við sjóinn.
+30|Verpir í Vestmannaeyjum|vestm,eyj|Þar er stærsta lundabyggð í heimi. Hann er líka víða í Breiðafirði, Papey og á Látrabjargi.
+30|Er borðaður|borð,etin,reykt,mat,steikt,hatið,matur|Hann er oft reyktur og er ómissandi á þjóðhátíð. Kjötið er dökkt og bragðmikið.
+30|Étur sandsíli|sil,etur,fisk|Þegar síli vantar misferst varpið. Það gerðist mörg ár í röð eftir 2005.
+30|Er af álkuætt|alk,svartf,langv|Skyldir fuglar eru álka, langvía og teista. Geirfuglinn var líka af sömu ætt.
+10|Er með litríkan gogg|gogg,lit,nef,appels|Hann er rauður, gulur og blár á varptímanum.
+10|Er svartur og hvítur|svart,hvit|Fæturnir eru hins vegar skærappelsínugulir á sumrin.
+10|Er fugl|fugl,flyg|Hann er sjófugl og er á rúmsjó stærstan hluta ársins.` },
+{ n: "Íslenski hesturinn", h: "https://en.wikipedia.org/wiki/Icelandic_horse", l: `100|Var seldur til Bretlands til að vinna í kolanámum|nam,kol,kolan|Þúsundir hesta voru fluttar út á 19. öld. Þeir voru litlir og sterkir og pössuðu því í göngin.
+100|Hryssa í Danmörku varð 56 ára|56,elst,aldur,gam,langl|Hún er elsti íslenski hesturinn sem vitað er um. Algengt er að þeir verði 25–30 ára.
+100|Blóð úr hryssum er notað í frjósemislyf|bloð,lyf,frjosem,merabl|Hormónið er unnið úr fylfullum merum og notað í svínarækt. Blóðmerahaldið hefur verið mjög umdeilt.
+100|Hryssa valdi landnámsstað með því að leggjast niður|skalm,valdi,landnam+hryss,mer,lagð|Hún hét Skálm. Landnámabók segir að Sel-Þórir hafi átt að nema land þar sem hún legðist undir klyfjum.
+85|Um 70% hestanna drápust eftir Skaftárelda|skaft,moðuh,eldgos,70,laka|Askan og flúorið eitruðu beitina 1783–1784. Stofninn var mörg ár að ná sér.
+85|Var látinn slást við aðra hesta til skemmtunar|hestaat,hestav,slast,at,berj|Hestaat var vinsælt á þjóðveldisöld. Það endaði oft með slagsmálum milli eigendanna.
+85|Kjötið er flutt út til Japans|japan,kjot+ut,flutt,borðað,etin,hrossakj|Þar þykir hrossakjöt lostæti og er meðal annars borðað hrátt.
+85|Leyft var að borða hann áfram eftir kristnitöku|kristn,heiðn|Hrossakjötsát þótti heiðinn siður en Íslendingar fengu undanþágu í fyrstu, eins og Ari fróði segir frá.
+85|Var grafinn með eiganda sínum|graf,kuml,heyg|Hestar finnast í fjölda kumla frá heiðnum tíma. Þeir áttu að fylgja eigandanum yfir í annan heim.
+60|Til eru yfir hundrað orð um litina|orð,litaheiti,litir,lita,skjott,vindott|Meðal þeirra eru skjóttur, vindóttur, móálóttur og litförótt. Engir litir eru bannaðir í ræktuninni.
+60|Innflutningur á hestum hefur verið bannaður í yfir þúsund ár|innflut,flytja inn,982,bann,hreinr,ekki blan|Bannið er oft rakið til Alþingis árið 982. Stofninn hefur því haldist nær óblandaður.
+60|Freyfaxi er frægasti hesturinn í fornsögunum|freyf,hrafnk|Hrafnkell Freysgoði sór að drepa hvern þann sem riði honum. Smalamaðurinn Einar gerði það samt.
+60|Sleipnir var með átta fætur|sleipn,atta,oðin|Óðinn reið honum milli heima. Ásbyrgi á að vera hóffar eftir hann.
+60|Fleiri slíkir eru erlendis en hér|erlend,þyskal,utlon,fleiri|Um 100 þúsund eru í öðrum löndum og um 80 þúsund heima. Flestir erlendis eru í Þýskalandi.
+60|Er nánast laus við sjúkdóma|sjukd,veik,hraust|Einangrunin ver hann. Þess vegna má til dæmis ekki flytja inn notuð reiðtygi.
+60|Nær tæplega 50 kílómetra hraða á skeiði|hraði,48,50,hratt,skeið+hra|Í fljúgandi skeiði eru allir fætur á lofti í hverju skrefi.
+60|Þolir vetur úti|vetur,vetr,uti,kuld,feld,loðin,lifir uti,uti a|Hann fær þykkan tvöfaldan feld á haustin. Margir ganga úti allt árið með gjöf.
+60|Kom með landnámsmönnum|landn,viking,norsk,skip|Þeir gátu aðeins tekið fáa hesta á hvert skip og völdu því þá bestu.
+30|Má ekki koma aftur heim ef hann fer út|aftur,heim,snua|Þetta er gert til að verjast smiti. Landsliðsmenn þurfa því að selja hestana sína eftir mót erlendis.
+30|Kann fleiri gangtegundir en önnur kyn|gangt,fimm,gang|Venjulegir hestar feta, brokka og stökkva. Sá íslenski getur líka tölt og skeiðað.
+30|Er smávaxinn|smav,litil,pon,smah,lagv|Hann er oftast 132–142 sentimetrar á herðakamb. Íslendingar verða móðgaðir ef hann er kallaður smáhestur.
+30|Var kallaður þarfasti þjónninn|þarfast,þjon|Hann bar fólk, hey, póst og jafnvel lík yfir landið þar til bílar og vegir komu.
+30|Keppt er á Landsmóti|landsm,kepp|Fyrsta Landsmót hestamanna var á Þingvöllum 1950. Það er nú haldið annað hvert ár.
+30|Er notaður í göngum og réttum|gong,rett,smal,kind|Á hverju hausti ríða bændur til fjalla og smala fénu. Laufskálarétt er frægasta stóðréttin.
+30|Er borðaður|borðað,etin,kjot,bjug,matur|Folaldakjöt og hrossabjúgu fást í flestum búðum. Mörgum útlendingum þykir það undarlegt.
+10|Kann að tölta|tolt|Töltið er svo mjúkt að hægt er að ríða með fullt glas án þess að hella niður.
+10|Er sterkur og þolinn|sterk,þol,duglg,dugl|Hann ber fullorðinn mann auðveldlega þótt hann sé lítill.
+10|Er með mikið fax|fax,tagl|Bæði fax og tagl eru óvenju þykk og hlífa honum í vondu veðri.` },
+{ n: "Fíll", h: "https://en.wikipedia.org/wiki/Elephant", l: `100|Einn var hengdur í Bandaríkjunum|hengd,mary,aftok,tekinn af lif|Mary var sirkusfíll sem drap gæslumann sinn 1916. Hún var hengd í krana í Tennessee fyrir framan þúsundir manna.
+100|Sendir skilaboð í gegnum jörðina|jorð,titr,skilab,skjalft,innhlj,fot+hey|Djúpt urr og stapp berst marga kílómetra. Aðrir fílar nema titringinn með fótunum og rananum.
+100|Býr til flugnaspaða úr greinum|flugnasp,spað,grein,verkf|Asíufílar stytta greinar og laga þær til svo þær henti betur til að slá frá sér flugur.
+100|Er annaðhvort réttenntur eða örvtenntur|rett,orv,hægri,vinst|Hann notar aðra skögultönnina meira en hina. Hún slitnar þá og verður styttri.
+85|Þekkir sjálfan sig í spegli|spegl|Fáein dýr ráða við þetta, meðal annars simpansar og höfrungar.
+85|Getur ekki hoppað|hopp,stokk|Hann getur heldur ekki brokkað eða stokkið. Hann gengur bara hraðar og hraðar.
+85|Notar ranann sem öndunarpípu á sundi|snork,ond,synd,synt,sund|Fílar eru góðir sundmenn og geta synt klukkutímum saman.
+85|Er hræddur við býflugur|byfl,flugu,flugur|Bændur í Afríku hengja býflugnabú á girðingar til að halda þeim frá ökrunum.
+85|Sefur bara þrjá til fjóra tíma|sef,svef,sof|Það er með því minnsta sem þekkist meðal spendýra. Hann þarf svo mikinn tíma til að éta.
+85|Hvítur fíll er gjöf sem enginn vill|hvit,gjof|Sagt er að konungar í Síam hafi gefið óvinum sínum hvíta fíla. Það var svo dýrt að halda þá að menn fóru á hausinn.
+60|Er skyldur sækúm|sæky,sækum,skyld,sæku,moldv|Hinn nánasti ættinginn líkist múrmeldýri og er bara nokkur kíló.
+60|Gengur með í tæp tvö ár|22,meðgang,tvo ar,olett,gengur með|Ekkert annað spendýr gengur svona lengi með. Kálfurinn er um 120 kíló þegar hann fæðist.
+60|Hannibal fór með þá yfir Alpana|hannib,alp|Hann fór frá Spáni til Ítalíu 218 f.Kr. til að berjast við Rómverja. Fæstir fílanna lifðu lengi eftir það.
+60|Kerlingarnar stjórna hjörðinni|kerl,kyr,mæð,kven,ætt,stjorn,matr|Elsta kýrin er yfirleitt foringi. Karldýrin fara að heiman þegar þau verða kynþroska.
+60|Skoðar bein af dauðum fílum|bein,dauð,syrg,jarð,grat|Þeir staldra við og þreifa á beinunum með rananum. Deilt er um hvort kalla megi það sorg.
+60|Skögultennurnar eru framtennur|framt,skog|Þær vaxa alla ævi. Þær eru notaðar til að grafa, berjast og fletta berki.
+60|Slítur sex settum af jöxlum á ævinni|jaxl,tenn,tonn,sex sinn|Þegar síðasta settið er slitið getur hann ekki lengur tuggið og sveltur oft í hel.
+60|Er tákn Repúblikanaflokksins|repub,flokk,takn+bandar,republ|Teiknarinn Thomas Nast festi það í sessi 1874. Demókratar eiga asnann.
+60|Guð hindúa er með fílshöfuð|ganes,hindu,guð,indl|Hann heitir Ganesha og er guð visku og góðrar byrjunar.
+60|Makar á sig drullu gegn sólbruna|drull,leðj,solbr,bað,sand|Húðin er þykk en viðkvæm. Leðjan ver líka gegn skordýrum.
+60|Er með frábært lyktarskyn|lykt,þef,nef|Það er líklega fjórum sinnum betra en hjá blóðhundi.
+60|Getur étið 300 kíló á dag|300,etur,borð,kilo a dag|Hann drekkur líka um 40 lítra. Hann er að éta stærstan hluta sólarhringsins.
+30|Er sagður muna allt|minni,man,muna,gleym|Gamlar kýr muna eftir vatnsbólum sem hópurinn hefur ekki komið að í áratugi.
+30|Er veiddur út af fílabeini|filab,veið,dreps,utrym|Alþjóðleg verslun með fílabein var bönnuð 1990 en veiðiþjófnaður heldur áfram.
+30|Notar eyrun til að kæla sig|eyr|Æðarnar í eyrunum losa hita þegar hann blakar þeim. Afríkufíllinn er með miklu stærri eyru.
+30|Er stærsta dýr á landi|stærst,þyngst,tonn|Karldýr afríska gresjufílsins er oftast fimm til sjö tonn.
+30|Er bæði til í Afríku og Asíu|afrik,asi,indl|Tegundirnar eru þrjár: gresjufíll, skógarfíll og Asíufíll.
+30|Dúmbó gat flogið|dumb,flog,disney|Disney-myndin er frá 1941. Dúmbó var lagður í einelti út af eyrunum.
+30|Verður allt að sjötugur|70,sjotug,ara,gamal|Fíllinn Lin Wang náði þó 86 ára aldri í dýragarði í Taívan.
+30|Er sagður hræddur við mýs|mys,mus|Það er að mestu þjóðsaga. Fílum getur þó brugðið þegar eitthvað lítið skýst óvænt við fæturna á þeim.
+30|Er með þykka húð|huð,skrap|Hún er allt að 2,5 sentimetrar þar sem hún er þykkust. Hann finnur samt þegar fluga sest á hann.
+10|Er með rana|rana,rani,tromp|Í rananum eru engin bein en tugþúsundir vöðvaknippa.
+10|Er stór og þungur|stor,þung|Stærstu karldýrin eru þyngri en fjórir fólksbílar.
+10|Er grár|gra,hruk|Húðin er hrukkótt og heldur því raka lengur.` },
+{ n: "Nikola Tesla", h: "https://en.wikipedia.org/wiki/Nikola_Tesla", l: `100|Elskaði hvíta dúfu|dufu,dufa,duf|Hann eyddi yfir 2.000 dollurum í að hjúkra slasaðri dúfu og sagði að hún heimsótti sig á hverjum degi.
+100|Taldi sig hafa fengið merki frá annarri plánetu|mars,geimver,merki,planet,utan ur geim|Það var í tilraunastöð í Colorado 1899. Blaðamenn voru fljótir að skrifa að merkin kæmu frá Mars.
+100|Er sagður hafa haft andstyggð á perlum|perl|Hann á að hafa neitað að tala við konur með perlur og sent ritara heim fyrir að bera þær.
+100|Askan hans er í gylltri kúlu á safni|osku,aska,kulu,kula,belgr|Kúlan er í Tesla-safninu í Belgrad. Hún er höfð í uppáhaldslögun hans.
+85|Sagðist geta smíðað dauðageisla|dauðag,geisl,vopn|Hann kynnti hugmyndina 1934 og sagði að vopnið gæti grandað þúsundum flugvéla. Enginn hefur séð það.
+85|Sagðist hafa komið af stað jarðskjálfta með vél|jarðskj,skjalft|Vélin var lítill titrari á rannsóknarstofu hans í New York. Hann sagði söguna sjálfur í ellinni.
+85|Mark Twain var vinur hans|twain|Rithöfundurinn heimsótti rannsóknarstofuna og var myndaður þar með ljósaperu sem lýsti í höndunum á honum.
+85|Er sagður hafa heimtað að allt væri deilanlegt með þremur|þremur,þrja,þrisv,deilanl,þrir|Sagt er að hann hafi gengið þrjá hringi í kringum hús áður en hann fór inn.
+85|Rak ritara fyrir að vera of feitur|ritar,feit,holdaf,rak|Hann fór ekki leynt með andúð sína á feitu fólki og setti líka út á fötin hjá starfsfólkinu.
+85|Alríkislögreglan lét taka eigur hans þegar hann dó|fbi,alrik,eigur,skjol,lagt hald|Menn óttuðust að dauðageislinn væri til. Sérfræðingur fann ekkert hættulegt í skjölunum.
+60|Gróf skurði fyrir tvo dollara á dag|skurð,grof,verkam|Það var veturinn eftir að félagar hans ýttu honum út úr eigin fyrirtæki 1886.
+60|Dó einn á hóteli í New York|hotel,einn,fatæk,skuld|Hann bjó á Hotel New Yorker síðustu tíu árin. Hann var 86 ára og skuldugur.
+60|Edison sagði að loforð um 50 þúsund dollara hefði verið grín|50,grin,brandar,loforð,bonus|Tesla sagði sjálfur frá þessu í ævisögu sinni. Hann hætti hjá Edison eftir hálft ár.
+60|Giftist aldrei|gift,kvænt,einhleyp,ogift,okvænt|Hann sagði að einlífið hjálpaði sér við vísindastörfin.
+60|Er sagður hafa fæðst í þrumuveðri|þrumuv,oveðr,elding|Ljósmóðirin á að hafa kallað það illan fyrirboða en móðir hans sagði að hann yrði barn ljóssins.
+60|Vildi senda rafmagn þráðlaust um heiminn|þraðl,wardenc,turn|Hann byrjaði á risastórum turni á Long Island 1901. Peningarnir kláruðust og turninn var rifinn.
+60|Afsalaði sér auðæfum til að bjarga Westinghouse|samning,westingh,afsal|Hann felldi niður þóknun sína af hverju hestafli þegar fyrirtækið var í kröggum.
+60|Var með einstakt sjónminni|minni,mundi,myndm|Hann sagðist geta smíðað og prófað vélar í huganum áður en hann teiknaði þær.
+60|Smíðaði fjarstýrðan bát|fjarst,bat|Hann sýndi hann í Madison Square Garden 1898. Sumir héldu að tamið dýr stýrði bátnum.
+60|Eining fyrir segulstyrk heitir eftir honum|eining,segul|Hún var tekin upp 1960. Sterkur ísskápssegull er um 0,01 tesla.
+60|Hætti í háskóla án þess að útskrifast|haskol,utskrif,graz,hætti i,dropout|Hann byrjaði með glæsibrag í Graz en fór þaðan próflaus 1878.
+60|Lifði mest á mjólk og brauði í ellinni|mjolk,brauð,grænmet,hunang|Hann drakk líka grænmetissafa og taldi að of mikill matur stytti lífið.
+60|Sagðist varla sofa|svaf,svef,sof,svaf lit|Hann hélt því fram að tveir tímar á nóttu dygðu. Hann viðurkenndi þó að hann dottaði öðru hverju.
+30|Fann upp Tesla-spóluna|spol|Hún býr til háspennu og gervieldingar og er enn vinsæl á vísindasýningum.
+30|Rafbílar heita eftir honum|bil,rafbil,musk|Fyrirtækið var stofnað 2003. Elon Musk kom inn í það árið eftir.
+30|Átti þátt í útvarpinu|utvarp,marconi|Hann höfðaði mál gegn Marconi. Hæstiréttur staðfesti hluta einkaleyfa hans 1943, stuttu eftir að hann dó.
+30|Átti í deilum við Edison|edison|Edison veðjaði á jafnstraum en Tesla á riðstraum. Riðstraumurinn hafði betur.
+30|Fluttist til Bandaríkjanna|bandar,amer,new york|Hann kom til New York 1884 með fáein sent í vasanum að eigin sögn.
+30|Fæddist í núverandi Króatíu|kroat,serb,smilj|Þorpið heitir Smiljan. Foreldrar hans voru Serbar og faðirinn prestur.
+10|Vann með riðstraum|riðstr,rafmagn,straum|Kerfið hans er grunnurinn að rafmagninu sem við notum í dag.
+10|Var uppfinningamaður|uppfinn,fann upp,verkfr|Hann átti um 300 einkaleyfi víða um heim.` },
+{ n: "Arkimedes", h: "https://en.wikipedia.org/wiki/Archimedes", l: `100|Reiknaði hve mörg sandkorn kæmust fyrir í alheiminum|sandk,sand|Hann bjó til nýtt talnakerfi til þess. Svarið var tala með 63 núllum.
+100|Verk eftir hann fannst undir bænabók|bænab,bok+und,fann,skaf/palimps,handrit|Munkar skófu textann af á 13. öld og skrifuðu bænir yfir. Bókin seldist á 2,2 milljónir dollara 1998.
+100|Lagði þraut um nautgripi með svari upp á 200 þúsund tölustafi|naut,kyr,kua,grip|Þrautin fjallar um hjörð sólguðsins. Svarið fannst ekki að fullu fyrr en með tölvum.
+100|Cicero fann gröfina hans grafna í gróðri|cicero,sisero,grof,grafin,legst|Það var 137 árum eftir dauða hans. Cicero þekkti hana á kúlu og sívalningi sem voru höggvin í steininn.
+85|Var drepinn þótt hershöfðinginn hefði bannað það|hersh,marcell,bannað|Marcellus vildi fá hann lifandi þegar Rómverjar tóku Sýrakúsu 212 f.Kr. en hermaður drap hann samt.
+85|Er sagður hafa kveikt í skipum með speglum|spegl,kveikt,brenn|Fáir trúa sögunni. Hún birtist ekki fyrr en mörgum öldum síðar og tilraunir hafa gengið illa.
+85|Er á Fields-verðlaunapeningnum|fields,verðl,pening,medal|Þetta eru æðstu verðlaun í stærðfræði. Kúlan og sívalningurinn eru á bakhliðinni.
+85|Kúla og sívalningur voru höggvin á legsteininn|sival,kula,kulu,legst|Hann var stoltastur af þeirri sönnun að rúmmál kúlunnar er tveir þriðju af sívalningnum.
+85|Smíðaði líkan af himintunglunum|himin,planet,likan,reikist,stjornuv|Marcellus tók það með sér til Rómar sem herfang. Það er talið forveri stjörnuvera.
+60|Hannaði klær sem lyftu herskipum|klo,klær,lyft,skip,kran|Tækið krækti í rómversku skipin og sleppti þeim svo þau sukku eða brotnuðu.
+60|Er sagður hafa beðið hermann að trufla ekki hringina sína|hring,truf|Setningin er fræg en finnst ekki í neinni fornri heimild.
+60|Sagðist geta hreyft jörðina með vogarstöng|vogar,hreyf,jorð,stað til,stað til að,gefið mer|Setningin er höfð eftir honum: Gefið mér stað til að standa á og ég skal hreyfa jörðina.
+60|Kom upp um svikinn gullsmið|koron,krun,gullsm,svik,gull|Híerón konungur grunaði að silfri hefði verið blandað í kórónuna. Arkimedes fann leið til að mæla það.
+60|Reiknaði gildi pí|pi,pii,reiknaði pi,gildi pi|Hann notaði 96 hliða marghyrning og fékk út að talan væri milli 3,1408 og 3,1429.
+60|Skrúfudæla er kennd við hann|skruf,dæl,vatn+lyft,skrufa|Hún lyftir vatni upp og er enn notuð. Líklega var hún til á undan honum.
+60|Pabbi hans var stjörnufræðingur|pabb,faðir,foður,phid,fidias|Hann hét Fídías. Ekkert annað er vitað um hann.
+60|Gígur á tunglinu heitir eftir honum|tungl,gig|Hann er rúmlega 80 kílómetrar í þvermál og sést í góðum sjónauka.
+60|Bjó til púsl með fjórtán bútum|pusl,14,fjort,ostom|Það heitir Ostomachion. Hægt er að raða því í ferning á yfir 17 þúsund vegu.
+60|Varð um 75 ára|75,gamal|Hann fæddist um 287 f.Kr. Hann var því gamall maður þegar hann var drepinn.
+30|Var drepinn af rómverskum hermanni|drep,myrt,hermað,romv|Það gerðist þegar borgin féll í öðru púnverska stríðinu.
+30|Bjó í Sýrakúsu|syrak,sikil,itali|Borgin er á Sikiley og var þá grísk nýlenda.
+30|Lögmál um uppdrif er kennt við hann|uppdrif,flot,logmal,vokv|Hlutur í vökva léttist um jafn mikið og vökvinn sem hann ryður frá sér.
+30|Var grískur|grik,grisk|Hann skrifaði á dórískri mállýsku og sendi verk sín til fræðimanna í Alexandríu.
+30|Hannaði stríðsvélar|strið,vopn,valsl,kastv|Vélarnar héldu Rómverjum frá borginni í tvö ár.
+10|Hljóp nakinn út á götu og hrópaði evreka|evrek,heurek,eurek,nakin,ber,alls+hljop,evreka,eureka,heureka|Vitrúvíus segir söguna löngu síðar. Hún er því varla sönn en góð samt.
+10|Fékk hugmynd í baði|bað,kar|Hann tók eftir því að vatnið hækkaði þegar hann settist ofan í.
+10|Var stærðfræðingur|stærðf,reikn,eðlisf|Hann er oft talinn mesti stærðfræðingur fornaldar.` },
+{ n: "Stephen Hawking", h: "https://en.wikipedia.org/wiki/Stephen_Hawking", l: `100|Hélt veislu fyrir tímaferðalanga|veisl,timaf,part,boð|Hann sendi boðskortin ekki út fyrr en eftir veisluna 2009. Enginn mætti.
+100|Tapaði veðmáli og borgaði með klámblaði|veðm,veðj,klam,penthous,blað|Kip Thorne vann ársáskrift að Penthouse 1990. Veðmálið var um hvort Cygnus X-1 væri svarthol.
+100|Fjölskyldan ferðaðist í gömlum leigubíl|leigub,taxi,bil|Foreldrarnir þóttu sérvitrir. Allir lásu bók þegjandi við matarborðið.
+100|Hafnaði breska hreimnum þegar hann bauðst|hreim,amerisk,rodd+halda,breyt|Röddin í tölvunni var með bandarískum hreim en honum fannst hún orðin hans eigin.
+85|Er grafinn milli Newtons og Darwins|newton,darwin,westm,grafin,ask|Askan hans var sett í gólfið í Westminster Abbey 2018.
+85|Lék sjálfan sig í The Simpsons|simps,star trek,big bang,lek,þætt|Hann kom líka fram í Star Trek og The Big Bang Theory. Honum fannst Simpsons bestir.
+85|Fæddist 300 árum eftir dauða Galileos|galil,300|Hann fæddist 8. janúar 1942 og benti oft sjálfur á tilviljunina.
+85|Fór í þyngdarleysi|þyngdarl,flug,svif,geim+flug|Hann var 65 ára þegar hann flaug með sérútbúinni þotu yfir Atlantshafi 2007.
+85|Dó á afmælisdegi Einsteins|afmæl,einst,pi-d,pi d,14. mars|Það var 14. mars 2018, sem er líka dagur tölunnar pí.
+60|Var stýrimaður í róðrarliði|roðr,styrim,ræða,bat|Hann stýrði bátnum í Oxford og var þekktur fyrir að taka áhættu.
+60|Var kallaður Einstein í skóla|kallað,viður,gælun,skola|Einkunnirnar voru samt ekkert sérstakar til að byrja með.
+60|Skrifaði barnabækur með dóttur sinni|barnab,dott,lucy,georg|Sú fyrsta kom út 2007 og fjallar um strákinn Georg sem ferðast um geiminn.
+60|Giftist hjúkrunarkonunni sinni|hjukr,elain,gift|Hann skildi við Jane 1995 og giftist Elaine Mason sama ár. Þau skildu 2006.
+60|Stýrði tölvunni með kinninni|kinn,voðv,vöðv,tolv+sty|Nemi á gleraugunum las litla vöðvahreyfingu í kinninni. Þannig valdi hann eitt orð í einu.
+60|Var sagt að hann ætti tvö ár eftir|tvo ar,2 ar,lækn,21,deyja,ungur,olifð|Hann greindist með MND 21 árs, 1963. Hann lifði í 55 ár í viðbót.
+60|Varaði við geimverum|geimver|Hann sagði að heimsókn þeirra gæti farið eins og þegar Kólumbus kom til Ameríku.
+60|Varaði við gervigreind|gervig|Hann sagði 2014 að hún gæti bundið enda á mannkynið.
+60|Fékk aldrei Nóbelsverðlaun|nobel|Kenningar hans um svarthol var ekki hægt að sanna með mælingum.
+60|Eddie Redmayne lék hann|eddie,redm,kvikm,mynd,theory|The Theory of Everything kom út 2014 og Redmayne fékk Óskarinn. Myndin byggir á bók Jane.
+60|Tapaði veðmáli um Higgs-bóseindina|higgs|Hann hafði veðjað á móti því að hún fyndist. Það kostaði hann hundrað dollara 2012.
+60|Missti röddina eftir lungnabólgu|lungn,barka,missti rodd|Það var í Sviss 1985. Læknar þurftu að gera gat á barkann til að bjarga honum.
+60|Var trúlaus|trul,truað,guð,truði|Hann sagði að enginn guð hefði skapað alheiminn og að himnaríki væri ævintýri fyrir fólk sem hræðist myrkrið.
+30|Skrifaði Sögu tímans|sogu tim,saga tim,brief,bok|Hún kom út 1988 og seldist í yfir níu milljónum eintaka.
+30|Talaði með tölvurödd|tolv,rodd,tal,velmen,robot|Röddin varð eitt þekktasta einkenni hans.
+30|Var með MND|mnd,als,sjuk,lom|Sjúkdómurinn lamar vöðvana smám saman.
+30|Kenndi við Cambridge|cambr,oxford,profess|Hann gegndi sömu stöðu og Isaac Newton í þrjátíu ár.
+30|Geislun frá svartholum heitir eftir honum|geisl|Kenningin er frá 1974 og segir að svarthol gufi smám saman upp.
+10|Var í hjólastól|hjolast,stol,keyrð,tær,tan|Hann ók stólnum hratt og er sagður hafa keyrt viljandi yfir tærnar á fólki sem honum leiddist.
+10|Rannsakaði svarthol|svarth,geim,alheim|Hann fékkst líka við upphaf alheimsins.
+10|Var eðlisfræðingur|eðlisf,visindam|Hann var einn þekktasti vísindamaður heims.` },
+{ n: "Jane Goodall", h: "https://en.wikipedia.org/wiki/Jane_Goodall", l: `100|Átti erfitt með að þekkja andlit|andlit,þekkt|Hún var með andlitsblindu. Hún sagðist líka stundum ruglast á simpönsum.
+100|Var gerð að Barbie-dúkku|barbi,dukk,lego|Dúkkan kom 2022 og er úr endurunnu plasti. Lego gaf út sett með henni sama ár.
+100|Vildi trúa því að Stórfótur væri til|storf,bigf,yeti,snjom,storfot,truði a stor|Hún sagðist 2012 vera heilluð af sögunum og að hún vildi gjarnan að hann væri til.
+100|Mamma hennar þurfti að koma með í frumskóginn|mamm,moðir,moður|Yfirvöld í Tansaníu vildu ekki leyfa ungri konu að vera þar einni 1960.
+85|Fór í doktorsnám án þess að hafa neina háskólagráðu|doktor,profl,graðu,cambr,haskol|Hún var aðeins áttunda manneskjan sem fékk það í Cambridge.
+85|Teiknari gerði grín að henni með simpönsum|grin,teikn,far side,larson,skopm|Stofnunin hennar varð reið en henni fannst myndin fyndin. Hún skrifaði síðar formála að bók teiknarans.
+85|Simpansinn Frodo réðst á hana|frodo,reðst,raðast,arás,aras|Frodo var stærsti karlinn í hópnum og mikill hrotti. Hann réðst líka á teiknarann Gary Larson.
+85|Sagði frá stríði milli simpansa|strið,apastr,strið|Hópurinn í Gombe klofnaði og helmingarnir börðust 1974–1978. Annar hópurinn var þurrkaður út.
+85|Sonur hennar var kallaður Grub|son,grub,barn|Hann hét Hugo og ólst að hluta til upp í Gombe. Þar var smíðað sérstakt búr til að verja hann.
+60|Hundar voru uppáhaldsdýrin hennar|hund|Hún sagði að simpansar væru of líkir mönnum til að vera uppáhald.
+60|Átti tuskuapa sem hét Jubilee|tusk,bangs,jubil,leikf|Pabbi hennar gaf henni hann í stað bangsa. Hann var enn á kommóðunni hennar um aldamótin.
+60|Gaf simpönsunum nöfn í stað númera|nofn,nafn,numer|Það þótti óvísindalegt. Meðal þeirra voru Davíð gráskeggur, Flo og Fifi.
+60|Byrjaði sem ritari|ritar,leakey|Hún fór í heimsókn til Kenýa og hringdi í mannfræðinginn Louis Leakey, sem réð hana.
+60|Sýndi fram á að simpansar borða kjöt|kjot,veið,rand|Fram að því héldu menn að þeir væru grænmetisætur. Þeir veiða meðal annars litla apa.
+60|Giftist hollenskum barón|baron,holl,ljosm,lawick,gift|Hann hét Hugo van Lawick og kom til að taka myndir af henni fyrir National Geographic.
+60|Varð vegan|vegan,grænmet|Hún hætti að borða kjöt eftir að hún las um verksmiðjubúskap. Hún varð alveg vegan 2021.
+60|Dó á fyrirlestraferð 91 árs|do,dain,dó,91,fyrirl,nylega,2025|Það var í Kaliforníu 1. október 2025. Hún ferðaðist enn um 300 daga á ári.
+60|Var friðarboði Sameinuðu þjóðanna|friðar,samein|Kofi Annan skipaði hana árið 2002.
+60|Var öðluð|oðl,dame,aðal,orð|Hún varð Dame Jane 2003. Hún fékk líka frelsisorðu Bandaríkjaforseta 2025.
+60|Stofnaði hreyfingu fyrir ungt fólk|ungt,ungm,roots,krakk|Roots & Shoots byrjaði með tólf unglingum í Tansaníu 1991 og er nú í tugum landa.
+30|Sá simpansa nota verkfæri|verkf,termit,stra,prik|Þeir stungu stráum í termítabú og sleiktu af þeim. Áður var talið að aðeins menn notuðu verkfæri.
+30|Vann í Tansaníu|tansan,gombe,afrik,frumsk|Hún kom til Gombe 26 ára gömul. Þar er enn fylgst með sömu fjölskyldunum.
+30|Barðist fyrir náttúruvernd|natturuv,vernd,umhv,regnsk|Hún stofnaði eigin stofnun 1977.
+30|Var ensk|ensk,bresk,london,engl|Hún fæddist í London 1934 og ólst upp í Bournemouth.
+10|Rannsakaði simpansa|simp,apa,apar,oput,opum,apunum,með sim|Hún er þekktasti simpansafræðingur sögunnar.
+10|Var dýrafræðingur|dyraf,liffr,visindak|Hún fylgdist með dýrunum í náttúrunni í stað þess að hafa þau í búri.` },
+{ n: "Muhammad Ali", h: "https://en.wikipedia.org/wiki/Muhammad_Ali", l: `100|Talaði mann ofan af syllu|syll,brun,stokkva,sjalfsm,hahys,talaði mann,bjarg|Það var í Los Angeles 1981. Maðurinn stóð á níundu hæð og Ali fór út til hans og fékk hann inn.
+100|Barðist við Superman í teiknimyndablaði|superm,ofurm,teiknim,mynda|Blaðið kom út 1978. Ali vann og þeir björguðu svo jörðinni saman.
+100|Sótti gísla til Íraks|gisl,irak,saddam|Hann hitti Saddam Hussein 1990 og kom heim með fimmtán Bandaríkjamenn.
+100|Var með fallhlíf í flugvélinni á Ólympíuleikana|fallhl,flughr,flugv,hræddur við að fl|Hann var svo flughræddur 1960 að hann keypti hana sér í herbúð og sat með hana alla leið til Rómar.
+85|Byrjaði að boxa af því að hjólinu hans var stolið|hjol,stol|Hann var tólf ára og sagðist ætla að berja þjófinn. Lögreglumaðurinn þjálfaði krakka í boxi.
+85|Lék í söngleik á Broadway|broadw,songl|Hann hét Buck White og var sýndur 1969, þegar Ali mátti ekki boxa. Sýningarnar urðu aðeins fáeinar.
+85|Barðist við japanskan glímukappa|japan,glim,inoki|Antonio Inoki lá mest á bakinu og sparkaði í fæturna á Ali. Bardaginn 1976 endaði með jafntefli.
+85|Stjarnan hans í Hollywood er á vegg|stjarn,hollyw,vegg|Hann vildi ekki að gengið væri á nafni spámannsins. Hún er sú eina sem er ekki í gangstéttinni.
+85|Sagðist hafa hent ólympíugullinu í á|hent,kast,ohio,fljot,a ana|Hann sagði að honum hefði verið neitað um afgreiðslu á veitingastað. Aðrir segja að hann hafi bara týnt því.
+85|Langafi hans var írskur|irsk,irl,langaf|Hann hét Abe Grady og kom frá bænum Ennis. Ali heimsótti bæinn 2009.
+60|Gaf út plötu|plot,song,grammy|I Am the Greatest! kom út 1963 með gríni og kveðskap og fékk tilnefningu til Grammy-verðlauna.
+60|Missti af rúmum þremur árum á toppnum|þrju ar,þremur ar,bannað,leyfi,1967,titil,titli,svipt|Hann keppti ekki frá mars 1967 til október 1970 af því að hann neitaði herþjónustu.
+60|Neitaði að fara í stríðið í Víetnam|vietn,strið,her|Hann sagðist ekki eiga neitt sökótt við Víetkong. Hæstiréttur sýknaði hann 1971.
+60|Kveikti ólympíueldinn í Atlanta|kveik,eld,atlant,kyndil,1996|Hendurnar skulfu af Parkinson-veiki þegar hann tendraði eldinn 1996.
+60|Dóttir hans varð líka boxari|dott,laila|Laila Ali tapaði aldrei bardaga á ferlinum, frá 1999 til 2007.
+60|Giftist fjórum sinnum|gift,fjor,kvænt|Hann eignaðist níu börn.
+60|Barðist í Kinshasa í Saír|kinsh,sair,zair,kongo,rumble,jungle,frumsk,afrik|Rumble in the Jungle var 1974. Ali lét Foreman þreyta sig og rotaði hann svo í áttundu lotu.
+60|Vann Joe Frazier í Manila|manil,frazier,filipps,thrill|Bardaginn 1975 var svo harður að Ali sagði hann hafa verið það næsta sem hann hefði komist dauðanum.
+60|Varð þrisvar heimsmeistari í þungavigt|þrisv,þrim|Hann varð fyrstur til þess þegar hann vann Leon Spinks 1978.
+60|Kunni töfrabrögð|tofra|Hann sýndi þau gestum en sagði alltaf hvernig þau voru gerð, því trú hans bannaði blekkingar.
+60|Vann gull á Ólympíuleikunum í Róm|gull,olymp,rom|Hann var 18 ára og keppti í léttþungavigt.
+60|Tapaði aðeins fimm bardögum|fimm,tapað,56|Hann vann 56 af 61 bardaga sem atvinnumaður.
+60|Átti níu börn|niu,born|Dæturnar voru sjö og synirnir tveir. Annar þeirra, Asaad, var ættleiddur.
+30|Skipti um nafn|nafn,clay,cassius,het|Hann hét Cassius Clay til 1964. Hann kallaði það þrælanafn.
+30|Var múslimi|musl,islam,tru|Hann gekk í Nation of Islam 1964 en færði sig síðar yfir í súnní-íslam.
+30|Var með Parkinson-veiki|parkin,sjuk,skalf|Hann greindist 1984, þremur árum eftir síðasta bardagann.
+30|Sagðist fljúga eins og fiðrildi og stinga eins og býfluga|fiðr,byfl|Setninguna samdi vinur hans, Bundini Brown.
+30|Sagðist vera mestur|mest,best,greatest,kjaft,mont|Hann byrjaði að segja þetta áður en hann varð meistari.
+10|Var boxari|box,hnef|Hann keppti í þungavigt frá 1960 til 1981.
+10|Var bandarískur|bandar,amer|Hann fæddist í Louisville í Kentucky 1942.` },
+{ n: "Diego Maradona", h: "https://en.wikipedia.org/wiki/Diego_Maradona", l: `100|Trúarhreyfing dýrkar hann|kirkj,truarb,tru,guð,dyrk|Hún var stofnuð í Rosario 1998. Jólin eru haldin 30. október, á afmælisdegi hans.
+100|Skaut á blaðamenn með loftriffli|skaut,riffl,blaðam,byss|Hann sagði að þeir hefðu ráðist inn í einkalíf sitt.
+100|Skattyfirvöld á Ítalíu tóku af honum eyrnalokka|eyrnal,lokk,skatt,ur+tek,skuld,skatt|Hann var sagður skulda 37 milljónir evra. Þau höfðu líka náð af honum tveimur lúxusúrum.
+100|Tók viðtal við sjálfan sig í sjónvarpi|viðtal,sjonv,þatt|Þátturinn hét La Noche del 10 og var 2005. Pelé var gestur í fyrsta þættinum.
+85|Fór í magahjáveitu|maga,aðgerð,megr,feit,magam,hjav|Aðgerðin var í Kólumbíu 2005. Hann léttist um tugi kílóa.
+85|Hundurinn hans beit hann í vörina|hund,beit,vor|Þetta gerðist 2010 og hann þurfti að fara í aðgerð, rétt fyrir HM.
+85|Skemmti áhorfendum í hálfleik sem boltastrákur|halfl,boltastr,halda a loft|Hann var tólf ára og lék sér með boltann. Fólk er sagt hafa kallað eftir því að hann héldi áfram.
+85|Lenti í hópslagsmálum fyrir framan Spánarkonung|slagsm,slags,konung,bilbao,brawl|Það var eftir bikarúrslitaleikinn við Athletic Bilbao 1984. Sextíu manns meiddust.
+85|Napoli hætti að nota treyju númer 10|treyj,numer 10+hætt,lagð|Það var gert árið 2000. Argentína vildi gera eins en FIFA leyfði það ekki.
+85|Setti tvisvar heimsmet í kaupverði|heimsm,kaupv,dyrast,met|Hann var fyrstur til þess: til Barcelona 1982 og til Napoli 1984.
+60|Var með mynd af Fidel Castro á fætinum|castro,tattu,huðfl,flur,che,guevar|Che Guevara var á hægri handleggnum. Castro var góður vinur hans.
+60|Var sendur heim af HM 1994|1994,sendur,efedr,lyfjap|Það fannst efedrín í þvagprufu. Hann hafði þá spilað tvo leiki.
+60|Var settur í bann fyrir kókaín|kok,kokain,bann,dop,eiturl|Bannið var fimmtán mánuðir, frá 1991.
+60|Ólst upp í fátækrahverfi|fatæk,villa fior,hverf|Hverfið heitir Villa Fiorito og er rétt utan við Buenos Aires.
+60|Leikvangur Napoli heitir eftir honum|leikv,voll,vollur|Hann hét áður San Paolo. Nafninu var breytt fáeinum dögum eftir að Maradona dó.
+60|Þjálfaði Argentínu á HM 2010|þjalf|Liðið tapaði 4–0 fyrir Þýskalandi í átta liða úrslitum. Messi skoraði ekkert mark á mótinu.
+60|Spilaði fyrsta leikinn 15 ára|15,fimmtan,yngst|Það vantaði tíu daga upp á 16 ára afmælið þegar hann lék með Argentinos Juniors 1976.
+60|Viðurkenndi son sinn seint|son,barn,ovið,faðern,krakk,born|Diego yngri fæddist í Napoli 1986. Þeir hittust ekki almennilega fyrr en löngu síðar.
+60|Var bara 165 sentimetrar|165,lagv,smav,stutt,litil|Hann var með lágan þyngdarpunkt og mjög erfitt var að ná af honum boltanum.
+60|Var örvfættur|orvf,vinst|Nánast öll frægustu mörkin skoraði hann með vinstri.
+60|Var valinn leikmaður aldarinnar með Pelé|pele,aldar|Maradona vann netkosninguna en sérfræðingar völdu Pelé. FIFA lét þá deila titlinum.
+60|Skoraði mark aldarinnar|mark ald,solo,sol+mark|Hann hljóp með boltann frá eigin vallarhelmingi gegn Englandi, fjórum mínútum eftir hendi Guðs.
+60|Umgekkst mafíuna í Napoli|mafi,camor,glæpa|Myndir birtust af honum með Giuliano-fjölskyldunni, sem réð hverfi í borginni.
+30|Skoraði með hendi Guðs|hond,hend|Hann sló boltann yfir Peter Shilton 1986. Hann viðurkenndi það sjálfur 2005.
+30|Lék með Napoli|napol|Liðið varð ítalskur meistari í fyrsta sinn 1987 og aftur 1990.
+30|Lék með Barcelona|barcel|Hann var þar 1982–1984 en meiddist illa og varð veikur.
+30|Varð heimsmeistari 1986|heimsmeist,1986,hm|Argentína vann Vestur-Þýskaland 3–2 í úrslitaleiknum í Mexíkó.
+30|Dó 2020|2020,do,dain|Hann var sextugur. Þriggja daga þjóðarsorg var lýst yfir í Argentínu.
+10|Var frá Argentínu|argent|Hann fæddist í Lanús 1960.
+10|Var fótboltamaður|fotbolt,knatt|Hann lék oftast fremst á miðjunni.
+10|Var númer 10|10,tia,tiu,numer tiu|Númerið er oftast á leikstjórnanda liðsins.` },
+{ n: "Michael Jordan", h: "https://en.wikipedia.org/wiki/Michael_Jordan", l: `100|Lék í tólf á bakinu af því að treyjunni var stolið|tolf,12,stol|Það var á Valentínusardag 1990. Treyjan með númerinu 12 var nafnlaus og hann skoraði 49 stig.
+100|Klæddist stuttbuxum úr háskólanum undir búningnum|stuttb,undir,buxu|Þær voru úr Norður-Karólínu og áttu að færa heppni. Þess vegna lét hann síkka Bulls-buxurnar.
+100|Grátandi andlitið á honum varð að netbrandara|meme,gratand,grat,brandar,net|Myndin er frá ræðu hans í frægðarhöllinni 2009.
+100|Vildi frekar vera í Adidas|adidas,converse|Hann ætlaði varla að nenna á fundinn með Nike 1984. Foreldrarnir drógu hann þangað.
+85|Hætti í körfubolta og fór í hafnabolta|hafnab,baseb,hornab|Hann lék eitt sumar með Birmingham Barons 1994 og hitti boltann illa, í um 20% tilrauna.
+85|Lærði landafræði í háskóla|landaf,geogr|Hann útskrifaðist 1986, tveimur árum eftir að hann fór í NBA.
+85|Á lið í kappakstri|kappakst,nascar,bila|Það heitir 23XI Racing. Hann stofnaði það 2020 með ökumanninum Denny Hamlin.
+85|Lærði af pabba sínum að stinga út úr sér tungunni|tung|Pabbi hans gerði það þegar hann var að gera við bíla.
+85|Var ekki valinn fyrstur í nýliðavalinu|þriðj,nyliðav,draft,bowie,olaj|Portland tók Sam Bowie á undan honum 1984. Það er oft kallað versta val sögunnar.
+85|Lék í treyju númer 45 þegar hann sneri aftur|45|Hann skipti aftur í 23 í miðri úrslitakeppni 1995 og liðið var sektað fyrir.
+60|Komst ekki í aðalliðið í menntaskóla|menntask,komst ekki,skolali,of lagv|Hann var 15 ára og þótti of lágvaxinn. Hann stækkaði mikið sumarið eftir.
+60|Pabbi hans var myrtur|pabb,myrt,faðir,foður|Hann var skotinn í bílnum sínum við þjóðveg 1993. Jordan hætti í körfubolta stuttu síðar.
+60|Skoraði 38 stig fárveikur|veik,flens,38,flu|Þetta var í fimmta leiknum gegn Utah 1997. Hann sagði síðar að pítsa hefði valdið þessu.
+60|Er milljarðamæringur|milljarð,rik,auð|Hann varð fyrsti leikmaðurinn í sögu NBA til að ná því, árið 2014.
+60|Átti Charlotte Hornets|charlot,hornet,eigand,atti lið|Hann keypti meirihlutann 2010 og seldi hann 2023 með gríðarlegum hagnaði.
+60|Var bæði Ólympíumeistari 1984 og 1992|olymp,dream,1992|Seinna skiptið var með Draumaliðinu í Barcelona.
+60|Skoraði mest 69 stig í leik|69,stig i leik|Það var gegn Cleveland í framlengdum leik 1990.
+60|Kom aftur með Washington Wizards|washing,wizard|Hann lék þar 2001–2003 og gaf fyrsta árs launin til fórnarlamba 11. september.
+60|Tapaði aldrei úrslitaeinvígi|tapað,aldrei,urslit|Bulls komst sex sinnum í úrslit með honum og vann alltaf.
+60|Vann troðslukeppnina tvisvar|troð,dunk|Það var 1987 og 1988. Hann stökk frá vítalínunni.
+60|Fæddist í Brooklyn|brookl,new york|Fjölskyldan flutti til Norður-Karólínu þegar hann var smábarn.
+60|Var sagður háður veðmálum|veðm,fjarh,golf,gambl|Hann tapaði háum fjárhæðum í golfi. Hann sagðist vera háður keppni en ekki veðmálum.
+60|Netflix-þættir um hann slógu í gegn í Covid|netfl,last dance,þætt,heimild|The Last Dance kom út vorið 2020 og fjallar um síðasta tímabil hans með Bulls.
+30|Lék í Space Jam|space,bugs,kalli kan,kvikm,mynd|Myndin er frá 1996. Hann spilar þar með Kalla kanínu gegn geimverum.
+30|Vann sex titla|sex,6,titl|Þeir komu 1991–1993 og 1996–1998.
+30|Er með eigin skó|sko,skor,nike,air|Fyrstu Air Jordan-skórnir komu á markað 1985.
+30|Var númer 23|23|Stóri bróðir hans var númer 45. Hann vildi verða að minnsta kosti hálft jafn góður.
+30|Er sköllóttur|skoll,rak,harlaus|Hann byrjaði að raka af sér hárið á níunda áratugnum og margir hermdu eftir honum.
+10|Lék með Chicago Bulls|chicag,bulls|Hann var þar frá 1984 til 1998, með hléi.
+10|Var körfuboltamaður|korfu,nba|Hann er oft talinn sá besti í sögunni.` },
+{ n: "Usain Bolt", h: "https://en.wikipedia.org/wiki/Usain_Bolt", l: `100|Borðaði um þúsund kjúklinganagga á Ólympíuleikunum|nagg,mcdon,kjukl|Það var í Peking 2008. Hann treysti ekki kínverska matnum og borðaði um hundrað nagga á dag.
+100|Ættleiddi blettatígur|blettat,blett,tigur,ættl|Unginn var í Kenýa og fékk nafnið Lightning Bolt. Hann borgaði fyrir hann yfir milljón krónur og svo uppihaldið.
+100|Annar fóturinn er styttri en hinn|stytt,fot+,skakk,hrygg,sentim,hryggsk,hrygg|Hann er með hryggskekkju og hægri fóturinn er um 13 millimetrum styttri.
+100|Börnin hans heita Þruma og Elding|born,barn,thunder,olymp+dott,light,þrum,elding,tvibur|Þau heita Olympia Lightning, Thunder og Saint Leo. Tvíburarnir fæddust 2021.
+85|Missti ólympíugull út af félaga sínum|missti,carter,felag,lyfja,svipt|Nesta Carter féll á lyfjaprófi. Jamaíka missti því boðhlaupsgullið frá 2008.
+85|Reyndi að verða atvinnumaður í fótbolta|fotbolt,astral,mariners|Hann æfði með áströlsku liði 2018 og skoraði tvö mörk í æfingaleik.
+85|Var svikinn um yfir tólf milljónir dollara|svik,stol,pening,milljon,fjarsv,rænd,tapaði pen|Peningarnir hurfu af lífeyrisreikningi hans í Kingston. Það uppgötvaðist í janúar 2023.
+85|Sló heimsmetið með lausa reim|reim,skor,sko|Það var í úrslitunum 2008. Hann hægði líka á sér og fagnaði áður en hann kom í mark.
+85|Felldi eina stærstu stjörnu krikketsins|krikk,gayle|Það var Chris Gayle í góðgerðarleik. Krikket var fyrsta íþróttin sem Bolt hafði áhuga á.
+60|Vildi spila með Manchester United|manch,united|Hann hefur haldið með liðinu frá barnæsku og bað um að fá að koma á æfingu.
+60|Var dæmdur úr leik fyrir þjófstart|þjofst,dæmd,2011,daegu|Það var í 100 metra hlaupinu á HM í Daegu 2011. Félagi hans, Yohan Blake, vann í staðinn.
+60|Meiddist í síðasta hlaupinu sínu|meidd,siðasta,haltr,2017|Hann tognaði aftan í læri í boðhlaupi í London 2017 og komst ekki í mark.
+60|Náði 44 kílómetra hraða|44,kilom,hraði|Það er mesti hraði sem hefur mælst hjá manni. Heimsmetið er frá Berlín 2009.
+60|Varð heimsmeistari unglinga 15 ára|15,ungl,yngst,2002|Það var á heimavelli í Kingston. Hann var svo stressaður að hann fór í skóna á vitlausa fætur.
+60|Er 195 sentimetrar|195,havax,hæð,stor,hár+|Spretthlauparar eru yfirleitt lægri. Hann þurfti aðeins um 41 skref í hundrað metra.
+60|Er með fræga stellingu|stell,boga,bend,pos,merki|Hann hallar sér aftur og bendir til himins. Hún er ættuð úr jamaískum dansi.
+60|Vann hundrað metrana þrisvar í röð á Ólympíuleikum|þrisv,þrju,2008,2012,2016|Hann vann líka 200 metrana í öll skiptin. Enginn annar hefur gert það.
+60|Lenti í bílslysi 2009|bilsl,slys,arekst,bil|Bíllinn valt út af í rigningu. Hann meiddist á fótum en setti heimsmet sama sumar.
+60|Hefur þeytt skífum|dj,skif,tonlist,reggi|Hann hefur meðal annars spilað reggí í París. Hann hefur líka gefið út eigin tónlist.
+60|Hleypur í Puma|puma|Fyrirtækið samdi við hann þegar hann var unglingur og hann er enn andlit þess.
+30|Hljóp 100 metra á 9,58|9,58,958,9.58,heimsm|Metið er frá Berlín 16. ágúst 2009 og stendur enn.
+30|Á líka metið í 200 metrum|200,19,19.19|Það er 19,19 sekúndur og var sett fjórum dögum á eftir hinu.
+30|Vann átta ólympíugull|atta,8,gull|Þau voru níu áður en boðhlaupið frá 2008 var tekið af honum.
+30|Er kallaður Eldingin|elding,lightn,viður|Eftirnafnið þýðir líka elding á ensku.
+10|Er frá Jamaíku|jama|Hann fæddist í litlu þorpi í Trelawny-sókn 1986.
+10|Er spretthlaupari|hlaup,hleyp,sprett|Hann hætti keppni 2017.
+10|Er fljótasti maður heims|flj,hrað|Enginn hefur hlaupið hraðar í hundrað metrum.` },
+{ n: "Bobby Fischer", h: "https://en.wikipedia.org/wiki/Bobby_Fischer", l: `100|Var grafinn upp vegna faðernismáls|graf+upp,uppgr,faðern,dna,grofin upp|Hæstiréttur Íslands leyfði það 2010. Prófið sýndi að hann var ekki faðir stúlkunnar.
+100|Er sagður hafa látið fjarlægja fyllingar úr tönnunum|fylling,tenn,tonn,tannl|Hann óttaðist að hægt væri að senda út merki í gegnum þær.
+100|Alríkislögreglan njósnaði um mömmu hans|fbi,alrik,njosn,mamm,moðir|Hún hafði lært læknisfræði í Moskvu og var talin höll undir kommúnista.
+100|Hrækti á bréf frá bandarískum stjórnvöldum|hræk,spyt,bref|Honum var bannað að tefla í Júgóslavíu 1992. Hann hrækti á bréfið á blaðamannafundi.
+85|Var handtekinn á flugvelli í Japan|japan,flugv,narit,handt|Vegabréfið hans var ógilt. Hann var þar í varðhaldi í átta mánuði, fram í mars 2005.
+85|Dó 64 ára, jafn gamall og reitirnir á skákborðinu|64,reit|Hann dó úr nýrnabilun í Reykjavík 17. janúar 2008.
+85|Er grafinn rétt við Selfoss|selfos,laugard,grafin,kirkjug|Leiðið er í Laugardælakirkjugarði. Útförin fór fram í kyrrþey snemma morguns.
+85|Lærði á skák af leiðbeiningum úr nammibúð|nammib,sælg,systir,6 ara,sex ara|Systir hans keypti taflið þegar hann var sex ára. Þau lærðu saman af bæklingnum.
+85|Var handtekinn í misgripum fyrir ræningja|ræningj,misgr,pasad,bankar|Það var í Kaliforníu 1981. Hann skrifaði bækling um pyntingar í fangelsinu í Pasadena.
+85|Vann tvo stórmeistara 6–0|6-0,sex null,taiman,larsen,sex-null|Það voru Mark Tajmanov og Bent Larsen 1971. Slíkt hafði aldrei gerst á því stigi.
+85|Sat löngum í fornbókabúð í Reykjavík|bokab,bokin,fornb,klappar|Hún heitir Bókin. Þar átti hann sinn stað aftast í búðinni og las í friði.
+60|Hætti í menntaskóla 16 ára|menntask,hætti i,skola|Hann sagði að ekkert væri hægt að læra í skóla.
+60|Fann upp nýja tegund af skák|tegund,960,fischer rand,slemb,uppst,random|Taflmönnunum í öftustu röð er raðað af handahófi. Hún er kölluð Fischer-skák eða Chess960.
+60|Tefldi skák aldarinnar 13 ára|aldar,13,byrne|Hann fórnaði drottningunni gegn Donald Byrne 1956 og vann.
+60|Varð Bandaríkjameistari 14 ára|14,bandarikjam|Hann vann mótið í öll átta skiptin sem hann tók þátt.
+60|Neitaði að verja titilinn|verja,karpov,1975,neitað|FIDE gekk ekki að öllum skilyrðum hans. Karpov varð því heimsmeistari án þess að tefla.
+60|Kvartaði undan myndavélum í Reykjavík|myndav,kvart,havað,hljoð,myndavel|Hann mætti ekki í aðra skákina. Þriðja skákin var tefld í hliðarherbergi.
+60|Lét sig hverfa í tvo áratugi|hverf,hvarf,horf,tuttugu,feluf|Hann tefldi engar kappskákir frá 1972 til 1992.
+60|Lærði rússnesku til að lesa skákblöð|russn,tungum|Bestu skákbækurnar voru á rússnesku. Hann lærði líka fleiri mál.
+60|Hélt með sér gyðingahatur þótt mamma hans væri gyðingur|gyðing,hatur,fordom|Hann lét mjög öfgafull orð falla í útvarpsviðtölum.
+60|Átti mikið af klæðskerasaumuðum jakkafötum|jakkaf,klæðsk,fot|Hann sagðist eiga sautján þegar hann var tæplega tvítugur.
+60|Fagnaði árásunum 11. september|11. sept,arasun,september|Hann gerði það í útvarpsviðtali á Filippseyjum og var í kjölfarið rekinn úr bandaríska skáksambandinu.
+60|Tapaði fyrstu skákinni gegn Spasskí|fyrstu,tapað|Hann lék biskupi í gildru. Hann var svo 0–2 undir en vann samt einvígið.
+60|Fékk einkaleyfi á skákklukku|klukk,skakkl|Klukkan bætir við tíma eftir hvern leik. Sú aðferð er nú notuð á flestum stórmótum.
+30|Fékk íslenskan ríkisborgararétt|rikisb,islensk,vegab,islending,bjo a isl,flutti til isl|Alþingi samþykkti það samhljóða í mars 2005 og hann flutti til Íslands.
+30|Vann Spasskí í Reykjavík|spask,spassk,reykjav,1972,laugardalsh|Einvígi aldarinnar var í Laugardalshöll sumarið 1972.
+30|Átti þátt í kalda stríðinu|kalda,sovet|Sovétmenn höfðu átt alla heimsmeistara frá 1948 þar til hann vann.
+30|Var sérvitur|servit,skryt,erfið,krofu,paran,ofsokn,vænis|Hann gerði miklar kröfur um lýsingu, stóla og frið.
+10|Var skákmaður|skak,tefl,tafl|Hann er oft talinn besti skákmaður sögunnar.
+10|Varð heimsmeistari|heimsm|Hann var ellefti heimsmeistarinn í röðinni.
+10|Var bandarískur|bandar,amer|Hann fæddist í Chicago 1943 og ólst upp í Brooklyn.` }
 ].map((p) => ({ ...p, l: p.l.split("\n").map((x) => { const [s, t, k, n] = x.split("|"); return { s: +s, t, n, k: k.split("/").map((l) => l.split("+").map((o) => o.split(","))) }; }) }));
 // Dæmið sem fylgir hverri spurningu. Það má vera sérkennilegt en gefur alltaf bara tíu stig, enda er það gefið upp
 for (const lina of `Isaac Newton|Tapaði stórfé í Suðurhafsbólunni
@@ -1286,4 +1700,18 @@ Jónas Hallgrímsson|Rakkaði niður rímur
 Jón Sigurðsson|Var skrifari biskups
 Halldór Laxness|Átti Jagúar
 Vigdís Finnbogadóttir|Var leiðsögumaður
-Jón Páll Sigmarsson|Geoff Capes var helsti keppinautur hans`.split("\n")) { const [n, t] = lina.split("|"), f = SKUGGAR.find((p) => p.n === n).l.find((x) => x.t === t); f.s = 10; f.d = true; }
+Jón Páll Sigmarsson|Geoff Capes var helsti keppinautur hans
+Kolkrabbi|Er með gogg
+Ísbjörn|Er talinn til sjávarspendýra
+Lundi|Er kallaður prófastur
+Íslenski hesturinn|Til eru yfir hundrað orð um litina
+Fíll|Er skyldur sækúm
+Nikola Tesla|Gróf skurði fyrir tvo dollara á dag
+Arkimedes|Hannaði klær sem lyftu herskipum
+Stephen Hawking|Var stýrimaður í róðrarliði
+Jane Goodall|Hundar voru uppáhaldsdýrin hennar
+Muhammad Ali|Gaf út plötu
+Diego Maradona|Var með mynd af Fidel Castro á fætinum
+Michael Jordan|Lærði landafræði í háskóla
+Usain Bolt|Vildi spila með Manchester United
+Bobby Fischer|Hætti í menntaskóla 16 ára`.split("\n")) { const [n, t] = lina.split("|"), f = SKUGGAR.find((p) => p.n === n).l.find((x) => x.t === t); f.s = 10; f.d = true; }

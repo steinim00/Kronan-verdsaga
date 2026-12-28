@@ -150,6 +150,35 @@ BBC, women on strike|https://bbc.in/38VjfCe|1975`,
 "Isaac Newton": `thevintagenews.com, Isaac Newton|https://www.thevintagenews.com/2019/01/07/isaac-newton-occultism|duldum skilaboðum
 openculture.com, Newton 2060|https://www.openculture.com/2022/03/in-1704-isaac-newton-predicted-that-the-world-will-end-in-2060.html|2060
 iflscience.com, Isaac Newton|https://www.iflscience.com/isaac-newtons-apocalypse-calculations-predicted-a-world-changing-event-in-2060-81083|bitlausri nál`,
+"Kolkrabbi": `en.wikipedia, Octopus|https://en.wikipedia.org/wiki/Octopus|Kýlir fiska;kókosskeljum;tveimur örmum;heldur áfram að hreyfast;taugafrumurnar;hundraðkall;Móðirin sveltir;ætlaður til mökunar;þrjú hjörtu;blátt blóð;með gogg;vaxa aftur;litblindur;étinn lifandi;Er eitraður;Lifir stutt;Karlinn deyr;HM í fótbolta;fimm metra;beinlaus;sæskrímsli`,
+"Ísbjörn": `en.wikipedia, Polar bear|https://en.wikipedia.org/wiki/Polar_bear|í fangelsi;Lundúnaturni;grænn í dýragörðum;Lifrin;svarta húð;Danakonungi;600 grömm;skógarbirni;drepur stundum;glær og hol;sjávarspendýra;Latneska;dögum saman;vó um tonn;Coca-Cola;Knútur;óléttar birnur;40 kílómetra;langar leiðir;aðallega seli;til Íslands með`,
+"Lundi": `countrylife.co.uk, Puffins|https://www.countrylife.co.uk/nature/puffins-the-clowns-of-the-sea-258290|með priki;til fiska
+expeditions.com, Atlantic puffins|https://www.expeditions.com/expedition-stories/stories/incredible-facts-about-atlantic-puffins-iceland|útfjólubláu
+Audubon, Puffin FAQs|https://hogisland.audubon.org/puffin-faqs-0|62 fiska;heila mínútu
+en.wikipedia, Atlantic puffin|https://en.wikipedia.org/wiki/Atlantic_puffin|vélsög;Fellir litinn;Getur ekki flogið;klósett;Latneska;Brotlendir;einu eggi;sama makann;60% allra;80 kílómetra;pysjunum
+wikipedia, Puffin|https://en.wikipedia.org/wiki/Puffin|400 sinnum`,
+"Íslenski hesturinn": `en.wikipedia, Icelandic horse|https://en.wikipedia.org/wiki/Icelandic_horse|kolanámum;56 ára;Hryssa valdi;Skaftárelda;slást við;til Japans;grafinn með;hundrað orð;Innflutningur;Sleipnir;erlendis en hér;laus við sjúkdóma;50 kílómetra;Þolir vetur;aftur heim;gangtegundir;smávaxinn`,
+"Fíll": `en.wikipedia, Elephant|https://en.wikipedia.org/wiki/Elephant|gegnum jörðina;flugnaspaða;réttenntur;spegli;hoppað;öndunarpípu;þrjá til fjóra tíma;gjöf sem enginn vill;skyldur sækúm;tæp tvö ár;Hannibal;Kerlingarnar;framtennur;sex settum;Guð hindúa;sólbruna;lyktarskyn;300 kíló;fílabeini;eyrun;stærsta dýr;sjötugur`,
+"Nikola Tesla": `en.wikipedia, Nikola Tesla|https://en.wikipedia.org/wiki/Nikola_Tesla|hvíta dúfu;annarri plánetu;gylltri kúlu;dauðageisla;jarðskjálfta;Mark Twain;Rak ritara;Alríkislögreglan;Gróf skurði;Dó einn;50 þúsund;Giftist aldrei;þráðlaust;Westinghouse;sjónminni;fjarstýrðan;Eining;án þess að útskrifast;mjólk og brauði;Tesla-spóluna;útvarpinu;Króatíu`,
+"Arkimedes": `en.wikipedia, Archimedes|https://en.wikipedia.org/wiki/Archimedes|sandkorn;bænabók;nautgripi;Cicero;með speglum;Fields;höggvin;himintunglunum;Hannaði klær;hringina sína;vogarstöng;gullsmið;gildi pí;Skrúfudæla;stjörnufræðingur;Gígur;púsl;75 ára;rómverskum;Sýrakúsu;evreka`,
+"Stephen Hawking": `en.wikipedia, Stephen Hawking|https://en.wikipedia.org/wiki/Stephen_Hawking|tímaferðalanga;leigubíl;hreimnum;þyngdarleysi;róðrarliði;Einstein í skóla;barnabækur;hjúkrunarkonunni;kinninni;tvö ár eftir;geimverum;gervigreind;Redmayne;Higgs;lungnabólgu;Sögu tímans;Cambridge;Geislun`,
+"Jane Goodall": `en.wikipedia, Jane Goodall|https://en.wikipedia.org/wiki/Jane_Goodall|þekkja andlit;Barbie;Stórfótur;Mamma hennar;doktorsnám;Teiknari;Frodo;stríði milli;Grub;uppáhaldsdýrin;Jubilee;stað númera;ritari;borða kjöt;barón;vegan;91 árs;friðarboði;öðluð;ungt fólk;Var ensk`,
+"Muhammad Ali": `alicenter.org, Timeline|https://alicenter.org/the-timeline/|fallhlíf
+cnn.com, Muhammad Ali|https://edition.cnn.com/us/muhammad-ali-fast-facts|gísla
+15funfacts.com, Muhammad Ali|https://15funfacts.com/muhammad-ali|Superman
+en.wikipedia, Muhammad Ali|https://en.wikipedia.org/wiki/Muhammad_Ali|ofan af syllu;hjólinu;Broadway;glímukappa;ólympíugullinu;írskur;Gaf út plötu;rúmum þremur;Víetnam;Atlanta;líka boxari;fjórum sinnum;Kinshasa;Manila;þrisvar;í Róm;fimm bardögum;Átti níu;um nafn;Parkinson`,
+"Diego Maradona": `90min.com, Iglesia Maradoniana|https://www.90min.com/posts/iglesia-maradoniana-the-religion-dedicated-to-diego-maradona|Trúarhreyfing
+en.wikipedia, Diego Maradona|https://en.wikipedia.org/wiki/Diego_Maradona|loftriffli;eyrnalokka;magahjáveitu;boltastrákur;hópslagsmálum;treyju númer;kaupverði;Fidel Castro;af HM 1994;fyrir kókaín;fátækrahverfi;Leikvangur;Þjálfaði;15 ára;son sinn;165;örvfættur;með Pelé;mark aldarinnar;hendi Guðs;með Napoli;Barcelona;heimsmeistari 1986;Dó 2020`,
+"Michael Jordan": `sports.yahoo.com, No. 12|https://sports.yahoo.com/solving-the-mystery-behind-the-night-michael-jordan-wore-a-nameless-no-12-jersey-30-years-ago-143314287.html|í tólf á bakinu
+imdb.com, Michael Jordan|https://www.imdb.com/name/nm0003044/trivia/|stuttbuxum
+famouspeopletoday.com, Jordan|https://famouspeopletoday.com/facts-about-michael-jordan/|Adidas
+en.wikipedia, Michael Jordan|https://en.wikipedia.org/wiki/Michael_Jordan|Grátandi;hafnabolta;landafræði;kappakstri;tungunni;nýliðavalinu;númer 45;aðalliðið;myrtur;38 stig;milljarðamæringur;Hornets;Ólympíumeistari;69 stig;Wizards;troðslukeppnina;Brooklyn;Netflix;Space Jam;sex titla;eigin skó`,
+"Usain Bolt": `time.com, McNuggets|https://time.com/3912896/usain-bolt-chicken-mcnuggets-olympics|kjúklinganagga
+nzherald.co.nz, Usain Bolt|https://www.nzherald.co.nz/sport/10-facts-you-didnt-know-about-usain-bolt-the-worlds-fastest-man/4Z5PUS5EFS3DQ7TW7CPHV2HKXI/|blettatígur
+en.wikipedia, Usain Bolt|https://en.wikipedia.org/wiki/Usain_Bolt|styttri en hinn;Þruma;félaga sínum;atvinnumaður;Var svikinn;lausa reim;krikketsins;Manchester;þjófstart;síðasta hlaupinu;44 kílómetra;unglinga;195;stellingu;þrisvar í röð;Puma;9,58;200 metrum;átta ólympíugull`,
+"Bobby Fischer": `npr.org, Fischer|https://www.npr.org/sections/thetwo-way/2010/08/18/129273914/after-exhumation-dna-test-bobby-fischer-paternity-case-closed|grafinn upp
+chessbase.com, Fischer|https://en.chessbase.com/post/newsdetail.asp?newsid=6479|við Selfoss
+en.wikipedia, Bobby Fischer|https://en.wikipedia.org/wiki/Bobby_Fischer|mömmu hans;Hrækti;flugvelli;64 ára;nammibúð;ræningja;6–0;menntaskóla;nýja tegund;skák aldarinnar;Bandaríkjameistari;verja titilinn;myndavélum;tvo áratugi;rússnesku;gyðingahatur;jakkafötum;skákklukku;ríkisborgararétt`,
 };
 // Hver staðreynd fær sína heimild: f.h = [heiti, slóð]
 for (const p of SKUGGAR) for (const lina of (SKUGGAHEIMILDIR[p.n] || "").split("\n").filter(Boolean)) { const [heiti, slod, brot] = lina.split("|"); for (const b of brot.split(";")) { const f = p.l.find((x) => x.t.includes(b)); if (f) f.h = [heiti, slod]; } }
