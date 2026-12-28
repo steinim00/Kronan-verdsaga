@@ -60,19 +60,40 @@ function fjoll(c, b, sj, i) {
 // Smámynd fyrir listann og dagatalið
 const smatt = {}, smamynd = (i) => (smatt[i] ??= (() => { const e = strigi(100, 72), c = e.getContext("2d"), o = LISTI[i], sl = slembi(5 + i); himinn(c, 100, 60, i); fjoll(c, 100, 60, i); dot(c, o.jord[0], 0, 60, 100, 12); for (let y = 60; y < 72; y++) for (let x = 0; x < 100; x++) if (dopp(x, y, (y - 60) / 16)) dot(c, o.jord[1], x, y); else if (sl() < 0.06) dot(c, o.jord[2], x, y); kenni(c, i, 50, 64, 1); return e.toDataURL(); })());
 
-// ---- Smáhlutir meðfram veginum, tveir á hverri öld
+// ---- Smáhlutir meðfram veginum, fjórir á hverri öld, og sá síðasti í röðinni er smár og endurtekinn (gróður, fé, brak)
 const TRE = (a, b) => [["M0 0v-10", "#3a2618", 3], ["M-12-8l12-20 12 20z", a], ["M-9-17l9-18 9 18z", b]], SYPRUS = [["M0 0v-6", "#3a2618", 3], ["M0-4q-8-14 0-36q8 22 0 36z", "#2f5a3c"], ["M1-5q6-14 0-32z", "#24482f"]];
+const KIND = (l) => [[spor(0, -6, 7, 4), l], ["M-4-3v3M4-3v3", "#1c1a22", 1], ["M6-9h4v4h-4z", "#1c1a22"]], GRAS = (l) => [["M-5 0l-2-5M-1 0v-7M3 0l2-5M8 0l1-3", l, 1]];
 const HLUTIR = [
-  [[["M-11 0q1-11 10-12q11 1 12 12z", "#6d6560"], ["M-5-8q5-4 9 1", "#9a9087", 2]], TRE("#2f4a34", "#3d5f40")],
-  [[["M0 0q4-16 0-32", "#6b4326", 3], ["M0-32q-10-6-14 3M0-32q-5-10-12-8M0-32q5-10 12-7M0-32q10-6 14 4", "#3f7d4f", 3]], [["M-7 0q-5-9 1-16h12q6 7 1 16z", "#b5683a"], ["M-6-16h12v-3h-12z", "#8a4a26"], ["M-8-9h16", "#e2b23a", 1]]],
-  [[["M0 0q-3-9 1-16", "#5e4a34", 4], [spor(-6, -22, 9, 8), "#6d8a52"], [spor(6, -25, 9, 8), "#7f9c60"]], [["M-9 0q1-8 8-9q9 1 10 9z", "#8c9088"], ["M0-6v-24", "#6b4326", 2], ["M-3-28l3-9 3 9z", "#aab4c2"]]],
-  [[["M-7 0v-3h14v3z", "#cfc6b0"], ["M-5-3v-28h10v28z", "#f1ead6"], ["M2-3v-28h1v28zM-2-3v-28h1v28z", "#c4b99f"], ["M-8-31h16v-4h-16z", "#dcd3bd"]], SYPRUS],
-  [[["M-8 0v-20q1-10 8-11q9 2 8 12v19z", "#7d8790"], ["M-4-4v-15q4-8 8 0v14", "#c2412f", 1]], TRE("#22443a", "#3a6a58")],
-  [SYPRUS, [["M-11 0v-14h22v14z", "#e8dcc2"], ["M-14-13l14-11 14 11z", "#b5332a"], ["M-4 0v-9h8v9z", "#4a3448"]]],
-  [[["M0 0v-32", "#100d0a", 2], ["M-4-30h8l1-8h-10z", "#ffc65a"], ["M-6-38h12l-6-5z", "#100d0a"]], [["M-9 0v-10h10v10zM1 0v-8h9v8zM-5-10v-9h9v9z", "#7a5636"], ["M-9-5h10M1-4h9M-5-15h9", "#4a3220", 1]]],
-  [[["M-12 0q2-8 11-9q11 1 13 9z", "#7c88a2"], ["M-6-5q5-3 10 0", "#aab4c8", 2]], [["M0 0v-20", "#aab4c8", 2], ["M-10-24q10 10 20 0z", "#dfe6f2"], ["M0-22v-8", "#c62b2b", 1]]],
-  [[["M-6 0l2-16 8 2 3 14z", "#1a0a08"], ["M-6-13q0-12 6-18q7 9 5 19z", "#ff7a1c"], ["M-2-13q0-7 2-10q4 5 2 10z", "#ffe27a"]], [["M0 0v-22", "#aab4c2", 3], ["M-6-20h12", "#e2b23a", 2], ["M0-20v-7", "#6b4326", 2]]],
+  [[["M-11 0q1-11 10-12q11 1 12 12z", "#6d6560"], ["M-5-8q5-4 9 1", "#9a9087", 2]], TRE("#2f4a34", "#3d5f40"),
+    [["M-20 0q0-20 14-22q18-5 26 9q3 6 2 13z", "#57504c"], ["M-14-15q8-8 22-3", "#7d746d", 2], ["M-8 0q0-13 9-13q9 0 9 13z", "#1a100c"], ["M-3 0q1-5 4-7q4 3 4 7z", "#ff8a2a"], ["M-18-6h3M-17-8v4", "#c2552f", 1]],
+    [["M-13 0q3-20 13-26q10 6 13 26z", "#8a6242"], ["M-13 0q3-20 13-26M0-26q10 6 13 26", "#e8dcc2", 2], ["M-4 0q0-10 4-12q4 2 4 12z", "#2a170e"], ["M-8-10h5M4-14h5", "#5b3a20", 1]], GRAS("#7a8a3a")],
+  [[["M0 0q4-16 0-32", "#6b4326", 3], ["M0-32q-10-6-14 3M0-32q-5-10-12-8M0-32q5-10 12-7M0-32q10-6 14 4", "#3f7d4f", 3]], [["M-7 0q-5-9 1-16h12q6 7 1 16z", "#b5683a"], ["M-6-16h12v-3h-12z", "#8a4a26"], ["M-8-9h16", "#e2b23a", 1]],
+    [["M-10 0v-9M-4 0v-9M6 0v-9M12 0v-9", "#8a5a30", 2], ["M-13-8q0-7 6-7q3-8 6-1q3 1 5-1q5-1 8 3l1 6z", "#b07a42"], ["M13-10q6 0 5-12h5v3h-3q1 12-7 13z", "#b07a42"], ["M-4-16h7v4h-7z", "#b5332a"]],
+    [["M-22 0v-14h16v-6h12v6h16v14z", "#e0bd7c"], ["M-22-14h16v-2h-16zM-6-20h12v-2h-12zM6-14h16v-2h-16z", "#b98a42"], ["M-3 0v-9h6v9z", "#4a2e1d"], ["M-16-9h3v3h-3zM13-9h3v3h-3z", "#4a2e1d"]], [["M-3 0v-12M1 0v-15M5 0v-10", "#4f8a4a", 1], ["M-4-13h2v2h-2zM0-16h2v2h-2zM4-11h2v2h-2z", "#a8743a"]]],
+  [[["M0 0q-3-9 1-16", "#5e4a34", 4], [spor(-6, -22, 9, 8), "#6d8a52"], [spor(6, -25, 9, 8), "#7f9c60"]], [["M-9 0q1-8 8-9q9 1 10 9z", "#8c9088"], ["M0-6v-24", "#6b4326", 2], ["M-3-28l3-9 3 9z", "#aab4c2"]],
+    [["M-16 0v-10h32v10z", "#9a8560"], ["M-22-9l22-20 22 20z", "#a5823f"], ["M-14-14h28M-8-21h16", "#7a5f2c", 1], ["M-4 0v-8h8v8z", "#3a2216"], [spor(26, -5, 4, 5), "#b5683a"]],
+    [["M-14 0l3-3h22l3 3z", "#cfc6b0"], ["M-8-3v-14h16v14z", "#f1ead6"], ["M-10-17h20v-3h-20z", "#dcd3bd"], ["M-4-20l1-9-2-6h10l-2 6 1 9h-3l-1-6-1 6z", "#b98a4a"], [spor(0, -38, 3, 3), "#b98a4a"], ["M4-34l6-7M-4-34l-5 5", "#b98a4a", 2], [spor(11, -42, 3, 3), "#8a6230"]], KIND("#f1ead6")],
+  [[["M-7 0v-3h14v3z", "#cfc6b0"], ["M-5-3v-28h10v28z", "#f1ead6"], ["M2-3v-28h1v28zM-2-3v-28h1v28z", "#c4b99f"], ["M-8-31h16v-4h-16z", "#dcd3bd"]], SYPRUS,
+    [["M-24 0v-34h48v34z", "#e2d3ac"], ["M-24-34h48v-4h-48zM-24-26h48v-2h-48z", "#b39a64"], ["M-8 0v-15q8-9 16 0v15z", "#5a4030"], ["M-20 0v-10q4-5 7 0v10zM13 0v-10q4-5 7 0v10z", "#5a4030"], ["M-6-38h12v-7h-12z", "#c98a3a"]],
+    [["M0 0v-34", "#6b4326", 2], ["M-7-33h14v13h-14z", "#b5332a"], ["M-7-20l3 3 4-3 4 3 3-3z", "#8a2219"], ["M-5-37l5 3 5-3-5-2z", "#e2b23a"], ["M-3-28h6M0-31v6", "#e2b23a", 1], ["M-12 0q2-12 9-12v12z", "#c2412f"]], [["M0 0v-9", "#5e4a34", 2], [spor(0, -9, 5, 4), "#6d8a42"], ["M-2-7h2v2h-2zM2-6h2v2h-2z", "#6a2f6a"]]],
+  [[["M-8 0v-20q1-10 8-11q9 2 8 12v19z", "#7d8790"], ["M-4-4v-15q4-8 8 0v14", "#c2412f", 1]], TRE("#22443a", "#3a6a58"),
+    [["M-26 0q0-14 8-20h36q8 6 8 20z", "#3f6a4a"], ["M-26 0q0-14 8-20h36q8 6 8 20", "#5c8f5f", 2], ["M-16 0v-12h12v12z", "#6b4326"], ["M-12 0v-9h5v9z", "#22130c"], ["M4-10h7v5h-7z", "#ffc65a"], ["M-18-20l-3-6M18-20l3-6", "#6b4326", 2]],
+    [["M-14 0v-22M14 0v-22M-17-20h34", "#6b4326", 2], ["M-10-19v9M-5-19v9M0-19v9M5-19v9M10-19v9", "#c9b48a", 2], ["M-10-10v-2M0-10v-2M10-10v-2", "#8a7650", 2]], KIND("#dfe6ff")],
+  [SYPRUS, [["M-11 0v-14h22v14z", "#e8dcc2"], ["M-14-13l14-11 14 11z", "#b5332a"], ["M-4 0v-9h8v9z", "#4a3448"]],
+    [["M-8 0l6-24M8 0l-6-24M0 0v-22", "#6b4326", 2], ["M-9-26h18v14h-18z", "#c98a3a"], ["M-7-24h14v10h-14z", "#7fa0a8"], [spor(0, -20, 2.5, 3), "#eebd94"], ["M-4-14q4-5 8 0z", "#2a1f3a"]],
+    [["M-20 0v-22h40v22z", "#dccfb2"], ["M-22-22h44v-3h-44z", "#b5563c"], ["M-16 0v-12q4-5 8 0v12zM-4 0v-12q4-5 8 0v12zM8 0v-12q4-5 8 0v12z", "#5a3a50"], ["M-14-20h3v3h-3zM-2-20h3v3h-3zM10-20h3v3h-3z", "#5a3a50"], ["M20-25v-10h9l-3 3 3 3h-9", "#b5332a"]], [["M-4 0v-5M1 0v-7M6 0v-4", "#3f6a34", 1], ["M-5-7h3v3h-3zM5-6h3v3h-3z", "#d8506a"], ["M0-9h3v3h-3z", "#f4d06a"]]],
+  [[["M0 0v-32", "#100d0a", 2], ["M-4-30h8l1-8h-10z", "#ffc65a"], ["M-6-38h12l-6-5z", "#100d0a"]], [["M-9 0v-10h10v10zM1 0v-8h9v8zM-5-10v-9h9v9z", "#7a5636"], ["M-9-5h10M1-4h9M-5-15h9", "#4a3220", 1]],
+    [["M-54-2h106", "#5c5148", 2], ["M-24-6v-12h22v-10h14v22z", "#2a2320"], ["M-27-28h17v-2h-17z", "#8a4636"], ["M-24-28v-0h12v12h-12z", "#3a302b"], ["M-21-25h7v6h-7z", "#ffc65a"], ["M4-28v-9h6v9z", "#100d0a"], ["M12-6h6l3 4h-9z", "#8a4636"], [spor(-18, -5, 4, 4), "#8a4636"], [spor(-7, -5, 4, 4), "#8a4636"], [spor(6, -5, 5, 5), "#8a4636"], ["M-52-5v-10h22v10z", "#4a3a30"], ["M-50-15q10-6 18 0z", "#15100d"], [spor(-46, -4, 3, 3), "#8a4636"], [spor(-36, -4, 3, 3), "#8a4636"], ["M-30-6h6", "#8a4636", 1]],
+    [["M-24 0v-24h16v24zM-8 0v-28h16v28zM8 0v-24h16v24z", "#6e3a2e"], ["M-26-24l10-8 9 8zM-10-28l10-8 10 8zM6-24l10-8 10 8z", "#33201c"], ["M-20-18h4v5h-4zM-4-21h4v5h-4zM12-18h4v5h-4zM2-12h4v5h-4z", "#ffc65a"], ["M-18 0v-8h5v8zM-3 0v-8h5v8zM13 0v-8h5v8z", "#1d1210"]], [["M-8-4h16M-6 0v-7M0 0v-7M6 0v-7", "#241d19", 1]]],
+  [[["M-12 0q2-8 11-9q11 1 13 9z", "#7c88a2"], ["M-6-5q5-3 10 0", "#aab4c8", 2]], [["M0 0v-20", "#aab4c8", 2], ["M-10-24q10 10 20 0z", "#dfe6f2"], ["M0-22v-8", "#c62b2b", 1]],
+    [["M-14-6h26v-6h-26z", "#dfe6f2"], ["M-14-12h12v-2h-12z", "#e2a93a"], ["M8-12v-9M4-21h9v4h-9z", "#aab4c8", 2], [spor(-10, -4, 4, 4), "#33384a"], [spor(0, -4, 4, 4), "#33384a"], [spor(10, -4, 4, 4), "#33384a"], ["M-12-20h9v5h-9z", "#3f7fc4"]],
+    [["M-20 0q0-18 20-18q20 0 20 18z", "#9fd0e0"], ["M-20 0q0-18 20-18q20 0 20 18M0-18v18M-10-15q-4 8-4 15M10-15q4 8 4 15", "#dfe6f2", 1], ["M-9 0v-6M-5 0v-9M4 0v-7M9 0v-5", "#3f9a5a", 2], ["M20 0v-8h9v8z", "#8b97b0"]], [["M-6 0q6-3 12 0z", "#3b4560"], ["M-6 0h12", "#aab4c8", 1]]],
+  [[["M-6 0l2-16 8 2 3 14z", "#1a0a08"], ["M-6-13q0-12 6-18q7 9 5 19z", "#ff7a1c"], ["M-2-13q0-7 2-10q4 5 2 10z", "#ffe27a"]], [["M0 0v-22", "#aab4c2", 3], ["M-6-20h12", "#e2b23a", 2], ["M0-20v-7", "#6b4326", 2]],
+    [["M-18 0v-26l5 4 3-8 5 6 4-5 2 9 6-4v24z", "#1a0c0c"], ["M-10 0v-10q4-5 7 0v10z", "#ff5a1c"], ["M-13-16h3v4h-3zM1-17h3v4h-3z", "#ff8a2a"]],
+    [["M-30-2q16 6 58-2l6-14q-4 8-16 9h-30q-14 0-18-8z", "#120709"], ["M-6-9v-26M-14-32h17l-3 12h-11z", "#2a1012", 1], ["M-14-32h17l-3 6 2 6h-13z", "#3a1216"], ["M34-18q1-7 6-7l-3 4z", "#ff7a1c"]], [["M-3 0q-1-6 3-6q4 0 3 6z", "#d8cdb8"], ["M-2-4h1v2h-1zM1-4h1v2h-1z", "#1a0a08"]]],
 ];
+// Hvað stendur hvar, talið frá upphafi tímabilsins: [staður, hlutur]. Fyrsti og síðasti spölurinn er auður svo tímabilin renni ekki saman
+const RADAD = [[44, 1], [92, 0], [146, 2], [206, 3], [244, 1], [372, 3], [406, 0], [440, 1]], KENNISTADUR = 312, SMATT = [66, 80, 118, 174, 190, 226, 262, 360, 390, 424, 456];
 // Form verða að litlum striga með fótinn neðst í miðjunni
 const strigar = {};
 function hlutur(lykill, form) {
@@ -98,25 +119,47 @@ function ferdalangur(i, skref) {
 }
 
 // ---- Sviðið. Hver öld er B punktar á breidd, ferðalangurinn stendur kyrr á skjánum og jörðin rennur undir honum
-const B = 240, ST = 84, UPPI = 66, tala = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, "."), byrjar = (i) => { const a = LISTI[i].ar?.[0]; return a == null ? "Heimsendir" : a < 0 ? `${tala(-a)} f.Kr.` : `${a}`; };
+const B = 520, ST = 84, UPPI = 66, MILLI = 130, tala = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, "."), byrjar = (i) => { const a = LISTI[i].ar?.[0]; return a == null ? "Heimsendir" : a < 0 ? `${tala(-a)} f.Kr.` : `${a}`; };
 // Staður á veginum fyrir samanlögð stig. Hver öld byrjar við skiltið sitt
-const stadur = (stig) => { const i = nr(stig), til = i < SIDAST ? LISTI[i + 1].fra : 700, hl = Math.min(1, (stig - LISTI[i].fra) / (til - LISTI[i].fra)), fra = i ? 16 : ST; return i * B + fra + hl * ((i < SIDAST ? B : 170) - fra); }, oldvid = (x) => Math.max(0, Math.min(SIDAST, Math.floor(x / B)));
+const stadur = (stig) => { const i = nr(stig), til = i < SIDAST ? LISTI[i + 1].fra : 700, hl = Math.min(1, (stig - LISTI[i].fra) / (til - LISTI[i].fra)), fra = i ? 16 : ST; return i * B + fra + hl * ((i < SIDAST ? B : 330) - fra); }, oldvid = (x) => Math.max(0, Math.min(SIDAST, Math.floor(x / B)));
 let e, um, skilti, c, W, H, GY, FX, P, cam = ST, ferd = null, ulf = null, gleypt = false, verk = 0, sidast = 0, lifs = 0, buid = false, skref = () => {}, loft = {}, land, milli, ulfbuinn, breidd = 0, haed = 0;
 function maela() {
   if (!e || innerWidth < 50 || innerHeight < 50 || (innerWidth === breidd && innerHeight <= haed)) return; breidd = innerWidth; haed = innerHeight; const breitt = innerWidth > 700; P = breitt ? 4 : 3; W = Math.ceil(innerWidth / P); H = Math.ceil((innerHeight + 260) / P); GY = Math.round((innerHeight * (breitt ? 0.73 : 0.75)) / P); FX = Math.round(W * (breitt ? 0.42 : 0.3));
   e.width = W; e.height = H; e.style.width = W * P + "px"; e.style.height = H * P + "px"; c = e.getContext("2d"); loft = {}; land = null; const s = document.documentElement.style; s.setProperty("--fx", FX * P + "px"); s.setProperty("--fy", GY * P + "px"); skilti.innerHTML = LISTI.map((o, i) => `<span style="left:${(i * B + 4) * P}px">${i ? `<b>${o.nafn}</b>` : ""}<small>${byrjar(i)}</small></span>`).join(""); teikna(0);
 }
 const himna = (i) => (loft[i] ??= (() => { const h = strigi(W, GY), f = strigi(W + 140, GY); himinn(h.getContext("2d"), W, GY, i); fjoll(f.getContext("2d"), W + 140, GY, i); return [h, f]; })());
-// Jörðin, kennileitin og smáhlutirnir í einni langri ræmu, með W punkta aukalega sitt hvorum megin
+// Baksviðið: skuggamynd á bak við veginn, ólík á hverri öld. Fallið gefur hæðina í hverjum dálki og hvort þar sé op (bogar, gluggar)
+const tind = (x, br, ha) => ha * (1 - Math.abs(((x % br) + br) % br - br / 2) / (br / 2)), hol = (x, br) => ((x % br) + br) % br;
+const BAK = [
+  (x) => [Math.max(6 + 3 * Math.sin(x * 0.09), tind(x, 17, 22 + 6 * Math.sin(x / 17 | 0)), tind(x + 7, 11, 13))], // skógur
+  (x) => [Math.max(5 + 4 * Math.sin(x * 0.03), hol(x, 170) < 84 ? tind(hol(x, 170), 84, 34) : 0, hol(x + 60, 170) < 44 ? tind(hol(x + 60, 170), 44, 18) : 0)], // sandöldur og pýramídar í fjarska
+  (x) => { const h = 9 + 6 * Math.sin(x * 0.035) + 3 * Math.sin(x * 0.11), q = hol(x, 150); return q > 90 && q < 130 ? [Math.max(h, 22 + (Math.abs(q - 110) < 18 ? 4 - Math.abs(q - 110) / 5 : 0)), hol(q, 6) < 3 ? [10, 21] : 0] : [h + (hol(x, 13) < 6 ? 2 : 0)]; }, // hæðir með hofi
+  (x) => { const q = hol(x, 18) - 9, b = Math.sqrt(Math.max(0, 49 - q * q)), r = hol(x, 9) - 4.5; return [32, [0, 12 + b], [24, 24 + Math.sqrt(Math.max(0, 9 - r * r))]]; }, // vatnsveita
+  (x) => { const q = hol(x, 120); return [Math.max(5, tind(x, 15, 17 + 5 * Math.sin((x / 15 | 0) * 2)) * (q < 70 ? 1 : 0), q > 76 && q < 112 ? 13 - Math.abs(q - 94) / 6 : 0)]; }, // greni og langhús
+  (x) => { const q = hol(x, 140), t = x / 9 | 0; return [q > 50 && q < 80 ? 20 + Math.sqrt(Math.max(0, 225 - (q - 65) ** 2)) : q > 104 && q < 111 ? 36 : 12 + 5 * Math.sin(t * 2.3) + tind(x, 9, 4), hol(x, 9) === 4 ? [6, 9] : 0]; }, // borg með hvelfingu
+  (x) => { const q = hol(x, 90), t = x / 22 | 0; return [q > 10 && q < 16 ? 44 : q > 26 && q < 31 ? 36 : 14 + 4 * Math.sin(t * 1.7) + hol(x, 11) * 0.6, hol(x, 7) > 3 ? [6, 9] : 0]; }, // verksmiðjur
+  (x) => { const q = hol(x, 130); return [q > 40 && q < 84 ? 4 + Math.sqrt(Math.max(0, 484 - (q - 62) ** 2)) * 0.8 : q === 104 ? 34 : 5 + 4 * Math.abs(Math.sin(x * 0.05)) + 2 * Math.sin(x * 0.17)]; }, // gígbarmar, hvelfing og mastur
+  (x) => { const t = x / 8 | 0, h = Math.sin(t * 12.9) * 0.5 + 0.5; return [6 + h * h * (hol(x, B) > 250 && hol(x, B) < 380 ? 6 : 22) + (hol(x, 8) * (Math.sin(t * 5) > 0 ? 1 : -1)) * 0.8, hol(x, 8) > 2 && hol(x, 8) < 5 && h > 0.5 ? [10, 14] : 0]; }, // rústir
+];
+const tolur = (l) => [1, 3, 5].map((k) => parseInt(l.slice(k, k + 2), 16)), blandlitur = (a, b, v) => { const A = tolur(a), D = tolur(b); return A.map((x, k) => Math.round(x + (D[k] - x) * v)); };
+// Jörðin, baksviðið, kennileitin og smáhlutirnir í einni langri ræmu, með W punkta aukalega sitt hvorum megin
 function landid() {
-  if (land) return land; const L = B * LISTI.length + W * 2, hd = H - GY; land = strigi(L, UPPI + hd); const g = land.getContext("2d"), sl = slembi(311);
-  for (let x = 0; x < L; x++) { const wx = x - W, i = oldvid(wx), inn = wx - i * B; for (let y = 0; y < hd; y++) { const o = LISTI[i && wx > 0 && inn < 14 && !dopp(x, y, inn / 14) ? i - 1 : i]; dot(g, y < 2 ? o.jord[2] : dopp(x, y, (y - 5) / 9) ? (dopp(x, y, (y - 14) / 26) ? "#05070f" : o.jord[1]) : sl() < 0.07 ? o.jord[2] : o.jord[0], x, UPPI + y); } }
-  LISTI.forEach((_, i) => { const x = W + i * B, setja = (m, dx) => g.drawImage(m, x + dx - 60, UPPI - 62); (i < SIDAST ? [[18, 0], [54, 1], [212, 0], [230, 1]] : [[116, 1], [205, 0], [232, 1]]).forEach(([dx, k]) => setja(hlutur(`h${i}-${k}`, HLUTIR[i][k]), dx)); if (i < SIDAST) setja(hlutur("k" + i, KENNI[i]), 148); else setja(hlutur("askur", KENNI[i].filter(([, l]) => !["#c9bf98", "#f4ecd0", "#0a0406", "#2f1012", "#fff", "#ff3b1f"].includes(l))), 66); });
+  if (land) return land; const L = B * LISTI.length + W * 2, hd = H - GY; land = strigi(L, UPPI + hd); const g = land.getContext("2d"), sl = slembi(311), m = g.createImageData(L, UPPI + hd), D = m.data;
+  const px = (l, x, y) => { const q = (y * L + x) * 4; D[q] = l[0]; D[q + 1] = l[1]; D[q + 2] = l[2]; D[q + 3] = 255; }, J = LISTI.map((o) => o.jord.map(tolur)), K = LISTI.map((o, i) => blandlitur(o.fjoll[0], o.jord[1], i === 5 ? 0.12 : 0.5)), Lj = LISTI.map((o) => blandlitur(o.fjoll[1], o.jord[0], 0.4)), dimmt = tolur("#05070f");
+  for (let x = 0; x < L; x++) {
+    const wx = x - W, i = oldvid(wx), inn = wx - i * B, naer = Math.min(i ? inn : 99, i < SIDAST ? B - inn : 99), rof = Math.max(0, Math.min(1, (naer - 8) / 34)); // baksviðið lækkar niður í ekkert við aldamótin
+    const [ha, ...op] = BAK[i](wx), h = Math.round(ha * rof); for (let y = 1; y <= h; y++) if (!op.some((o) => o && y >= o[0] && y <= o[1])) px(y > h - 2 && dopp(x, y, 0.5) ? Lj[i] : K[i], x, UPPI - y);
+    for (let y = 0; y < hd; y++) { const o = J[i && wx > 0 && inn < 40 && !dopp(x, y, 0.5 + inn / 80) ? i - 1 : i < SIDAST && B - inn < 40 && !dopp(x, y, 0.5 + (B - inn) / 80) ? i + 1 : i]; px(y < 2 ? o[2] : dopp(x, y, (y - 5) / 9) ? (dopp(x, y, (y - 14) / 26) ? dimmt : o[1]) : sl() < 0.07 ? o[2] : o[0], x, UPPI + y); }
+  }
+  g.putImageData(m, 0, 0);
+  LISTI.forEach((_, i) => { const x = W + i * B, setja = (m, dx) => g.drawImage(m, x + dx - 60, UPPI - 62), hl = (dx, k) => setja(hlutur(`h${i}-${k}`, HLUTIR[i][k]), dx), sidast = i === SIDAST;
+    SMATT.forEach((dx) => hl(dx + ((dx * 7 + i * 5) % 9) - 4, 4)); RADAD.forEach(([dx, k]) => (i || dx > 100 || dx < 60) && hl(dx, k)); if (!sidast) return setja(hlutur("k" + i, KENNI[i]), KENNISTADUR);
+    setja(hlutur("askur", KENNI[i].filter(([, l]) => !["#c9bf98", "#f4ecd0", "#0a0406", "#2f1012", "#fff", "#ff3b1f"].includes(l))), KENNISTADUR); for (const [dx, k] of [[24, 0], [70, 3], [128, 0]]) setja(hlutur(`h${i}-${k}`, HLUTIR[i][k]), B + dx); });
   return land;
 }
 const blanda = {}; // Bayer-net til að leysa einn himin upp í annan
 function net(v) { const k = Math.round(v * 16); return (blanda[k] ??= (() => { const m = strigi(4, 4), g = m.getContext("2d"); for (let q = 0; q < 16; q++) if (k > BAYER[q]) dot(g, "#000", q & 3, q >> 2); return m; })()); }
-function bakgrunnur(g, i) { const [h, f] = himna(i); g.drawImage(h, 0, 0); g.drawImage(f, -Math.round(Math.max(0, Math.min(140, (cam - i * B + 70) * 0.35))), 0); }
+function bakgrunnur(g, i) { const [h, f] = himna(i); g.drawImage(h, 0, 0); g.drawImage(f, -Math.round(Math.max(0, Math.min(140, (cam - i * B + MILLI) * 0.215))), 0); }
 // ---- Lífið á sviðinu: eldar flökta, reykur stígur, stjörnur tindra, fuglar og ský líða hjá, líka á meðan beðið er eftir svari
 const slemba = (n) => { const x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); };
 function reykur(x, y, t, litur, ha, fj = 6) { for (let n = 0; n < fj; n++) { const p = (t / 3600 + n / fj) % 1, r = 1 + p * 4, cx = Math.round(x + Math.sin(p * 5 + n) * 2 + p * 9), cy = Math.round(y - p * ha); for (let b = -Math.ceil(r); b <= r; b++) for (let a = -Math.ceil(r); a <= r; a++) if (a * a + b * b <= r * r && dopp((cx + a) & 63, (cy + b) & 63, 0.85 * (1 - p))) dot(c, litur, cx + a, cy + b); } }
@@ -139,15 +182,15 @@ function lif(i, x0, t, blandast) {
   if (i === SIDAST || i + 1 === SIDAST) { const ma = i === SIDAST ? 26 : Math.round(blandast * 26); for (let k = 0; k < ma; k++) { const p = (t / (5200 + slemba(k) * 4200) + slemba(k + 20)) % 1, x = slemba(k + 60) * W + Math.sin(p * 6 + k) * 9; dot(c, k % 3 ? "#ff7a1c" : "#ffe27a", x, GY - p * GY * 0.8, 1, k % 4 ? 1 : 2); } }
   for (let k = Math.max(0, i - 1); k <= Math.min(SIDAST, i + 2); k++) {
     const x = k * B - x0; if (x > W + 60 || x < -B - 60) continue;
-    if (k === 0) { reykur(x + 151, GY - 20, t, "#8f857c", 44); logi(x + 150, GY - 2, t); }
-    if (k === 4) for (let q = 0; q < 14; q++) if (Math.sin(t / 420 + q * 1.9) > 0.45) dot(c, "#9fd6ea", x + 96 + q * 8 + Math.round(slemba(q) * 5), GY + 1 + (q % 3), 3, 1);
-    if (k === 6) { reykur(x + 176, GY - 44, t, "#3b3440", 58, 8); reykur(x + 187, GY - 36, t + 900, "#4a4350", 50, 7); for (const d of [18, 212]) if (slemba(Math.floor(t / 130) + d) > 0.16) for (let b = -9; b <= 9; b++) for (let a = -9; a <= 9; a++) if (a * a + b * b < 81 && dopp((a + 32) & 63, (b + 32) & 63, 0.34 * (1 - Math.hypot(a, b) / 9))) dot(c, "#ffd98a", x + d + a, GY - 34 + b); }
-    if (k === 7 && Math.floor(t / 600) & 1) { dot(c, "#ff5c5c", x + 229, GY - 32, 3, 3); dot(c, "#ffd0d0", x + 230, GY - 31); }
-    if (k === SIDAST) logi(x + 205, GY - 13, t, 1.5);
+    if (k === 0) { reykur(x + 315, GY - 20, t, "#8f857c", 44); logi(x + 314, GY - 2, t); logi(x + 147, GY - 2, t, 0.45); }
+    if (k === 4) for (let q = 0; q < 14; q++) if (Math.sin(t / 420 + q * 1.9) > 0.45) dot(c, "#9fd6ea", x + 260 + q * 8 + Math.round(slemba(q) * 5), GY + 1 + (q % 3), 3, 1);
+    if (k === 6) { reykur(x + 340, GY - 44, t, "#3b3440", 58, 8); reykur(x + 351, GY - 36, t + 900, "#4a4350", 50, 7); reykur(x + 153, GY - 38, t + 400, "#b9aea2", 34, 5); for (const d of [92, 406]) if (slemba(Math.floor(t / 130) + d) > 0.16) for (let b = -9; b <= 9; b++) for (let a = -9; a <= 9; a++) if (a * a + b * b < 81 && dopp((a + 32) & 63, (b + 32) & 63, 0.34 * (1 - Math.hypot(a, b) / 9))) dot(c, "#ffd98a", x + d + a, GY - 34 + b); }
+    if (k === 7 && Math.floor(t / 600) & 1) { for (const d of [44, 244, 440]) { dot(c, "#ff5c5c", x + d - 1, GY - 32, 3, 3); dot(c, "#ffd0d0", x + d, GY - 31); } }
+    if (k === SIDAST) for (const d of [92, 406]) logi(x + d, GY - 13, t, 1.5);
   }
 }
 function teikna(t) {
-  if (!c) return; const i = oldvid(cam), til = Math.min(SIDAST, i + 1), v = i < SIDAST ? Math.max(0, Math.min(1, (cam - til * B + 60) / 60)) : 0; bakgrunnur(c, i);
+  if (!c) return; const i = oldvid(cam), til = Math.min(SIDAST, i + 1), v = i < SIDAST ? Math.max(0, Math.min(1, (cam - til * B + MILLI) / MILLI)) : 0; bakgrunnur(c, i);
   if (v > 0) { milli ??= strigi(1, 1); if (milli.width !== W || milli.height !== GY) { milli.width = W; milli.height = GY; } const m = milli.getContext("2d"); m.globalCompositeOperation = "source-over"; m.clearRect(0, 0, W, GY); bakgrunnur(m, til); m.globalCompositeOperation = "destination-in"; m.fillStyle = m.createPattern(net(v), "repeat"); m.fillRect(0, 0, W, GY); c.drawImage(milli, 0, 0); }
   if (i === SIDAST || (v > 0 && til === SIDAST)) ragnarok(i === SIDAST ? 1 : v);
   const x0 = Math.round(cam) - FX; c.drawImage(landid(), -x0 - W, GY - UPPI);
@@ -182,13 +225,13 @@ const svid = {
   loka() { cancelAnimationFrame(verk); verk = 0; removeEventListener("resize", maela); um?.remove(); um = e = c = null; ferd = ulf = null; },
   setja(stig) { ferd = ulf = null; gleypt = nr(stig) === SIDAST; cam = stadur(stig); teikna(0); },
   // Gengur í gegnum aldirnar að áfangastað stiganna og kallar á `nyold` við hver aldaskipti
-  ganga(stig, buinn, nyold) { const til = stadur(stig); if (kyrrt() || til - cam < 1) { cam = til; teikna(0); return buinn(); } ferd = { fra: cam, til, t: 0, ms: 1300 + ((til - cam) / B) * 900, buinn, nyold, old: oldvid(cam) }; sidast = 0; verk ||= requestAnimationFrame(slag); },
+  ganga(stig, buinn, nyold) { const til = stadur(stig); if (kyrrt() || til - cam < 1) { cam = til; teikna(0); return buinn(); } ferd = { fra: cam, til, t: 0, ms: 1300 + ((til - cam) / B) * 1500, buinn, nyold, old: oldvid(cam) }; sidast = 0; verk ||= requestAnimationFrame(slag); },
   // Fenrisúlfur gleypir tunglið. `glefs` er kallað þegar kjálkarnir skella saman og `buinn` þegar allt er búið
   gleypa(buinn, glefs) { if (kyrrt()) { gleypt = true; teikna(0); return buinn(); } ulfbuinn = { buinn, glefs }; ulf = 0; sidast = 0; verk ||= requestAnimationFrame(slag); },
   sleppa() { if (ferd) ferd.t = ferd.ms; else if (ulf != null) ulf = Math.max(ulf, ULF.lok - 1); },
   // Lyftir myndinni svo ferðalangurinn standi fyrir ofan y (efri brún reitsins), líka þegar lyklaborðið er uppi
   hlidra(y) { if (um) um.style.transform = y ? `translateY(${Math.round(Math.min(0, y - 26 - GY * P))}px)` : ""; },
-  get cam() { return cam; }, set cam(v) { cam = v; teikna(0); },
+  get old() { return oldvid(cam); }, get cam() { return cam; }, set cam(v) { cam = v; teikna(0); },
 };
 return { LISTI, nr, ar, smamynd, svid };
 })();

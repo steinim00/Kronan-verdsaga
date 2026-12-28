@@ -3,7 +3,7 @@
 window.SKUGGALOK = (() => {
 const LYKILL = "leikir:skuggabaldur7:", STIG = [10, 30, 60, 85, 100], UPPHAF = "2026-12-20", DAGAR = ["sun", "mán", "þri", "mið", "fim", "fös", "lau"];
 const HEITI = { 100: "Skuggabaldur", 85: "Furðulegt", 60: "Skrítið", 30: "Þekkt", 10: "Allir vita" };
-const VIDBROGD = { 0: "Ekkert svar", 10: "Þetta vita allir", 30: "Nokkuð þekkt", 60: "Þetta er skrítið", 85: "Stórfurðulegt!", 100: "Algjör skuggabaldur!" };
+const VIDBROGD = { 0: "Ekkert svar", 10: "Of augljóst", 30: "Þriðja vísbending", 60: "Önnur vísbending", 85: "Fyrsta eða önnur vísbending", 100: "Fyrsta vísbending!" };
 // Heimildin aftan við fróðleikinn, þar sem hún hefur verið staðfest
 const heimild = (f) => (f?.h ? ` <a class="heimildin" href="${f.h[1]}" target="_blank" rel="noopener">(${f.h[0]})</a>` : "");
 const VERUR = { 0: "Mammútur", 10: "Skarabíti", 30: "Ben-Húr", 60: "Ljónið hans Leonardos", 85: "Geimhundur", 100: "Skuggabaldur" };
@@ -88,7 +88,7 @@ function domur(k, gengur) {
 }
 function framvinda(e, k, p) {
   const n = k.s * p, st = e.querySelector(".stika"); if (!st) return; st.style.setProperty("--p", n / 100); st.firstChild.style.width = `${n}%`; e.querySelector(".plus").textContent = `+${Math.round(n)}`;
-  st.querySelectorAll("span").forEach((x, i) => { if (STIG[i] <= n + 0.01 && !x.className) { x.className = "nad"; if (p < 1) GB.tonn(294 * 1.19 ** i, 0, 0.25, 0.08); } });
+  st.querySelectorAll("span").forEach((x, i) => { if (STIG[i] <= n + 0.01 && !x.className) { x.className = "nad"; if (p < 1) SKUGGAHLJOD.threp(i); } });
 }
 // Dómurinn í heild þegar gangan er búin. `sidasta` er síðasta spurning leiksins
 function lokadomur(k, stig, sidasta) {
