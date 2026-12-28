@@ -24,7 +24,7 @@ const IKON = {
   haerra: ["#c4500a", `<path d="M24 80V34H8L32 4l24 30H40v46z" fill="#ffcb1f"/><path d="M54 6v46H40l22 30 22-30H70V6z" fill="#fff"/>`],
 };
 function forsida() {
-  const allir = [...Object.keys(IKON).map((k) => [k, ...IKON[k]]), ...Object.entries(LEIKIR).map(([k, l]) => [k, l.litur, l.mynd])];
+  const allir = [...Object.keys(IKON).map((k) => [k, ...IKON[k]]), ...Object.entries(LEIKIR).filter(([k]) => !IKON[k]).map(([k, l]) => [k, l.litur, l.mynd])];
   syna(`<h1>Veldu leik</h1><div class="flokkar leikjasafn">${allir.map(([k, c, i]) => `<button class="flokkur" style="--c:${c}" data-leikur="${k}" data-l="${k}"><svg viewBox="0 0 88 88" width="78" height="78" aria-hidden="true">${i}</svg><span>${HEITI[k]}</span></button>`).join("")}</div>`);
 }
 function velja(leikur) {
@@ -33,29 +33,6 @@ function velja(leikur) {
   syna(`<h1>${HEITI[leikur]}</h1><div class="flokkar">${listi.map(([f, mynd, c]) => `<button class="flokkur${f === "Allt" ? " allt" : ""}" style="--c:${c}" data-flokkur="${f}">${mynd ? `<img src="myndir/${mynd}.svg" alt="">` : f === "Allt" ? `<img src="myndir/allt.svg" alt="">` : LEIKIR[leikur].flokksmynd(f)}<span>${f}</span><small>${m(f)}</small></button>`).join("")}</div>`);
 }
 const lok = (fyrirsogn, tala, texti, nytt) => { const [l] = leid(); LEIKIR[l]?.haetta?.(); ljos(""); syna(`<div class="lok"><h1>${fyrirsogn}</h1><div class="tala">${tala}</div><p>${texti}${nytt ? " Nýtt met!" : ""}</p><button class="takki" data-aftur>Spila aftur</button><button class="lina" data-flokkaval>${LEIKIR[l]?.flokkar === false ? "Allir leikir" : "Velja annan flokk"}</button></div>`); segja(`${fyrirsogn} ${tala} ${texti}`); scrollTo(0, 0); };
-
-// ---- Tímalínan
-let t;
-function byrjaTimalinu(f) {
-  const oll = flokkar(TIMALINA, f).flatMap((k) => TIMALINA[k].split("\n").map((l) => { const [a, x] = l.split("|"); return { a: +a, x, k }; }));
-  const s = stokka(oll); t = { f, rod: [s.pop()], stokkur: s, lif: 3, stig: 0, sidast: null, skilabod: "Kom þetta á undan eða eftir?" };
-  t.nyja = t.stokkur.pop(); teiknaTimalinu(); scrollTo(0, 0);
-}
-function teiknaTimalinu() {
-  const bil = (i) => `<li><button class="bil" data-bil="${i}" aria-label="${i === 0 ? `Setja á undan ${artal(t.rod[0].a)}` : i === t.rod.length ? `Setja á eftir ${artal(t.rod[i - 1].a)}` : `Setja milli ${artal(t.rod[i - 1].a)} og ${artal(t.rod[i].a)}`}">Setja hér</button></li>`;
-  syna(`<div class="hendi"><div class="stada"><span>${t.stig} rétt</span><span class="lif" role="img" aria-label="${t.lif} líf eftir">${[1, 2, 3].map((i) => `<i class="${i > t.lif ? "farid" : ""}"></i>`).join("")}</span></div>
-<div class="nyja"><h2>${t.nyja.x}</h2><p>${t.skilabod}</p></div></div>
-<ol class="rod">${bil(0)}${t.rod.map((s, i) => `<li><div class="spilid ${s === t.sidast ? (t.rett ? "rett" : "rangt") : ""}"><b>${artal(s.a)}</b><span>${s.x}${t.f === "Allt" ? `<small>${s.k}</small>` : ""}</span></div></li>${bil(i + 1)}`).join("")}</ol>`);
-}
-function setja(i) {
-  const n = t.nyja, r = t.rod; t.rett = (i === 0 || r[i - 1].a <= n.a) && (i === r.length || n.a <= r[i].a);
-  if (!t.rett) { i = r.findIndex((s) => s.a > n.a); if (i < 0) i = r.length; t.lif--; } else t.stig++;
-  r.splice(i, 0, n); t.sidast = n; t.skilabod = t.rett ? `Rétt! Síðasta spil var ${artal(n.a)}` : `Rangt. Síðasta spil var ${artal(n.a)}`;
-  if (!t.lif) { const m = met("timalina", t.f, t.stig); return lok("Leik lokið", t.stig, `rétt sett í röðina. Síðasta spilið, „${n.x}“, var ${artal(n.a)}${n.a < 0 ? "" : "."}`, m); }
-  if (!t.stokkur.length) { const m = met("timalina", t.f, t.stig); return lok("Þú kláraðir stokkinn!", t.stig, "rétt sett í röðina.", m); }
-  t.nyja = t.stokkur.pop(); teiknaTimalinu(); segja(`${t.skilabod}. Næst: ${t.nyja.x}`);
-  svid.querySelector(".rett,.rangt").scrollIntoView({ block: "center" });
-}
 
 // ---- Milljónin
 // Sigurvegarinn velur verðlaun, þó ekki peninga. „Nefndin“ er grín: óskin er hvorki send né geymd
@@ -157,7 +134,7 @@ function opna() {
   document.documentElement.dataset.l = HEITI[l] ? l : ""; ljos(""); document.querySelector("meta[name=theme-color]").content = getComputedStyle(document.documentElement).backgroundColor;
   if (!HEITI[l]) return forsida(); if (n?.flokkar === false) return n.byrja();
   if (!(n?.flokkar || FLOKKAR.map((x) => x[0])).includes(f)) return velja(l);
-  (n ? n.byrja : { timalina: byrjaTimalinu, milljon: byrjaMilljon, haerra: byrjaHaerra }[l])(f);
+  (n ? n.byrja : { milljon: byrjaMilljon, haerra: byrjaHaerra }[l])(f);
 }
 addEventListener("hashchange", opna);
 document.getElementById("merki").onclick = () => { location.hash = ""; };
@@ -168,7 +145,6 @@ svid.addEventListener("click", (e) => {
   else if ("aftur" in d) opna();
   else if ("flokkaval" in d) location.hash = LEIKIR[l]?.flokkar === false ? "" : l;
   else if (LEIKIR[l]) LEIKIR[l].smellur?.(d, b);
-  else if (d.bil) setja(+d.bil);
   else if (d.svar) { m.valid = m.svor[+d.svar]; teiknaMilljon(); svid.querySelector("[data-laesa]").scrollIntoView({ block: "nearest" }); svid.querySelector(`[data-svar="${d.svar}"]`).focus({ preventScroll: true }); }
   else if (d.hjalp) hjalpa(d.hjalp);
   else if ("hljod" in d) { minni.set("hljod:af", hljodAf() ? 0 : 1); teiknaMilljon(); }

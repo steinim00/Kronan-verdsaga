@@ -112,7 +112,7 @@ window.TIMALINA = {
 1764|Spunavélin Spinning Jenny verður til
 1781|Reikistjarnan Úranus uppgötvast
 1783|Maður flýgur í loftbelg Montgolfier-bræðra
-1796|Edward Jenner bólusetur gegn kúabólu
+1796|Edward Jenner bólusetur gegn bólusótt
 1800|Volta kynnir rafhlöðuna
 1833|Gauss og Weber senda boð með ritsíma
 1846|Reikistjarnan Neptúnus uppgötvast

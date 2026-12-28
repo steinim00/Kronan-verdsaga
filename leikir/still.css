@@ -1,7 +1,7 @@
 /* Grindin: uppsetning og hreyfing sem allir leikir deila. Litir og letur hvers leiks eru í thema.css. */
 :root{--f:"Lilita One",sans-serif;--gult:#ffcb1f;--graent:#12823f;--dokkt:#0c5f2d;--blek:#1d1a16;--rautt:#c62b24;--t:"Nunito Sans",system-ui,sans-serif;--texti:#fff;--takki:var(--gult);--takkat:var(--blek);--takkas:#b98700;--bla:16px;color-scheme:light}
 *{box-sizing:border-box}
-html{background:var(--graent);scroll-padding:190px 0 90px}
+html{background:var(--graent);scroll-padding:90px 0}
 body{margin:0;min-height:100dvh;display:flex;flex-direction:column;color:var(--texti);font:700 17px/1.35 var(--t);-webkit-tap-highlight-color:transparent}
 button{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 h1,h2,p{margin:0}h1,h2{font-family:var(--f);font-weight:400;line-height:1.05;text-wrap:balance}
@@ -26,18 +26,9 @@ main{flex:1;width:100%;max-width:620px;margin:0 auto;padding:8px 20px calc(28px 
 .flokkur img{height:92px;width:auto}.flokkur small{font:700 14px var(--t)}
 .allt{grid-column:1/-1;flex-direction:row;justify-content:flex-start;gap:16px;min-height:0;padding:10px 18px;font-size:28px}.allt img{height:62px}.allt small{margin-left:auto}
 
-/* Tímalínan */
+/* Staða og líf */
 .stada{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:34px}
 .lif{display:flex;gap:6px}.lif i{width:20px;height:20px;border-radius:50%;background:var(--gult)}.lif .farid{background:none;border:3px solid currentColor}
-.hendi{position:sticky;top:0;z-index:5;margin:0 -20px;padding:10px 20px 14px;background:var(--graent)}
-.nyja{margin-top:8px;padding:16px 18px;border-radius:18px;background:#fff;color:var(--blek);box-shadow:0 6px 0 var(--blek);animation:inn .25s ease-out}
-.nyja h2{font-size:23px}.nyja p{margin-top:6px;font-size:15px}
-.rod{list-style:none;margin:6px 0 0;padding:0 0 0 24px;border-left:6px solid var(--dokkt)}
-.rod li{position:relative}
-.bil{display:block;width:100%;min-height:46px;margin:5px 0;border:2px dashed currentColor;border-radius:12px;background:var(--dokkt);font-weight:800}
-.spilid{display:flex;align-items:center;gap:14px;padding:11px 14px;border-radius:14px;background:#fff;color:var(--blek)}
-.spilid b{flex:none;min-width:74px;font:400 24px/1 var(--f)}.spilid small{display:block;font-size:13px}
-.spilid.rett{background:var(--gult);animation:inn .3s ease-out}.spilid.rangt{background:var(--rautt);color:#fff;animation:hrist .35s}
 
 /* Milljónin */
 .threp{display:grid;grid-template-columns:repeat(15,1fr);gap:4px;margin:12px 0 0}
