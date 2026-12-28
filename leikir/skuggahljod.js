@@ -1,4 +1,4 @@
-// Hljóðin í Skuggabaldri, sama hljóðblanda og í Viltu finna milljón. Allt er búið til í vafranum, engar hljóðskrár.
+// Hljóðin í Skuggabaldri, sama hljóðblanda og í Viltu vinna milljón. Allt er búið til í vafranum, engar hljóðskrár.
 // Hver tónn fær svolítinn salarhljóm og endar í sameiginlegri þjöppu, svo ekkert stingi í eyrun. Fótatakið er sér hópur og liggur undir öllu öðru.
 // Allt er í d. Bassinn fær alltaf yfirtóna, því símahátalarar skila litlu undir 300 riðum.
 window.SKUGGAHLJODSMIDJA = (af, tilbuid) => {
