@@ -132,14 +132,14 @@ async function valmynd() {
   if (t !== min) return;
   const vifta = [["Saga", 1492], ["Menning", 1889], ["Raunvísindi og Náttúrufræði", 1969]].map(([k, a], i) => { const s = spjald(k, a); return `<span class="v${i}"><img src="${mynd(s)}" alt=""><b>${a}</b></span>`; }).join("");
   const flokkur = ([f, , lit]) => { myndir = (f === "Allt" ? Object.keys(SYNI).slice(1, 6) : [f]).map((x) => `<img src="${mynd(spjald(...SYNI[x]))}" alt="">`).join(""), v = minni.get("timalina:" + metflokkur(f)); return `<button class="tl-flokkur${f === "Allt" ? " allt" : ""}" style="--c:${f === "Allt" ? "#2b1d15" : lit}" data-flokkur="${f}">${myndir}<span>${f.replace("Raunvísindi og Náttúrufræði", "Raunvísindi og náttúra")}</span>${v ? `<small>★ ${v}</small>` : ""}</button>`; };
-  syna(`<div class="tl-valmynd"><div class="tl-vifta" aria-hidden="true">${vifta}</div><h1>Tímalínan</h1>
+  syna(`<div class="tl-valmynd"><div class="tl-vifta" aria-hidden="true">${vifta}</div><h1>Timeline</h1>
 <div class="tl-hamur" role="group" aria-label="Erfiðleiki">${["Venjulegt", "Mjög erfitt"].map((n, i) => `<button data-hamur-tl="${i}" aria-pressed="${erfitt() === !!i}">${n}</button>`).join("")}</div>
 <p class="tl-regla">${erfitt() ? "Á sama ári ræður dagurinn" : "Raðaðu atburðunum í rétta tímaröð"}</p>
 <div class="tl-flokkar">${FLOKKAR.map(flokkur).join("")}</div></div>`);
 }
 
 GB.skra("timalina", {
-  nafn: "Tímalínan", litur: "#a3271b", mynd: "", byrja, valmynd,
+  nafn: "Timeline", litur: "#a3271b", mynd: "", byrja, valmynd,
   smellur(d, b) {
     if (d.hamurTl) { minni.set("timalina:erfitt", +d.hamurTl); hljod.taka(); valmynd().then(() => svid.querySelector(`[data-hamur-tl="${d.hamurTl}"]`)?.focus({ preventScroll: true })); }
     else if (d.bil) setja(+d.bil); else if (d.spil) { if (!t?.upptekinn) opna(b); } else if ("hljod" in d) { minni.set("hljod:af", hljodAf() ? 0 : 1); teiknaStodu(); hljod.taka(); }

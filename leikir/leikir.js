@@ -3,7 +3,7 @@ const svid = document.getElementById("svid"), rodd = document.getElementById("ro
 const FLOKKAR = [["Allt", "allt", "#1d1a16"], ["Saga", "saga", "#c62b24"], ["Landafræði", "landafraedi", "#2350d8"], ["Menning", "menning", "#7a2f9e"], ["Raunvísindi og Náttúrufræði", "raunvisindi", "#0b7a4c"], ["Íþróttir", "ithrottir", "#c4500a"], ["Ýmislegt", "ymislegt", "#d22f6c"]];
 // Nýir leikir skrá sig hér: GB.skra(id, { nafn, litur, mynd, flokkar, byrja, smellur, haetta })
 const LEIKIR = {};
-const HEITI = { timalina: "Tímalínan", milljon: "Milljónin", haerra: "Hærra eða lægra" };
+const HEITI = { timalina: "Timeline", milljon: "Milljónin", haerra: "Hærra eða lægra" };
 const minni = { get: (k) => { try { return +localStorage.getItem("leikir:" + k) || 0; } catch { return 0; } }, set: (k, v) => { try { localStorage.setItem("leikir:" + k, v); } catch { /* metið geymist þá ekki */ } } };
 const stokka = (l) => { l = [...l]; for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; };
 const kr = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ".") + " kr.";
