@@ -28,6 +28,7 @@ function forsida() {
   syna(`<h1>Veldu leik</h1><div class="flokkar leikjasafn">${allir.map(([k, c, i]) => `<button class="flokkur" style="--c:${c}" data-leikur="${k}" data-l="${k}"><svg viewBox="0 0 88 88" width="78" height="78" aria-hidden="true">${i}</svg><span>${HEITI[k]}</span></button>`).join("")}</div>`);
 }
 function velja(leikur) {
+  if (LEIKIR[leikur]?.valmynd) return LEIKIR[leikur].valmynd();
   const sersnid = LEIKIR[leikur]?.flokkar, listi = sersnid ? sersnid.map((f) => [f, null, f === "Allt" ? "#1d1a16" : LEIKIR[leikur].litur]) : FLOKKAR;
   const m = (f) => { const v = minni.get(leikur + ":" + f); return v ? `Met: ${leikur === "milljon" ? kr(v) : v}` : ""; };
   syna(`<h1>${HEITI[leikur]}</h1><div class="flokkar">${listi.map(([f, mynd, c]) => `<button class="flokkur${f === "Allt" ? " allt" : ""}" style="--c:${c}" data-flokkur="${f}">${mynd ? `<img src="myndir/${mynd}.svg" alt="">` : f === "Allt" ? `<img src="myndir/allt.svg" alt="">` : LEIKIR[leikur].flokksmynd(f)}<span>${f}</span><small>${m(f)}</small></button>`).join("")}</div>`);

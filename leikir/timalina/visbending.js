@@ -1,0 +1,40 @@
+// Það sem sést aftan á spilinu á hendi: frásögnin af bakhliðinni án þeirra setninga sem koma upp um ártalið eða daginn.
+// VISB kemur í staðinn þar sem lítið eða ekkert stæði annars eftir.
+const MANUDUR = /janúar|febrúar|mars\b|apríl|maí|júní|júlí|ágúst|september|október|nóvember|desember|sumardag|gamlárs/i;
+const TIMI = /\b1\d{3}\b|\b20\d\d\b|öld\b|aldar|öldin|áratug|fornald|ára afmæli|ártal/i;
+const VISB = {
+  "saga-44": "Einræðisherra Rómar var stunginn til bana á fundi öldungaráðsins. Brútus og Kassíus fóru fyrir samsærismönnunum, sem vildu bjarga lýðveldinu.",
+  "saga476": "Germanski herforinginn Ódóaker setti af síðasta keisarann í vestri, hinn unga Rómúlus Ágústúlus.",
+  "saga1241": "Menn Gissurar Þorvaldssonar drápu Snorra í kjallara í Reykholti, að vilja Hákonar gamla Noregskonungs. „Eigi skal höggva“ eru sögð síðustu orð hans.",
+  "saga1402": "Plágan barst til landsins með skipi og gekk um allt land. Talið er að þriðjungur til helmingur landsmanna hafi dáið.",
+  "saga1517": "Marteinn Lúther gagnrýndi sölu aflátsbréfa og er sagður hafa neglt greinarnar á kirkjudyrnar í Wittenberg. Það er talið upphaf siðaskiptanna.",
+  "saga1550": "Síðasti kaþólski biskupinn á Íslandi var tekinn af lífi í Skálholti ásamt sonum sínum, Birni og Ara. Þar með var mótstaðan við siðaskiptin brotin.",
+  "saga1783": "Gosið í Lakagígum stóð í átta mánuði. Í móðuharðindunum sem fylgdu dó um fimmtungur þjóðarinnar og stór hluti búfjárins.",
+  "saga1815": "Napóleon beið endanlegan ósigur fyrir herjum Wellingtons hertoga og Prússans Blüchers, skammt sunnan við Brussel. Hann var sendur í útlegð til Sankti Helenu.",
+  "saga1845": "Alþingi kom saman á ný sem ráðgjafarþing í Lærða skólanum í Reykjavík. Jón Sigurðsson var kjörinn á þing fyrir Ísfirðinga.",
+  "saga1861": "Stríðið hófst með árás Suðurríkjamanna á Sumter-virki. Deilt var um þrælahald og rétt ríkja til að segja sig úr sambandinu.",
+  "saga1874": "Konungur kom til landsins, fyrstur konunga, og færði þjóðinni stjórnarskrá. Alþingi fékk löggjafarvald með konungi.",
+  "saga1904": "Hannes Hafstein varð fyrsti íslenski ráðherrann, með aðsetur í Reykjavík. Hann var líka skáld.",
+  "saga1914": "Serbneskur þjóðernissinni, Gavrilo Princip, skaut ríkisarfa Austurríkis-Ungverjalands og Soffíu konu hans. Morðið kveikti keðju stríðsyfirlýsinga.",
+  "saga1917": "Bolsévikar undir forystu Leníns tóku völdin í Pétursborg. Nikulás keisari hafði þá þegar sagt af sér.",
+  "saga1961": "Austur-Þjóðverjar lokuðu landamærunum um Berlín, fyrst með gaddavír og svo með steyptum múr. Tilgangurinn var að stöðva fólksflóttann vestur.",
+  "landafraedi1498": "Vasco da Gama lagði upp frá Lissabon, sigldi suður fyrir Afríku og kom til Kalíkút. Þar með gátu Portúgalar sótt krydd beint.",
+  "landafraedi1522": "Skipið Viktoría kom til Spánar með aðeins 18 menn af áhöfninni. Magellan stýrði leiðangrinum en féll á Filippseyjum.",
+  "landafraedi1953": "Nýsjálendingurinn Edmund Hillary og sérpinn Tenzing Norgay stóðu fyrstir manna á hæsta tindi jarðar svo vitað sé.",
+  "landafraedi2011": "Nær 99% kjósenda samþykktu aðskilnað frá Súdan eftir áratuga borgarastríð. Höfuðborgin heitir Juba.",
+  "menning1889": "Van Gogh málaði myndina á geðsjúkrahúsi í Saint-Rémy, eftir útsýninu úr glugganum og eftir minni.",
+  "menning1906": "Sýningarnar voru í Fjalakettinum við Aðalstræti. Myndirnar voru þöglar og píanóleikari spilaði undir.",
+  "menning1928": "Stutta teiknimyndin var sýnd í New York og vakti athygli því hljóðið var fellt að myndinni. Walt Disney talaði lengi sjálfur fyrir músina.",
+  "menning1970": "Paul McCartney tilkynnti að hann væri hættur. Síðasta platan sem kom út var Let It Be. Sveitin hafði selt fleiri plötur en nokkur önnur.",
+  "raunvisindi1859": "Charles Darwin safnaði athugunum í ferð með skipinu Beagle en beið lengi með að birta. Hann flýtti sér þegar Alfred Russel Wallace fékk sömu hugmynd.",
+  "raunvisindi1895": "Wilhelm Conrad Röntgen tók eftir dularfullum geislum og kallaði þá X-geisla. Fræg er myndin af hendi konu hans með giftingarhringinn.",
+  "ithrottir1950": "Fyrsta keppnin fór fram á Silverstone á Englandi. Ítalinn Giuseppe Farina á Alfa Romeo varð fyrsti heimsmeistarinn.",
+  "ithrottir1986": "Maradona sló boltann yfir markvörðinn Shilton í leik gegn Englandi. Skömmu síðar skoraði hann annað mark eftir frægan einleik.",
+  "ymislegt1545": "Uppáhaldsskip Hinriks áttunda sökk í sjóorrustu við Frakka undan Portsmouth, að honum ásjáandi. Hundruð manna fórust.",
+  "ymislegt1909": "Blériot flaug yfir sundið með hvorki áttavita né kort. Bretland var ekki lengur eyja, sögðu blöðin.",
+  "ymislegt1919": "Cecil Faber flaug vélinni í Vatnsmýri fyrir nýstofnað Flugfélag Íslands. Mannfjöldi borgaði sig inn til að horfa á.",
+  "ymislegt1928": "Félagið kom upp björgunarstöðvum, skipbrotsmannaskýlum og björgunarskipum um allt land.",
+  "ymislegt1935": "Parker Brothers keyptu spilið í miðri kreppu og það sló í gegn. Hér á landi þekkja flestir afbrigðið Matador.",
+  "ymislegt1945": "Alþjóðasamtök sem áttu að varðveita frið eftir heimsstyrjöldina. Þau tóku við hlutverki Þjóðabandalagsins.",
+};
+export default (id, texti) => VISB[id] ?? texti.split(/(?<=(?:\d{4}|[^\d\s])[.?!“])\s+(?=[A-ZÁÉÍÓÚÝÞÆÖ„])/).filter((s) => !TIMI.test(s) && !MANUDUR.test(s)).join(" ");
