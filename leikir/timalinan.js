@@ -1,5 +1,5 @@
 // Tímalínan. Spilin eru lögð í rétta tímaröð á borðið, dregin eða með því að ýta á bil. Ýtt er á spil til að snúa því við: á borðinu sést allt,
-// spilið á hendi segir frá án þess að gefa upp ártalið. Í „Mjög erfitt“ þarf líka að velja rétta dagsetningu.
+// spilið á hendi segir frá án þess að gefa upp ártalið. Í „Mjög erfitt“ ræður dagsetningin ef tveir atburðir eru á sama ári.
 // Heiti og ártöl eru í timalina.js. Teikning og texti hvers spils eru í timalina/ og sótt þegar leikurinn er opnaður fyrst.
 (() => {
 const { svid, syna, segja, stokka, met, lok, minni, artal, tonn, hljodAf, FLOKKAR } = GB, UTG = "?v=4";
@@ -27,15 +27,23 @@ const skipt = (x) => SKIPTING.reduce((a, [f, t]) => a.replace(f, t), x);
 const armerki = (s, hard) => (hard ? `<b class="tl-ar dags"><i>${dagur(s.d)}</i>${artal(s.a)}</b>` : `<b class="tl-ar">${artal(s.a)}</b>`);
 const framhlid = (s, synaAr) => `<span class="tl-fram"><img src="${mynd(s)}" alt="" draggable="false"><span class="tl-heiti">${skipt(s.x)}</span>${synaAr ? armerki(s, hard) : ""}</span>`;
 const timi = (s) => (hard ? dags(s) : artal(s.a));
-const spil = (s) => (s === t?.spurt ? `<div class="tl-spil spurt">${framhlid(s, false)}<b class="tl-ar">?</b></div>` : `<button class="tl-spil" data-spil="${s.id}" aria-label="${timi(s)}: ${s.x}. Lesa meira">${framhlid(s, true)}</button>`);
+const spil = (s) => `<button class="tl-spil" data-spil="${s.id}" aria-label="${timi(s)}: ${s.x}. Lesa meira">${framhlid(s, true)}</button>`;
 const bilheiti = (i) => (i === 0 ? `Setja á undan ${timi(t.rod[0])}` : i === t.rod.length ? `Setja á eftir ${timi(t.rod[i - 1])}` : `Setja milli ${timi(t.rod[i - 1])} og ${timi(t.rod[i])}`);
 const bil = (i) => `<button class="tl-bil" data-bil="${i}" aria-label="${bilheiti(i)}"><i></i></button>`;
 const el = (q) => svid.querySelector(q);
 
+// „Mjög erfitt“: aðeins spil með dagsetningu. Fremst eru spil sem deila ári, svo dagurinn skipti máli strax, og í stökum flokki
+// fylgir félaginn úr öðrum flokki með. Árin fléttast tvö og tvö saman. Dregið er aftast af stokknum.
+function erfidurStokkur(f) {
+  const oll = Object.values(safn).flat().filter((x) => x.d), valin = f === "Allt" ? oll : oll.filter((x) => x.k === f);
+  const ar = [...new Set(valin.map((x) => x.a))], hopar = stokka(ar.map((a) => stokka(oll.filter((x) => x.a === a))).filter((h) => h.length > 1));
+  const rod = []; for (let i = 0; i < hopar.length; i += 2) { const [x, y = []] = hopar.slice(i, i + 2); for (let j = 0; j < Math.max(x.length, y.length); j++) rod.push(...[x[j], y[j]].filter(Boolean)); }
+  return [...rod, ...stokka(valin.filter((x) => !rod.includes(x)))].reverse();
+}
 async function byrja(f) {
   const min = (t = { f, erfitt: (hard = erfitt()) }); if (!safn) syna(`<p class="tl-saeki" role="status">Stokka spilin…</p>`);
   try { await hlada(); } catch { if (t === min) syna(`<div class="lok"><h1>Spilin bárust ekki</h1><p>Athugaðu nettenginguna og reyndu aftur.</p><button class="takki" data-aftur>Reyna aftur</button></div>`); return; }
-  if (t !== min) return; const s = stokka((f === "Allt" ? Object.values(safn).flat() : safn[f]).filter((x) => !t.erfitt || x.d));
+  if (t !== min) return; const s = t.erfitt ? erfidurStokkur(f) : stokka(f === "Allt" ? Object.values(safn).flat() : safn[f]);
   Object.assign(t, { rod: [s.pop()], stokkur: s, lif: 3, stig: 0, upptekinn: false }); t.nyja = t.stokkur.pop();
   syna(`<div class="tl"><div class="stada"><span id="tl-stig"></span><button class="tl-hljod" data-hljod aria-label="Hljóð"></button><span class="lif" role="img"></span></div>
 <div class="tl-bord"><div class="tl-rod"></div></div><p class="tl-bod" id="tl-bod"></p><div class="tl-hendi"></div></div>`);
@@ -72,7 +80,7 @@ function draga(n) {
 /* ---------- Spilið lagt niður: það flýgur á réttan stað, snýst við á leiðinni og sýnir ártalið ---------- */
 async function setja(i) {
   if (t.upptekinn) return; const min = t, n = t.nyja, r = t.rod, v = rod(n), rett = (i === 0 || rod(r[i - 1]) <= v) && (i === r.length || v <= rod(r[i])); t.upptekinn = true;
-  if (!rett) { i = r.findIndex((s) => rod(s) > v); if (i < 0) i = r.length; t.lif--; } else if (t.erfitt) t.spurt = n; else t.stig++;
+  if (!rett) { i = r.findIndex((s) => rod(s) > v); if (i < 0) i = r.length; t.lif--; } else t.stig++;
   const fra = el(".tl-nyja").getBoundingClientRect(), adur = new Map([...svid.querySelectorAll(".tl-spil")].map((e) => [e.dataset.spil, e.getBoundingClientRect().left]));
   r.splice(i, 0, n); el(".tl-nyja").style.visibility = "hidden"; teiknaRod(); const e = el(".tl-rod").children[2 * i + 1]; midja(e, false); e.classList.add(rett ? "rett" : "rangt"); hljod.leggja();
   if (!rolegt()) {
@@ -81,7 +89,6 @@ async function setja(i) {
     setTimeout(() => e.classList.remove("an-ars"), 230); await e.animate([{ transform: `perspective(900px) ${a} rotateY(0deg)` }, { transform: `perspective(900px) translate(0,-14px) scale(1.12) rotateY(90deg)`, offset: 0.5, easing: "ease-out" }, { transform: "perspective(900px) translate(0,-14px) scale(1.12) rotateY(-90deg)", offset: 0.501 }, { transform: "perspective(900px) rotateY(0deg)" }], { duration: 460, easing: "ease-in" }).finished.catch(() => {});
     if (t !== min || !e.isConnected) return; e.style.zIndex = ""; el(".tl-bord").classList.remove("flug");
   }
-  if (t.spurt) return spyrja(n, i);
   svara(n, rett, e, rett ? `Rétt! Það var ${timi(n)}` : `Rangt. Það var ${timi(n)}`);
 }
 // Það sem gerist eftir svar: hljóð, staðan og næsta spil
@@ -90,25 +97,6 @@ async function svara(n, rett, e, svar) {
   teiknaStodu(); const punktur = svar.endsWith(".") ? "" : ".";
   if (!t.lif || !t.stokkur.length) { bod(svar + punktur, rett ? "gott" : "vont"); await bida(rolegt() ? 700 : 1300); if (t === min) lokin(n); return; }
   t.nyja = t.stokkur.pop(); hendi(true); bod(svar + punktur, rett ? "gott" : "vont"); segja(`${svar}${punktur} Næsta spil: ${t.nyja.x}`); t.upptekinn = false;
-}
-// „Mjög erfitt“: staðurinn er réttur en dagsetningin er eftir. Leikmaðurinn slær hana inn sjálfur
-function spyrja(n) {
-  hljod.taka(); navigator.vibrate?.(10);
-  const reitur = (k, heiti, lengd) => `<label>${heiti}<input name="${k}" inputmode="numeric" pattern="[0-9]*" maxlength="${lengd}" autocomplete="off" enterkeyhint="${k === "ar" ? "done" : "next"}"></label>`;
-  el(".tl-hendi").innerHTML = `<form class="tl-dags" novalidate>${reitur("d", "Dagur", 2)}${reitur("m", "Mánuður", 2)}${reitur("ar", n.a < 0 ? "Ár f.Kr." : "Ár", 4)}<button>Svara</button></form>`;
-  const f = el(".tl-dags"), [d, m, ar] = f.querySelectorAll("input"), min = t;
-  // Hoppað áfram um leið og reiturinn er fullur
-  d.oninput = () => { if (d.value.length === 2 || +d.value > 3) m.focus(); }; m.oninput = () => { if (m.value.length === 2 || +m.value > 1) ar.focus(); };
-  f.onsubmit = (e) => { e.preventDefault(); if (t !== min) return; const autt = [d, m, ar].find((i) => !+i.value); if (autt) { autt.focus(); f.animate([{}, { transform: "translateX(-7px)" }, { transform: "translateX(7px)" }, {}], 260); return; } svaraDags(+d.value, +m.value, +ar.value); };
-  bod("Réttur staður! En hvaða dag?", "gott"); segja("Réttur staður. Sláðu inn dagsetninguna."); d.focus({ preventScroll: true });
-  if (!rolegt()) f.animate([{ transform: "translateY(30px)", opacity: 0 }, { transform: "none", opacity: 1 }], 260);
-}
-async function svaraDags(d, m, ar) {
-  const n = t?.spurt; if (!n) return; const min = t, rett = d === n.d[0] && m === n.d[1] && ar === Math.abs(n.a); t.spurt = null; rett ? t.stig++ : t.lif--;
-  document.activeElement?.blur(); for (const i of svid.querySelectorAll(".tl-dags :is(input,button)")) i.disabled = true; el(".tl-dags").classList.add(rett ? "rett" : "rangt");
-  const gamalt = el(".tl-spil.spurt"); gamalt.insertAdjacentHTML("afterend", spil(n)); const e = gamalt.nextElementSibling; gamalt.remove(); e.classList.add(rett ? "rett" : "rangt"); scrollTo(0, 0); midja(e, false);
-  bod(rett ? `Rétt! ${dags(n)}` : `Rangt. Það var ${dags(n)}`, rett ? "gott" : "vont");
-  await bida(rett ? 800 : 1800); if (t === min) svara(n, rett, e, rett ? `Rétt! ${dags(n)}` : `Rangt. Það var ${dags(n)}`);
 }
 function lokin(n) {
   const { f, stig, rod, lif } = t, nytt = met("timalina", metflokkur(f), stig), vann = lif > 0;
@@ -144,7 +132,7 @@ async function valmynd() {
   const flokkur = ([f, , lit]) => { myndir = (f === "Allt" ? Object.keys(SYNI).slice(1, 6) : [f]).map((x) => `<img src="${mynd(spjald(...SYNI[x]))}" alt="">`).join(""), v = minni.get("timalina:" + metflokkur(f)); return `<button class="tl-flokkur${f === "Allt" ? " allt" : ""}" style="--c:${f === "Allt" ? "#2b1d15" : lit}" data-flokkur="${f}">${myndir}<span>${f.replace("Raunvísindi og Náttúrufræði", "Raunvísindi og náttúra")}</span>${v ? `<small>★ ${v}</small>` : ""}</button>`; };
   syna(`<div class="tl-valmynd"><div class="tl-vifta" aria-hidden="true">${vifta}</div><h1>Tímalínan</h1>
 <div class="tl-hamur" role="group" aria-label="Erfiðleiki">${["Venjulegt", "Mjög erfitt"].map((n, i) => `<button data-hamur-tl="${i}" aria-pressed="${erfitt() === !!i}">${n}</button>`).join("")}</div>
-<p class="tl-regla">${erfitt() ? "Raðaðu og skrifaðu rétta dagsetningu" : "Raðaðu atburðunum í rétta tímaröð"}</p>
+<p class="tl-regla">${erfitt() ? "Á sama ári ræður dagurinn" : "Raðaðu atburðunum í rétta tímaröð"}</p>
 <div class="tl-flokkar">${FLOKKAR.map(flokkur).join("")}</div></div>`);
 }
 
@@ -152,7 +140,7 @@ GB.skra("timalina", {
   nafn: "Tímalínan", litur: "#a3271b", mynd: "", byrja, valmynd,
   smellur(d, b) {
     if (d.hamurTl) { minni.set("timalina:erfitt", +d.hamurTl); hljod.taka(); valmynd().then(() => svid.querySelector(`[data-hamur-tl="${d.hamurTl}"]`)?.focus({ preventScroll: true })); }
-    else if (d.bil) setja(+d.bil); else if (d.spil) { if (!t?.upptekinn || t.spurt) opna(b); } else if ("hljod" in d) { minni.set("hljod:af", hljodAf() ? 0 : 1); teiknaStodu(); hljod.taka(); }
+    else if (d.bil) setja(+d.bil); else if (d.spil) { if (!t?.upptekinn) opna(b); } else if ("hljod" in d) { minni.set("hljod:af", hljodAf() ? 0 : 1); teiknaStodu(); hljod.taka(); }
   },
   haetta() { loka(true); t = null; },
 });
