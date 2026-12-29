@@ -91,24 +91,24 @@ async function svara(n, rett, e, svar) {
   if (!t.lif || !t.stokkur.length) { bod(svar + punktur, rett ? "gott" : "vont"); await bida(rolegt() ? 700 : 1300); if (t === min) lokin(n); return; }
   t.nyja = t.stokkur.pop(); hendi(true); bod(svar + punktur, rett ? "gott" : "vont"); segja(`${svar}${punktur} Næsta spil: ${t.nyja.x}`); t.upptekinn = false;
 }
-// „Mjög erfitt“: staðurinn er réttur en dagsetningin er eftir. Rangu kostirnir eru nálægt þeim rétta: annar dagur, annar mánuður eða annað ár.
-function kostir(s) {
-  const bil31 = (d, m) => Math.min(d, [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1]), slembi = (l) => stokka(l)[0];
-  const [d, m] = s.d, annar = slembi([-11, -7, -4, -2, 2, 4, 7, 11].map((x) => d + x).filter((x) => x >= 1 && x <= bil31(31, m)));
-  const man = slembi([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].filter((x) => x !== m));
-  const ar = s.a + slembi([-3, -2, -1, 1, 2, 3].filter((x) => s.a + x < 2026));
-  return stokka([dags(s), dags({ a: s.a, d: [annar, m] }), dags({ a: s.a, d: [bil31(d, man), man] }), dags({ a: ar, d: [d, m] })]);
-}
+// „Mjög erfitt“: staðurinn er réttur en dagsetningin er eftir. Leikmaðurinn slær hana inn sjálfur
 function spyrja(n) {
-  t.kostir = kostir(n); hljod.taka(); navigator.vibrate?.(10);
-  el(".tl-hendi").innerHTML = `<div class="tl-dagar">${t.kostir.map((k, i) => `<button data-dags="${i}">${k}</button>`).join("")}</div>`;
-  bod("Réttur staður! En hvaða dag?", "gott"); segja("Réttur staður. Veldu nú réttu dagsetninguna."); if (!rolegt()) el(".tl-dagar").animate([{ transform: "translateY(30px)", opacity: 0 }, { transform: "none", opacity: 1 }], 260);
+  hljod.taka(); navigator.vibrate?.(10);
+  const reitur = (k, heiti, lengd) => `<label>${heiti}<input name="${k}" inputmode="numeric" pattern="[0-9]*" maxlength="${lengd}" autocomplete="off" enterkeyhint="${k === "ar" ? "done" : "next"}"></label>`;
+  el(".tl-hendi").innerHTML = `<form class="tl-dags" novalidate>${reitur("d", "Dagur", 2)}${reitur("m", "Mánuður", 2)}${reitur("ar", n.a < 0 ? "Ár f.Kr." : "Ár", 4)}<button>Svara</button></form>`;
+  const f = el(".tl-dags"), [d, m, ar] = f.querySelectorAll("input"), min = t;
+  // Hoppað áfram um leið og reiturinn er fullur
+  d.oninput = () => { if (d.value.length === 2 || +d.value > 3) m.focus(); }; m.oninput = () => { if (m.value.length === 2 || +m.value > 1) ar.focus(); };
+  f.onsubmit = (e) => { e.preventDefault(); if (t !== min) return; const autt = [d, m, ar].find((i) => !+i.value); if (autt) { autt.focus(); f.animate([{}, { transform: "translateX(-7px)" }, { transform: "translateX(7px)" }, {}], 260); return; } svaraDags(+d.value, +m.value, +ar.value); };
+  bod("Réttur staður! En hvaða dag?", "gott"); segja("Réttur staður. Sláðu inn dagsetninguna."); d.focus({ preventScroll: true });
+  if (!rolegt()) f.animate([{ transform: "translateY(30px)", opacity: 0 }, { transform: "none", opacity: 1 }], 260);
 }
-async function svaraDags(i) {
-  const n = t?.spurt; if (!n) return; const min = t, rett = t.kostir[i] === dags(n); t.spurt = null; rett ? t.stig++ : t.lif--;
-  for (const b of svid.querySelectorAll("[data-dags]")) { b.disabled = true; const j = +b.dataset.dags; if (t.kostir[j] === dags(n)) b.classList.add("rett"); else if (j === i) b.classList.add("rangt"); }
-  const gamalt = el(".tl-spil.spurt"); gamalt.insertAdjacentHTML("afterend", spil(n)); const e = gamalt.nextElementSibling; gamalt.remove(); e.classList.add(rett ? "rett" : "rangt");
-  await bida(rett ? 700 : 1500); if (t === min) svara(n, rett, e, rett ? `Rétt! ${dags(n)}` : `Rangt. Það var ${dags(n)}`);
+async function svaraDags(d, m, ar) {
+  const n = t?.spurt; if (!n) return; const min = t, rett = d === n.d[0] && m === n.d[1] && ar === Math.abs(n.a); t.spurt = null; rett ? t.stig++ : t.lif--;
+  document.activeElement?.blur(); for (const i of svid.querySelectorAll(".tl-dags :is(input,button)")) i.disabled = true; el(".tl-dags").classList.add(rett ? "rett" : "rangt");
+  const gamalt = el(".tl-spil.spurt"); gamalt.insertAdjacentHTML("afterend", spil(n)); const e = gamalt.nextElementSibling; gamalt.remove(); e.classList.add(rett ? "rett" : "rangt"); scrollTo(0, 0); midja(e, false);
+  bod(rett ? `Rétt! ${dags(n)}` : `Rangt. Það var ${dags(n)}`, rett ? "gott" : "vont");
+  await bida(rett ? 800 : 1800); if (t === min) svara(n, rett, e, rett ? `Rétt! ${dags(n)}` : `Rangt. Það var ${dags(n)}`);
 }
 function lokin(n) {
   const { f, stig, rod, lif } = t, nytt = met("timalina", metflokkur(f), stig), vann = lif > 0;
@@ -144,7 +144,7 @@ async function valmynd() {
   const flokkur = ([f, , lit]) => { myndir = (f === "Allt" ? Object.keys(SYNI).slice(1, 6) : [f]).map((x) => `<img src="${mynd(spjald(...SYNI[x]))}" alt="">`).join(""), v = minni.get("timalina:" + metflokkur(f)); return `<button class="tl-flokkur${f === "Allt" ? " allt" : ""}" style="--c:${f === "Allt" ? "#2b1d15" : lit}" data-flokkur="${f}">${myndir}<span>${f.replace("Raunvísindi og Náttúrufræði", "Raunvísindi og náttúra")}</span>${v ? `<small>★ ${v}</small>` : ""}</button>`; };
   syna(`<div class="tl-valmynd"><div class="tl-vifta" aria-hidden="true">${vifta}</div><h1>Tímalínan</h1>
 <div class="tl-hamur" role="group" aria-label="Erfiðleiki">${["Venjulegt", "Mjög erfitt"].map((n, i) => `<button data-hamur-tl="${i}" aria-pressed="${erfitt() === !!i}">${n}</button>`).join("")}</div>
-<p class="tl-regla">${erfitt() ? "Raðaðu og veldu réttu dagsetninguna" : "Raðaðu atburðunum í rétta tímaröð"}</p>
+<p class="tl-regla">${erfitt() ? "Raðaðu og skrifaðu rétta dagsetningu" : "Raðaðu atburðunum í rétta tímaröð"}</p>
 <div class="tl-flokkar">${FLOKKAR.map(flokkur).join("")}</div></div>`);
 }
 
@@ -152,7 +152,7 @@ GB.skra("timalina", {
   nafn: "Tímalínan", litur: "#a3271b", mynd: "", byrja, valmynd,
   smellur(d, b) {
     if (d.hamurTl) { minni.set("timalina:erfitt", +d.hamurTl); hljod.taka(); valmynd().then(() => svid.querySelector(`[data-hamur-tl="${d.hamurTl}"]`)?.focus({ preventScroll: true })); }
-    else if (d.bil) setja(+d.bil); else if (d.dags) svaraDags(+d.dags); else if (d.spil) { if (!t?.upptekinn || t.spurt) opna(b); } else if ("hljod" in d) { minni.set("hljod:af", hljodAf() ? 0 : 1); teiknaStodu(); hljod.taka(); }
+    else if (d.bil) setja(+d.bil); else if (d.spil) { if (!t?.upptekinn || t.spurt) opna(b); } else if ("hljod" in d) { minni.set("hljod:af", hljodAf() ? 0 : 1); teiknaStodu(); hljod.taka(); }
   },
   haetta() { loka(true); t = null; },
 });
