@@ -2,7 +2,7 @@
 // spilið á hendi segir frá án þess að gefa upp ártalið. Í „Mjög erfitt“ ræður dagsetningin ef tveir atburðir eru á sama ári.
 // Heiti og ártöl eru í timalina.js. Teikning og texti hvers spils eru í timalina/ og sótt þegar leikurinn er opnaður fyrst.
 (() => {
-const { svid, syna, segja, stokka, met, lok, minni, artal, tonn, hljodAf, FLOKKAR } = GB, UTG = "?v=5";
+const { svid, syna, segja, stokka, met, lok, minni, artal, tonn, hljodAf, FLOKKAR } = GB, UTG = "?v=6";
 const SKRAR = { "Saga": "saga", "Landafræði": "landafraedi", "Menning": "menning", "Raunvísindi og Náttúrufræði": "raunvisindi", "Íþróttir": "ithrottir", "Ýmislegt": "ymislegt" };
 const rolegt = () => matchMedia("(prefers-reduced-motion: reduce)").matches, bida = (ms) => new Promise((r) => setTimeout(r, ms));
 const hljod = { leggja: () => tonn(210, 0, 0.09, 0.16, "sine", 120), snua: () => tonn(260, 0, 0.22, 0.05, "triangle", 620), rett: () => [523, 659, 784].forEach((x, i) => tonn(x, 0.3 + i * 0.07, 0.3, 0.08)), rangt: () => tonn(196, 0.3, 0.4, 0.09, "triangle", 120), taka: () => tonn(330, 0, 0.06, 0.05, "sine") };
