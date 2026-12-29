@@ -59,7 +59,6 @@ window.TIMALINA = {
 1932|Hafnarbrúin í Sydney er opnuð
 1937|Golden Gate-brúin er opnuð
 1953|Hillary og Tenzing komast á tind Everest
-1960|Brasilía verður höfuðborg Brasilíu
 1963|Surtsey rís úr sæ
 1973|Eldgos hefst í Heimaey
 1974|Hringvegurinn klárast með Skeiðarárbrú
