@@ -1,228 +1,230 @@
 {
-  "date": "2026-12-29",
-  "comparedTo": "2026-12-28",
-  "productCount": 8764,
+  "date": "2026-12-30",
+  "comparedTo": "2026-12-29",
+  "productCount": 8761,
   "changedCount": 8,
-  "increasedCount": 6,
-  "returnedCount": 1,
-  "decreasedCount": 2,
+  "increasedCount": 4,
+  "returnedCount": 2,
+  "decreasedCount": 4,
   "avgPercentChange": 0,
   "topIncreases": [
     {
-      "sku": "100227575",
-      "name": "Bob's Hindber  250g",
-      "brand": "Bob's",
-      "category": "Ávextir",
+      "sku": "02200075",
+      "name": "Myllu hvítt samlokubrauð heilt",
+      "brand": "Myllu",
+      "category": "Brauð, kökur og kex",
       "unit": "stk",
-      "priceBefore": 1179,
-      "priceAfter": 1249,
-      "percent": 5.94,
+      "priceBefore": 603,
+      "priceAfter": 619,
+      "percent": 2.65,
       "allTimeLow": false,
       "allTimeHigh": true
     },
     {
-      "sku": "100265982",
-      "name": "Bob's jarðarber 400g",
-      "brand": "Bob's",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 1498,
-      "priceAfter": 1579,
-      "percent": 5.41,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100253122",
-      "name": "paprika rauð",
+      "sku": "01000672",
+      "name": "Sætar kartöflur",
       "brand": "",
       "category": "Grænmeti",
       "unit": "stk",
-      "priceBefore": 209,
-      "priceAfter": 219,
-      "percent": 4.78,
+      "priceBefore": 322,
+      "priceAfter": 324,
+      "percent": 0.62,
+      "allTimeLow": false,
+      "allTimeHigh": true
+    },
+    {
+      "sku": "100062051",
+      "name": "Pepsi max kippa 4x2L",
+      "brand": "Pepsi",
+      "category": "Drykkir",
+      "unit": "stk",
+      "priceBefore": 899,
+      "priceAfter": 1220,
+      "percent": 35.71,
+      "returned": true,
       "allTimeLow": false,
       "allTimeHigh": false
     },
     {
-      "sku": "100261360",
-      "name": "Ideal Fruits IF jarðarber",
-      "brand": "Ideal Fruits",
-      "category": "Ávextir",
+      "sku": "100270538",
+      "name": "Pepsi 4x2l upprunalega bragðið",
+      "brand": "Pepsi",
+      "category": "Drykkir",
       "unit": "stk",
-      "priceBefore": 1379,
-      "priceAfter": 1399,
-      "percent": 1.45,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100225252",
-      "name": "Bláber 500g",
-      "brand": "",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 1479,
-      "priceAfter": 1498,
-      "percent": 1.28,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100274209",
-      "name": "Epli Topaz lífræn",
-      "brand": "",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 679,
-      "priceAfter": 699,
-      "percent": 2.95,
+      "priceBefore": 899,
+      "priceAfter": 1220,
+      "percent": 35.71,
       "returned": true,
       "allTimeLow": false,
-      "allTimeHigh": true
+      "allTimeHigh": false
     }
   ],
   "topDecreases": [
     {
-      "sku": "100206748",
-      "name": "Eat me þroskað mangó",
-      "brand": "Eat me",
-      "category": "Ávextir",
+      "sku": "100253151",
+      "name": "Haribo top hatte",
+      "brand": "Haribo",
+      "category": "Laugardags",
       "unit": "stk",
-      "priceBefore": 798,
-      "priceAfter": 698,
-      "percent": -12.53,
-      "allTimeLow": false,
+      "priceBefore": 309,
+      "priceAfter": 240,
+      "percent": -22.33,
+      "allTimeLow": true,
       "allTimeHigh": false
     },
     {
-      "sku": "100255051",
-      "name": "BelOrta rifsber 125g",
-      "brand": "BelOrta",
-      "category": "Ávextir",
+      "sku": "02201699",
+      "name": "Myllu vinar svamptertubotnar",
+      "brand": "Myllu",
+      "category": "Brauð, kökur og kex",
       "unit": "stk",
-      "priceBefore": 798,
-      "priceAfter": 749,
-      "percent": -6.14,
-      "allTimeLow": false,
+      "priceBefore": 1170,
+      "priceAfter": 1070,
+      "percent": -8.55,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "05007014",
+      "name": "Malaco Smurf strumpanammi 3pk",
+      "brand": "Malaco",
+      "category": "Laugardags",
+      "unit": "stk",
+      "priceBefore": 379,
+      "priceAfter": 376,
+      "percent": -0.79,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "100269486",
+      "name": "Linda Ben smákökudeig sykurpúða",
+      "brand": "Linda Ben",
+      "category": "Jólin",
+      "unit": "stk",
+      "priceBefore": 1455,
+      "priceAfter": 1445,
+      "percent": -0.69,
+      "allTimeLow": true,
       "allTimeHigh": false
     }
   ],
   "topIncreasesByAmount": [
     {
-      "sku": "100265982",
-      "name": "Bob's jarðarber 400g",
-      "brand": "Bob's",
-      "category": "Ávextir",
+      "sku": "02200075",
+      "name": "Myllu hvítt samlokubrauð heilt",
+      "brand": "Myllu",
+      "category": "Brauð, kökur og kex",
       "unit": "stk",
-      "priceBefore": 1498,
-      "priceAfter": 1579,
-      "percent": 5.41,
-      "amount": 81,
+      "priceBefore": 603,
+      "priceAfter": 619,
+      "percent": 2.65,
+      "amount": 16,
       "allTimeLow": false,
       "allTimeHigh": true
     },
     {
-      "sku": "100227575",
-      "name": "Bob's Hindber  250g",
-      "brand": "Bob's",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 1179,
-      "priceAfter": 1249,
-      "percent": 5.94,
-      "amount": 70,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100261360",
-      "name": "Ideal Fruits IF jarðarber",
-      "brand": "Ideal Fruits",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 1379,
-      "priceAfter": 1399,
-      "percent": 1.45,
-      "amount": 20,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100225252",
-      "name": "Bláber 500g",
-      "brand": "",
-      "category": "Ávextir",
-      "unit": "stk",
-      "priceBefore": 1479,
-      "priceAfter": 1498,
-      "percent": 1.28,
-      "amount": 19,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100253122",
-      "name": "paprika rauð",
+      "sku": "01000672",
+      "name": "Sætar kartöflur",
       "brand": "",
       "category": "Grænmeti",
       "unit": "stk",
-      "priceBefore": 209,
-      "priceAfter": 219,
-      "percent": 4.78,
-      "amount": 10,
+      "priceBefore": 322,
+      "priceAfter": 324,
+      "percent": 0.62,
+      "amount": 2,
+      "allTimeLow": false,
+      "allTimeHigh": true
+    },
+    {
+      "sku": "100062051",
+      "name": "Pepsi max kippa 4x2L",
+      "brand": "Pepsi",
+      "category": "Drykkir",
+      "unit": "stk",
+      "priceBefore": 899,
+      "priceAfter": 1220,
+      "percent": 35.71,
+      "returned": true,
+      "amount": 321,
       "allTimeLow": false,
       "allTimeHigh": false
     },
     {
-      "sku": "100274209",
-      "name": "Epli Topaz lífræn",
-      "brand": "",
-      "category": "Ávextir",
+      "sku": "100270538",
+      "name": "Pepsi 4x2l upprunalega bragðið",
+      "brand": "Pepsi",
+      "category": "Drykkir",
       "unit": "stk",
-      "priceBefore": 679,
-      "priceAfter": 699,
-      "percent": 2.95,
+      "priceBefore": 899,
+      "priceAfter": 1220,
+      "percent": 35.71,
       "returned": true,
-      "amount": 20,
+      "amount": 321,
       "allTimeLow": false,
-      "allTimeHigh": true
+      "allTimeHigh": false
     }
   ],
   "topDecreasesByAmount": [
     {
-      "sku": "100206748",
-      "name": "Eat me þroskað mangó",
-      "brand": "Eat me",
-      "category": "Ávextir",
+      "sku": "02201699",
+      "name": "Myllu vinar svamptertubotnar",
+      "brand": "Myllu",
+      "category": "Brauð, kökur og kex",
       "unit": "stk",
-      "priceBefore": 798,
-      "priceAfter": 698,
-      "percent": -12.53,
+      "priceBefore": 1170,
+      "priceAfter": 1070,
+      "percent": -8.55,
       "amount": -100,
-      "allTimeLow": false,
+      "allTimeLow": true,
       "allTimeHigh": false
     },
     {
-      "sku": "100255051",
-      "name": "BelOrta rifsber 125g",
-      "brand": "BelOrta",
-      "category": "Ávextir",
+      "sku": "100253151",
+      "name": "Haribo top hatte",
+      "brand": "Haribo",
+      "category": "Laugardags",
       "unit": "stk",
-      "priceBefore": 798,
-      "priceAfter": 749,
-      "percent": -6.14,
-      "amount": -49,
-      "allTimeLow": false,
+      "priceBefore": 309,
+      "priceAfter": 240,
+      "percent": -22.33,
+      "amount": -69,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "100269486",
+      "name": "Linda Ben smákökudeig sykurpúða",
+      "brand": "Linda Ben",
+      "category": "Jólin",
+      "unit": "stk",
+      "priceBefore": 1455,
+      "priceAfter": 1445,
+      "percent": -0.69,
+      "amount": -10,
+      "allTimeLow": true,
+      "allTimeHigh": false
+    },
+    {
+      "sku": "05007014",
+      "name": "Malaco Smurf strumpanammi 3pk",
+      "brand": "Malaco",
+      "category": "Laugardags",
+      "unit": "stk",
+      "priceBefore": 379,
+      "priceAfter": 376,
+      "percent": -0.79,
+      "amount": -3,
+      "allTimeLow": true,
       "allTimeHigh": false
     }
   ],
   "weekly": {
-    "comparedTo": "2026-12-22",
-    "changedCount": 30,
-    "increasedCount": 18,
-    "returnedCount": 3,
-    "decreasedCount": 12,
+    "comparedTo": "2026-12-23",
+    "changedCount": 34,
+    "increasedCount": 20,
+    "returnedCount": 5,
+    "decreasedCount": 14,
     "avgPercentChange": 0.01,
     "topIncreases": [
       {
@@ -272,30 +274,6 @@
         "percent": 10.6,
         "allTimeLow": false,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100225252",
-        "name": "Bláber 500g",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1390,
-        "priceAfter": 1498,
-        "percent": 7.77,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100260641",
-        "name": "Ideal Fruits bláber 500g",
-        "brand": "Ideal Fruits",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1498,
-        "priceAfter": 1598,
-        "percent": 6.68,
-        "allTimeLow": false,
-        "allTimeHigh": true
       },
       {
         "sku": "100253123",
@@ -370,6 +348,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "02200075",
+        "name": "Myllu hvítt samlokubrauð heilt",
+        "brand": "Myllu",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 603,
+        "priceAfter": 619,
+        "percent": 2.65,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100253361",
         "name": "melóna gul",
         "brand": "",
@@ -394,16 +384,54 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100265534",
-        "name": "BelOrta jarðarber 250gr",
-        "brand": "BelOrta",
+        "sku": "100225252",
+        "name": "Bláber 500g",
+        "brand": "",
         "category": "Ávextir",
         "unit": "stk",
-        "priceBefore": 989,
-        "priceAfter": 998,
-        "percent": 0.91,
+        "priceBefore": 1479,
+        "priceAfter": 1498,
+        "percent": 1.28,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "01000672",
+        "name": "Sætar kartöflur",
+        "brand": "",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 322,
+        "priceAfter": 324,
+        "percent": 0.62,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100062051",
+        "name": "Pepsi max kippa 4x2L",
+        "brand": "Pepsi",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 1220,
+        "percent": 35.71,
+        "returned": true,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100270538",
+        "name": "Pepsi 4x2l upprunalega bragðið",
+        "brand": "Pepsi",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 1220,
+        "percent": 35.71,
+        "returned": true,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "100253494",
@@ -446,6 +474,18 @@
       }
     ],
     "topDecreases": [
+      {
+        "sku": "100253151",
+        "name": "Haribo top hatte",
+        "brand": "Haribo",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 309,
+        "priceAfter": 240,
+        "percent": -22.33,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
       {
         "sku": "100253789",
         "name": "Vatnsmelóna rauð",
@@ -495,6 +535,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "02201699",
+        "name": "Myllu vinar svamptertubotnar",
+        "brand": "Myllu",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 1170,
+        "priceAfter": 1070,
+        "percent": -8.55,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100255051",
         "name": "BelOrta rifsber 125g",
         "brand": "BelOrta",
@@ -531,18 +583,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100201675",
-        "name": "Grön Balance haframjöl fínt",
-        "brand": "Grön Balance",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 380,
-        "priceAfter": 372,
-        "percent": -2.11,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100186586",
         "name": "First Price tartalettur",
         "brand": "First Price",
@@ -551,6 +591,30 @@
         "priceBefore": 254,
         "priceAfter": 250,
         "percent": -1.57,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "05007014",
+        "name": "Malaco Smurf strumpanammi 3pk",
+        "brand": "Malaco",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 379,
+        "priceAfter": 376,
+        "percent": -0.79,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100269486",
+        "name": "Linda Ben smákökudeig sykurpúða",
+        "brand": "Linda Ben",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 1455,
+        "priceAfter": 1445,
+        "percent": -0.69,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -577,47 +641,9 @@
         "percent": -0.44,
         "allTimeLow": false,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100260159",
-        "name": "Náttúrulega Gott handgert eplagranóla",
-        "brand": "Náttúrulega Gott",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 1149,
-        "priceAfter": 1146,
-        "percent": -0.26,
-        "allTimeLow": true,
-        "allTimeHigh": false
       }
     ],
     "topIncreasesByAmount": [
-      {
-        "sku": "100225252",
-        "name": "Bláber 500g",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1390,
-        "priceAfter": 1498,
-        "percent": 7.77,
-        "amount": 108,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
-        "sku": "100260641",
-        "name": "Ideal Fruits bláber 500g",
-        "brand": "Ideal Fruits",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1498,
-        "priceAfter": 1598,
-        "percent": 6.68,
-        "amount": 100,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
       {
         "sku": "100253363",
         "name": "melóna græn",
@@ -710,6 +736,32 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100225252",
+        "name": "Bláber 500g",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 1479,
+        "priceAfter": 1498,
+        "percent": 1.28,
+        "amount": 19,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "02200075",
+        "name": "Myllu hvítt samlokubrauð heilt",
+        "brand": "Myllu",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 603,
+        "priceAfter": 619,
+        "percent": 2.65,
+        "amount": 16,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100253123",
         "name": "paprika orange",
         "brand": "",
@@ -762,19 +814,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100265534",
-        "name": "BelOrta jarðarber 250gr",
-        "brand": "BelOrta",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 989,
-        "priceAfter": 998,
-        "percent": 0.91,
-        "amount": 9,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100253541",
         "name": "tómatar í lausu",
         "brand": "",
@@ -784,6 +823,47 @@
         "priceAfter": 78,
         "percent": 4,
         "amount": 3,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "01000672",
+        "name": "Sætar kartöflur",
+        "brand": "",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 322,
+        "priceAfter": 324,
+        "percent": 0.62,
+        "amount": 2,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100062051",
+        "name": "Pepsi max kippa 4x2L",
+        "brand": "Pepsi",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 1220,
+        "percent": 35.71,
+        "returned": true,
+        "amount": 321,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100270538",
+        "name": "Pepsi 4x2l upprunalega bragðið",
+        "brand": "Pepsi",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 899,
+        "priceAfter": 1220,
+        "percent": 35.71,
+        "returned": true,
+        "amount": 321,
         "allTimeLow": false,
         "allTimeHigh": false
       },
@@ -832,6 +912,19 @@
     ],
     "topDecreasesByAmount": [
       {
+        "sku": "02201699",
+        "name": "Myllu vinar svamptertubotnar",
+        "brand": "Myllu",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 1170,
+        "priceAfter": 1070,
+        "percent": -8.55,
+        "amount": -100,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100253789",
         "name": "Vatnsmelóna rauð",
         "brand": "",
@@ -842,6 +935,19 @@
         "percent": -10.54,
         "amount": -100,
         "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100253151",
+        "name": "Haribo top hatte",
+        "brand": "Haribo",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 309,
+        "priceAfter": 240,
+        "percent": -22.33,
+        "amount": -69,
+        "allTimeLow": true,
         "allTimeHigh": false
       },
       {
@@ -897,6 +1003,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100269486",
+        "name": "Linda Ben smákökudeig sykurpúða",
+        "brand": "Linda Ben",
+        "category": "Jólin",
+        "unit": "stk",
+        "priceBefore": 1455,
+        "priceAfter": 1445,
+        "percent": -0.69,
+        "amount": -10,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100253544",
         "name": "iceberg - jöklasalat",
         "brand": "",
@@ -923,19 +1042,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100201675",
-        "name": "Grön Balance haframjöl fínt",
-        "brand": "Grön Balance",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 380,
-        "priceAfter": 372,
-        "percent": -2.11,
-        "amount": -8,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100186586",
         "name": "First Price tartalettur",
         "brand": "First Price",
@@ -945,19 +1051,6 @@
         "priceAfter": 250,
         "percent": -1.57,
         "amount": -4,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100260159",
-        "name": "Náttúrulega Gott handgert eplagranóla",
-        "brand": "Náttúrulega Gott",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 1149,
-        "priceAfter": 1146,
-        "percent": -0.26,
-        "amount": -3,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -972,6 +1065,19 @@
         "percent": -0.68,
         "amount": -3,
         "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "05007014",
+        "name": "Malaco Smurf strumpanammi 3pk",
+        "brand": "Malaco",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 379,
+        "priceAfter": 376,
+        "percent": -0.79,
+        "amount": -3,
+        "allTimeLow": true,
         "allTimeHigh": false
       },
       {
@@ -990,14 +1096,14 @@
     ]
   },
   "monthly": {
-    "comparedTo": "2026-11-27",
-    "changedCount": 228,
-    "increasedCount": 93,
-    "returnedCount": 13,
-    "decreasedCount": 135,
-    "comparableCount": 8348,
-    "avgPercentChange": 0.02,
-    "avgPercentChangeProjected": 0.02,
+    "comparedTo": "2026-11-28",
+    "changedCount": 232,
+    "increasedCount": 95,
+    "returnedCount": 11,
+    "decreasedCount": 137,
+    "comparableCount": 8345,
+    "avgPercentChange": 0.03,
+    "avgPercentChangeProjected": 0.03,
     "isPartialPeriod": false,
     "actualDays": 32,
     "topIncreases": [
@@ -1530,6 +1636,18 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100269221",
+        "name": "Göteborgs utvalda súrdeigskex",
+        "brand": "Göteborgs",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 205,
+        "priceAfter": 220,
+        "percent": 7.32,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
         "sku": "100243157",
         "name": "Amino Energy blue lemonade",
         "brand": "Amino Energy",
@@ -1588,18 +1706,6 @@
         "percent": 6.25,
         "allTimeLow": false,
         "allTimeHigh": true
-      },
-      {
-        "sku": "100227575",
-        "name": "Bob's Hindber  250g",
-        "brand": "Bob's",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1179,
-        "priceAfter": 1249,
-        "percent": 5.94,
-        "allTimeLow": false,
-        "allTimeHigh": true
       }
     ],
     "topDecreases": [
@@ -1613,30 +1719,6 @@
         "priceAfter": 649,
         "percent": -27.81,
         "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100062051",
-        "name": "Pepsi max kippa 4x2L",
-        "brand": "Pepsi",
-        "category": "Drykkir",
-        "unit": "stk",
-        "priceBefore": 1220,
-        "priceAfter": 899,
-        "percent": -26.31,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100270538",
-        "name": "Pepsi 4x2l upprunalega bragðið",
-        "brand": "Pepsi",
-        "category": "Drykkir",
-        "unit": "stk",
-        "priceBefore": 1220,
-        "priceAfter": 899,
-        "percent": -26.31,
-        "allTimeLow": true,
         "allTimeHigh": false
       },
       {
@@ -1660,6 +1742,18 @@
         "priceBefore": 110,
         "priceAfter": 85,
         "percent": -22.73,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100253151",
+        "name": "Haribo top hatte",
+        "brand": "Haribo",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 309,
+        "priceAfter": 240,
+        "percent": -22.33,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -1936,6 +2030,18 @@
         "priceBefore": 5499,
         "priceAfter": 4999,
         "percent": -9.09,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "02201699",
+        "name": "Myllu vinar svamptertubotnar",
+        "brand": "Myllu",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 1170,
+        "priceAfter": 1070,
+        "percent": -8.55,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -2949,32 +3055,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100062051",
-        "name": "Pepsi max kippa 4x2L",
-        "brand": "Pepsi",
-        "category": "Drykkir",
-        "unit": "stk",
-        "priceBefore": 1220,
-        "priceAfter": 899,
-        "percent": -26.31,
-        "amount": -321,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100270538",
-        "name": "Pepsi 4x2l upprunalega bragðið",
-        "brand": "Pepsi",
-        "category": "Drykkir",
-        "unit": "stk",
-        "priceBefore": 1220,
-        "priceAfter": 899,
-        "percent": -26.31,
-        "amount": -321,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100271790",
         "name": "CP aromatic crispy duck kit",
         "brand": "CP",
@@ -3118,6 +3198,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "02201699",
+        "name": "Myllu vinar svamptertubotnar",
+        "brand": "Myllu",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 1170,
+        "priceAfter": 1070,
+        "percent": -8.55,
+        "amount": -100,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100234453",
         "name": "Paprika Palermo",
         "brand": "",
@@ -3180,6 +3273,19 @@
         "percent": -5.22,
         "amount": -77,
         "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100253151",
+        "name": "Haribo top hatte",
+        "brand": "Haribo",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 309,
+        "priceAfter": 240,
+        "percent": -22.33,
+        "amount": -69,
+        "allTimeLow": true,
         "allTimeHigh": false
       },
       {
@@ -3511,10 +3617,10 @@
   },
   "monthToDate": {
     "comparedTo": "2026-12-02",
-    "changedCount": 224,
-    "increasedCount": 93,
+    "changedCount": 228,
+    "increasedCount": 95,
     "returnedCount": 14,
-    "decreasedCount": 131,
+    "decreasedCount": 133,
     "avgPercentChange": 0.02,
     "topIncreases": [
       {
@@ -4132,30 +4238,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100062051",
-        "name": "Pepsi max kippa 4x2L",
-        "brand": "Pepsi",
-        "category": "Drykkir",
-        "unit": "stk",
-        "priceBefore": 1220,
-        "priceAfter": 899,
-        "percent": -26.31,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100270538",
-        "name": "Pepsi 4x2l upprunalega bragðið",
-        "brand": "Pepsi",
-        "category": "Drykkir",
-        "unit": "stk",
-        "priceBefore": 1220,
-        "priceAfter": 899,
-        "percent": -26.31,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100182775",
         "name": "First Price álpappír 2x20 m",
         "brand": "First Price",
@@ -4176,6 +4258,18 @@
         "priceBefore": 110,
         "priceAfter": 85,
         "percent": -22.73,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100253151",
+        "name": "Haribo top hatte",
+        "brand": "Haribo",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 309,
+        "priceAfter": 240,
+        "percent": -22.33,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -4464,6 +4558,18 @@
         "priceBefore": 5499,
         "priceAfter": 4999,
         "percent": -9.09,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "02201699",
+        "name": "Myllu vinar svamptertubotnar",
+        "brand": "Myllu",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 1170,
+        "priceAfter": 1070,
+        "percent": -8.55,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -5478,32 +5584,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100062051",
-        "name": "Pepsi max kippa 4x2L",
-        "brand": "Pepsi",
-        "category": "Drykkir",
-        "unit": "stk",
-        "priceBefore": 1220,
-        "priceAfter": 899,
-        "percent": -26.31,
-        "amount": -321,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100270538",
-        "name": "Pepsi 4x2l upprunalega bragðið",
-        "brand": "Pepsi",
-        "category": "Drykkir",
-        "unit": "stk",
-        "priceBefore": 1220,
-        "priceAfter": 899,
-        "percent": -26.31,
-        "amount": -321,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100271790",
         "name": "CP aromatic crispy duck kit",
         "brand": "CP",
@@ -5686,6 +5766,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "02201699",
+        "name": "Myllu vinar svamptertubotnar",
+        "brand": "Myllu",
+        "category": "Brauð, kökur og kex",
+        "unit": "stk",
+        "priceBefore": 1170,
+        "priceAfter": 1070,
+        "percent": -8.55,
+        "amount": -100,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100234453",
         "name": "Paprika Palermo",
         "brand": "",
@@ -5722,6 +5815,19 @@
         "percent": -5.22,
         "amount": -77,
         "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100253151",
+        "name": "Haribo top hatte",
+        "brand": "Haribo",
+        "category": "Laugardags",
+        "unit": "stk",
+        "priceBefore": 309,
+        "priceAfter": 240,
+        "percent": -22.33,
+        "amount": -69,
+        "allTimeLow": true,
         "allTimeHigh": false
       },
       {
@@ -7992,7 +8098,7 @@
       "brand": "BelOrta",
       "category": "Ávextir",
       "changes": 4,
-      "days": 16,
+      "days": 17,
       "lastPrice": 998
     },
     {
@@ -8001,7 +8107,7 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 24,
-      "days": 155,
+      "days": 156,
       "lastPrice": 228
     },
     {
@@ -8010,8 +8116,17 @@
       "brand": "Ódýrt",
       "category": "Jólin",
       "changes": 3,
-      "days": 29,
+      "days": 30,
       "lastPrice": 8908
+    },
+    {
+      "sku": "100253122",
+      "name": "paprika rauð",
+      "brand": "",
+      "category": "Grænmeti",
+      "changes": 15,
+      "days": 152,
+      "lastPrice": 219
     },
     {
       "sku": "100004511",
@@ -8021,15 +8136,6 @@
       "changes": 3,
       "days": 31,
       "lastPrice": 265
-    },
-    {
-      "sku": "100253122",
-      "name": "paprika rauð",
-      "brand": "",
-      "category": "Grænmeti",
-      "changes": 14,
-      "days": 151,
-      "lastPrice": 209
     }
   ],
   "shrinkflationAlerts": []
