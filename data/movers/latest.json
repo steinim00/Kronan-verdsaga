@@ -1,230 +1,101 @@
 {
-  "date": "2026-12-30",
-  "comparedTo": "2026-12-29",
-  "productCount": 8761,
-  "changedCount": 8,
-  "increasedCount": 4,
-  "returnedCount": 2,
-  "decreasedCount": 4,
+  "date": "2026-12-31",
+  "comparedTo": "2026-12-30",
+  "productCount": 8760,
+  "changedCount": 3,
+  "increasedCount": 1,
+  "returnedCount": 0,
+  "decreasedCount": 2,
   "avgPercentChange": 0,
   "topIncreases": [
     {
-      "sku": "02200075",
-      "name": "Myllu hvítt samlokubrauð heilt",
-      "brand": "Myllu",
-      "category": "Brauð, kökur og kex",
-      "unit": "stk",
-      "priceBefore": 603,
-      "priceAfter": 619,
-      "percent": 2.65,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "01000672",
-      "name": "Sætar kartöflur",
-      "brand": "",
-      "category": "Grænmeti",
-      "unit": "stk",
-      "priceBefore": 322,
-      "priceAfter": 324,
-      "percent": 0.62,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100062051",
-      "name": "Pepsi max kippa 4x2L",
-      "brand": "Pepsi",
+      "sku": "100259237",
+      "name": "Schweppes tonic 1L",
+      "brand": "Schweppes",
       "category": "Drykkir",
       "unit": "stk",
-      "priceBefore": 899,
-      "priceAfter": 1220,
-      "percent": 35.71,
-      "returned": true,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100270538",
-      "name": "Pepsi 4x2l upprunalega bragðið",
-      "brand": "Pepsi",
-      "category": "Drykkir",
-      "unit": "stk",
-      "priceBefore": 899,
-      "priceAfter": 1220,
-      "percent": 35.71,
-      "returned": true,
+      "priceBefore": 270,
+      "priceAfter": 295,
+      "percent": 9.26,
       "allTimeLow": false,
       "allTimeHigh": false
     }
   ],
   "topDecreases": [
     {
-      "sku": "100253151",
-      "name": "Haribo top hatte",
-      "brand": "Haribo",
-      "category": "Laugardags",
+      "sku": "100268419",
+      "name": "Dr Pepper dós zero",
+      "brand": "Dr Pepper",
+      "category": "Drykkir",
       "unit": "stk",
-      "priceBefore": 309,
-      "priceAfter": 240,
-      "percent": -22.33,
+      "priceBefore": 199,
+      "priceAfter": 159,
+      "percent": -20.1,
       "allTimeLow": true,
       "allTimeHigh": false
     },
     {
-      "sku": "02201699",
-      "name": "Myllu vinar svamptertubotnar",
-      "brand": "Myllu",
-      "category": "Brauð, kökur og kex",
+      "sku": "100265629",
+      "name": "Kylie Minogue sparkling white 0%",
+      "brand": "Kylie Minogue",
+      "category": "Drykkir",
       "unit": "stk",
-      "priceBefore": 1170,
-      "priceAfter": 1070,
-      "percent": -8.55,
-      "allTimeLow": true,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "05007014",
-      "name": "Malaco Smurf strumpanammi 3pk",
-      "brand": "Malaco",
-      "category": "Laugardags",
-      "unit": "stk",
-      "priceBefore": 379,
-      "priceAfter": 376,
-      "percent": -0.79,
-      "allTimeLow": true,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100269486",
-      "name": "Linda Ben smákökudeig sykurpúða",
-      "brand": "Linda Ben",
-      "category": "Jólin",
-      "unit": "stk",
-      "priceBefore": 1455,
-      "priceAfter": 1445,
-      "percent": -0.69,
+      "priceBefore": 1529,
+      "priceAfter": 1499,
+      "percent": -1.96,
       "allTimeLow": true,
       "allTimeHigh": false
     }
   ],
   "topIncreasesByAmount": [
     {
-      "sku": "02200075",
-      "name": "Myllu hvítt samlokubrauð heilt",
-      "brand": "Myllu",
-      "category": "Brauð, kökur og kex",
-      "unit": "stk",
-      "priceBefore": 603,
-      "priceAfter": 619,
-      "percent": 2.65,
-      "amount": 16,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "01000672",
-      "name": "Sætar kartöflur",
-      "brand": "",
-      "category": "Grænmeti",
-      "unit": "stk",
-      "priceBefore": 322,
-      "priceAfter": 324,
-      "percent": 0.62,
-      "amount": 2,
-      "allTimeLow": false,
-      "allTimeHigh": true
-    },
-    {
-      "sku": "100062051",
-      "name": "Pepsi max kippa 4x2L",
-      "brand": "Pepsi",
+      "sku": "100259237",
+      "name": "Schweppes tonic 1L",
+      "brand": "Schweppes",
       "category": "Drykkir",
       "unit": "stk",
-      "priceBefore": 899,
-      "priceAfter": 1220,
-      "percent": 35.71,
-      "returned": true,
-      "amount": 321,
-      "allTimeLow": false,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100270538",
-      "name": "Pepsi 4x2l upprunalega bragðið",
-      "brand": "Pepsi",
-      "category": "Drykkir",
-      "unit": "stk",
-      "priceBefore": 899,
-      "priceAfter": 1220,
-      "percent": 35.71,
-      "returned": true,
-      "amount": 321,
+      "priceBefore": 270,
+      "priceAfter": 295,
+      "percent": 9.26,
+      "amount": 25,
       "allTimeLow": false,
       "allTimeHigh": false
     }
   ],
   "topDecreasesByAmount": [
     {
-      "sku": "02201699",
-      "name": "Myllu vinar svamptertubotnar",
-      "brand": "Myllu",
-      "category": "Brauð, kökur og kex",
+      "sku": "100268419",
+      "name": "Dr Pepper dós zero",
+      "brand": "Dr Pepper",
+      "category": "Drykkir",
       "unit": "stk",
-      "priceBefore": 1170,
-      "priceAfter": 1070,
-      "percent": -8.55,
-      "amount": -100,
+      "priceBefore": 199,
+      "priceAfter": 159,
+      "percent": -20.1,
+      "amount": -40,
       "allTimeLow": true,
       "allTimeHigh": false
     },
     {
-      "sku": "100253151",
-      "name": "Haribo top hatte",
-      "brand": "Haribo",
-      "category": "Laugardags",
+      "sku": "100265629",
+      "name": "Kylie Minogue sparkling white 0%",
+      "brand": "Kylie Minogue",
+      "category": "Drykkir",
       "unit": "stk",
-      "priceBefore": 309,
-      "priceAfter": 240,
-      "percent": -22.33,
-      "amount": -69,
-      "allTimeLow": true,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "100269486",
-      "name": "Linda Ben smákökudeig sykurpúða",
-      "brand": "Linda Ben",
-      "category": "Jólin",
-      "unit": "stk",
-      "priceBefore": 1455,
-      "priceAfter": 1445,
-      "percent": -0.69,
-      "amount": -10,
-      "allTimeLow": true,
-      "allTimeHigh": false
-    },
-    {
-      "sku": "05007014",
-      "name": "Malaco Smurf strumpanammi 3pk",
-      "brand": "Malaco",
-      "category": "Laugardags",
-      "unit": "stk",
-      "priceBefore": 379,
-      "priceAfter": 376,
-      "percent": -0.79,
-      "amount": -3,
+      "priceBefore": 1529,
+      "priceAfter": 1499,
+      "percent": -1.96,
+      "amount": -30,
       "allTimeLow": true,
       "allTimeHigh": false
     }
   ],
   "weekly": {
-    "comparedTo": "2026-12-23",
-    "changedCount": 34,
-    "increasedCount": 20,
+    "comparedTo": "2026-12-24",
+    "changedCount": 37,
+    "increasedCount": 21,
     "returnedCount": 5,
-    "decreasedCount": 14,
+    "decreasedCount": 16,
     "avgPercentChange": 0.01,
     "topIncreases": [
       {
@@ -272,6 +143,18 @@
         "priceBefore": 849,
         "priceAfter": 939,
         "percent": 10.6,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100259237",
+        "name": "Schweppes tonic 1L",
+        "brand": "Schweppes",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 270,
+        "priceAfter": 295,
+        "percent": 9.26,
         "allTimeLow": false,
         "allTimeHigh": false
       },
@@ -487,6 +370,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100268419",
+        "name": "Dr Pepper dós zero",
+        "brand": "Dr Pepper",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 199,
+        "priceAfter": 159,
+        "percent": -20.1,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100253789",
         "name": "Vatnsmelóna rauð",
         "brand": "",
@@ -580,6 +475,18 @@
         "priceAfter": 389,
         "percent": -2.26,
         "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100265629",
+        "name": "Kylie Minogue sparkling white 0%",
+        "brand": "Kylie Minogue",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 1529,
+        "priceAfter": 1499,
+        "percent": -1.96,
+        "allTimeLow": true,
         "allTimeHigh": false
       },
       {
@@ -719,6 +626,19 @@
         "priceAfter": 265,
         "percent": 15.72,
         "amount": 36,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100259237",
+        "name": "Schweppes tonic 1L",
+        "brand": "Schweppes",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 270,
+        "priceAfter": 295,
+        "percent": 9.26,
+        "amount": 25,
         "allTimeLow": false,
         "allTimeHigh": false
       },
@@ -977,6 +897,32 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100268419",
+        "name": "Dr Pepper dós zero",
+        "brand": "Dr Pepper",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 199,
+        "priceAfter": 159,
+        "percent": -20.1,
+        "amount": -40,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100265629",
+        "name": "Kylie Minogue sparkling white 0%",
+        "brand": "Kylie Minogue",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 1529,
+        "priceAfter": 1499,
+        "percent": -1.96,
+        "amount": -30,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100212098",
         "name": "Haribo gúmmíbangsar",
         "brand": "Haribo",
@@ -1096,14 +1042,14 @@
     ]
   },
   "monthly": {
-    "comparedTo": "2026-11-28",
-    "changedCount": 232,
+    "comparedTo": "2026-11-29",
+    "changedCount": 241,
     "increasedCount": 95,
     "returnedCount": 11,
-    "decreasedCount": 137,
-    "comparableCount": 8345,
-    "avgPercentChange": 0.03,
-    "avgPercentChangeProjected": 0.03,
+    "decreasedCount": 146,
+    "comparableCount": 8475,
+    "avgPercentChange": 0.02,
+    "avgPercentChangeProjected": 0.02,
     "isPartialPeriod": false,
     "actualDays": 32,
     "topIncreases": [
@@ -1420,18 +1366,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100268161",
-        "name": "Arnott's tim tam glútenlaust",
-        "brand": "Arnott's",
-        "category": "Brauð, kökur og kex",
-        "unit": "stk",
-        "priceBefore": 499,
-        "priceAfter": 549,
-        "percent": 10.02,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100262225",
         "name": "High5 steinefnatöflur jarðarberja & kiwi",
         "brand": "High5",
@@ -1490,6 +1424,18 @@
         "percent": 9.34,
         "allTimeLow": false,
         "allTimeHigh": true
+      },
+      {
+        "sku": "100259237",
+        "name": "Schweppes tonic 1L",
+        "brand": "Schweppes",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 270,
+        "priceAfter": 295,
+        "percent": 9.26,
+        "allTimeLow": false,
+        "allTimeHigh": false
       },
       {
         "sku": "01000593",
@@ -1710,6 +1656,18 @@
     ],
     "topDecreases": [
       {
+        "sku": "100270911",
+        "name": "Jólin jólatré 30cm",
+        "brand": "Jólin",
+        "category": "Óskilgreint",
+        "unit": "stk",
+        "priceBefore": 499,
+        "priceAfter": 299,
+        "percent": -40.08,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100267738",
         "name": "Dava fersk egg 10stk",
         "brand": "Dava",
@@ -1778,6 +1736,18 @@
         "priceBefore": 509,
         "priceAfter": 399,
         "percent": -21.61,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100268419",
+        "name": "Dr Pepper dós zero",
+        "brand": "Dr Pepper",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 199,
+        "priceAfter": 159,
+        "percent": -20.1,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -1886,6 +1856,18 @@
         "priceBefore": 5186,
         "priceAfter": 4595,
         "percent": -11.4,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100233450",
+        "name": "Móðir náttúra hátíðarhnetusteik",
+        "brand": "Móðir náttúra",
+        "category": "Vegan",
+        "unit": "stk",
+        "priceBefore": 3699,
+        "priceAfter": 3290,
+        "percent": -11.06,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -2094,6 +2076,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100265421",
+        "name": "Matfugl veislufugl með fyllingu",
+        "brand": "Matfugl",
+        "category": "Frystivara",
+        "unit": "KG",
+        "priceBefore": 1699,
+        "priceAfter": 1580,
+        "percent": -7,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100271790",
         "name": "CP aromatic crispy duck kit",
         "brand": "CP",
@@ -2258,54 +2252,6 @@
         "priceBefore": 264,
         "priceAfter": 250,
         "percent": -5.3,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "00900370",
-        "name": "Rauð vínber",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 1476,
-        "priceAfter": 1399,
-        "percent": -5.22,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100264649",
-        "name": "Betty Crocker sugar free choco cake",
-        "brand": "Betty Crocker",
-        "category": "Bakstur",
-        "unit": "stk",
-        "priceBefore": 575,
-        "priceAfter": 545,
-        "percent": -5.22,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100236731",
-        "name": "Hellmann's létt majónes",
-        "brand": "Hellmann's",
-        "category": "Mjólkurvörur og egg",
-        "unit": "stk",
-        "priceBefore": 589,
-        "priceAfter": 559,
-        "percent": -5.09,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "04100267",
-        "name": "Pickwick te sítrónu",
-        "brand": "Pickwick",
-        "category": "Heitir drykkir",
-        "unit": "stk",
-        "priceBefore": 399,
-        "priceAfter": 379,
-        "percent": -5.01,
         "allTimeLow": true,
         "allTimeHigh": false
       }
@@ -2806,19 +2752,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100268161",
-        "name": "Arnott's tim tam glútenlaust",
-        "brand": "Arnott's",
-        "category": "Brauð, kökur og kex",
-        "unit": "stk",
-        "priceBefore": 499,
-        "priceAfter": 549,
-        "percent": 10.02,
-        "amount": 50,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100249662",
         "name": "Taylor & Colledge vanilludropar lífrænir",
         "brand": "Taylor & Colledge",
@@ -2960,6 +2893,19 @@
         "amount": 40,
         "allTimeLow": false,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100262495",
+        "name": "General Mills honey nut cheerios 725gr",
+        "brand": "General Mills",
+        "category": "Morgunmatur og heilsubót",
+        "unit": "stk",
+        "priceBefore": 1030,
+        "priceAfter": 1070,
+        "percent": 3.88,
+        "amount": 40,
+        "allTimeLow": false,
+        "allTimeHigh": false
       }
     ],
     "topDecreasesByAmount": [
@@ -3025,6 +2971,19 @@
         "priceAfter": 4999,
         "percent": -9.09,
         "amount": -500,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100233450",
+        "name": "Móðir náttúra hátíðarhnetusteik",
+        "brand": "Móðir náttúra",
+        "category": "Vegan",
+        "unit": "stk",
+        "priceBefore": 3699,
+        "priceAfter": 3290,
+        "percent": -11.06,
+        "amount": -409,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -3120,6 +3079,32 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100269865",
+        "name": "Ódýrt hangilæri úrbeinað",
+        "brand": "Ódýrt",
+        "category": "Jólin",
+        "unit": "KG",
+        "priceBefore": 5599,
+        "priceAfter": 5399,
+        "percent": -3.57,
+        "amount": -200,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100270911",
+        "name": "Jólin jólatré 30cm",
+        "brand": "Jólin",
+        "category": "Óskilgreint",
+        "unit": "stk",
+        "priceBefore": 499,
+        "priceAfter": 299,
+        "percent": -40.08,
+        "amount": -200,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100271007",
         "name": "Bloom greens berry",
         "brand": "Bloom",
@@ -3142,6 +3127,19 @@
         "priceAfter": 421,
         "percent": -24.69,
         "amount": -138,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100265421",
+        "name": "Matfugl veislufugl með fyllingu",
+        "brand": "Matfugl",
+        "category": "Frystivara",
+        "unit": "KG",
+        "priceBefore": 1699,
+        "priceAfter": 1580,
+        "percent": -7,
+        "amount": -119,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -3181,6 +3179,32 @@
         "priceAfter": 480,
         "percent": -17.95,
         "amount": -105,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100269864",
+        "name": "Ódýrt hangiframpartur úrbeinaður",
+        "brand": "Ódýrt",
+        "category": "Jólin",
+        "unit": "KG",
+        "priceBefore": 4399,
+        "priceAfter": 4299,
+        "percent": -2.27,
+        "amount": -100,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100249289",
+        "name": "Nóatúns hamborgarhryggur",
+        "brand": "Nóatúns",
+        "category": "Kjöt",
+        "unit": "KG",
+        "priceBefore": 2899,
+        "priceAfter": 2799,
+        "percent": -3.45,
+        "amount": -100,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -3445,6 +3469,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100268419",
+        "name": "Dr Pepper dós zero",
+        "brand": "Dr Pepper",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 199,
+        "priceAfter": 159,
+        "percent": -20.1,
+        "amount": -40,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100274625",
         "name": "Circolo jólastjarna",
         "brand": "Circolo",
@@ -3497,6 +3534,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100265629",
+        "name": "Kylie Minogue sparkling white 0%",
+        "brand": "Kylie Minogue",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 1529,
+        "priceAfter": 1499,
+        "percent": -1.96,
+        "amount": -30,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100236731",
         "name": "Hellmann's létt majónes",
         "brand": "Hellmann's",
@@ -3508,119 +3558,15 @@
         "amount": -30,
         "allTimeLow": true,
         "allTimeHigh": false
-      },
-      {
-        "sku": "100264649",
-        "name": "Betty Crocker sugar free choco cake",
-        "brand": "Betty Crocker",
-        "category": "Bakstur",
-        "unit": "stk",
-        "priceBefore": 575,
-        "priceAfter": 545,
-        "percent": -5.22,
-        "amount": -30,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100263523",
-        "name": "bowl & basket macaroni&cheese shells",
-        "brand": "bowl & basket",
-        "category": "Eldamennskan",
-        "unit": "stk",
-        "priceBefore": 299,
-        "priceAfter": 269,
-        "percent": -10.03,
-        "amount": -30,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100270186",
-        "name": "Ódýrt lárpera frosin",
-        "brand": "Ódýrt",
-        "category": "Frystivara",
-        "unit": "stk",
-        "priceBefore": 699,
-        "priceAfter": 670,
-        "percent": -4.15,
-        "amount": -29,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100162972",
-        "name": "Tasty kalkúnakraftur",
-        "brand": "Tasty",
-        "category": "Eldamennskan",
-        "unit": "stk",
-        "priceBefore": 519,
-        "priceAfter": 490,
-        "percent": -5.59,
-        "amount": -29,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100253802",
-        "name": "Butternut grasker",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 478,
-        "priceAfter": 449,
-        "percent": -6.07,
-        "amount": -29,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100269852",
-        "name": "Fun Light þykkni frosty cola",
-        "brand": "Fun Light",
-        "category": "Drykkir",
-        "unit": "stk",
-        "priceBefore": 399,
-        "priceAfter": 370,
-        "percent": -7.27,
-        "amount": -29,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100212098",
-        "name": "Haribo gúmmíbangsar",
-        "brand": "Haribo",
-        "category": "Laugardags",
-        "unit": "stk",
-        "priceBefore": 309,
-        "priceAfter": 280,
-        "percent": -9.39,
-        "amount": -29,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100217666",
-        "name": "Haribo Click Mix",
-        "brand": "Haribo",
-        "category": "Laugardags",
-        "unit": "stk",
-        "priceBefore": 309,
-        "priceAfter": 280,
-        "percent": -9.39,
-        "amount": -29,
-        "allTimeLow": true,
-        "allTimeHigh": false
       }
     ]
   },
   "monthToDate": {
     "comparedTo": "2026-12-02",
-    "changedCount": 228,
-    "increasedCount": 95,
+    "changedCount": 231,
+    "increasedCount": 96,
     "returnedCount": 14,
-    "decreasedCount": 133,
+    "decreasedCount": 135,
     "avgPercentChange": 0.02,
     "topIncreases": [
       {
@@ -3996,6 +3942,18 @@
         "allTimeHigh": true
       },
       {
+        "sku": "100259237",
+        "name": "Schweppes tonic 1L",
+        "brand": "Schweppes",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 270,
+        "priceAfter": 295,
+        "percent": 9.26,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
         "sku": "01000593",
         "name": "Blaðlaukur",
         "brand": "",
@@ -4210,18 +4168,6 @@
         "percent": 5.94,
         "allTimeLow": false,
         "allTimeHigh": true
-      },
-      {
-        "sku": "100272251",
-        "name": "Neutral þvottaduft storvask",
-        "brand": "Neutral",
-        "category": "Heimilið",
-        "unit": "stk",
-        "priceBefore": 850,
-        "priceAfter": 899,
-        "percent": 5.76,
-        "allTimeLow": false,
-        "allTimeHigh": true
       }
     ],
     "topDecreases": [
@@ -4294,6 +4240,18 @@
         "priceBefore": 509,
         "priceAfter": 399,
         "percent": -21.61,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100268419",
+        "name": "Dr Pepper dós zero",
+        "brand": "Dr Pepper",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 199,
+        "priceAfter": 159,
+        "percent": -20.1,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -4810,18 +4768,6 @@
         "priceBefore": 575,
         "priceAfter": 545,
         "percent": -5.22,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100236731",
-        "name": "Hellmann's létt majónes",
-        "brand": "Hellmann's",
-        "category": "Mjólkurvörur og egg",
-        "unit": "stk",
-        "priceBefore": 589,
-        "priceAfter": 559,
-        "percent": -5.09,
         "allTimeLow": true,
         "allTimeHigh": false
       }
@@ -5974,6 +5920,19 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100268419",
+        "name": "Dr Pepper dós zero",
+        "brand": "Dr Pepper",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 199,
+        "priceAfter": 159,
+        "percent": -20.1,
+        "amount": -40,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100274625",
         "name": "Circolo jólastjarna",
         "brand": "Circolo",
@@ -6022,6 +5981,19 @@
         "priceAfter": 2599,
         "percent": -1.18,
         "amount": -31,
+        "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100265629",
+        "name": "Kylie Minogue sparkling white 0%",
+        "brand": "Kylie Minogue",
+        "category": "Drykkir",
+        "unit": "stk",
+        "priceBefore": 1529,
+        "priceAfter": 1499,
+        "percent": -1.96,
+        "amount": -30,
         "allTimeLow": true,
         "allTimeHigh": false
       },
@@ -6101,32 +6073,6 @@
         "percent": -6.07,
         "amount": -29,
         "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100269852",
-        "name": "Fun Light þykkni frosty cola",
-        "brand": "Fun Light",
-        "category": "Drykkir",
-        "unit": "stk",
-        "priceBefore": 399,
-        "priceAfter": 370,
-        "percent": -7.27,
-        "amount": -29,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100212098",
-        "name": "Haribo gúmmíbangsar",
-        "brand": "Haribo",
-        "category": "Laugardags",
-        "unit": "stk",
-        "priceBefore": 309,
-        "priceAfter": 280,
-        "percent": -9.39,
-        "amount": -29,
-        "allTimeLow": true,
         "allTimeHigh": false
       }
     ]
@@ -8098,7 +8044,7 @@
       "brand": "BelOrta",
       "category": "Ávextir",
       "changes": 4,
-      "days": 17,
+      "days": 18,
       "lastPrice": 998
     },
     {
@@ -8107,17 +8053,8 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 24,
-      "days": 156,
+      "days": 157,
       "lastPrice": 228
-    },
-    {
-      "sku": "100269865",
-      "name": "Ódýrt hangilæri úrbeinað",
-      "brand": "Ódýrt",
-      "category": "Jólin",
-      "changes": 3,
-      "days": 30,
-      "lastPrice": 8908
     },
     {
       "sku": "100253122",
@@ -8125,7 +8062,7 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 15,
-      "days": 152,
+      "days": 153,
       "lastPrice": 219
     },
     {
@@ -8136,6 +8073,15 @@
       "changes": 3,
       "days": 31,
       "lastPrice": 265
+    },
+    {
+      "sku": "100269865",
+      "name": "Ódýrt hangilæri úrbeinað",
+      "brand": "Ódýrt",
+      "category": "Jólin",
+      "changes": 3,
+      "days": 31,
+      "lastPrice": 8908
     }
   ],
   "shrinkflationAlerts": []
