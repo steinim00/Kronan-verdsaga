@@ -60,7 +60,7 @@ const T = [
   // vara
   ["Hlekkur afritaður ✓", "Link copied ✓"], ["Afritaðu hlekkinn:", "Copy the link:"], ["Þessi vara fannst ekki.", "This product was not found."], ['"Vara "', '"Product "', 0], ['`Vara ${', '`Product ${', 0], ["Ekkert fannst", "No results"],
   ['label: "Allt"', 'label: "All"'], ["1 mán", "1 mo"], ["Ekki næg gögn fyrir línurit á þessu tímabili", "Not enough data for a chart in this period"],
-  ["23. sept.", "23 Sept"], ["31. des.", "31 Dec"],
+  ["23. sept.", "23 Sept"],
   ["Lægsta verð sem sést hefur", "Lowest price seen"], ["Hæsta verð sem sést hefur", "Highest price seen"],
   ["Var á frystu verði til", "Price was frozen until"], ["(rauðar línur)", "(red lines)"], ["Fryst verð hjá Krónunni (rauð lína:", "Price frozen by Krónan (red line:"],
   ["Skoða vöruna hjá Krónunni ↗", "View at Krónan ↗"], ["Deila vöru", "Share product"], ["★ Í eftirlæti — fjarlægja", "★ In favourites — remove"], ["☆ Bæta í eftirlæti", "☆ Add to favourites"],
@@ -84,10 +84,10 @@ const T = [
   // klukkutímar (falinn hluti)
   [/Engar klukkutíma-athuganir skráðar[^<]*/, "No hourly checks recorded yet."], ["Engar verðbreytingar skráðar ${fmtDateShort(latestDay)} ennþá.", "No price changes recorded on ${fmtDateShort(latestDay)} yet."], ["Verðbreytingar eftir klukkustund", "Price changes by hour"], [/Athugað á klukkutíma fresti[^<]*/, "Checked hourly.\n        "], ["· kl. ${", "· ${"],
   // fryst verð
-  ["`${label}: engin gögn`", "`${label}: no data`"], ['"31. desember"', '"31 December"'],
+  ["`${label}: engin gögn`", "`${label}: no data`"],
   [", en kílóverðið er óbreytt hjá ${", ", but the price per kg is unchanged for ${"], ['"þeim öllum"', '"all of them"'], ['kgSame + " þeirra"', 'kgSame + " of them"'],
   ["hafa hækkað frá ${since}", "have gone up since ${since}"], ["hafa lækkað frá ${since}", "have gone down since ${since}"], ['"standa í stað"', '"are unchanged"'],
-  ["Frystingunni lýkur 31. desember. Frá 1. janúar sýnir þessi síða hvaða vörur hækka eftir það.", "The freeze ends on 31 December. From 1 January this page shows which products go up afterwards."],
+  ["Frystingunni átti að ljúka 31. desember en Krónan hefur framlengt hana. Þegar henni lýkur sýnir þessi síða hvaða vörur hækka.", "The freeze was due to end on 31 December, but Krónan has extended it. Once it ends, this page shows which products go up."],
   ['return "engin gögn"', 'return "no data"'], ['return "óbreytt"', 'return "unchanged"'], ['" á miða"', '" on the label"'], ["<br>kílóverð óbreytt", "<br>price per kg unchanged"],
   ["Frá lokum frystingar (", "Since the freeze ended ("], ["Verð á miða frá ${base}", "Label price since ${base}"], ["Kílóverð frá ${base}", "Price per kg since ${base}"], ["Verð við frystingu hjá Krónunni (", "Krónan's price at the freeze ("],
   ["2 dögum fyrr, miði (", "2 days before, label ("], ["2 dögum fyrr, kílóverð", "2 days before, price per kg"], ["Hækkanir: ${", "Increases: ${"], ["Lækkanir: ${", "Decreases: ${"],
@@ -107,10 +107,11 @@ const T = [
   ["<span>úr ${fmtNum(it.priceBefore)} í ${", "<span>from ${fmtNum(it.priceBefore)} to ${"],
   ['"Kílóverðið hækkaði um"', '"Price per kilo went up"'], ['"Kílóverðið lækkaði um"', '"Price per kilo went down"'], ['"Hækkaði um"', '"Went up"'], ['"Lækkaði um"', '"Went down"'],
   ['${byKilo ? "Sama kílóverð" : "Sama verð"} frá ${', '${byKilo ? "Same price per kilo" : "Same price"} since ${'], ["}, var áður ${", "}, previously ${"],
-  ['["Fryst verð", "Vörurnar sem Krónan segir að haldi sama verði til og með 31. desember 2026, bornar saman við raunverulegt verð."]', '["Frozen prices", "The products Krónan says will keep the same price until 31 December 2026, compared with their actual prices."]'],
+  ['["Fryst verð", "Vörurnar sem Krónan segir að haldi sama verði, bornar saman við raunverulegt verð."]', '["Frozen prices", "The products Krónan says will keep the same price, compared with their actual prices."]'],
+  ["Vörurnar sem Krónan segir að haldi sama verði að minnsta kosti til og með ${freezeEnd}, bornar saman við raunverulegt verð.", "The products Krónan says will keep the same price until at least ${freezeEnd}, compared with their actual prices."],
   ['["Ódýrast, dýrast og óstöðugast", "Vörurnar á endum verðbilsins og þær sem skipta oftast um verð."]', '["Cheapest, dearest and most volatile", "The products at each end of the price range, and those that change price most often."]'],
   ['["Hvaða vikudaga breytast verðin?", "Allar skráðar hækkanir og lækkanir, flokkaðar eftir vikudegi."]', '["Which weekdays do prices change?", "All recorded increases and decreases, by day of the week."]'],
-  ["Hvað gerðist eftir verðfrystinguna?", "What happened after the price freeze?"], ["Vörurnar sem Krónan sagði að héldu sama verði til og með 31. desember 2026, og hvað þær kosta núna.", "The products Krónan said would keep the same price until 31 December 2026, and what they cost now."],
+  ["Hvað gerðist eftir verðfrystinguna?", "What happened after the price freeze?"], ["Vörurnar sem Krónan sagði að héldu sama verði til og með ${freezeEnd}, og hvað þær kosta núna.", "The products Krónan said would keep the same price until ${freezeEnd}, and what they cost now."],
   // tölfræði
   [">Hækkanir</span>", ">Increases</span>"], [">Lækkanir</span>", ">Decreases</span>"],
   ['name.toLowerCase().replace(/dagur$/, "dögum")', 'dayName(name) + "s"'], ['"Nær engar" : "Fæstar"} hækkanir mælast á ${', '"Almost no" : "The fewest"} increases are recorded on ${'],

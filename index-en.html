@@ -51,6 +51,7 @@
       <button type="button" class="view-tab" data-view="extremes">Extremes</button>
       <button type="button" class="view-tab" data-view="stats">Statistics</button>
       <a class="view-tab" href="skrun/">Skrun</a>
+      <a class="view-tab" href="leikir/">Leikir</a>
     </nav></div>
     <div class="figs band only-overview"><div id="heroCounts"></div><div id="headerCpi"></div></div>
     <section class="hero band only-overview">
@@ -591,7 +592,7 @@
       const x = xFor(t).toFixed(1);
       return `
         <line x1="${x}" y1="${padT}" x2="${x}" y2="${h - padB}" stroke="var(--rule)" stroke-width="1" />
-        <text x="${x}" y="${h - padB + 17}" text-anchor="middle" font-size="13" fill="var(--ink-faint)">${label}</text>
+        <text x="${x}" y="${h - padB + 17}" text-anchor="${x > w - padR - 28 ? "end" : "middle"}" font-size="13" fill="var(--ink-faint)">${label}</text>
       `;
     }).join("");
 
@@ -795,7 +796,7 @@
     const frozenInfo = await loadFrozenSkus();
     const isFrozen = frozenInfo.skus.has(String(sku));
     const freezeMarker = isFrozen
-      ? [{ date: FREEZE_MARKER_DATE, label: "23 Sept" }, ...(frozenInfo.ended ? [{ date: frozenInfo.freezeEnd, label: "31 Dec" }] : [])]
+      ? [{ date: FREEZE_MARKER_DATE, label: "23 Sept" }, ...(frozenInfo.ended ? [{ date: frozenInfo.freezeEnd, label: fmtDateShort(frozenInfo.freezeEnd) }] : [])]
       : null;
 
     if (token !== modalToken) return;
@@ -806,7 +807,7 @@
       <div class="modal-badges">
         ${currentPrice != null && currentPrice === low ? '<span class="badge-tag">Lowest price seen</span>' : ""}
         ${currentPrice != null && currentPrice === high && low !== high ? '<span class="badge-tag">Highest price seen</span>' : ""}
-        ${isFrozen ? `<span class="badge-tag frost">${frozenInfo.ended ? "Price was frozen until 31 Dec (red lines)" : "Price frozen by Krónan (red line: 23 Sept)"}</span>` : ""}
+        ${isFrozen ? `<span class="badge-tag frost">${frozenInfo.ended ? `Price was frozen until ${fmtDateShort(frozenInfo.freezeEnd)} (red lines)` : "Price frozen by Krónan (red line: 23 Sept)"}</span>` : ""}
       </div>
       <a href="${kronanProductUrl(sku, name)}" target="_blank" rel="noopener" class="kronan-product-link">View at Krónan ↗</a>
       ${priceChartHtml()}
@@ -1249,7 +1250,7 @@
     const up = has.filter((p) => p[key].amount > 0);
     const down = has.filter((p) => p[key].amount < 0).length;
     const kgSame = frozenCache.ended ? 0 : up.filter((p) => p.chargedByWeight && p.kgSince && p.kgSince.amount === 0).length;
-    const since = frozenCache.ended ? "31 December" : fmtDateShort(frozenCache.baseDate || "2026-09-23");
+    const since = frozenCache.ended ? fmtDateShort(frozenCache.freezeEnd) : fmtDateShort(frozenCache.baseDate || "2026-09-23");
     const fig = (n, label) => `<div class="fig"><b>${fmtNum(n)}</b>${label}</div>`;
     const kgNote = !kgSame ? "" : `, but the price per kg is unchanged for ${kgSame === up.length ? "all of them" : kgSame + " of them"}`;
     return `<div class="totals">
@@ -1257,7 +1258,7 @@
         ${fig(down, `have gone down since ${since}`)}
         ${fig(has.length - up.length - down, "are unchanged")}
       </div>
-      ${frozenCache.ended ? "" : '<p class="range-note">The freeze ends on 31 December. From 1 January this page shows which products go up afterwards.</p>'}`;
+      ${frozenCache.ended ? "" : `<p class="range-note">The freeze was due to end on 31 December, but Krónan has extended it. Once it ends, this page shows which products go up.</p>`}`;
   }
 
   // Aðaltala línunnar: breyting frá lokum frystingar eftir áramót, annars verð á miða frá viðmiðsdegi.
@@ -1303,7 +1304,8 @@
         const res = await fetch("data/frozen-prices.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         frozenCache = await res.json();
-        if (frozenCache.ended) { frozenSort = "endUp"; renderViewHead(); }
+        if (frozenCache.ended) frozenSort = "endUp";
+        renderViewHead();
       }
       const all = frozenCache.products || [];
       if (all.length === 0) {
@@ -1712,16 +1714,20 @@
   }
 
   const VIEW_HEADS = {
-    frozen: ["Frozen prices", "The products Krónan says will keep the same price until 31 December 2026, compared with their actual prices."],
+    frozen: ["Frozen prices", "The products Krónan says will keep the same price, compared with their actual prices."],
     extremes: ["Cheapest, dearest and most volatile", "The products at each end of the price range, and those that change price most often."],
     stats: ["Which weekdays do prices change?", "All recorded increases and decreases, by day of the week."],
   };
   function renderViewHead() {
     document.body.dataset.view = currentView;
     const h = VIEW_HEADS[currentView];
+    const freezeEnd = frozenCache?.freezeEnd && `${fmtDateShort(frozenCache.freezeEnd)} ${frozenCache.freezeEnd.slice(0, 4)}`;
+    if (h && currentView === "frozen" && freezeEnd && !frozenCache.ended) {
+      h[1] = `The products Krónan says will keep the same price until at least ${freezeEnd}, compared with their actual prices.`;
+    }
     if (h && currentView === "frozen" && frozenCache?.ended) {
       h[0] = "What happened after the price freeze?";
-      h[1] = "The products Krónan said would keep the same price until 31 December 2026, and what they cost now.";
+      h[1] = `The products Krónan said would keep the same price until ${freezeEnd}, and what they cost now.`;
     }
     if (h) { document.getElementById("viewTitle").textContent = h[0]; document.getElementById("viewText").textContent = h[1]; }
   }
