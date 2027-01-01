@@ -604,7 +604,7 @@
       const x = xFor(t).toFixed(1);
       return `
         <line x1="${x}" y1="${padT}" x2="${x}" y2="${h - padB}" stroke="var(--rule)" stroke-width="1" />
-        <text x="${x}" y="${h - padB + 17}" text-anchor="middle" font-size="13" fill="var(--ink-faint)">${label}</text>
+        <text x="${x}" y="${h - padB + 17}" text-anchor="${x > w - padR - 28 ? "end" : "middle"}" font-size="13" fill="var(--ink-faint)">${label}</text>
       `;
     }).join("");
 
@@ -808,7 +808,7 @@
     const frozenInfo = await loadFrozenSkus();
     const isFrozen = frozenInfo.skus.has(String(sku));
     const freezeMarker = isFrozen
-      ? [{ date: FREEZE_MARKER_DATE, label: "23. sept." }, ...(frozenInfo.ended ? [{ date: frozenInfo.freezeEnd, label: "31. des." }] : [])]
+      ? [{ date: FREEZE_MARKER_DATE, label: "23. sept." }, ...(frozenInfo.ended ? [{ date: frozenInfo.freezeEnd, label: fmtDateShort(frozenInfo.freezeEnd) }] : [])]
       : null;
 
     if (token !== modalToken) return;
@@ -819,7 +819,7 @@
       <div class="modal-badges">
         ${currentPrice != null && currentPrice === low ? '<span class="badge-tag">Lægsta verð sem sést hefur</span>' : ""}
         ${currentPrice != null && currentPrice === high && low !== high ? '<span class="badge-tag">Hæsta verð sem sést hefur</span>' : ""}
-        ${isFrozen ? `<span class="badge-tag frost">${frozenInfo.ended ? "Var á frystu verði til 31. des. (rauðar línur)" : "Fryst verð hjá Krónunni (rauð lína: 23. sept.)"}</span>` : ""}
+        ${isFrozen ? `<span class="badge-tag frost">${frozenInfo.ended ? `Var á frystu verði til ${fmtDateShort(frozenInfo.freezeEnd)} (rauðar línur)` : "Fryst verð hjá Krónunni (rauð lína: 23. sept.)"}</span>` : ""}
       </div>
       <a href="${kronanProductUrl(sku, name)}" target="_blank" rel="noopener" class="kronan-product-link">Skoða vöruna hjá Krónunni ↗</a>
       ${priceChartHtml()}
@@ -1262,7 +1262,7 @@
     const up = has.filter((p) => p[key].amount > 0);
     const down = has.filter((p) => p[key].amount < 0).length;
     const kgSame = frozenCache.ended ? 0 : up.filter((p) => p.chargedByWeight && p.kgSince && p.kgSince.amount === 0).length;
-    const since = frozenCache.ended ? "31. desember" : fmtDateShort(frozenCache.baseDate || "2026-09-23");
+    const since = frozenCache.ended ? fmtDateShort(frozenCache.freezeEnd) : fmtDateShort(frozenCache.baseDate || "2026-09-23");
     const fig = (n, label) => `<div class="fig"><b>${fmtNum(n)}</b>${label}</div>`;
     const kgNote = !kgSame ? "" : `, en kílóverðið er óbreytt hjá ${kgSame === up.length ? "þeim öllum" : kgSame + " þeirra"}`;
     return `<div class="totals">
@@ -1270,7 +1270,7 @@
         ${fig(down, `hafa lækkað frá ${since}`)}
         ${fig(has.length - up.length - down, "standa í stað")}
       </div>
-      ${frozenCache.ended ? "" : '<p class="range-note">Frystingunni lýkur 31. desember. Frá 1. janúar sýnir þessi síða hvaða vörur hækka eftir það.</p>'}`;
+      ${frozenCache.ended ? "" : `<p class="range-note">Frystingunni átti að ljúka 31. desember en Krónan hefur framlengt hana. Þegar henni lýkur sýnir þessi síða hvaða vörur hækka.</p>`}`;
   }
 
   // Aðaltala línunnar: breyting frá lokum frystingar eftir áramót, annars verð á miða frá viðmiðsdegi.
@@ -1316,7 +1316,8 @@
         const res = await fetch("data/frozen-prices.json", { cache: "no-cache" });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         frozenCache = await res.json();
-        if (frozenCache.ended) { frozenSort = "endUp"; renderViewHead(); }
+        if (frozenCache.ended) frozenSort = "endUp";
+        renderViewHead();
       }
       const all = frozenCache.products || [];
       if (all.length === 0) {
@@ -1725,16 +1726,20 @@
   }
 
   const VIEW_HEADS = {
-    frozen: ["Fryst verð", "Vörurnar sem Krónan segir að haldi sama verði til og með 31. desember 2026, bornar saman við raunverulegt verð."],
+    frozen: ["Fryst verð", "Vörurnar sem Krónan segir að haldi sama verði, bornar saman við raunverulegt verð."],
     extremes: ["Ódýrast, dýrast og óstöðugast", "Vörurnar á endum verðbilsins og þær sem skipta oftast um verð."],
     stats: ["Hvaða vikudaga breytast verðin?", "Allar skráðar hækkanir og lækkanir, flokkaðar eftir vikudegi."],
   };
   function renderViewHead() {
     document.body.dataset.view = currentView;
     const h = VIEW_HEADS[currentView];
+    const freezeEnd = frozenCache?.freezeEnd && `${fmtDateShort(frozenCache.freezeEnd)} ${frozenCache.freezeEnd.slice(0, 4)}`;
+    if (h && currentView === "frozen" && freezeEnd && !frozenCache.ended) {
+      h[1] = `Vörurnar sem Krónan segir að haldi sama verði að minnsta kosti til og með ${freezeEnd}, bornar saman við raunverulegt verð.`;
+    }
     if (h && currentView === "frozen" && frozenCache?.ended) {
       h[0] = "Hvað gerðist eftir verðfrystinguna?";
-      h[1] = "Vörurnar sem Krónan sagði að héldu sama verði til og með 31. desember 2026, og hvað þær kosta núna.";
+      h[1] = `Vörurnar sem Krónan sagði að héldu sama verði til og með ${freezeEnd}, og hvað þær kosta núna.`;
     }
     if (h) { document.getElementById("viewTitle").textContent = h[0]; document.getElementById("viewText").textContent = h[1]; }
   }
