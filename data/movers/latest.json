@@ -1,6 +1,6 @@
 {
-  "date": "2027-01-01",
-  "comparedTo": "2026-12-31",
+  "date": "2027-01-02",
+  "comparedTo": "2027-01-01",
   "productCount": 8760,
   "changedCount": 0,
   "increasedCount": 0,
@@ -12,7 +12,7 @@
   "topIncreasesByAmount": [],
   "topDecreasesByAmount": [],
   "weekly": {
-    "comparedTo": "2026-12-25",
+    "comparedTo": "2026-12-26",
     "changedCount": 37,
     "increasedCount": 21,
     "returnedCount": 5,
@@ -963,16 +963,16 @@
     ]
   },
   "monthly": {
-    "comparedTo": "2026-11-30",
-    "changedCount": 233,
-    "increasedCount": 95,
-    "returnedCount": 12,
-    "decreasedCount": 138,
+    "comparedTo": "2026-12-02",
+    "changedCount": 231,
+    "increasedCount": 96,
+    "returnedCount": 14,
+    "decreasedCount": 135,
     "comparableCount": 8475,
     "avgPercentChange": 0.02,
     "avgPercentChangeProjected": 0.02,
     "isPartialPeriod": false,
-    "actualDays": 32,
+    "actualDays": 31,
     "topIncreases": [
       {
         "sku": "100270579",
@@ -1733,6 +1733,18 @@
         "allTimeHigh": false
       },
       {
+        "sku": "100253789",
+        "name": "Vatnsmelóna rauð",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 979,
+        "priceAfter": 849,
+        "percent": -13.28,
+        "allTimeLow": false,
+        "allTimeHigh": false
+      },
+      {
         "sku": "100236074",
         "name": "Kleenex original tissues",
         "brand": "Kleenex",
@@ -1778,18 +1790,6 @@
         "priceAfter": 3290,
         "percent": -11.06,
         "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100253789",
-        "name": "Vatnsmelóna rauð",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 949,
-        "priceAfter": 849,
-        "percent": -10.54,
-        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -2673,19 +2673,6 @@
         "allTimeHigh": true
       },
       {
-        "sku": "100221943",
-        "name": "rósakál premium pk 280",
-        "brand": "",
-        "category": "Grænmeti",
-        "unit": "stk",
-        "priceBefore": 899,
-        "priceAfter": 949,
-        "percent": 5.56,
-        "amount": 50,
-        "allTimeLow": false,
-        "allTimeHigh": true
-      },
-      {
         "sku": "100206748",
         "name": "Eat me þroskað mangó",
         "brand": "Eat me",
@@ -2825,6 +2812,19 @@
         "priceAfter": 495,
         "percent": 7.61,
         "amount": 35,
+        "allTimeLow": false,
+        "allTimeHigh": true
+      },
+      {
+        "sku": "100266734",
+        "name": "Lazy vegan kóreskar núðlur",
+        "brand": "Lazy vegan",
+        "category": "Vegan",
+        "unit": "stk",
+        "priceBefore": 965,
+        "priceAfter": 999,
+        "percent": 3.52,
+        "amount": 34,
         "allTimeLow": false,
         "allTimeHigh": true
       }
@@ -3013,19 +3013,6 @@
         "allTimeHigh": false
       },
       {
-        "sku": "100271007",
-        "name": "Bloom greens berry",
-        "brand": "Bloom",
-        "category": "Morgunmatur og heilsubót",
-        "unit": "stk",
-        "priceBefore": 4890,
-        "priceAfter": 4749,
-        "percent": -2.88,
-        "amount": -141,
-        "allTimeLow": true,
-        "allTimeHigh": false
-      },
-      {
         "sku": "100182775",
         "name": "First Price álpappír 2x20 m",
         "brand": "First Price",
@@ -3036,6 +3023,19 @@
         "percent": -24.69,
         "amount": -138,
         "allTimeLow": true,
+        "allTimeHigh": false
+      },
+      {
+        "sku": "100253789",
+        "name": "Vatnsmelóna rauð",
+        "brand": "",
+        "category": "Ávextir",
+        "unit": "stk",
+        "priceBefore": 979,
+        "priceAfter": 849,
+        "percent": -13.28,
+        "amount": -130,
+        "allTimeLow": false,
         "allTimeHigh": false
       },
       {
@@ -3138,19 +3138,6 @@
         "priceBefore": 998,
         "priceAfter": 898,
         "percent": -10.02,
-        "amount": -100,
-        "allTimeLow": false,
-        "allTimeHigh": false
-      },
-      {
-        "sku": "100253789",
-        "name": "Vatnsmelóna rauð",
-        "brand": "",
-        "category": "Ávextir",
-        "unit": "stk",
-        "priceBefore": 949,
-        "priceAfter": 849,
-        "percent": -10.54,
         "amount": -100,
         "allTimeLow": false,
         "allTimeHigh": false
@@ -3479,16 +3466,29 @@
         "amount": -29,
         "allTimeLow": true,
         "allTimeHigh": false
+      },
+      {
+        "sku": "100253802",
+        "name": "Butternut grasker",
+        "brand": "",
+        "category": "Grænmeti",
+        "unit": "stk",
+        "priceBefore": 478,
+        "priceAfter": 449,
+        "percent": -6.07,
+        "amount": -29,
+        "allTimeLow": false,
+        "allTimeHigh": false
       }
     ]
   },
   "monthToDate": {
-    "comparedTo": null,
+    "comparedTo": "2027-01-01",
     "changedCount": 0,
     "increasedCount": 0,
     "returnedCount": 0,
     "decreasedCount": 0,
-    "avgPercentChange": null,
+    "avgPercentChange": 0,
     "topIncreases": [],
     "topDecreases": [],
     "topIncreasesByAmount": [],
@@ -5461,7 +5461,7 @@
       "brand": "BelOrta",
       "category": "Ávextir",
       "changes": 4,
-      "days": 19,
+      "days": 20,
       "lastPrice": 998
     },
     {
@@ -5470,17 +5470,8 @@
       "brand": "",
       "category": "Grænmeti",
       "changes": 24,
-      "days": 158,
+      "days": 159,
       "lastPrice": 228
-    },
-    {
-      "sku": "100253122",
-      "name": "paprika rauð",
-      "brand": "",
-      "category": "Grænmeti",
-      "changes": 15,
-      "days": 154,
-      "lastPrice": 219
     },
     {
       "sku": "100004511",
@@ -5492,12 +5483,21 @@
       "lastPrice": 265
     },
     {
+      "sku": "100253122",
+      "name": "paprika rauð",
+      "brand": "",
+      "category": "Grænmeti",
+      "changes": 15,
+      "days": 155,
+      "lastPrice": 219
+    },
+    {
       "sku": "100227218",
       "name": "Ísfugl Kalkúnaskip m/salvíusmjöri",
       "brand": "Ísfugl",
       "category": "Kjöt",
       "changes": 3,
-      "days": 32,
+      "days": 33,
       "lastPrice": 14148
     }
   ],
